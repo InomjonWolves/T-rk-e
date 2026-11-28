@@ -2,6 +2,7 @@
 00fhpzcnn8k Autonoe
 00j77vcr885 Leda
 00jadxqnh7o Leda
+00uw3hn4jo6 Gacrux
 013h67mz30m Puck
 016hgkx395k Laomedeia
 017074sykf7 Puck
@@ -11,6 +12,7 @@
 01qcyqv4up3 Leda
 01tfjp08jbh Zephyr
 026ea0590aa Leda
+027osgsbetq Schedar
 02c7dlky1bp Leda
 02c9kcgnner Erinome
 02ljj5kysy0 Vindemiatrix
@@ -49,6 +51,7 @@
 07yvrf55mgw Puck
 07zs5qpunx1 Achernar
 0815q650teg Erinome
+0831f1hoqtm Leda
 08fuqxop5s5 Erinome
 08h1q2pxua8 Leda
 08heduggnsd Kore
@@ -65,6 +68,7 @@
 09mpp20ujyv Leda
 09n77w1o186 Zephyr
 09onkk7olxs Puck
+0a75vv9upsx Gacrux
 0a9ml2p44n6 Leda
 0ab12scnda2 Puck
 0alptsd68c5 Laomedeia
@@ -115,6 +119,7 @@
 0gjums2lnhu Laomedeia
 0h3e6k7h1tj Puck
 0hcm4qtuo8v Puck
+0hfo7p463cd Erinome
 0hkj5suf4cy Achird
 0hm4gns0j3l Achird
 0hqr9zl1ojb Achird
@@ -139,6 +144,7 @@
 0jh46jg3tt6 Zephyr
 0jh7txvk7pr Zephyr
 0jtfow0d4ns Kore
+0kbh9s8gc8x Schedar
 0kdij653j2a Leda
 0keve6hqkvs Laomedeia
 0khvykdwrki Achird
@@ -149,6 +155,7 @@
 0ku3t7m7qfd Iapetus
 0kuwsl8cnhw Puck
 0kx0y6zqifd Leda
+0kyzwq397p3 Leda
 0lh4cim7lne Achird
 0lhbobclcoi Achird
 0lmo8yiha1o Erinome
@@ -180,6 +187,7 @@
 0otytkrj98w Erinome
 0owbf6b8qmm Orus
 0p0q0p0rjtt Charon
+0p3t8hxucfd Leda
 0p6vkgxnpqk Puck
 0p8vbq79kpk Puck
 0pb9yhquw72 Zephyr
@@ -191,6 +199,7 @@
 0ppb0kcfeo5 Laomedeia
 0pquur5ofma Puck
 0q05e6u3zam Vindemiatrix
+0q1b6njffte Alnilam
 0q5mg5vlqns Puck
 0qavufsu5wk Achird
 0qd5m4o9tk5 Puck
@@ -209,6 +218,7 @@
 0ruhfer6v1y Iapetus
 0rvcv64xhbu Charon
 0rxs1c5geg1 Achird
+0rzu3mmyiuy Erinome
 0sb1r722ztx Leda
 0sdr5x3ovjf Achird
 0si5zzrjyl4 Leda
@@ -361,6 +371,7 @@
 1f5pu8yjfsm Leda
 1f7a0lqynfb Puck
 1fc1zpevmwl Erinome
+1fcwqsutpiq Erinome
 1fhazju5c3o Leda
 1fr1017xz6i Achird
 1fuwec9rsym Leda
@@ -410,6 +421,7 @@
 1lr6ypl15cs Achird
 1lwspcfke7k Achird
 1lxfwce1fmt Zephyr
+1m0r748km4e Laomedeia
 1m9ofrs6xf2 Laomedeia
 1mfq1ebp4ea Achird
 1mgm4c2thav Achird
@@ -562,6 +574,7 @@
 27h9gynrsuu Puck
 27hykiv35se Despina
 27u8v87i2ue Charon
+2826u8fok42 Erinome
 28by4tmnvew Leda
 28gdtlbqkpt Achernar
 28hfbaw68lw Sulafat
@@ -608,6 +621,7 @@
 2cbh9re1ns7 Rasalgethi
 2co4mn9zo4z Laomedeia
 2cq31ltota0 Puck
+2d0sc4sf4c0 Laomedeia
 2d67io7jvqj Zephyr
 2da28reigxl Orus
 2dek96jx4sk Leda
@@ -628,8 +642,10 @@
 2f1btc6reya Sadaltager
 2f2nm8i6d2k Zephyr
 2f4eslz8l1p Autonoe
+2fd50azdl7f Alnilam
 2fobue62cj9 Callirrhoe
 2fpr1f6wsre Rasalgethi
 2ggdezxqjbp Erinome
 2ggl5jchb8t Zephyr
 2gict0r6g2a Laomedeia
+2gjme3gi2gf Leda
