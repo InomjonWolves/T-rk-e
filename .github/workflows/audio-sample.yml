@@ -1,0 +1,35 @@
+# A trial of Gemini voices for single words: tools/audio-sample.js → the audio-sample branch (not on the site). By hand only.
+name: Audio sinovi (soʻzlar)
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Gemini ovozi (boʻsh — audio-voice.json dagi a)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      SAMPLE_VOICE: ${{ inputs.voice }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: 30 ta soʻz
+        run: node tools/audio-sample.js
+      - name: audio-sample branch
+        run: |
+          cd sample
+          git init -q -b audio-sample && git add -A
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Audio sinovi ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio-sample

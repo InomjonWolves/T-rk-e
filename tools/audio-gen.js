@@ -287,5 +287,5 @@ async function main() {
   if (!key) { console.log("GEMINI_API_KEY yoʻq — audio oʻzgarmadi"); return; }
   await run(key);
 }
-module.exports = { audioKey, audioNorm, fileOf, gBody, splitPcm, splitClean, okLen, expLen, groupVoices, label, plan, jobsOf };
+module.exports = { audioKey, audioNorm, fileOf, gBody, splitPcm, splitClean, okLen, expLen, groupVoices, label, plan, jobsOf, gen, listModels, mp3, Stop, P_LIST, P_ONE };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
