@@ -1,0 +1,30 @@
+1. Merhaba
+2. Teşekkür ederim
+3. teşekkürler
+4. kitap — yozilmadi
+5. öğretmen
+6. çocuk
+7. şehir
+8. ağaç
+9. ılık
+10. güzel
+11. köprü
+12. üzüm
+13. deniz
+14. ekmek
+15. su
+16. kahve
+17. arkadaş
+18. okul
+19. pencere
+20. yağmur
+21. çiçek — yozilmadi
+22. sabah — yozilmadi
+23. akşam — yozilmadi
+24. hastane — yozilmadi
+25. havalimanı — yozilmadi
+26. bilgisayar — yozilmadi
+27. kırmızı — yozilmadi
+28. yeşil — yozilmadi
+29. büyük — yozilmadi
+30. küçük — yozilmadi
