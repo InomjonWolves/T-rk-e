@@ -22,12 +22,18 @@ async function main() {
   console.log(`Model: ${models[0]}, ovoz: ${voice}`);
   fs.mkdirSync(path.join(OUT, "yangi"), { recursive: true });
   const jobs = [];
-  for (let i = 0; i < WORDS.length; i += 8) jobs.push(WORDS.slice(i, i + 8));
+  for (let i = 0; i < WORDS.length; i += 4) jobs.push(WORDS.slice(i, i + 4));
   const made = new Map();
   while (jobs.length) {
     const job = jobs.shift(), n = job.length;
     const text = n === 1 ? `${P_ONE}\n${job[0]}` : `${P_LIST}\n\n${job.join("\n")}`;
-    const r = await gen(key, models, gBody(text, voice));
+    let r;
+    try { r = await gen(key, models, gBody(text, voice)); }
+    catch (e) {
+      console.log(`Xato: ${e.message}`);
+      if (/limit/i.test(e.message) || (job.tries = (job.tries || 0) + 1) > 2) { if (n > 1 && !/limit/i.test(e.message)) { const h = Math.ceil(n / 2); jobs.unshift(job.slice(0, h), job.slice(h)); continue; } break; }
+      jobs.unshift(job); await sleep(8000); continue;
+    }
     const why = [], parts = splitClean(r.pcm, r.rate, n, job.map(w => w.length), why);
     if (!parts) {
       console.log(`Boʻlinmadi (${n}): ${why.join("; ")}`);
@@ -37,6 +43,7 @@ async function main() {
   }
   // One file to listen to: for each word the current recording, a short pause, the new one, a longer pause
   const silence = s => { const f = path.join(OUT, `sil${s}.mp3`); spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-f", "lavfi", "-i", `anullsrc=r=24000:cl=mono`, "-t", String(s), "-c:a", "libmp3lame", "-b:a", "48k", f]); return f; };
+  if (!made.size) throw new Error("hech narsa yozilmadi");
   const s1 = silence(0.6), s2 = silence(1.3), list = [];
   for (const w of WORDS) {
     if (!made.has(w)) continue;
