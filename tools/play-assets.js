@@ -74,17 +74,28 @@ async function appShot(browser, [name, , hash, setup, wait = 250]) {
 }
 
 const font = () => fs.readFileSync(path.join(ROOT, "fonts", "onest-v1.woff2")).toString("base64");
-const BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 56 56' fill='none' stroke='%23fff' stroke-opacity='.12' stroke-width='1.1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Cpath d='M28 11 45 28 28 45 11 28zM0-5l5 5-5 5-5-5zM56-5l5 5-5 5-5-5zM0 51l5 5-5 5-5-5zM56 51l5 5-5 5-5-5z'/%3E%3C/svg%3E"),linear-gradient(160deg,#4c6ff2 0%,#3654d4 55%,#2a41b3 100%)`;
+// Liquid Glass (2026-11-30): an indigo sky with an aurora — pink, mint, violet and blue lights — behind glass
+const BG = `radial-gradient(60% 38% at 6% 6%, rgba(255, 150, 210, 0.78), transparent 70%), radial-gradient(56% 36% at 98% 18%, rgba(100, 225, 205, 0.72), transparent 70%), radial-gradient(70% 44% at 88% 98%, rgba(176, 150, 255, 0.95), transparent 70%), radial-gradient(60% 40% at 0% 82%, rgba(120, 170, 255, 0.85), transparent 70%), linear-gradient(160deg, #5b5cf0 0%, #4a3fd0 55%, #3428a0 100%)`;
+// Glass pieces shared with tools/promo.js: a frosted plate, a glass phone, a glossy saffron pill, glass chips
+const GLASS = `
+  .plate{background:linear-gradient(160deg,rgba(255,255,255,.32),rgba(255,255,255,.1) 55%);border:2px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 30px 60px -24px rgba(24,12,90,.5)}
+  .glassphone{padding:14px;background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 40%,rgba(255,255,255,.3));border:2px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 3px 0 rgba(255,255,255,.8),inset 0 -6px 14px -6px rgba(40,20,120,.35),0 44px 80px -20px rgba(20,8,80,.55)}
+  .orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75),rgba(255,255,255,.12) 42%,rgba(255,255,255,.04) 70%);border:1.5px solid rgba(255,255,255,.5);box-shadow:inset 0 -10px 24px rgba(255,255,255,.18),0 20px 40px -16px rgba(20,8,80,.4)}
+  .gpill{background:linear-gradient(180deg,#ffd76a,#ffb422 55%,#f19a00);color:#2e1c00;border:1.5px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 1px rgba(255,255,255,.75),inset 0 -5px 10px -4px rgba(150,80,0,.55),0 18px 32px -10px rgba(255,160,20,.6)}
+  .gchip{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14));border:1.5px solid rgba(255,255,255,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+`;
 
 async function frame(browser, caption, png) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.setContent(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>
     @font-face{font-family:Onest;src:url(data:font/woff2;base64,${font()}) format("woff2");font-weight:400 900}
-    body{margin:0;width:1080px;height:1920px;overflow:hidden;background:${BG};font-family:Onest,sans-serif;display:flex;flex-direction:column;align-items:center}
-    h1{margin:96px 70px 0;height:200px;display:flex;align-items:center;text-align:center;color:#fff;font-size:70px;line-height:1.12;font-weight:800;letter-spacing:-.03em}
-    .ph{margin-top:46px;padding:16px;border-radius:64px;background:#10163a;box-shadow:0 40px 80px rgba(8,14,60,.45)}
-    .ph img{display:block;width:810px;height:1440px;border-radius:50px}
-  </style></head><body><h1>${caption}</h1><div class="ph"><img src="data:image/png;base64,${png.toString("base64")}"></div></body></html>`);
+    body{margin:0;width:1080px;height:1920px;overflow:hidden;background:${BG};font-family:Onest,sans-serif;display:flex;flex-direction:column;align-items:center;position:relative}
+    ${GLASS}
+    h1{position:relative;margin:78px 60px 0;min-height:212px;padding:24px 44px;box-sizing:border-box;border-radius:56px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:66px;line-height:1.12;font-weight:800;letter-spacing:-.03em;text-shadow:0 2px 14px rgba(30,16,100,.35)}
+    .ph{position:relative;margin-top:40px;border-radius:66px}
+    .ph img{display:block;width:800px;height:1422px;border-radius:52px}
+  </style></head><body><span class="orb" style="width:240px;height:240px;left:-70px;top:520px"></span><span class="orb" style="width:170px;height:170px;right:-40px;top:1180px"></span><span class="orb" style="width:96px;height:96px;right:70px;top:330px"></span>
+  <h1 class="plate">${caption}</h1><div class="ph glassphone"><img src="data:image/png;base64,${png.toString("base64")}"></div></body></html>`);
   await page.evaluate(() => document.fonts.ready);
   const out = await page.screenshot({ type: "jpeg", quality: 90 });
   await page.close();
@@ -98,14 +109,16 @@ async function feature(browser) {
     @font-face{font-family:Onest;src:url(data:font/woff2;base64,${font()}) format("woff2");font-weight:400 900}
     body{margin:0;width:1024px;height:500px;display:flex;align-items:center;justify-content:space-between;padding:0 50px 0 70px;box-sizing:border-box;overflow:hidden;background:${BG};font-family:Onest,sans-serif;color:#fff}
     .sun{position:relative;width:360px;height:360px;flex:none;display:grid;place-items:center}
-    .sun::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffe08a 0%,#ffbe3d 55%,#ff9f1c 100%);box-shadow:0 0 0 22px rgba(255,190,61,.16),0 0 0 48px rgba(255,190,61,.08)}
+    ${GLASS}
+    .sun::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff3c4 0%,#ffd257 30%,#ffb422 62%,#f19a00 100%);border:3px solid rgba(255,255,255,.55);box-shadow:inset 0 4px 2px rgba(255,255,255,.7),inset 0 -14px 28px rgba(170,90,0,.35),0 0 0 22px rgba(255,255,255,.12),0 0 0 48px rgba(255,255,255,.06)}
     .cat{position:relative;width:330px;height:330px;filter:drop-shadow(0 18px 22px rgba(8,16,70,.4))} .cat svg{width:100%;height:100%} .cat-cover{opacity:0}
     h1{font-size:80px;line-height:1;margin:0 0 18px;letter-spacing:-.04em;font-weight:800}
     p{font-size:31px;line-height:1.3;margin:0 0 26px;color:rgba(255,255,255,.93);font-weight:500;max-width:520px}
-    .chips{display:flex;gap:10px} .chips span{padding:9px 18px 11px;border-radius:999px;background:rgba(255,255,255,.17);font-size:22px;font-weight:700}
-    .chips span:first-child{background:#ffb422;color:#2e1c00}
-  </style></head><body><div><h1>Türkçe Yoʻl</h1><p>Turk tilini oʻzbek tilida, kuniga 10 daqiqada oʻrganing</p>
-  <div class="chips"><span>100% bepul</span><span>A1 → C1</span><span>Reklamasiz</span></div></div>
+    h1{text-shadow:0 3px 16px rgba(30,16,100,.35)} p{text-shadow:0 2px 10px rgba(30,16,100,.3)}
+    .chips{display:flex;gap:10px} .chips span{padding:10px 20px 11px;border-radius:999px;font-size:22px;font-weight:700}
+  </style></head><body><span class="orb" style="width:150px;height:150px;left:-50px;bottom:-60px"></span><span class="orb" style="width:80px;height:80px;left:560px;top:30px"></span>
+  <div><h1>Türkçe Yoʻl</h1><p>Turk tilini oʻzbek tilida, kuniga 10 daqiqada oʻrganing</p>
+  <div class="chips"><span class="gpill">100% bepul</span><span class="gchip">A1 → C1</span><span class="gchip">Reklamasiz</span></div></div>
   <div class="sun"><div class="cat" id="c"></div></div>
   <script>${cat}; document.getElementById("c").innerHTML = catSVG({ pose: "wave" });</script></body></html>`);
   await page.evaluate(() => document.fonts.ready);
@@ -128,4 +141,4 @@ if (require.main === module) (async () => {
   await browser.close();
   console.log("feature-1024x500.jpg, icon-512.png");
 })();
-module.exports = { SHOTS, appShot, demoState, BG, font };
+module.exports = { SHOTS, appShot, demoState, BG, GLASS, font };

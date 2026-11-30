@@ -5,7 +5,7 @@
 const path = require("path");
 const fs = require("fs");
 const { chromium } = require("playwright");
-const { SHOTS, appShot, BG, font } = require("./play-assets.js");
+const { SHOTS, appShot, BG, GLASS, font } = require("./play-assets.js");
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "promo");
 
@@ -36,27 +36,31 @@ const css = w => `
   .brand{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:-.02em}
   .brand img{border-radius:24%;box-shadow:0 6px 16px rgba(8,14,60,.35)}
   h1{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.04}
-  .hl{color:#ffc53d}
+  ${GLASS}
+  .hl{color:#ffd257}
+  h1{text-shadow:0 3px 18px rgba(30,16,100,.35)} p{text-shadow:0 2px 10px rgba(30,16,100,.3)}
   p{margin:0;font-weight:500;color:rgba(255,255,255,.92);line-height:1.32}
-  .chips{display:flex;gap:12px;flex-wrap:wrap} .chips span{padding:10px 20px 12px;border-radius:999px;background:rgba(255,255,255,.17);font-weight:700}
-  .chips span:first-child{background:#ffb422;color:#2e1c00}
-  .cta{display:inline-flex;align-items:center;gap:12px;padding:16px 30px 18px;border-radius:999px;background:#ffb422;color:#2e1c00;font-weight:800;
-    box-shadow:0 6px 0 #c77d00,0 16px 30px rgba(8,14,60,.35)}
+  .chips{display:flex;gap:12px;flex-wrap:wrap} .chips span{padding:10px 20px 11px;border-radius:999px;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14));border:1.5px solid rgba(255,255,255,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6)}
+  .chips span:first-child{background:linear-gradient(180deg,#ffd76a,#ffb422 55%,#f19a00);color:#2e1c00;border-color:rgba(255,255,255,.55);box-shadow:inset 0 2px 1px rgba(255,255,255,.75),0 10px 22px -8px rgba(255,160,20,.6)}
+  .cta{display:inline-flex;align-items:center;gap:12px;padding:16px 32px 17px;border-radius:999px;font-weight:800;
+    background:linear-gradient(180deg,#ffd76a,#ffb422 55%,#f19a00);color:#2e1c00;border:1.5px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 1px rgba(255,255,255,.75),inset 0 -5px 10px -4px rgba(150,80,0,.55),0 18px 32px -10px rgba(255,160,20,.6)}
   .cta svg,.tg svg{width:1em;height:1em}
   .tg{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#fff;opacity:.95}
-  .phone{position:absolute;padding:12px;border-radius:52px;background:#10163a;box-shadow:0 40px 70px rgba(6,10,48,.5),inset 0 0 0 2px rgba(255,255,255,.08)}
+  .phone{position:absolute;padding:12px;border-radius:54px;background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 40%,rgba(255,255,255,.3));border:2px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 3px 0 rgba(255,255,255,.8),inset 0 -6px 14px -6px rgba(40,20,120,.35),0 40px 70px -18px rgba(20,8,80,.55)}
   .phone img{display:block;width:100%;border-radius:41px}
   .sun{position:absolute;display:grid;place-items:center}
-  .sun::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffe08a 0%,#ffbe3d 55%,#ff9f1c 100%);
-    box-shadow:0 0 0 22px rgba(255,190,61,.16),0 0 0 48px rgba(255,190,61,.07)}
+  .sun::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff3c4 0%,#ffd257 30%,#ffb422 62%,#f19a00 100%);border:3px solid rgba(255,255,255,.55);
+    box-shadow:inset 0 4px 2px rgba(255,255,255,.7),inset 0 -14px 28px rgba(170,90,0,.35),0 0 0 22px rgba(255,255,255,.12),0 0 0 48px rgba(255,255,255,.06)}
   .cat{position:relative;width:96%;height:96%;filter:drop-shadow(0 18px 22px rgba(8,16,70,.4))} .cat svg{width:100%;height:100%} .cat-cover{opacity:0}
-  .tile{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.16);border-radius:28px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px}
-  .tile i{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff} .tile i svg{width:32px;height:32px}
+  .tile{background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 55%);border:2px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-radius:32px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 24px 44px -22px rgba(20,8,80,.5)}
+  .tile i{position:relative;overflow:hidden;width:58px;height:58px;border-radius:19px;display:grid;place-items:center;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -4px 8px -3px rgba(0,0,0,.25),0 10px 18px -8px rgba(0,0,40,.45)}
+  .tile i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 52%)} .tile i svg{position:relative;z-index:1;width:32px;height:32px}
   .tile b{font-size:30px;letter-spacing:-.02em} .tile span{font-size:22px;color:rgba(255,255,255,.88);font-weight:500;line-height:1.3}
   .c1{background:#f08c00}.c2{background:#e8590c}.c3{background:#0ca678}.c4{background:#d6336c}.c5{background:#7048e8}.c6{background:#1098ad}
   .ticks{display:flex;flex-direction:column;gap:18px;margin:0;padding:0;list-style:none}
   .ticks li{display:flex;align-items:center;gap:16px;font-weight:700}
-  .ticks li i{flex:none;width:44px;height:44px;border-radius:50%;background:#12b886;display:grid;place-items:center} .ticks li i svg{width:26px;height:26px}
+  .ticks li i{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#8ff0cf,#20c997 55%,#0ca678);border:1.5px solid rgba(255,255,255,.6);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),0 8px 16px -6px rgba(0,60,40,.5);display:grid;place-items:center} .ticks li i svg{width:26px;height:26px}
+  li{text-shadow:0 2px 10px rgba(30,16,100,.3)}
 `;
 
 const img64 = b => "data:image/png;base64," + b.toString("base64");
