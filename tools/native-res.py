@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "native", "android", "app", "src", "main", "res")
-SAND = (247, 244, 238)  # --bg #f7f4ee
+SAND = (238, 240, 248)  # --bg #eef0f8
 round_icon = Image.open(os.path.join(ROOT, "icon-512.png")).convert("RGBA")
 maskable = Image.open(os.path.join(ROOT, "icon-maskable-512.png")).convert("RGBA")
 DPI = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}

@@ -230,9 +230,9 @@ function kPath(lvl) {
     const st = done ? "done" : !open ? "lock" : now ? "now" : p > 0 ? "part" : "next";
     const say = now ? (p > 0 ? "Davom etish" : "Boshlash") : "";
     const cat = now ? `<span class="pn-cat${PATH_X[i % PATH_X.length] > 0 ? " left" : ""}" aria-hidden="true">${catSVG({ pose: "wave", look: catLook() })}</span>` : "";
-    return node(i, `<a class="pnode s-${st}" href="#${kHash(u.id)}" style="--p:${Math.round(p * 100)}" aria-label="${say ? say + " " : ""}${u.level}.${u.n} ${esc(u.title)} — ${done ? "tugallangan" : now ? "shu yerdan davom eting" : p > 0 ? `${Math.round(p * 100)}%` : open ? "hali boshlanmagan" : "yopiq"}">
-      ${say ? `<span class="pn-bubble">${say}</span>` : ""}<span class="pn-btn">${done ? ICON.check : now ? ICON.star : !open ? ICON.lock : `<b>${u.n}</b>`}</span>
-      <span class="pn-label"><b>${u.level}.${u.n}</b> <span lang="tr">${esc(u.title)}</span></span></a>${cat}`, now);
+    return node(i, `<a class="pnode s-${st}" href="#${kHash(u.id)}" style="--p:${Math.round(p * 100)}">
+      ${say ? `<span class="pn-bubble">${say}</span>` : ""}<span class="pn-btn" aria-hidden="true">${done ? ICON.check : now ? ICON.star : !open ? ICON.lock : `<b>${u.n}</b>`}</span>
+      <span class="pn-label"><b>${u.level}.${u.n}</b> <span lang="tr">${esc(u.title)}</span></span><span class="sr"> — ${done ? "tugallangan" : now ? "shu yerdan davom eting" : p > 0 ? `${Math.round(p * 100)}%` : open ? "hali boshlanmagan" : "yopiq"}</span></a>${cat}`, now);
   });
   const tOpen = testOpen(lvl.id);
   steps.push(node(units.length, `<a class="pnode s-test${passed ? " s-done" : tOpen ? "" : " s-lock"}" href="#ktest-${lvl.id.toLowerCase()}" aria-label="${lvl.id} testi${kTestBest(lvl.id) ? ` ${kTestBest(lvl.id)}%` : ""} — ${esc(lvl.test.title)}${passed ? ", oʻtilgan" : tOpen ? "" : ", yopiq"}">

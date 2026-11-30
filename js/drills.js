@@ -703,6 +703,6 @@ function themeMeta(v) {
   if (IS_NATIVE) { try { const sb = nativePlugin("SystemBars"); if (sb) sb.setStyle({ style: v === "dark" ? "DARK" : v === "light" ? "LIGHT" : "DEFAULT" }); } catch (e) {} }
   const m = document.querySelectorAll('meta[name="theme-color"]');
   if (m.length < 2) return;
-  m[0].media = v === "auto" ? "(prefers-color-scheme: light)" : ""; m[0].content = v === "dark" ? "#0d1124" : "#f7f4ee";
-  m[1].media = v === "auto" ? "(prefers-color-scheme: dark)" : ""; m[1].content = v === "light" ? "#f7f4ee" : "#0d1124";
+  m[0].media = v === "auto" ? "(prefers-color-scheme: light)" : ""; m[0].content = v === "dark" ? "#0b0d1f" : "#eef0f8";
+  m[1].media = v === "auto" ? "(prefers-color-scheme: dark)" : ""; m[1].content = v === "light" ? "#eef0f8" : "#0b0d1f";
 }

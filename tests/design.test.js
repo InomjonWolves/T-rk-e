@@ -63,11 +63,22 @@ test("palette: text colours are readable on their backgrounds in the light and t
   const lum = c => { const [r, g, b] = c.map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   for (const [name, t] of [["light", light], ["dark", dark]]) {
-    const solid = k => color(t[k], t, [0, 0, 0]);
-    const check = (fg, bg, under = "surface") => {
-      const u = solid(under), r = ratio(color(fg[0] === "#" ? fg : t[fg], t, u), color(t[bg], t, u));
+    // Liquid Glass: the page background is solid; glass surfaces are see-through and lie over it (or over the aurora)
+    const page = color(t.bg, t, [0, 0, 0]);
+    assert.ok(!/rgba/.test(t.bg), "the page background is solid");
+    const solid = (k, base = page) => k === "bg" ? page : color(t[k], t, base);
+    const check = (fg, bg, under = "surface", base = page) => {
+      const u = solid(under, base), r = ratio(color(fg[0] === "#" ? fg : t[fg], t, u), color(t[bg], t, u));
       assert.ok(r >= 4.5, `${name}: ${fg} on ${bg} (over ${under}) is ${r.toFixed(2)}:1`);
     };
+    // Text on glass stays readable where each aurora light shines through
+    for (const a of ["aur-1", "aur-2", "aur-3", "aur-4"]) {
+      const lit = color(t[a], t, page);
+      for (const fg of ["ink", "ink-2", "muted", "accent-ink"]) for (const bg of ["surface", "surface-2"]) {
+        const r = ratio(color(t[fg], t, color(t[bg], t, lit)), color(t[bg], t, lit));
+        assert.ok(r >= 4.5, `${name}: ${fg} on ${bg} over ${a} is ${r.toFixed(2)}:1`);
+      }
+    }
     for (const bg of ["bg", "surface", "surface-2"]) for (const fg of ["ink", "ink-2", "muted", "accent-ink"]) check(fg, bg);
     check("muted", "bg-2");
     for (const c of ["sky", "violet", "teal", "green", "orange", "pink"]) for (const under of ["surface", "surface-2", "bg"]) check(c + "-ink", c + "-soft", under);
@@ -93,8 +104,9 @@ test("tab bar: five tabs with visible names; a side rail with the brand on a wid
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}px`);
   }
   await page.setViewportSize({ width: 1280, height: 800 });
-  const rail = await page.evaluate(() => { const r = document.querySelector("nav.nav").getBoundingClientRect(), b = document.querySelector("#nav-brand"); return [r.left, r.top, r.height >= innerHeight - 1, r.width < 300, !!b.querySelector(".logo .cat"), b.textContent.trim()]; });
-  assert.deepEqual(rail, [0, 0, true, true, true, "Türkçe Yoʻl"]);
+  const rail = await page.evaluate(() => { const r = document.querySelector("nav.nav").getBoundingClientRect(), b = document.querySelector("#nav-brand"); return [r.left, r.top, r.height >= innerHeight - 32, r.width < 300, !!b.querySelector(".logo .cat"), b.textContent.trim()]; });
+  assert.deepEqual(rail.slice(2), [true, true, true, "Türkçe Yoʻl"]);
+  assert.ok(rail[0] <= 16 && rail[1] <= 16, "a glass rail floating at the left edge: " + rail);
   assert.ok((await tabs()).every(x => x.shown));
   assert.deepEqual(errors, []);
   await page.close();
@@ -179,28 +191,28 @@ test("lists: a finished ring is a tick; the next course unit is marked", async (
 test("theme: the chosen theme also colours the browser bar, at once and after a reload", async () => {
   const { page, errors } = await openApp(browser, "#settings");
   const metas = () => page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map(m => m.media + "|" + m.content));
-  assert.deepEqual(await metas(), ["(prefers-color-scheme: light)|#f7f4ee", "(prefers-color-scheme: dark)|#0d1124"]);
+  assert.deepEqual(await metas(), ["(prefers-color-scheme: light)|#eef0f8", "(prefers-color-scheme: dark)|#0b0d1f"]);
   await page.click("[data-act=theme][data-v=dark]");
-  assert.deepEqual(await metas(), ["|#0d1124", "|#0d1124"]);
-  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(13, 17, 36)");
+  assert.deepEqual(await metas(), ["|#0b0d1f", "|#0b0d1f"]);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(11, 13, 31)");
   assert.equal(await page.evaluate(() => localStorage.getItem("ty-theme")), "dark", "the choice is kept");
   // A new visit with the saved choice: the head script applies it before the first paint. (Not page.reload(): Chromium
   // hands a fresh localStorage write to the reloaded page a moment later, and on a slow CI machine the test lost that race.)
   const second = await openApp(browser, "#settings", { init: () => localStorage.setItem("ty-theme", "dark") });
   const metas2 = () => second.page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map(m => m.media + "|" + m.content));
-  assert.deepEqual(await metas2(), ["|#0d1124", "|#0d1124"], "applied before the first paint");
+  assert.deepEqual(await metas2(), ["|#0b0d1f", "|#0b0d1f"], "applied before the first paint");
   assert.equal(await second.page.evaluate(() => document.documentElement.dataset.theme), "dark");
   assert.deepEqual(second.errors, []);
   await second.page.close();
   await page.click("[data-act=theme][data-v=light]");
-  assert.deepEqual(await metas(), ["|#f7f4ee", "|#f7f4ee"]);
-  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(247, 244, 238)");
+  assert.deepEqual(await metas(), ["|#eef0f8", "|#eef0f8"]);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(238, 240, 248)");
   await page.click("[data-act=theme][data-v=auto]");
-  assert.deepEqual(await metas(), ["(prefers-color-scheme: light)|#f7f4ee", "(prefers-color-scheme: dark)|#0d1124"]);
+  assert.deepEqual(await metas(), ["(prefers-color-scheme: light)|#eef0f8", "(prefers-color-scheme: dark)|#0b0d1f"]);
   // The manifest and the static pages carry the same two colours
   const mf = JSON.parse(read("manifest.webmanifest"));
-  assert.equal(mf.background_color, "#f7f4ee");
-  for (const f of ["privacy.html", "kurs/a1-1.html"]) { assert.match(read(f), /theme-color" content="#f7f4ee"/, f); assert.match(read(f), /theme-color" content="#0d1124"/, f); }
+  assert.equal(mf.background_color, "#eef0f8");
+  for (const f of ["privacy.html", "kurs/a1-1.html"]) { assert.match(read(f), /theme-color" content="#eef0f8"/, f); assert.match(read(f), /theme-color" content="#0b0d1f"/, f); }
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -232,4 +244,29 @@ test("home plan and course cards (2026-11): chip, accented title, pill button; P
   }
   for (const w of [320, 390]) { await page.setViewportSize({ width: w, height: 800 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${w}px`); }
   assert.deepEqual(errors, []);
+});
+
+// Liquid Glass (2026-11-30): see-through glass over a fixed aurora, a blurred floating tab bar, glossy pill buttons,
+// and solid surfaces when the phone asks for less transparency
+test("liquid glass: glass cards over the aurora, a blurred tab bar, pill buttons, a solid fallback", async () => {
+  const css = read("styles.css");
+  assert.match(css, /prefers-reduced-transparency: reduce[\s\S]*--surface: var\(--surface-solid\)/);
+  assert.match(css, /@supports not \(\(-webkit-backdrop-filter: blur\(1px\)\) or \(backdrop-filter: blur\(1px\)\)\)/);
+  const { page, errors } = await openApp(browser, "#practice");
+  const r = await page.evaluate(() => {
+    const cs = q => getComputedStyle(document.querySelector(q));
+    const alpha = c => { const m = /rgba?\(([^)]+)\)/.exec(c); return m ? +(m[1].split(",")[3] || 1) : 1; };
+    const glass = cs(".glass"), nav = cs("nav.nav"), aur = getComputedStyle(document.body, "::before");
+    return {
+      glassSeeThrough: alpha(glass.backgroundColor) < 0.8 || /rgba/.test(glass.backgroundImage + glass.backgroundColor),
+      rim: /inset/.test(glass.boxShadow),
+      navBlur: /blur/.test(nav.backdropFilter || nav.webkitBackdropFilter),
+      aurora: aur.position === "fixed" && (aur.backgroundImage.match(/radial-gradient/g) || []).length >= 4,
+      pill: parseFloat(cs(".btn").borderTopLeftRadius) >= 26,
+      lens: cs('nav.nav a[aria-current="page"]').boxShadow.includes("inset")
+    };
+  });
+  assert.deepEqual(r, { glassSeeThrough: true, rim: true, navBlur: true, aurora: true, pill: true, lens: true });
+  assert.deepEqual(errors, []);
+  await page.close();
 });

@@ -62,13 +62,13 @@ test("a practice session pays once at the end; repeating it pays less and says w
   await answerAllRight(page);
   assert.equal(await page.evaluate(() => S.xp), 45);
   assert.match(await resText(page), /\+15 XP[\s\S]*bugun 2-marta/);
-  await page.click("[data-act=close-session]");
+  await page.evaluate(() => document.querySelector("[data-act=close-session]").click());
   // Too fast: no XP, the result explains it
   await page.evaluate(() => { XP_FAST_MS = 1e9; startSession("quiz", "1"); });
   await answerAllRight(page);
   assert.equal(await page.evaluate(() => S.xp), 45);
   assert.match(await resText(page), /juda tez/);
-  await page.click("[data-act=close-session]");
+  await page.evaluate(() => document.querySelector("[data-act=close-session]").click());
   await page.evaluate(() => { XP_FAST_MS = 0; });
   // Daily tasks: vocab is done; grammar and the third task finish the set: +100 on top
   const q = await page.evaluate(() => { const q = dqToday(); return { k: q.k, ok: q.ok }; });

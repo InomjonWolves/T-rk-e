@@ -75,8 +75,8 @@ function page({ file, title, desc, crumbs, body, ld, lang, alt }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">${alt ? `\n<link rel="alternate" hreflang="uz-Latn" href="${SITE}${alt[0]}">\n<link rel="alternate" hreflang="uz-Cyrl" href="${SITE}${alt[1]}">` : ""}
-<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1124" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef0f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d1f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}icon-192.png">
 <meta property="og:type" content="article">

@@ -63,7 +63,7 @@ test("documents: a full privacy policy, terms of use and an about page — one t
     const d = read(f);
     assert.match(d, /<script>\/\* Yagona manzil/, f);
     assert.match(d, /<main class="doc">/, f);
-    assert.match(d, /theme-color" content="#0d1124"/, f);
+    assert.match(d, /theme-color" content="#0b0d1f"/, f);
     assert.ok(!/<style>/.test(d), `${f}: styles live in pages.css`);
     for (const g of docs) assert.ok(d.includes(`href="${g}"`), `${f} → ${g}`);
     // A public issue tracker is no place for an e-mail address: the pages say so
