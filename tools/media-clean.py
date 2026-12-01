@@ -60,8 +60,15 @@ def clip(src, start, length, dst):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(length), "-i", src, "-vn", "-ac", "1", "-ar", "16000", dst], check=True)
 
 
+def load(path):
+    """16 kHz mono float samples read with ffmpeg (faster-whisper's own reader depends on the PyAV version)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+
+
 def transcribe(model, path, offset, lang):
-    segs, _ = model.transcribe(path, language=lang, vad_filter=True, beam_size=5, condition_on_previous_text=False)
+    segs, _ = model.transcribe(load(path), language=lang, vad_filter=True, beam_size=5, condition_on_previous_text=False)
     return [(s.start + offset, s.end + offset, s.text) for s in segs]
 
 
