@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, "promo");
 
 const shot = name => SHOTS.find(s => s[0] === name);
 const SCREENS = {
-  home: shot("01-bosh"), path: shot("02-yol"), quiz: shot("03-mashq"), word: shot("07-soz"),
+  home: shot("01-imtihon"), path: shot("04-yol"), quiz: shot("05-mashq"), word: shot("07-soz"),
   lenta: ["lenta", "", "#lenta", async () => { await new Promise(r => setTimeout(r, 600)); }, 500]
 };
 const SITE = "turkceyol.web.app", BOT = "@TurkceYolBot";

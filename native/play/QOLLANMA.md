@@ -2,6 +2,18 @@
 
 Ilova: **Türkçe Yoʻl** · paket `uz.turkceyol.app` · 7-bosqich: yopiq sinov (12 sinovchi, 14 kun) → keyin ommaga chiqarish.
 
+## Hozir nima qilish kerak (0-bosqich, 2026-12)
+
+Maqsad: ilovani Play'da ommaga chiqarish va pullik imtihon qismiga tayyorlanish. Qarorlar: **imtihon (AI tekshiruvi, toʻliq sinovlar) — pullik, kurs — bepul**; yuridik shaxs ochiladi; Hilol edu bilan yozma kelishuv imzolanadi; xizmatlar byudjeti oyiga 20–50 $.
+
+- [ ] **Play Console hisobi** — bugun oching (1-band): 25 $, shaxsni tasdiqlash bir necha kun oladi. Shaxsiy hisobda ommaga chiqishdan oldin 12+ sinovchi 14 kun yopiq sinovda boʻlishi shart.
+- [ ] **Ichki sinov** (Testing → Internal testing): AAB ni yuklang, oʻzingizni sinovchi qiling va ilovani Play orqali oʻrnatib, Google bilan kirishni tekshiring (3-band). Ichki sinov Google tekshiruvisiz, darhol ishlaydi.
+- [ ] **Sinovchilar** — 12 shart, **20 tasini** yigʻing (baʼzilari chiqib ketadi): oila, doʻstlar, oʻquvchilar, Telegram kanal. Gmail manzillarini toʻplang (6-band, pastdagi xabarlar).
+- [ ] **Yopiq sinov** (6-band) → opt-in havolani yuboring. Talab: kamida 12 kishi **14 kun uzluksiz** roʻyxatda boʻlsin. Chiqib ketgan oʻrniga qoʻshilgan yangi sinovchining 14 kuni noldan boshlanadi — shuning uchun boshidanoq 20 ta yigʻing va sinovchilar sonini Console'da kuzating.
+- [ ] **Bir vaqtda — YaTT yoki MChJ** oching: Payme/Click (sayt) va Google Play toʻlov hisobi (ilova ichidagi xaridlar) faqat shu bilan ulanadi. Play'da «Payments profile» ni shu nomga oʻtkazasiz.
+- [ ] **Bir vaqtda — Hilol edu bilan kelishuv**: loyiha tayyor (Claude Docs'dagi «Hilol edu bilan kelishuv»), huquqshunosga koʻrsating va imzolang. Shundan keyin 10 ta sinov kitobi va yozuvlari ilovaga qoʻshiladi.
+- [ ] **14 kundan keyin** — ommaga chiqarish arizasi (7-band).
+
 ## 0. Nima tayyor
 
 | Nima | Qayerda |
@@ -26,7 +38,7 @@ Rasmlarni yuklab olish: GitHub'da faylni oching → «Download raw file». Har y
 ## 2. Ilova yaratish
 
 **Create app** →
-- App name: `Türkçe Yoʻl — turk tili`
+- App name: `Türkçe Yoʻl — turk tili, CEFR`
 - Default language: **Uzbek – oʻzbek (uz)**
 - App or game: **App** · Free or paid: **Free**
 - Ikkala bayonotga belgi qoʻying → **Create app**.
@@ -82,8 +94,8 @@ Audio: mashqlarda nutqni telefonning oʻz xizmati matnga aylantiradi; ovoz faqat
 
 ## 5. Doʻkon sahifasi (Grow → Store presence → Main store listing)
 
-- **App name:** `Türkçe Yoʻl — turk tili`
-- **Short description:** `Turk tilini oʻzbek tilida bepul oʻrganing: A1 dan C1 gacha, Pamuk bilan`
+- **App name:** `Türkçe Yoʻl — turk tili, CEFR`
+- **Short description:** `Turk tili CEFR imtihoniga tayyorlov: AI imtihonchi, deneme sinov va bepul kurs`
 - **Full description:** `native/play/listing.json` dagi `full` matni (pastda ham).
 - **App icon:** `icon-512.png` · **Feature graphic:** `feature-1024x500.jpg` · **Phone screenshots:** 8 ta rasm, tartib bilan (01 … 08).
 - **Category:** Education · **Tags:** Language learning, Education.
@@ -92,35 +104,40 @@ Audio: mashqlarda nutqni telefonning oʻz xizmati matnga aylantiradi; ovoz faqat
 <details><summary>Full description (nusxalash uchun)</summary>
 
 ```
-Türkçe Yoʻl — oʻzbek tilida soʻzlashuvchilar uchun turk tilini noldan C1 darajasigacha oʻrgatadigan bepul ilova. Har bir qoida oʻzbekcha tushuntirilgan, har bir soʻz va gap ovozli. Reklama yoʻq, pullik qism yoʻq.
+Türkçe Yoʻl — oʻzbek tilida soʻzlashuvchilar uchun turk tili CEFR imtihoniga tayyorlov va A1 dan C1 gacha toʻliq kurs. Har bir qoida oʻzbekcha tushuntirilgan, har bir soʻz va gap ovozli.
 
-KUNIGA 10 DAQIQA YETARLI
-Pamuk mushugi har kuni qisqa reja tuzib beradi: yangi soʻzlar, takrorlash va bitta mashq. Toʻgʻri javoblar seriyasi, XP, darajalar va yutuqlar oʻrganishni oʻyindek qiziqarli qiladi.
+IMTIHON FORMATIDAGI DENEME SINAVI
+• 4 boʻlim: Dinleme, Okuma, Yazma va Konuşma — imtihondagidek vaqt va qatʼiy tartib bilan
+• 0–75 ballik natija va taxminiy daraja: B1, B2 yoki C1
+• har bir savolga izoh, xato javoblar ustida alohida mashq
+• natijalar tarixi: har urinishda qancha oʻsganingiz koʻrinadi
 
-TOʻLIQ KURS: A1 → C1
+AI IMTIHONCHI
+• yozgan xat va inshoingizni imtihon mezonlari boʻyicha baholaydi: topshiriqni bajarish, bogʻlanish, lugʻat boyligi, grammatika
+• har bir xatoni tuzatib, sababini oʻzbekcha tushuntiradi
+• qogʻozga qoʻlda yozdingizmi? Rasmga olib yuklang — matnni oʻzi oʻqiydi
+• gapirish javobingizni tinglab, ravonlik, talaffuz va grammatikani baholaydi
+AI tekshiruvi uchun hisobga kirish va internet kerak. Ball taxminiy: haqiqiy imtihonda imtihonchilar baholaydi.
+
+BEPUL KURS: A1 → C1
 • 40 boʻlim va 5 ta daraja testi — oʻrganish yoʻli boʻylab qadamma-qadam
 • har boʻlimda lugʻat, grammatika, dialog, oʻqish matni va mashqlar
 • darajani aniqlash testi: turkchani biroz bilsangiz, mos joydan boshlaysiz
 
 GRAMMATIKA VA LUGʻAT
-• 134 grammatika mavzusi oʻzbekcha tushuntirish va misollar bilan
-• 795 ta qoida mashqi
+• 134 grammatika mavzusi oʻzbekcha tushuntirish va misollar bilan, 795 ta qoida mashqi
 • 3000 dan ortiq soʻz, 75 ta mavzuli toʻplam (uy, ish, sayohat, sogʻliq…)
 • aqlli takrorlash: soʻzlar unutilay deganda yana qaytadi
 • soʻz tahlili: matndagi istalgan soʻzni bosing — oʻzagi, tarjimasi va har bir qoʻshimchasi oʻzbekcha muqobili bilan chiqadi
 
 TOʻRT KOʻNIKMA
-• Oʻqish — 15 ta oʻqish matni va savollar
-• Tinglash — barcha matnlar tabiiy turkcha ovozda; bir marta eshitilgani keyin internetsiz ham ijro etiladi
-• Yozish — yozganingizni ilova oʻzi tekshiradi: notoʻgʻri qoʻshimchani qoida nomi bilan koʻrsatadi va shu qoidaga mashq tuzadi
+• Oʻqish — 15 ta oʻqish matni va 12 ta interaktiv hikoya
+• Tinglash — barcha matnlar tabiiy turkcha ovozda, dialog va hikoyalarda qahramonlar turli ovozda
+• Yozish — yozganingizni ilova tekshiradi: notoʻgʻri qoʻshimchani qoida nomi bilan koʻrsatadi
 • Gapirish — talaffuz mashqi: gapiring, telefon tanib, xatoli harflarni koʻrsatadi
 
-MOTIVATSIYA
-• kunlik maqsad, seriya kalendari va seriya muzlatgichi
-• kunlik vazifalar va haftalik challenge
-• 7 ta liga va haftalik reyting, doʻstlar bilan bellashish
-• 81 ta yutuq va Pamukning rivojlanishi: mushukchadan afsonagacha
-• kunlik eslatma va bosh ekran vidjeti
+KUNIGA 10 DAQIQA
+Pamuk mushugi har kuni qisqa reja tuzib beradi. Lenta — ijtimoiy tarmoqdagidek varaqlab, soʻz va qoidalarni oʻrganing. Seriya, XP, 7 ta liga, doʻstlar bilan reyting va 85 ta yutuq oʻrganishni oʻyindek qiziqarli qiladi. Kunlik eslatma va bosh ekran vidjeti ham bor.
 
 OʻQITUVCHILAR UCHUN
 Guruh yarating, oʻquvchilarni havola bilan taklif qiling, topshiriq bering va natijalarni Excel faylida yuklab oling.
@@ -128,7 +145,7 @@ Guruh yarating, oʻquvchilarni havola bilan taklif qiling, topshiriq bering va n
 HISOBSIZ HAM BOSHLASH MUMKIN
 «Hoziroq boshlash» tugmasi bilan roʻyxatdan oʻtmasdan oʻrganing. Keyin Google yoki pochta orqali kirsangiz, natijangiz hisobingizga oʻtadi va istalgan qurilmada davom etadi.
 
-Türkçe Yoʻl — 100% bepul. Saytimiz: turkceyol.web.app, Telegram kanalimiz: @turkceyoluz.
+Kurs, lugʻat va mashqlar bepul, reklama yoʻq. Saytimiz: turkceyol.web.app, Telegram kanalimiz: @turkceyoluz.
 ```
 
 </details>
@@ -140,14 +157,14 @@ Türkçe Yoʻl — 100% bepul. Saytimiz: turkceyol.web.app, Telegram kanalimiz: 
 3. **Create new release** → AAB ni yuklang → Release name avtomatik → Release notes:
    ```
    <uz>
-   Yangi: interaktiv hikoyalar — gaplar ovoz bilan birma-bir chiqadi, oraliqda savollar. Kirill yozuvi: Sozlamalar → Yozuv. Ilova ancha yengil: turkcha audio kerak boʻlganda yuklanadi va telefonda saqlanadi. Matndagi istalgan soʻzni bosing — tarjimasi va qoʻshimchalari tushuntiriladi. Ikki qurilmadagi natijalar birlashadi. Xato yoki taklif boʻlsa, sinovchilar guruhiga yozing.
+   Yangi: Deneme sınavı — 4 boʻlimli imtihon sinovi, 0–75 ballik natija va taxminiy daraja. AI imtihonchi yozish va gapirishni imtihon mezonlari boʻyicha baholaydi, xatolarni oʻzbekcha tushuntirib tuzatadi; qoʻlda yozilgan matnni rasmdan oʻqiydi. Bosh sahifa soddalashtirildi. Xato yoki taklif boʻlsa, sinovchilar guruhiga yozing.
    </uz>
    ```
 4. **Review release** → **Start rollout to Closed testing**. Google tekshiruvi odatda 1–3 kun.
 5. Testers sahifasidagi **opt-in havolani** (Join on the web) sinovchilarga yuboring. Har biri: havolani ochadi → «Become a tester» → Play Market'dan ilovani oʻrnatadi.
 6. **14 kun** davomida sinovchilar ilovani oʻchirmasin (har kuni ochib, ozgina mashq qilishsa, yanada yaxshi).
 
-### Sinovchilarga xabar (Telegram uchun)
+### Sinovchilarga xabar (shaxsiy, Telegram uchun)
 
 ```
 Assalomu alaykum! Türkçe Yoʻl ilovasi Google Play'ga chiqyapti 🎉
@@ -159,6 +176,23 @@ Sinovchi boʻlib yordam bera olasizmi? 14 kun davomida ilovani telefoningizda sa
 
 Rahmat! 🐱
 ```
+
+### Kanal uchun post (@turkceyoluz)
+
+```
+🧪 Türkçe Yoʻl ilovasiga sinovchilar kerak!
+
+Ilova Google Play'ga chiqyapti. Unda yangi imkoniyat bor: Deneme sınavı — 4 boʻlimli imtihon sinovi va AI imtihonchi, u yozgan xatingizni imtihon mezonlari boʻyicha baholab, xatolaringizni oʻzbekcha tushuntiradi.
+
+Sinovchi boʻlish uchun:
+1) Gmail manzilingizni @<SIZNING TELEGRAMINGIZ> ga yozing
+2) Biz yuborgan havola orqali «Become a tester» ni bosing
+3) Play Market'dan ilovani oʻrnating va 14 kun oʻchirmang
+
+Sinovchilar birinchi boʻlib yangi imkoniyatlarni koʻradi. Rahmat! 🐱
+```
+
+Sinovchi Gmail manzili yopiq sinov roʻyxatida boʻlishi shart — opt-in havola roʻyxatda yoʻq hisobga ishlamaydi. Manzillarni yigʻib, Testers → roʻyxatga qoʻshing, keyin havolani yuboring.
 
 ## 7. 14 kundan keyin — ommaga chiqarish
 

@@ -8,27 +8,59 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "native", "play");
 const URL = "file://" + path.join(ROOT, "index.html");
 
-// [file, caption, route, setup in the page (async), wait ms]
+// A finished full exam: listening and reading mostly right, writing and speaking graded by the AI examiner (made-up
+// grades, no server), an earlier attempt for the progress line. Runs in the page.
+async function mockDemo() {
+  await loadMock(); await loadMorph();
+  window.AI_URL = "https://ai.invalid/api/ai"; USER = { uid: "demo" };
+  auth = { currentUser: { uid: "demo", emailVerified: true, providerData: [{ providerId: "google.com" }], getIdToken: async () => "t" } };
+  S.aiOk = true; S.mkh = { [(Date.now() - 9 * 864e5).toString(36)]: { t: "1", v: 41, s: { l: 47, r: 43, w: 36, s: 38 }, f: 1, x: 1 } };
+  mkStart("1", "all");
+  const t = mkTest("1");
+  ["l", "r"].forEach(sec => mkQs(t, sec).forEach((x, i) => {
+    const ok = i % 5 !== 3, o = x.q.o || x.p.o;
+    MK.ans[sec][x.k] = mkKind(x) === "gap" ? (ok ? x.q.a.split(" / ")[0] : "bilmiyorum") : ok ? x.q.a : (x.q.a + 1) % o.length;
+  }));
+  const ERR = { "1.1": [["okudun mu", "okudunmu", "spelling", "«mi» soʻroq yuklamasi alohida yoziladi"], ["Yarın akşam", "Yarın akşamda", "grammar", "«yarın akşam» — payt: -da qoʻshimchasi kerak emas"], ["daha ucuz", "daha arzon", "word", "«arzon» — oʻzbekcha; turkchasi «ucuz»"]],
+    "1.2": [["rica ediyorum", "rica ederim", "style", "Rasmiy xatda «rica ediyorum» koʻproq ishlatiladi"]], "2": [] };
+  const BANDS = { "1.1": { ta: 5, co: 4, lx: 4, gr: 3 }, "1.2": { ta: 4, co: 4, lx: 4, gr: 4 }, "2": { ta: 4, co: 4, lx: 3, gr: 4 } };
+  MK.ai = true; MK.aw = {};
+  t.w.tasks.forEach(tk => {
+    let txt = tk.m; ERR[tk.id].forEach(([r, w]) => { txt = txt.replace(r, w); });
+    MK.ans.w[tk.id] = txt;
+    MK.aw[tk.id] = { b: BANDS[tk.id], level: "B2", points: tk.need.map(() => true), errors: ERR[tk.id].map(([r, w, type, why]) => ({ wrong: w, right: r, type, why })), fixed: tk.m,
+      good: ["Xat tabiiy va samimiy: doʻstga yozilgandek", "Fikrlar «çünkü», «belki» bilan bogʻlangan"], tips: ["Turkcha va oʻzbekcha oʻxshash soʻzlarni (ucuz / arzon) adashtirmang"],
+      summary: "Barcha talablar bajarilgan, uslub mos. Bir nechta imlo va soʻz xatosi bor.", txt };
+  });
+  MK.as = {};
+  mkTurns(t).forEach((x, i) => { MK.as[i] = { said: x.q.m, b: { ta: 4, fl: 4, lx: 3, gr: 3, pr: 4 }, level: "B2", points: [], errors: [], good: [], tips: [], summary: "" }; MK.ans.s[i] = { text: x.q.m }; });
+  MK.secs.forEach(s => { MK.score[s] = mkScoreSec(t, s); });
+  MK.xp = { l: 40, r: 40, w: 60, s: 60 }; MK.si = 3; MK.started = Date.now() - 3 * 3600e3;
+  mkDone(t); mkSave(); mkRender(true);
+  ACH_QUEUE.length = 0; document.getElementById("celebrate").hidden = true;
+}
+
+// [file, caption, route, setup in the page (async; a list runs in turn), wait ms]
 const SHOTS = [
-  ["01-bosh", "Har kuni 10 daqiqa — Pamuk reja tuzib beradi", "#home", null],
-  ["02-yol", "A1 dan C1 gacha: 40 boʻlimli oʻrganish yoʻli", "#course", () => { const p = document.querySelectorAll(".pn-row")[1]; window.scrollTo(0, p.getBoundingClientRect().top + scrollY - 40); }],
-  ["03-mashq", "Oʻyindek mashqlar: seriya, XP va ovozlar", "#practice", async () => {
+  ["01-imtihon", "Imtihonga tayyorlov: haqiqiy formatdagi sinov", "#home", null],
+  ["02-natija", "75 ballik natija va taxminiy CEFR darajasi", "#mock", mockDemo, 2200],
+  ["03-ai", "AI imtihonchi xatolaringizni tuzatib beradi", "#mock", [mockDemo, () => {
+    const box = [...document.querySelectorAll(".mk-rvbox")].find(b => b.querySelector(".mk-wrv")); box.open = true;
+    window.scrollTo(0, box.querySelector(".mk-wrv .mk-rub").getBoundingClientRect().top + scrollY - 70);
+  }], 500],
+  ["04-yol", "A1 dan C1 gacha: 40 boʻlimli bepul kurs", "#course", () => { const p = document.querySelectorAll(".pn-row")[1]; window.scrollTo(0, p.getBoundingClientRect().top + scrollY - 40); }],
+  ["05-mashq", "Oʻyindek mashqlar: seriya, XP va ovozlar", "#practice", async () => {
     startSession("quiz", "all");
     const pick = () => document.querySelector('[data-act=answer][data-ok="1"]').click();
     for (let i = 0; i < 2; i++) { pick(); document.querySelector("[data-act=next]").click(); }
     pick();
   }, 380],
-  ["04-gapirish", "Gapiring — ilova talaffuzingizni tekshiradi", "#practice", async () => {
+  ["06-gapirish", "Gapiring — ilova talaffuzingizni tekshiradi", "#practice", async () => {
     startSession("say", "pron");
     await new Promise(r => setTimeout(r, 700));
     document.getElementById("mic-btn").click();
     await new Promise(r => setTimeout(r, 400));
   }, 300],
-  ["05-natija", "Har mashqdan keyin natija va mukofot", "#practice", async () => {
-    XP_FAST_MS = 0; startSession("quiz", "all"); SES.t0 -= 154000;
-    for (let i = 0; i < 40 && SES && SES.i < SES.items.length; i++) { document.querySelector('[data-act=answer][data-ok="1"]').click(); document.querySelector("[data-act=next]").click(); }
-  }, 3000],
-  ["06-seriya", "Seriya kalendari va muzlatgich", "#home", () => document.querySelector('[data-act="streak"]').click(), 500],
   ["07-soz", "Soʻzni bosing — tarjima va har bir qoʻshimcha", "#oqish", async () => {
     await loadOq(); await loadMorph(); location.hash = "#oqish-" + OQ[3].id;
     for (let i = 0; i < 40 && !document.querySelector(".oq-text .mw"); i++) await new Promise(r => setTimeout(r, 100));
@@ -36,7 +68,11 @@ const SHOTS = [
     const w = deep(3) || deep(2) || ws[4];
     window.scrollTo(0, w.getBoundingClientRect().top + scrollY - 160); mwOpen(w);
   }, 700],
-  ["08-lugat", "3000+ soʻz, mavzuli lugʻat va internetsiz audio", "#lugat", null]
+  ["08-seriya", "Seriya kalendari va muzlatgich", "#profile", () => {
+    document.querySelector('[data-act="streak"]').click();
+    // Early in a month its calendar is nearly empty: the previous month shows the streak
+    if (new Date().getDate() < 12) document.querySelector('[data-act="stk-m"][data-d="-1"]').click();
+  }, 500]
 ];
 
 // Demo progress: a 12-day streak with a frozen day, A1 half done, today's XP on the way to the goal
@@ -66,7 +102,7 @@ async function appShot(browser, [name, , hash, setup, wait = 250]) {
   // About 400 words already learned (the demo progress), then the page is drawn again
   await page.evaluate(() => { ALL.slice(0, 412).forEach(w => { S.srs[w.tr] = { i: 8, e: 2.5, d: dayNum() + 5, r: 3, m: 0, w: 0 }; }); save(); route(); ACH_QUEUE.length = 0; document.getElementById("celebrate").hidden = true; });
   await page.waitForTimeout(200);
-  if (setup) await page.evaluate(setup);
+  for (const f of [].concat(setup || [])) await page.evaluate(f);
   await page.waitForTimeout(wait);
   const buf = await page.screenshot({ type: "png" });
   await page.close();
@@ -111,14 +147,14 @@ async function feature(browser) {
     .sun{position:relative;width:360px;height:360px;flex:none;display:grid;place-items:center}
     ${GLASS}
     .sun::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff3c4 0%,#ffd257 30%,#ffb422 62%,#f19a00 100%);border:3px solid rgba(255,255,255,.55);box-shadow:inset 0 4px 2px rgba(255,255,255,.7),inset 0 -14px 28px rgba(170,90,0,.35),0 0 0 22px rgba(255,255,255,.12),0 0 0 48px rgba(255,255,255,.06)}
-    .cat{position:relative;width:330px;height:330px;filter:drop-shadow(0 18px 22px rgba(8,16,70,.4))} .cat svg{width:100%;height:100%} .cat-cover{opacity:0}
+    .cat{position:relative;width:330px;height:330px;filter:drop-shadow(0 18px 22px rgba(8,16,70,.4))} .cat svg{width:100%;height:100%} .cat-cover,.cat-joy,.cat-open,.cat-spark,.cat-well,.cat-wowpaws{opacity:0}
     h1{font-size:80px;line-height:1;margin:0 0 18px;letter-spacing:-.04em;font-weight:800}
     p{font-size:31px;line-height:1.3;margin:0 0 26px;color:rgba(255,255,255,.93);font-weight:500;max-width:520px}
     h1{text-shadow:0 3px 16px rgba(30,16,100,.35)} p{text-shadow:0 2px 10px rgba(30,16,100,.3)}
-    .chips{display:flex;gap:10px} .chips span{padding:10px 20px 11px;border-radius:999px;font-size:22px;font-weight:700}
+    .chips{display:flex;gap:10px} .chips span{padding:10px 20px 11px;border-radius:999px;font-size:22px;font-weight:700;white-space:nowrap}
   </style></head><body><span class="orb" style="width:150px;height:150px;left:-50px;bottom:-60px"></span><span class="orb" style="width:80px;height:80px;left:560px;top:30px"></span>
-  <div><h1>Türkçe Yoʻl</h1><p>Turk tilini oʻzbek tilida, kuniga 10 daqiqada oʻrganing</p>
-  <div class="chips"><span class="gpill">100% bepul</span><span class="gchip">A1 → C1</span><span class="gchip">Reklamasiz</span></div></div>
+  <div><h1>Türkçe Yoʻl</h1><p>Turk tili CEFR imtihoniga tayyorlov va A1–C1 kurs — oʻzbek tilida</p>
+  <div class="chips"><span class="gpill">AI imtihonchi</span><span class="gchip">Deneme sınavı</span><span class="gchip">Bepul kurs</span></div></div>
   <div class="sun"><div class="cat" id="c"></div></div>
   <script>${cat}; document.getElementById("c").innerHTML = catSVG({ pose: "wave" });</script></body></html>`);
   await page.evaluate(() => document.fonts.ready);
@@ -141,4 +177,4 @@ if (require.main === module) (async () => {
   await browser.close();
   console.log("feature-1024x500.jpg, icon-512.png");
 })();
-module.exports = { SHOTS, appShot, demoState, BG, GLASS, font };
+module.exports = { SHOTS, appShot, demoState, feature, BG, GLASS, font };
