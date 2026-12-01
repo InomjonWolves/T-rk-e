@@ -4,7 +4,7 @@
    (bitta vaziyat) + 2 (60 daq), gapirish 1.1, 1.2 (ikki rasm), 2 (rasm), 3 (munozara).
    Test: {id, tr, uz, free, l, r, w, s} — toʻrt boʻlim:
      l (tinglash), r (oʻqish): {min — daqiqa, parts: [qism]}
-       qism: {t — nomi, d — koʻrsatma, k: "mc" | "gap", audio?: {cast: {ism: "f"|"m"}, lines: [[ism, gap]]}, title?, text?,
+       qism: {t — nomi, d — koʻrsatma, k: "mc" | "gap", lv, audio?: {cast: {ism: "f"|"m"}, lines: [[ism, gap]]}, title?, text?,
               sum? — xulosa matni «(n) ___» boʻsh joylari bilan, map? — xarita {w, h, paths, boxes: [{l, x, y, w, h}], marks, gate},
               o? — hamma savolga umumiy variantlar (uzun boʻlsa harf bilan: A, B…), qs: [savol]}
        savol: {q, k? — shu savolning turi (qismnikidan farq qilsa), h? — sarlavha («1-parcha»), audio?, e — izoh}
@@ -14,7 +14,9 @@
        qolip — soʻz boshlari: "merhaba|selam" (js/exam.js soʻz chegarasini oʻzi qoʻshadi)
      s (gapirish): {parts: [{t, d, prep, talk — soniya, pics? — rasmlar (MK_PICS kalitlari),
        qs: [{q, prep?, talk? — shu savolniki, cues?, pro?, con?, kw — mavzu soʻzlari qolipi, m — namunaviy javob}]}]}
-   Ball: har boʻlim 0–75, umumiy — boʻlimlar oʻrtachasi; daraja — scale.bands (taxminiy). */
+   lv — qismning darajasi (A2…C1): tinglash va oʻqishda qiyinroq qism savoli koʻproq ball beradi (scale.w), gapirishda imtihonchiga aytiladi.
+   Ball: har boʻlim 0–75, umumiy — boʻlimlar oʻrtachasi; daraja — scale.bands. Tinglash/oʻqish: toʻplangan ball ulushi → 0–75
+   (scale.lr nuqtalari orasida chiziqli); yozish va gapirish — AI imtihonchi mezonlari (0–6 → 0–75, js/exam.js MK_BANDPTS). */
 var MOCK = {
  "scale": {
   "max": 75,
@@ -31,7 +33,39 @@ var MOCK = {
     "B1",
     38
    ]
-  ]
+  ],
+  "lr": [
+   [
+    0,
+    0
+   ],
+   [
+    0.3,
+    20
+   ],
+   [
+    0.55,
+    38
+   ],
+   [
+    0.72,
+    51
+   ],
+   [
+    0.88,
+    65
+   ],
+   [
+    1,
+    75
+   ]
+  ],
+  "w": {
+   "A2": 1,
+   "B1": 1,
+   "B2": 1.25,
+   "C1": 1.5
+  }
  },
  "tests": [
   {
@@ -45,6 +79,7 @@ var MOCK = {
      {
       "t": "1-qism · Qisqa suhbatlar",
       "k": "mc",
+      "lv": "A2",
       "d": "Sakkizta qisqa suhbatni tinglang va har biridan keyin savolga javob bering.",
       "qs": [
        {
@@ -296,6 +331,7 @@ var MOCK = {
      {
       "t": "2-qism · Eʼlon",
       "k": "gap",
+      "lv": "B1",
       "d": "Kutubxona eʼlonini tinglang va yozuvdagi boʻsh joylarni toʻldiring. Har bir joyga bitta soʻz yoki raqam yozing.",
       "audio": {
        "cast": {
@@ -373,6 +409,7 @@ var MOCK = {
      {
       "t": "3-qism · Fikrlar",
       "k": "mc",
+      "lv": "B1",
       "d": "Toʻrt kishi uydan ishlash haqida gapiradi. Har bir soʻzlovchiga mos fikrni tanlang (A–F). Ikkita variant ortiqcha.",
       "audio": {
        "cast": {
@@ -434,6 +471,7 @@ var MOCK = {
      {
       "t": "4-qism · Xarita",
       "k": "mc",
+      "lv": "B1",
       "d": "Kampus boʻylab sayohatni tinglang. Xaritaga qarab har bir joyning harfini tanlang (A–G). Ikkita harf ortiqcha.",
       "audio": {
        "cast": {
@@ -606,6 +644,7 @@ var MOCK = {
      {
       "t": "5-qism · Uchta parcha",
       "k": "mc",
+      "lv": "B2",
       "d": "Uchta qisqa parchani tinglang. Har bir parchadan keyin ikkita savolga javob bering.",
       "qs": [
        {
@@ -739,6 +778,7 @@ var MOCK = {
      {
       "t": "6-qism · Maʼruza",
       "k": "gap",
+      "lv": "C1",
       "d": "Universitetdagi qisqa maʼruzani tinglang va qaydlardagi boʻsh joylarni toʻldiring. Har bir joyga bitta soʻz yoki raqam yozing.",
       "audio": {
        "cast": {
@@ -813,6 +853,7 @@ var MOCK = {
      {
       "t": "1-qism · Boʻsh joylar",
       "k": "gap",
+      "lv": "A2",
       "d": "Eʼlonni oʻqing. Har bir boʻsh joyga mos keladigan bitta soʻz yozing.",
       "title": "Apartman bahar şenliği",
       "text": "Sevgili komşularımız,\n\nÖnümüzdeki cumartesi apartmanımızın bahçesinde bir temizlik ve bahar şenliği düzenliyoruz. Etkinlik sabah onda başlayıp öğleden sonra üçe (1) ___ sürecek. Temizlikten sonra hep (2) ___ bahçeye çiçek ekeceğiz. Eldivenleri ve çöp torbalarını yönetim karşılayacak; sizden (3) ___ istediğimiz şey, güler yüz ve biraz zaman. Etkinliğe katılmak isteyen komşularımızın cuma akşamına (4) ___ kapıcımız Hasan Bey'e haber vermesi yeterli. Çocuklar (5) ___ bir resim yarışması da olacak. Yağmur yağarsa etkinlik bir hafta (6) ___ ertelenecek.\n\nApartman Yönetimi",
@@ -852,6 +893,7 @@ var MOCK = {
      {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
+      "lv": "B1",
       "d": "Oʻnta qisqa eʼlonni (A–J) va sakkiz kishi haqidagi maʼlumotni oʻqing. Har bir kishiga eng mos eʼlonni tanlang. Ikkita eʼlon ortiqcha.",
       "o": [
        "Yüzme kursu: Yetişkinler için hafta sonu sabah grupları açılıyor. İlk ders ücretsiz.",
@@ -911,6 +953,7 @@ var MOCK = {
      {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
+      "lv": "B2",
       "d": "Matndagi oltita xatboshini oʻqing va har biriga mos sarlavhani tanlang (A–H). Ikkita sarlavha ortiqcha.",
       "title": "İyi bir uyku için altı öneri",
       "o": [
@@ -959,6 +1002,7 @@ var MOCK = {
      {
       "t": "4-qism · Matn",
       "k": "mc",
+      "lv": "B2",
       "d": "Matnni oʻqing. 1–4 savollarda toʻgʻri javobni tanlang. Keyingi gaplar matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
       "title": "Tohumları paylaşan köy",
       "text": "Ege'nin küçük bir köyünde yaşayan Fatma Hanım, yıllar önce annesinden kalan bir avuç domates tohumunu saklarken bunun bir gün köyün kaderini değiştireceğini bilmiyordu. Köylüler uzun süre marketlerden aldıkları hazır tohumları kullanmıştı. Bu tohumlardan alınan ürünler güzel görünüyordu ama bir sonraki yıl yeniden ekilemiyordu; çiftçiler her yıl tohum satın almak zorundaydı.\n\nFatma Hanım, emekli öğretmen olan komşusu Hüseyin Bey'le birlikte köy kahvesinin bir köşesine küçük bir dolap yerleştirdi. Dolaba yerel tohumlarla dolu kavanozlar koydular ve basit bir kural belirlediler: Dolaptan tohum alan kişi, hasattan sonra aldığının iki katını geri getirecekti. İlk yıl sadece birkaç komşu bu fikre güvendi. İkinci yıl ise dolap yetmedi ve köy okulunun boş bir sınıfı tohum kütüphanesine dönüştürüldü.\n\nBugün kütüphanede kırktan fazla yerel bitki türü var. Öğrenciler her bahar kavanozlara etiket yazıyor; tohumların hangi aileden geldiğini ve hangi toprağı sevdiğini kaydediyor. Yaşlılar ise bu sayede unuttukları tatları yeniden buluyor. Hüseyin Bey'e göre asıl kazanç ekonomik değil: \"İnsanlar birbirine yeniden güvenmeye başladı. Tohum paylaşmak, aslında hikâye paylaşmak demek.\"\n\nYine de her şey kolay olmadı. Bazı çiftçiler yerel tohumların daha az ürün verdiğini söyleyerek eski alışkanlıklarına döndü. Fatma Hanım bunu doğal karşılıyor: \"Herkesin ikna olması zaman alır. Biz kimseyi zorlamıyoruz, sadece seçenek sunuyoruz.\" Komşu köylerden gelen ziyaretçilerin sayısı her yıl artıyor. Belki birkaç yıl sonra bu küçük kavanozlar, bütün bölgenin ortak hafızası olacak.",
@@ -1042,6 +1086,7 @@ var MOCK = {
      {
       "t": "5-qism · Matn va xulosa",
       "k": "mc",
+      "lv": "C1",
       "d": "Matnni oʻqing. Xulosadagi boʻsh joylarni matndagi bitta soʻz bilan toʻldiring, soʻng ikkita savolga javob bering.",
       "title": "Çatıda sebze bahçeleri",
       "text": "Bir yıl önce Yeşilvadi Belediyesi, şehir merkezindeki okulların ve kamu binalarının düz çatılarını sebze bahçesine dönüştürmeye karar verdi. Projenin ilk aşamasında on iki binanın çatısında toplam üç bin metrekarelik bir alan hazırlandı. Bahçelerde domates, biber, fasulye ve çeşitli otlar yetiştiriliyor.\n\nBahçelerin bakımını belediye çalışanları değil, mahalle sakinlerinden oluşan gönüllü grupları yapıyor. Her grup, sulama ve temizlik için haftada en az iki kez çatıya çıkıyor. Elde edilen ürünlerin yarısı okul yemekhanelerine gönderiliyor, kalanı ise gönüllüler arasında paylaştırılıyor.\n\nUzmanlara göre çatı bahçeleri yazın binaların içini birkaç derece serinletiyor; bu da klima kullanımını azaltıyor. Belediye, projenin ikinci aşamasında hastane ve kütüphane çatılarını da eklemeyi planlıyor. Ancak bazı eski binaların çatıları toprağın ağırlığını taşıyamayacağı için bu binalar projeye dahil edilmeyecek.",
@@ -1207,6 +1252,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "lv": "B1",
       "qs": [
        {
         "q": "Boş zamanlarınızda ne yapmaktan hoşlanırsınız?",
@@ -1234,6 +1280,7 @@ var MOCK = {
        "koy"
       ],
       "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "lv": "B1",
       "qs": [
        {
         "q": "Bu iki resmi karşılaştırın. Resimlerde neler görüyorsunuz?",
@@ -1262,6 +1309,7 @@ var MOCK = {
        "calisma"
       ],
       "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "lv": "B2",
       "qs": [
        {
         "q": "Resimdeki kişiyi ve yeri anlatın.",
@@ -1280,6 +1328,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "lv": "C1",
       "qs": [
        {
         "q": "«Teknoloji insanları birbirinden uzaklaştırıyor.»",

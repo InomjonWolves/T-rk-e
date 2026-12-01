@@ -24,7 +24,7 @@ function assemble(base = process.env.RUNNER_TEMP || os.tmpdir()) {
   fs.mkdirSync(path.join(dir, "api"), { recursive: true });
   fs.mkdirSync(path.join(dir, "tools"), { recursive: true });
   const cp = (from, to) => fs.copyFileSync(path.join(ROOT, from), path.join(dir, to || from));
-  cp("bot/api/telegram.js", "api/telegram.js"); cp("bot/api/tgauth.js", "api/tgauth.js"); cp("bot/vercel.json", "vercel.json"); cp("bot/package.json", "package.json");
+  cp("bot/api/telegram.js", "api/telegram.js"); cp("bot/api/tgauth.js", "api/tgauth.js"); cp("bot/api/ai.js", "api/ai.js"); cp("bot/vercel.json", "vercel.json"); cp("bot/package.json", "package.json");
   ["telegram.js", "telegram-bot.js", "quiz.js"].forEach(f => cp("tools/" + f));
   ["content.js", "lugat.js", "grammar-ex.js"].forEach(f => cp(f));
   return dir;
@@ -49,6 +49,10 @@ async function main() {
     console.log("::add-mask::" + b64);
     envs.push("-e", "TG_BOT_TOKEN=" + TT, "-e", "FB_SA_B64=" + b64);
   } else console.log("TG_LOGIN_SA yoʻq — Telegram orqali kirish oʻchiq qoladi");
+  // The mock exam's examiner (api/ai.js) calls Gemini with this key
+  const GK = process.env.GEMINI_API_KEY;
+  if (GK) { console.log("::add-mask::" + GK); envs.push("-e", "GEMINI_API_KEY=" + GK.trim()); }
+  else console.log("GEMINI_API_KEY yoʻq — imtihonni AI bilan tekshirish oʻchiq qoladi");
   const out = execFileSync("npx", ["--yes", "vercel@latest", "deploy", "--prod", "--yes", "--token", VT, ...envs], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
   const depUrl = (out.match(/https:\/\/\S+\.vercel\.app/g) || []).pop();
   const link = JSON.parse(fs.readFileSync(path.join(dir, ".vercel/project.json"), "utf8"));
@@ -80,14 +84,16 @@ async function main() {
   const bad = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(upd) });
   if (bad.status !== 401) throw new Error("Kalitsiz soʻrov rad etilmadi: " + bad.status);
   console.log("Funksiya ishlayapti ✔");
-  if (SA) await authCheck(`https://${host}/api/tgauth`);
+  const noAuth = await fetch(`https://${host}/api/ai`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => ({ status: 0 }));
+  if (noAuth.status !== 401) throw new Error("AI funksiyasi kirmagan soʻrovni rad etmadi: " + noAuth.status);
+  if (SA) await authCheck(`https://${host}/api/tgauth`, GK && `https://${host}/api/ai`);
   await api(TT, "setWebhook", { url: hook, secret_token: secret, allowed_updates: ["message"], max_connections: 20 });
   const info = await api(TT, "getWebhookInfo");
   console.log("Webhook:", info.url, "| kutayotgan xabarlar:", info.pending_update_count, info.last_error_message ? "| oxirgi xato: " + info.last_error_message : "");
 }
 // Telegram sign-in end to end: initData signed the way Telegram does → our function → a custom token → Firebase accepts it.
 // The test account (uid tg1) is removed again right away.
-async function authCheck(url) {
+async function authCheck(url, aiUrl) {
   const crypto = require("crypto");
   const p = new URLSearchParams({ auth_date: String(Math.floor(Date.now() / 1000)), query_id: "check", user: JSON.stringify({ id: 1, first_name: "Tekshiruv" }) });
   const dcs = [...p].map(([k, v]) => k + "=" + v).sort().join("\n");
@@ -103,8 +109,19 @@ async function authCheck(url) {
   const apiKey = (fs.readFileSync(path.join(ROOT, "firebase-config.js"), "utf8").match(/apiKey:\s*"([^"]+)"/) || [])[1];
   const fb = await post("https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=" + apiKey, { token: a.j.token, returnSecureToken: true });
   if (fb.status !== 200 || !fb.j.idToken) throw new Error("Firebase custom tokenni qabul qilmadi: " + fb.status + " " + JSON.stringify(fb.j.error || fb.j).slice(0, 300));
+  if (aiUrl) await aiCheck(aiUrl, fb.j.idToken).catch(e => console.log("::warning::AI tekshiruvi: " + e.message));
   await post("https://identitytoolkit.googleapis.com/v1/accounts:delete?key=" + apiKey, { idToken: fb.j.idToken }).catch(() => {});
   console.log("Telegram orqali kirish ishlayapti ✔", url);
+}
+// The examiner end to end with the test account's ID token: a short letter is graded. Only a warning if it fails
+// (the free daily quota may be spent) — the site then checks with its own rules.
+async function aiCheck(url, idToken) {
+  const body = { op: "write", task: { id: "1.1", lv: "A2", min: 30, max: 50, formal: false, tr: "Arkadaşınıza yeni evinizi anlatan kısa bir mesaj yazın.", need: ["Salomlashish", "Uy haqida", "Xayrlashish"] },
+    text: "Merhaba Ayşe! Geçen hafta yeni eve taşındık. Ev çok güzel ama biraz küçük. İki oda ve büyük bir balkon var. Hafta sonu bize gel, birlikte çay içeriz. Görüşürüz!" };
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + idToken, Origin: "https://turkceyol.web.app" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status !== 200 || !j.r || !j.r.b) throw new Error(r.status + " " + JSON.stringify(j).slice(0, 200));
+  console.log("AI tekshiruvi ishlayapti ✔", j.model, JSON.stringify(j.r.b), j.r.level, "xatolar:", j.r.errors.length);
 }
 module.exports = { assemble };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });

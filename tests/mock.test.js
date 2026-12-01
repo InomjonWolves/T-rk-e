@@ -393,3 +393,139 @@ test("mock: the home page shows the exam first — Deneme and the four skills, n
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+// A recorder that hands over a real WAV (0.6 s, 22 kHz) — the page turns it into 16 kHz WAV for the examiner
+const WAVREC = `if (!navigator.mediaDevices) Object.defineProperty(navigator, "mediaDevices", { value: {} });
+navigator.mediaDevices.getUserMedia = async () => ({ getTracks: () => [{ stop() {} }] });
+window.__wav = () => { const r = 22050, n = Math.round(r * 0.6), b = new DataView(new ArrayBuffer(44 + n * 2)), w = (o, s) => { for (let i = 0; i < s.length; i++) b.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); b.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, r, true); b.setUint32(28, r * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, "data"); b.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) b.setInt16(44 + i * 2, Math.round(Math.sin(i / r * 2 * Math.PI * 440) * 12000), true); return b.buffer; };
+window.MediaRecorder = class { constructor() { this.state = "inactive"; this.mimeType = "audio/wav"; } start() { this.state = "recording"; }
+  stop() { this.state = "inactive"; setTimeout(() => { this.ondataavailable && this.ondataavailable({ data: new Blob([__wav()], { type: "audio/wav" }) }); this.onstop && this.onstop(); }, 10); } };`;
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
+const SAID = "Ben İzmir'de yaşıyorum ve Türkçe öğreniyorum çünkü işim için lazım. Hafta sonu kitap okuyorum, spor yapıyorum.";
+
+test("mock: the AI examiner — the choice, a handwritten page read from a photo, writing and speaking on the exam's criteria", async () => {
+  const { page, errors } = await openApp(browser, "#mock", { noSR: true, init: WAVREC });
+  await page.waitForSelector(".mk-test");
+  const seen = [];
+  await page.route("https://ai.test/**", r => {
+    const b = JSON.parse(r.request().postData());
+    seen.push({ op: b.op, auth: r.request().headers().authorization, b });
+    let out = null;
+    if (b.op === "ocr") out = { text: "Sayın Müdür,\n\nsalonun yeni saatleri bana uygun degil. [?] Saygılarımla", unclear: 1, turkish: true };
+    else if (b.op === "write" && b.task.id !== "2") out = { b: b.task.id === "1.1" ? { ta: 4, co: 4, lx: 3, gr: 3 } : { ta: 3, co: 3, lx: 3, gr: 3 }, level: "B1", points: b.task.need.map((_, i) => i !== 1), errors: [{ wrong: "degil", right: "değil", type: "spelling", why: "ğ harfi tushib qolgan" }], fixed: b.text.replace("degil", "değil"), good: ["Uslub toʻgʻri"], tips: ["Koʻproq bogʻlovchi ishlating"], summary: "Topshiriq asosan bajarilgan." };
+    else if (b.op === "speak") out = { said: SAID, b: { ta: 4, fl: 3, lx: 3, gr: 3, pr: 4 }, level: "B1", points: b.q.points.map(() => true), errors: [{ wrong: "lazım", right: "gerekli", type: "word", why: "Rasmiyroq soʻz" }], good: [], tips: ["Misol keltiring"], summary: "Yaxshi javob." };
+    if (!out) return r.fulfill({ status: 429, contentType: "application/json", body: JSON.stringify({ error: "quota" }) });
+    return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, model: "m", r: out }) });
+  });
+  // A guest is told the examiner needs an account; a signed-in learner chooses once
+  await page.evaluate(() => { window.AI_URL = "https://ai.test/api/ai"; });
+  await page.click('[data-act="mk-start"][data-s="w"]');
+  await page.waitForSelector(".mk-intro .mk-ai-card [data-act=guest-signup]");
+  await page.evaluate(() => { USER = { uid: "u1" }; auth = { currentUser: { uid: "u1", emailVerified: true, providerData: [{ providerId: "google.com" }], getIdToken: async () => "tok" } }; mkRender(); });
+  await page.waitForSelector('[data-act="mk-ai-yes"]');
+  assert.equal(await page.locator('[data-act="mk-go"]').count(), 0);
+  await page.click('[data-act="mk-ai-yes"]');
+  await page.waitForSelector(".mk-bar");
+  assert.equal(await page.evaluate(() => [MK.ai, S.aiOk].join()), "true,true");
+  const letter = "Merhaba Ayşe! Nasılsın? Spor salonundaki değişiklikleri duydun mu? Artık salon sabah dokuzda açılıyor ve akşam altıda kapanıyor. Bu benim için çok kötü çünkü işten çıktıktan sonra gidemiyorum. Sen ne düşünüyorsun? Belki başka bir salona birlikte gideriz. Hafta sonu kahve içelim, konuşuruz. Görüşürüz!";
+  await page.fill('[data-mkw="1.1"]', letter);
+  // 1.2: a photo of a page written by hand — read into the field, the learner's mistakes kept
+  await page.click('[data-act="mk-part"][data-p="1"]');
+  await page.setInputFiles('input[data-mkp="1.2"]', { name: "sahifa.png", mimeType: "image/png", buffer: PNG });
+  await page.waitForSelector(".mk-ocr-note");
+  assert.match(await page.inputValue('[data-mkw="1.2"]'), /^Sayın Müdür,\n\nsalonun yeni saatleri bana uygun degil/);
+  assert.match(await page.textContent(".mk-ocr-note"), /1 ta soʻz/);
+  assert.equal(seen[0].op, "ocr");
+  assert.equal(seen[0].auth, "Bearer tok");
+  assert.equal(seen[0].b.images[0].mime, "image/jpeg");
+  await page.evaluate(() => { MK.ans.w["2"] = mkTest("1").w.tasks[2].m; mkSave(); });
+  await page.click('[data-act="mk-part"][data-p="2"]');
+  await page.click('[data-act="mk-end"]');
+  if (!(await page.locator(".mk-res").count())) await page.click('[data-act="mk-end"]');
+  await page.waitForSelector(".mk-res", { timeout: 15000 });
+  await calm(page);
+  const w = await page.evaluate(() => { const t = mkTest("1"); return { v: MK.score.w.v, ai: MK.score.w.ai, items: t.w.tasks.map(tk => mkWriteTask(t, tk).v), h: Math.round(mkWriteCheck(t.w.tasks[2].m, t.w.tasks[2]).s / 100 * 75) }; });
+  // 1.1: bands 4 4 3 3 → B1+ (44.5 → 45); 1.2: far too short — the task capped at A1, the rest at A2; 2: the quota was spent → the site's rules
+  assert.deepEqual(w.items, [45, 23, w.h]);
+  assert.equal(w.ai, 2);
+  assert.equal(w.v, Math.round((45 * 1 + 23 * 1.5 + w.h * 2.5) / 5));
+  assert.equal(seen.filter(s => s.op === "write").length, 3);
+  assert.match(seen.find(s => s.op === "write" && s.b.task.id === "1.2").b.task.tr, /müdür/i);
+  assert.equal(seen.find(s => s.op === "write" && s.b.task.id === "1.2").b.task.formal, true);
+  await page.click(".mk-rvbox summary");
+  assert.equal(await page.locator(".mk-errs").count(), 2);
+  assert.equal(await page.locator(".mk-rub .mk-rrow").count(), 8 + 4, "AI criteria for two tasks, the site's four for the third");
+  assert.match(await page.locator(".mk-fixed mark").first().textContent(), /değil/);
+  assert.ok(await page.locator(".mk-pts li.no").count() >= 2);
+  assert.match(await page.textContent(".mk-rvbox"), /qoʻlyozma/);
+  assert.match(await page.textContent(".mk-rvbox .mk-ocr-note.err"), /bepul limit tugadi/);
+  assert.match(await page.textContent(".mk-note"), /AI imtihonchi/);
+
+  // Speaking: every answer recorded and graded in the background, no speech recognition in this browser
+  await page.evaluate(() => { MK = null; localStorage.removeItem("ty-mock-run"); mkStart("1", "s"); });
+  await page.waitForSelector(".mk-intro .mk-aisw");
+  assert.equal(await page.locator(".mk-intro .notice").count(), 0, "the examiner needs no speech recognition");
+  await page.click('[data-act="mk-go"]');
+  await page.waitForSelector(".mk-speak");
+  const n = await page.evaluate(() => mkTurns(mkTest("1")).length);
+  for (let i = 0; i < n; i++) {
+    await page.evaluate(() => { mkSpGo(); if (MK.sp.st === "prep") mkSpTalk(); });
+    await page.waitForSelector("#mk-lvl");
+    await page.evaluate(() => mkSpStop());
+    await page.waitForFunction(i => MK.as && MK.as[i] && !MK.as[i].busy, i);
+    if (!i) { await page.waitForFunction(s => (document.querySelector(".mk-heard.done") || {}).textContent === s, SAID); }
+    if (i < n - 1) await page.evaluate(() => { MK.sp = { i: MK.sp.i + 1, st: "ready" }; mkRender(); });
+  }
+  await page.click('[data-act="mk-end"]');
+  await page.waitForSelector(".mk-res", { timeout: 15000 });
+  await calm(page);
+  const s = await page.evaluate(() => ({ v: MK.score.s.v, ai: MK.score.s.ai, talks: mkTurns(mkTest("1")).map(x => x.talk) }));
+  const words = SAID.split(/\s+/).length, per = s.talks.map(tk => words < tk * 0.15 ? 26 : 43);
+  assert.equal(s.ai, n);
+  assert.equal(s.v, Math.round(per.reduce((a, x, i) => a + x * s.talks[i], 0) / s.talks.reduce((a, x) => a + x, 0)));
+  const sp = seen.filter(x => x.op === "speak");
+  assert.equal(sp.length, n);
+  const wav = Buffer.from(sp[0].b.audio.data, "base64");
+  assert.equal(wav.toString("latin1", 0, 4), "RIFF");
+  assert.equal(wav.readUInt32LE(24), 16000, "resampled to 16 kHz");
+  assert.ok(sp[n - 1].b.q.points.some(p => /^Lehte:/.test(p)) && sp[n - 1].b.q.points.some(p => /^Aleyhte:/.test(p)));
+  assert.equal(sp[n - 1].b.q.lv, "C1");
+  await page.click(".mk-rvbox summary");
+  assert.equal(await page.locator(".mk-rvbox .mk-rub .mk-rrow").count(), 5 * n);
+  assert.match(await page.textContent(".mk-rvbox"), /Mavzuni ochish[^]*Talaffuz/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("mock: listening and reading on the 0–75 scale — harder parts weigh more, right answers by level, the scale's thresholds", async () => {
+  const { page, errors } = await openApp(browser, "#mock");
+  await page.waitForSelector(".mk-test");
+  await page.click('[data-act="mk-start"][data-s="l"]');
+  await page.click('[data-act="mk-go"]');
+  await page.waitForSelector(".mk-bar");
+  // Every A2 and B1 question right, every B2 and C1 one wrong: 23 of 39.5 points (58%) → B1
+  const lv = await page.evaluate(() => {
+    const t = mkTest("1");
+    mkQs(t, "l").forEach(x => { const ok = x.p.lv === "A2" || x.p.lv === "B1"; MK.ans.l[x.k] = mkKind(x) === "gap" ? (ok ? x.q.a.split(" / ")[0] : "yok") : ok ? x.q.a : (x.q.a + 1) % (x.q.o || x.p.o).length; });
+    mkEnd();
+    return t.l.parts.map(p => p.lv);
+  });
+  assert.deepEqual(lv, ["A2", "B1", "B1", "B1", "B2", "C1"]);
+  await page.waitForSelector(".mk-res");
+  await calm(page);
+  const sc = await page.evaluate(() => MK.score.l);
+  assert.equal(sc.right, 23);
+  assert.equal(sc.v, Math.round(38 + 13 * (23 / 39.5 - 0.55) / 0.17));
+  assert.deepEqual(sc.lvs, { A2: [8, 8], B1: [15, 15], B2: [0, 6], C1: [0, 6] });
+  assert.match(await page.textContent(".mk-ladder .mk-lseg.on"), /B1/);
+  await page.click(".mk-rvbox summary");
+  assert.equal(await page.locator(".mk-lva").count(), 4);
+  assert.equal(await page.locator(".mk-lva.ok").count(), 2);
+  assert.equal(await page.locator(".mk-plist li").count(), 6);
+  // The scale's anchors: 55% → 38 (B1), 72% → 51 (B2), 88% → 65 (C1), all → 75
+  assert.deepEqual(await page.evaluate(() => [0, 0.55, 0.72, 0.88, 1].map(p => Math.round(mkScale(p)))), [0, 38, 51, 65, 75]);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

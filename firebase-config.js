@@ -19,6 +19,9 @@ window.FCM_VAPID = "";
 // Telegram orqali kirish (Mini App ichida): bot serverining funksiyasi (bot/api/tgauth.js, Vercel).
 // Boʻsh boʻlsa, Telegram tugmasi koʻrinmaydi.
 window.TG_AUTH_URL = "https://turkceyol-bot.vercel.app/api/tgauth";
+// Imtihon sinovining AI imtihonchisi (bot/api/ai.js, Vercel + Gemini, kalit GEMINI_API_KEY): yozish va gapirishni
+// imtihon mezonlari boʻyicha tekshiradi. Boʻsh boʻlsa, ular saytning oʻz qoidalari bilan baholanadi.
+window.AI_URL = "https://turkceyol-bot.vercel.app/api/ai";
 // Liga natijalarini server hisoblaydi (tools/league.js, har dushanba; kalit PUSH_SERVICE_ACCOUNT): ilova yangi haftaning
 // 36 soatigacha lgres/{uid} ni kutadi, kelmasa oʻzi hisoblaydi. false boʻlsa — darhol oʻzi hisoblaydi.
 window.LEAGUE_SERVER = true;

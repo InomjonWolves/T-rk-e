@@ -72,12 +72,13 @@ Busiz Play'dan oʻrnatilgan ilovada «Google bilan kirish» xato beradi (APK dan
 | Personal info → **Name** | Ha | Yoʻq | Ha (hisobsiz ham ishlaydi) | App functionality, Account management |
 | Personal info → **Email address** | Ha | Yoʻq | Ha | App functionality, Account management |
 | Personal info → **User IDs** | Ha | Yoʻq | Ha | App functionality, Account management |
-| Photos and videos → **Photos** (profil rasmi) | Ha | Yoʻq | Ha | App functionality |
+| Photos and videos → **Photos** (profil rasmi; imtihonda qoʻlyozma sahifa rasmi — AI tekshiruviga, saqlanmaydi) | Ha | **Ha** — Google Gemini API (faqat AI tekshiruvini tanlaganda) | Ha | App functionality |
+| Audio → **Voice or sound recordings** (imtihondagi gapirish javobi — faqat AI tekshiruvini tanlaganda; saqlanmaydi, «processed ephemerally») | Ha | **Ha** — Google Gemini API | Ha | App functionality |
 | App activity → **App interactions** (natijalar, XP, mashqlar) | Ha | Yoʻq | Ha | App functionality, Analytics |
-| App activity → **Other user-generated content** (tarjimonga yozilgan matn) | Yoʻq | **Ha** — tarjima xizmati MyMemory, vaqtincha | Ha | App functionality |
+| App activity → **Other user-generated content** (tarjimonga yozilgan matn; imtihonda yozilgan matn — AI tekshiruviga) | Ha | **Ha** — tarjima xizmati MyMemory va Google Gemini API, vaqtincha | Ha | App functionality |
 | App info and performance → **Crash logs** (anonim xato hisoboti: xato matni, fayl, versiya — hisob identifikatorisiz) | Ha | Yoʻq | Ha (anonim statistika bilan oʻchadi) | App functionality, Analytics |
 
-Audio va mikrofon: **belgilamang** — nutqni telefonning oʻz xizmati matnga aylantiradi, ilova ovozni yigʻmaydi va yubormaydi. Joylashuv, kontaktlar, qurilma identifikatori — yigʻilmaydi. (Xato hisobotlari — yuqoridagi «Crash logs» qatori.)
+Audio: mashqlarda nutqni telefonning oʻz xizmati matnga aylantiradi; ovoz faqat imtihon sinovida AI imtihonchi tanlanganda yuboriladi (yuqoridagi «Voice or sound recordings» qatori). Joylashuv, kontaktlar, qurilma identifikatori — yigʻilmaydi. (Xato hisobotlari — yuqoridagi «Crash logs» qatori.)
 
 ## 5. Doʻkon sahifasi (Grow → Store presence → Main store listing)
 
