@@ -265,7 +265,7 @@ async function run(key) {
       }
     } catch (e) {
       if (e instanceof Stop) { stop = e.message; if (!/limit/.test(e.message)) process.exitCode = 1; break; }
-      if (job.solo && !job.p1 && /generate text/.test(e.message)) { jobs.unshift(Object.assign({}, job, { p1: 1 })); continue; }
+      if (job.solo && !job.p1 && /generate text|audio yoʻq/.test(e.message)) { jobs.unshift(Object.assign({}, job, { p1: 1 })); continue; }
       if (++fails > 10) { stop = e.message; break; }
       console.log(`Xato (${fails}): ${e.message}`);
     }
