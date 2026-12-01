@@ -172,3 +172,36 @@ test("app audio: a recording comes from the site when played, is kept, plays aga
   assert.deepEqual(await page.evaluate(() => __tts), ["Selam"]);
   assert.deepEqual(errors, []);
 });
+
+// Recordings are listened to (tools/audio-check.py, Whisper): speech that is not the line is cut off, a line said
+// wrong is deleted and recorded again alone, with no instruction; every piece gets fades (no click at the cut)
+test("audio check: lines matched letter by letter, wrong ones recorded again alone, new ones listened to daily", () => {
+  const { spawnSync } = require("child_process");
+  const py = spawnSync("python3", ["-c", `
+import importlib.util, json
+s = importlib.util.spec_from_file_location("ac", "tools/audio-check.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+W = lambda *ws: [{"w": w} for w in ws]
+t = "Dilnoza eve geliyor. Ev çok sessiz."
+print(json.dumps([m.align(t, W("Read", "the", "following", "Dilnoza", "eve", "geliyor.", "Ev", "cok", "sesiz")),
+                  m.align(t, W("Dilnoza", "eve", "geliyor")), m.norm("İzmir'de Işık")]))`], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(py.status, 0, py.stderr);
+  const [[cov1, own1], [cov2], n] = JSON.parse(py.stdout);
+  assert.ok(cov1 > 0.9, "the whole line was heard");
+  assert.deepEqual(own1.slice(0, 3), [false, false, false], "the English lead-in is not the line");
+  assert.ok(own1.slice(3).every(Boolean));
+  assert.ok(cov2 < 0.75, "half a line is not enough");
+  assert.equal(n, "izmirdeisik");
+  // A line found wrong goes alone, as the bare line, and gives up after REDO_MAX tries
+  const T = "Bu bir sınama cümlesi qx.", list = [["p:Dilnoza", T], ["p:_", "Bir gün qx."]];
+  list.groups = [{ id: "hk:t", lines: [["Dilnoza", T], ["_", "Bir gün qx."]], cast: {} }];
+  const cfg = { cast: { Dilnoza: "Leda", _: "Kore" }, female: ["Leda", "Kore"], male: ["Puck"] }, k = gen.audioKey(T, "p:Dilnoza");
+  const solo = n => gen.plan(cfg, list, new Map(), new Map([[k, n]])).jobs.filter(j => j.solo).map(j => j.lines[0].text);
+  assert.deepEqual(solo(1), [T]);
+  assert.deepEqual(solo(9), []);
+  const src = fs.readFileSync(path.join(ROOT, "tools/audio-gen.js"), "utf8");
+  assert.match(src, /job\.solo && !job\.p1 \? job\.lines\[0\]\.text/, "no instruction with a line recorded again");
+  assert.match(src, /afade=t=in:d=0\.012,areverse,afade=t=in:d=0\.05,areverse/, "fades on every piece");
+  const wf = fs.readFileSync(path.join(ROOT, ".github/workflows/audio.yml"), "utf8");
+  assert.match(wf, /audio-list\.js \/tmp\/new\.json --changed[\s\S]*audio-check\.py \/tmp\/new\.json --report check --fix/, "new recordings are listened to before they are committed");
+  assert.ok(wf.indexOf("audio-check.py") < wf.indexOf("Commit va saytni"), "checked before the commit");
+});

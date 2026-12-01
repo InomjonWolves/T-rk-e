@@ -68,6 +68,24 @@ jobs:
         run: node tools/audio-gen.js
         env:
           AUDIO_DEBUG_DIR: debug
+      # Every new recording is listened to before it goes to the site (tools/audio-check.py): speech that is not the
+      # line is cut off, a line said wrong is deleted and recorded again alone on the next run (audio/redo.txt)
+      - uses: actions/setup-python@v5
+        if: env.GEMINI_API_KEY != '' && steps.gen.outputs.made != '' && steps.gen.outputs.made != '0'
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        if: env.GEMINI_API_KEY != '' && steps.gen.outputs.made != '' && steps.gen.outputs.made != '0'
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium-v1
+      - name: Yangi yozuvlarni tinglab tekshirish (Whisper)
+        if: env.GEMINI_API_KEY != '' && steps.gen.outputs.made != '' && steps.gen.outputs.made != '0'
+        continue-on-error: true
+        run: |
+          pip install -q faster-whisper==1.1.1 requests
+          node tools/audio-list.js /tmp/new.json --changed
+          python tools/audio-check.py /tmp/new.json --report check --fix
       # Recordings that could not be cut into lines, for a look (audio-debug branch; not on the site)
       - name: Boʻlinmagan yozuvlar (audio-debug)
         if: always() && hashFiles('debug/index.txt') != ''
