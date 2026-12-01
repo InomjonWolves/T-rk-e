@@ -26,22 +26,47 @@ const kindOf = name => VIDEO.test(name) ? "video" : AUDIO.test(name) ? "audio" :
 const outName = (id, kind) => id + (kind === "video" ? ".mp4" : ".m4a");
 const urlOf = file => `https://github.com/${REPO}/releases/download/${OUT}/${encodeURIComponent(file)}`;
 
-// ffmpeg's filters for the cuts: everything outside them kept, the sound evened out (speech at -16 LUFS), a short
-// fade where the end was cut
-function filters(cuts, dur, kind) {
-  const keep = cuts.length ? `not(${cuts.map(([a, b]) => `between(t,${a},${b})`).join("+")})` : "";
-  const left = dur - cuts.reduce((s, [a, b]) => s + (Math.min(b, dur) - Math.max(0, a)), 0);
-  const endCut = cuts.some(([, b]) => b >= dur - 0.05);
-  const af = [keep && `aselect='${keep}'`, keep && "asetpts=N/SR/TB", "loudnorm=I=-16:TP=-1.5:LRA=11", endCut && left > 2 && `afade=t=out:st=${(left - 0.8).toFixed(2)}:d=0.8`].filter(Boolean).join(",");
-  const vf = kind === "video" ? [keep && `select='${keep}'`, keep && "setpts=N/FRAME_RATE/TB", "scale=-2:'min(720,ih)'", "format=yuv420p"].filter(Boolean).join(",") : "";
-  return { af, vf, left };
+// The pieces kept between the cuts
+function keeps(cuts, dur) {
+  const out = [];
+  let at = 0;
+  for (const [a, b] of cuts.slice().sort((x, y) => x[0] - y[0])) { if (a > at + 0.05) out.push([at, Math.min(a, dur)]); at = Math.max(at, b); }
+  if (dur - at > 0.05) out.push([at, dur]);
+  return out;
 }
-function ffmpegArgs(src, dst, kind, cuts, dur, title) {
-  const { af, vf } = filters(cuts, dur, kind);
+const n3 = x => +x.toFixed(3);
+// ffmpeg's filter graph: the kept pieces cut out with (a)trim and joined with concat (works the same in every ffmpeg
+// version — «aselect» left everything in on ffmpeg 8), the sound evened out (speech at -16 LUFS), a short fade where
+// the end was cut, a video at most 720 px high
+function filters(cuts, dur, kind, audio = true) {
+  const ks = cuts.length ? keeps(cuts, dur) : [[0, dur]], n = ks.length, vid = kind === "video";
+  const left = ks.reduce((a, [x, y]) => a + y - x, 0), endCut = cuts.some(([, b]) => b >= dur - 0.05);
+  const post = ["loudnorm=I=-16:TP=-1.5:LRA=11", endCut && left > 2 && `afade=t=out:st=${(left - 0.8).toFixed(2)}:d=0.8`].filter(Boolean).join(",");
+  const g = [];
+  if (!cuts.length) {
+    if (audio) g.push(`[0:a]${post}[ao]`);
+    if (vid) g.push(`[0:v]scale=-2:'min(720,ih)',format=yuv420p[vo]`);
+    return { graph: g.join(";"), left };
+  }
+  const tr = (f, i, [x, y]) => `${f}=start=${n3(x)}:end=${n3(y)},${f === "trim" ? "setpts" : "asetpts"}=PTS-STARTPTS`;
+  if (audio) g.push(n > 1 ? `[0:a]asplit=${n}${ks.map((_, i) => `[as${i}]`).join("")}` : "");
+  if (vid) g.push(n > 1 ? `[0:v]split=${n}${ks.map((_, i) => `[vs${i}]`).join("")}` : "");
+  ks.forEach((k, i) => {
+    if (audio) g.push(`${n > 1 ? `[as${i}]` : "[0:a]"}${tr("atrim", i, k)}[ak${i}]`);
+    if (vid) g.push(`${n > 1 ? `[vs${i}]` : "[0:v]"}${tr("trim", i, k)}[vk${i}]`);
+  });
+  const ins = ks.map((_, i) => (vid ? `[vk${i}]` : "") + (audio ? `[ak${i}]` : "")).join("");
+  g.push(`${ins}concat=n=${n}:v=${vid ? 1 : 0}:a=${audio ? 1 : 0}${vid ? "[vc]" : ""}${audio ? "[ac]" : ""}`);
+  if (audio) g.push(`[ac]${post}[ao]`);
+  if (vid) g.push(`[vc]scale=-2:'min(720,ih)',format=yuv420p[vo]`);
+  return { graph: g.filter(Boolean).join(";"), left };
+}
+function ffmpegArgs(src, dst, kind, cuts, dur, title, audio = true) {
+  const { graph } = filters(cuts, dur, kind, audio);
   const meta = ["-metadata", `title=${title}`, "-metadata", `artist=${OWNER}`, "-metadata", `album=${OWNER} — imtihon sinovlari`, "-metadata", `copyright=${COPY}`, "-metadata", `comment=${COPY}`];
-  const a = ["-af", af, "-ac", "1", "-ar", "44100", "-c:a", "aac", "-b:a", "64k"];
-  if (kind === "video") return ["-v", "error", "-y", "-i", src, "-map", "0:v:0", "-map", "0:a:0?", "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "28", "-profile:v", "main", ...a, "-movflags", "+faststart", "-map_metadata", "-1", ...meta, dst];
-  return ["-v", "error", "-y", "-i", src, "-vn", ...a, "-movflags", "+faststart", "-map_metadata", "-1", ...meta, dst];
+  const a = audio ? ["-map", "[ao]", "-ac", "1", "-ar", "44100", "-c:a", "aac", "-b:a", "64k"] : ["-an"];
+  const v = kind === "video" ? ["-map", "[vo]", "-c:v", "libx264", "-preset", "medium", "-crf", "28", "-profile:v", "main"] : ["-vn"];
+  return ["-v", "error", "-y", "-i", src, "-filter_complex", graph, ...v, ...a, "-movflags", "+faststart", "-map_metadata", "-1", ...meta, dst];
 }
 const probe = f => +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8" }).trim() || 0;
 
@@ -75,10 +100,15 @@ function cutsOf(file, dur, id) {
   if (r.status !== 0) throw new Error("media-clean.py yiqildi: " + id);
   return JSON.parse(fs.readFileSync(out, "utf8"));
 }
+const hasAudio = f => !!execFileSync("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", f], { encoding: "utf8" }).trim();
 function encode(file, id, kind, title) {
-  const dur = probe(file), c = cutsOf(file, dur, id), dst = path.join(os.tmpdir(), outName(id, kind));
-  execFileSync("ffmpeg", ffmpegArgs(file, dst, kind, c.cuts, dur, title), { stdio: "inherit" });
-  return { dst, dur: Math.round(probe(dst) * 10) / 10, size: fs.statSync(dst).size, src: dur, cuts: c.cuts, heard: c.heard };
+  const dur = probe(file), c = cutsOf(file, dur, id), dst = path.join(os.tmpdir(), outName(id, kind)), au = hasAudio(file);
+  if (!au && kind === "audio") throw new Error(id + ": ovoz yoʻlagi yoʻq");
+  execFileSync("ffmpeg", ffmpegArgs(file, dst, kind, c.cuts, dur, title, au), { stdio: "inherit" });
+  // The result must be as long as the pieces kept: a cut that did not happen stops the run
+  const got = probe(dst), want = filters(c.cuts, dur, kind, au).left;
+  if (Math.abs(got - want) > Math.max(1.5, want * 0.01)) throw new Error(`${id}: natija ${got.toFixed(1)} s, kutilgani ${want.toFixed(1)} s — kesish bajarilmadi`);
+  return { dst, dur: Math.round(got * 10) / 10, size: fs.statSync(dst).size, src: dur, cuts: c.cuts, heard: c.heard };
 }
 const mb = n => (n / 1048576).toFixed(1) + " MB";
 const clock = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
@@ -126,5 +156,5 @@ async function main() {
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
 }
-module.exports = { slug, kindOf, outName, filters, ffmpegArgs, urlOf };
+module.exports = { slug, kindOf, outName, keeps, filters, ffmpegArgs, urlOf };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });

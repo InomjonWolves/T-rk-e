@@ -31,28 +31,37 @@ test("media: names, cuts and compression — the owner's tags, faststart, the ot
   assert.equal(media.outName("x", "video"), "x.mp4");
   assert.equal(media.outName("x", "audio"), "x.m4a");
   assert.match(media.urlOf("mock-01.m4a"), /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/mock-media\/mock-01\.m4a$/);
+  assert.deepEqual(media.keeps([[0, 4.15], [599.85, 650]], 650), [[4.15, 599.85]]);
+  assert.deepEqual(media.keeps([[10, 12]], 30), [[0, 10], [12, 30]]);
+  // The kept pieces cut with (a)trim and joined with concat (aselect left everything in on ffmpeg 8)
   const f = media.filters([[0, 4.15, "a"], [599.85, 650, "b"]], 650, "video");
-  assert.match(f.af, /aselect='not\(between\(t,0,4\.15\)\+between\(t,599\.85,650\)\)',asetpts=N\/SR\/TB,loudnorm/);
-  assert.match(f.af, /afade=t=out/, "a fade where the end was cut");
-  assert.match(f.vf, /select='not\(.*\)',setpts=N\/FRAME_RATE\/TB,scale=-2:'min\(720,ih\)'/);
-  assert.ok(Math.abs(f.left - (650 - 4.15 - 50.15)) < 0.01);
-  assert.doesNotMatch(media.filters([], 100, "audio").af, /aselect|afade/);
+  assert.match(f.graph, /\[0:a\]atrim=start=4\.15:end=599\.85,asetpts=PTS-STARTPTS\[ak0\]/);
+  assert.match(f.graph, /\[0:v\]trim=start=4\.15:end=599\.85,setpts=PTS-STARTPTS\[vk0\]/);
+  assert.match(f.graph, /concat=n=1:v=1:a=1\[vc\]\[ac\]/);
+  assert.match(f.graph, /\[ac\]loudnorm=I=-16[^;]*afade=t=out[^;]*\[ao\]/, "a fade where the end was cut");
+  assert.match(f.graph, /\[vc\]scale=-2:'min\(720,ih\)'/);
+  assert.ok(Math.abs(f.left - (599.85 - 4.15)) < 0.01);
+  const two = media.filters([[10, 12, "x"]], 30, "audio");
+  assert.match(two.graph, /asplit=2\[as0\]\[as1\]/);
+  assert.match(two.graph, /\[ak0\]\[ak1\]concat=n=2:v=0:a=1\[ac\]/);
+  assert.doesNotMatch(two.graph, /afade/, "no fade when only the middle was cut");
+  assert.equal(media.filters([], 100, "audio").graph, "[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[ao]");
   const a = media.ffmpegArgs("in.wav", "out.m4a", "audio", [], 10, "t").join(" ");
   assert.match(a, /-c:a aac -b:a 64k/);
   assert.match(a, /-movflags \+faststart/);
   assert.match(a, /-map_metadata -1/, "the original's tags (another owner's) are dropped");
   assert.match(a, /copyright=© Türkçe Yoʻl/);
   assert.match(media.ffmpegArgs("in.mov", "out.mp4", "video", [], 10, "t").join(" "), /-c:v libx264 .*-crf 28/);
-  // The real thing where ffmpeg is installed: 12 s, the last 4 cut → about 8 s, AAC, mono, the owner's tags
+  // The real thing where ffmpeg is installed: 12 s, the first 1.5 and the last 4 cut → 6.5 s, AAC, mono, the owner's tags
   if (spawnSync("ffmpeg", ["-version"]).status !== 0) return;
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "media-")), src = path.join(d, "in.wav"), out = path.join(d, "out.m4a");
   fs.writeFileSync(src, wav(12, 22050));
-  execFileSync("ffmpeg", media.ffmpegArgs(src, out, "audio", [[8, 12, "x"]], 12, "t"));
+  execFileSync("ffmpeg", media.ffmpegArgs(src, out, "audio", [[0, 1.5, "x"], [8, 12, "y"]], 12, "t"));
   const info = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration:format_tags=copyright:stream=codec_name,channels", "-of", "json", out], { encoding: "utf8" });
   const j = JSON.parse(info);
   assert.equal(j.streams[0].codec_name, "aac");
   assert.equal(j.streams[0].channels, 1);
-  assert.ok(Math.abs(+j.format.duration - 8) < 0.4, j.format.duration);
+  assert.ok(Math.abs(+j.format.duration - 6.5) < 0.2, j.format.duration);
   assert.match(j.format.tags.copyright, /Türkçe Yoʻl/);
   fs.rmSync(d, { recursive: true, force: true });
 });
