@@ -1,0 +1,78 @@
+# Listens to every Gemini recording with Whisper and checks it says exactly its line (tools/audio-check.py):
+# speech before or after the line (an instruction read aloud, a piece of the next line) and clicks at the edges are
+# cut off; a line said only in part is deleted and recorded again alone by the daily Audio run (audio/redo.txt).
+# The report goes to the audio-check branch (report.md, report.json). By hand: fix=false only reports.
+name: Audio tekshiruvi (Whisper)
+
+on:
+  workflow_dispatch:
+    inputs:
+      fix:
+        description: "Tuzatish (kesish, buzuqlarini o'chirib qayta yozishga qo'yish)"
+        type: boolean
+        default: false
+      changed:
+        description: "Faqat oxirgi audio commitda o'zgargan yozuvlar"
+        type: boolean
+        default: false
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vositalar (Playwright, ffmpeg, faster-whisper)
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q faster-whisper==1.1.1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium-v1
+      - name: Roʻyxat
+        run: |
+          node tools/audio-list.js /tmp/list.json
+          if [ "${{ inputs.changed }}" = "true" ]; then
+            # The files of the last commit count as "changed"
+            git diff --name-only HEAD~1 -- audio | grep '\.mp3$' > /tmp/changed.txt || true
+            node -e 'const fs=require("fs");const c=new Set(fs.readFileSync("/tmp/changed.txt","utf8").split("\n").filter(Boolean));const l=JSON.parse(fs.readFileSync("/tmp/list.json"));const o=l.filter(r=>c.has(r.file));fs.writeFileSync("/tmp/list.json",JSON.stringify(o));console.log(o.length+" ta oʻzgargan yozuv")'
+          fi
+      - name: Tinglash va solishtirish
+        run: python tools/audio-check.py /tmp/list.json --report report ${{ inputs.fix && '--fix' || '' }}
+      - name: Hisobot (audio-check branch)
+        if: always() && hashFiles('report/report.md') != ''
+        run: |
+          cd report
+          git init -q -b audio-check && git add -A
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Audio tekshiruvi ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio-check
+      - name: Tuzatilgan audio — commit va saytni qayta joylash
+        if: inputs.fix
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add -A audio
+          if git diff --cached --quiet; then echo "Audio oʻzgarmadi"; exit 0; fi
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Audio tekshiruvi: kesildi va qayta yozishga qoʻyildi ($(git diff --cached --name-only | wc -l) fayl)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run firebase-hosting.yml --ref main
