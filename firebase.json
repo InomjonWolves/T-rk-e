@@ -20,7 +20,11 @@
       "firestore.rules",
       "tools/**",
       "bot/**",
-      "promo/**"
+      "promo/**",
+      "media/**/*.mp3",
+      "media/**/*.m4a",
+      "media/**/*.mp4",
+      "media/**/*.wav"
     ],
     "headers": [
       {
@@ -69,6 +73,19 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=2592000"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "media/index.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
           },
           {
             "key": "Access-Control-Allow-Origin",

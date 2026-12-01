@@ -15,6 +15,7 @@
 }
 
 :root {
+  --media-bg: #0b0d1f; --media-ink: #ffffff; /* a video player stays dark in both themes */
   --font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* The page and its glass: a pearl background with an aurora (--aur-1…4) behind translucent surfaces.
      --surface/--surface-2 are glass (see-through); --surface-solid is for rings, dots and lines drawn on top of glass. */
@@ -2747,3 +2748,13 @@ details.glass.mk-rvbox > summary { display: grid; grid-template-columns: 36px mi
 .mk-plist { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .mk-plist li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .mk-plist li small { font-weight: 800; }
+/* Recorded listening (audio / video streamed from the release) */
+.mk-media .mk-mprog { flex: 1 1 120px; height: 8px; border-radius: 4px; background: var(--surface-solid); overflow: hidden; }
+.mk-media .mk-mprog i { display: block; height: 100%; border-radius: 4px; background: var(--violet); transition: width 0.25s linear; }
+.mk-media small { flex: 1 0 100%; }
+.mk-vslot { flex: 1 0 100%; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--media-bg); color: var(--media-ink); overflow: hidden; }
+.mk-vslot > span { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; text-align: center; }
+.mk-vslot > span svg { width: 34px; height: 34px; opacity: 0.85; }
+.mk-vslot small { color: var(--media-ink) !important; opacity: 0.8; font-weight: 600 !important; }
+.mk-video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--media-bg); }
+@media (prefers-reduced-motion: reduce) { .mk-media .mk-mprog i { transition: none; } }

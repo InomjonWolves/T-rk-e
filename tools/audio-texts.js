@@ -49,7 +49,7 @@ async function collect() {
       // Mock exams: every listening line in its speaker's own voice only (the exam plays "p:<speaker>"); each
       // conversation is one group, so two speakers are recorded together
       MOCK.tests.forEach(t => t.l.parts.forEach((p, pi) => [p.audio].concat(p.qs.map(q => q.audio)).forEach((au, j) => {
-        if (!au) return;
+        if (!au || au.media) return; // a recording (media/index.json) needs no voice
         const g = { id: `mk:${t.id}:${pi}:${j}`, lines: [], cast: au.cast };
         au.lines.forEach(([who, tr]) => { add(tr, "p:" + who); g.lines.push([who, audioNorm(tr)]); });
         groups.push(g);

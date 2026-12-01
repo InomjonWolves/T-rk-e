@@ -44,6 +44,8 @@ test("mock: four sections, valid answers, explanations, speakers with voices, ta
           if (sec === "l") assert.ok(heard, `${at}: listening needs audio`);
         }
         for (const au of [p.audio].concat(p.qs.map(q => q.audio)).filter(Boolean)) {
+          // A recording: its id in media/index.json, an optional piece of it
+          if (au.media) { assert.match(au.media, /^[a-z0-9-]+$/, `${t.id}: media id`); assert.ok(!au.to || au.to > (au.from || 0), `${t.id}: media piece`); continue; }
           for (const [who, line] of au.lines) {
             assert.ok(au.cast[who], `${t.id}: ${who} has no gender in cast`);
             assert.ok(VOICES.cast[who], `${t.id}: ${who} has no voice in tools/audio-voice.json`);

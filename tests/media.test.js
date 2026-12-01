@@ -1,0 +1,148 @@
+// Big listening recordings outside the site and the app: tools/media.js (names, cuts, compression with the owner's tags,
+// «faststart»), tools/media-clean.py (which sentences name another centre), the workflow and the hosting rules, and the
+// exam's player: streamed only (no Cache Storage, no service worker, nothing left in the element), no download or
+// seeking controls, the play count, a lost connection gives the play back, a video keeps playing across redraws
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawnSync, execFileSync } = require("child_process");
+const { ROOT, launch, openApp } = require("./helpers");
+const media = require("../tools/media.js");
+
+let browser;
+before(async () => { browser = await launch(); });
+after(async () => { await browser.close(); });
+
+// A WAV of the given length (a quiet tone) — what the fake release serves
+function wav(sec, rate = 8000) {
+  const n = Math.round(sec * rate), b = Buffer.alloc(44 + n * 2);
+  b.write("RIFF", 0); b.writeUInt32LE(36 + n * 2, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin(i / rate * 2 * Math.PI * 330) * 3000), 44 + i * 2);
+  return b;
+}
+
+test("media: names, cuts and compression — the owner's tags, faststart, the other centre's sentences cut out", () => {
+  assert.equal(media.slug("Mock 01 — Dinleme (1).MP3"), "mock-01-dinleme-1");
+  assert.equal(media.slug("Sınav İki ışık ğüşöç.wav"), "sinav-iki-isik-gusoc");
+  assert.deepEqual(["a.mp3", "b.WAV", "c.mov", "d.mkv", "e.pdf"].map(media.kindOf), ["audio", "audio", "video", "video", null]);
+  assert.equal(media.outName("x", "video"), "x.mp4");
+  assert.equal(media.outName("x", "audio"), "x.m4a");
+  assert.match(media.urlOf("mock-01.m4a"), /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/mock-media\/mock-01\.m4a$/);
+  const f = media.filters([[0, 4.15, "a"], [599.85, 650, "b"]], 650, "video");
+  assert.match(f.af, /aselect='not\(between\(t,0,4\.15\)\+between\(t,599\.85,650\)\)',asetpts=N\/SR\/TB,loudnorm/);
+  assert.match(f.af, /afade=t=out/, "a fade where the end was cut");
+  assert.match(f.vf, /select='not\(.*\)',setpts=N\/FRAME_RATE\/TB,scale=-2:'min\(720,ih\)'/);
+  assert.ok(Math.abs(f.left - (650 - 4.15 - 50.15)) < 0.01);
+  assert.doesNotMatch(media.filters([], 100, "audio").af, /aselect|afade/);
+  const a = media.ffmpegArgs("in.wav", "out.m4a", "audio", [], 10, "t").join(" ");
+  assert.match(a, /-c:a aac -b:a 64k/);
+  assert.match(a, /-movflags \+faststart/);
+  assert.match(a, /-map_metadata -1/, "the original's tags (another owner's) are dropped");
+  assert.match(a, /copyright=© Türkçe Yoʻl/);
+  assert.match(media.ffmpegArgs("in.mov", "out.mp4", "video", [], 10, "t").join(" "), /-c:v libx264 .*-crf 28/);
+  // The real thing where ffmpeg is installed: 12 s, the last 4 cut → about 8 s, AAC, mono, the owner's tags
+  if (spawnSync("ffmpeg", ["-version"]).status !== 0) return;
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "media-")), src = path.join(d, "in.wav"), out = path.join(d, "out.m4a");
+  fs.writeFileSync(src, wav(12, 22050));
+  execFileSync("ffmpeg", media.ffmpegArgs(src, out, "audio", [[8, 12, "x"]], 12, "t"));
+  const info = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration:format_tags=copyright:stream=codec_name,channels", "-of", "json", out], { encoding: "utf8" });
+  const j = JSON.parse(info);
+  assert.equal(j.streams[0].codec_name, "aac");
+  assert.equal(j.streams[0].channels, 1);
+  assert.ok(Math.abs(+j.format.duration - 8) < 0.4, j.format.duration);
+  assert.match(j.format.tags.copyright, /Türkçe Yoʻl/);
+  fs.rmSync(d, { recursive: true, force: true });
+});
+
+test("media: which sentences name another centre — Turkish, Uzbek, Whisper's spellings; «hilal» alone is a Turkish word", () => {
+  const py = `
+import importlib.util as u, json, sys
+s = u.spec_from_file_location("mc", sys.argv[1]); m = u.module_from_spec(s); s.loader.exec_module(m)
+names = [m.names_brand(t) for t in ["Hilol Edu oʻquv markazi", "Hilal eğitim merkezi tarafından", "XILOL EDU", "hilaledu.uz", "Gökyüzünde hilal vardı", "Kızılay hilal", "Hilol akademiyasi"]]
+segs = [(0.5, 4.0, "Hilol Edu oʻquv markazi taqdim etadi."), (4.2, 9, "Birinci bölüm."), (300, 302, "Gökyüzünde hilal vardı."), (600, 640, "Bu sınav Hilal Edu eğitim merkezi tarafından hazırlandı."), (641, 650, "İyi çalışmalar.")]
+print(json.dumps({"names": names, "cuts": m.find_cuts(segs, 650, 150, 240), "mid": m.find_cuts([(300, 305, "Hilol edu")], 650, 150, 240)}))`;
+  const r = spawnSync("python3", ["-c", py, path.join(ROOT, "tools", "media-clean.py")], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  const o = JSON.parse(r.stdout);
+  assert.deepEqual(o.names, [true, true, true, true, false, false, true]);
+  assert.deepEqual(o.cuts, [[0, 4.15, "Hilol Edu oʻquv markazi taqdim etadi."], [599.85, 650, "Bu sınav Hilal Edu eğitim merkezi tarafından hazırlandı."]]);
+  assert.deepEqual(o.mid, [], "the middle of a recording is not listened to");
+});
+
+test("media: the workflow, the index and the hosting rules — recordings never on the site or in the app", () => {
+  const wf = fs.readFileSync(path.join(ROOT, ".github", "workflows", "media.yml"), "utf8");
+  assert.match(wf, /workflow_dispatch/);
+  assert.match(wf, /contents: write/);
+  assert.match(wf, /node tools\/media\.js/);
+  assert.match(wf, /git add media\/index\.json/);
+  assert.match(wf, /firebase-hosting\.yml/);
+  const idx = JSON.parse(fs.readFileSync(path.join(ROOT, "media", "index.json"), "utf8"));
+  assert.ok(idx.items && typeof idx.items === "object");
+  for (const [id, m] of Object.entries(idx.items)) {
+    assert.match(id, /^[a-z0-9-]+$/);
+    assert.ok(["audio", "video"].includes(m.type));
+    assert.match(m.url, /^https:\/\/github\.com\/.+\/releases\/download\/mock-media\//);
+    assert.ok(m.dur > 0 && m.size > 0);
+  }
+  const fb = JSON.parse(fs.readFileSync(path.join(ROOT, "firebase.json"), "utf8")).hosting;
+  for (const ext of ["mp3", "m4a", "mp4", "wav"]) assert.ok(fb.ignore.includes(`media/**/*.${ext}`), ext);
+  const h = fb.headers.find(x => x.source === "media/index.json");
+  assert.ok(h && h.headers.some(x => x.key === "Access-Control-Allow-Origin"), "the app reads the index from the site");
+  const native = fs.readFileSync(path.join(ROOT, "tools", "native-www.js"), "utf8");
+  assert.doesNotMatch(native, /media\//, "nothing of media/ goes into the app");
+  // The service worker leaves other sites (the release) alone
+  const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  assert.match(sw, /if \(!\(font \|\| url\.pathname\.startsWith\("\/firebasejs\/"\)\)\) return;/);
+});
+
+test("media: the exam streams a recording — own controls, the play count, nothing kept; a lost one gives the play back; a video across redraws", async () => {
+  const { page, errors } = await openApp(browser, "#mock");
+  let served = 0, fail = false;
+  await page.route("https://media.test/**", r => { served++; return fail ? r.fulfill({ status: 404, body: "" }) : r.fulfill({ status: 200, contentType: "audio/wav", body: wav(1.2) }); });
+  await page.waitForSelector(".mk-test");
+  // The page is opened from the disk: the index (media/index.json) cannot be fetched — the part offers to try again
+  await page.evaluate(() => { const t = mkTest("1"); t.l.parts[0].qs[0].audio = { media: "t-l1" }; t.l.parts[0].qs[1].audio = { media: "t-v1" }; S.mkStrict = false; });
+  await page.click('[data-act="mk-start"][data-s="l"]');
+  await page.click('[data-act="mk-go"]');
+  await page.waitForSelector('[data-act="mk-media-retry"]');
+  await page.evaluate(() => { MEDIA_IDX = {
+    "t-l1": { type: "audio", file: "t-l1.m4a", url: "https://media.test/t-l1.m4a", dur: 1.2, size: 20000 },
+    "t-v1": { type: "video", file: "t-v1.mp4", url: "https://media.test/t-v1.mp4", dur: 1.2, size: 20000 } }; mkRender(); });
+  await page.waitForSelector(".mk-media");
+  assert.match(await page.textContent(".mk-media"), /0:02 · 2 marta tinglash mumkin/);
+  // Audio: plays to its end, the element is emptied, nothing in Cache Storage
+  await page.click('.mk-media [data-act="mk-play"]');
+  await page.waitForFunction(() => MK_PLAYING === null && MK.plays["l0.0"] === 1, null, { timeout: 15000 });
+  assert.ok(served >= 1);
+  const left = await page.evaluate(async () => {
+    const urls = [];
+    for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) urls.push(r.url);
+    return { src: MK_MEL.getAttribute("src"), cached: urls.filter(u => u.includes("media.test")), controls: MK_MEL.controls, inDoc: document.contains(MK_MEL), nodl: MK_MEL.getAttribute("controlslist") };
+  });
+  assert.deepEqual(left, { src: null, cached: [], controls: false, inDoc: false, nodl: "nodownload noplaybackrate noremoteplayback" });
+  assert.match(await page.textContent(".mk-media"), /1 marta tinglash mumkin/);
+  // No connection: the play is given back
+  fail = true;
+  await page.click('.mk-media [data-act="mk-play"]');
+  await page.waitForFunction(() => MK_PLAYING === null, null, { timeout: 15000 });
+  assert.equal(await page.evaluate(() => MK.plays["l0.0"]), 1, "the failed play does not count");
+  assert.match(await page.textContent("#toast"), /Yozuv yuklanmadi/);
+  fail = false;
+  // Video: its own slot, the same element stays playing while an answer redraws the page
+  const vbtn = page.locator('.mk-media.vid [data-act="mk-play"]');
+  await vbtn.click();
+  await page.waitForSelector(".mk-vslot video.mk-video");
+  const same = await page.evaluate(() => { const v = document.querySelector(".mk-vslot video"); document.querySelector('[data-act="mk-o"]').click(); return document.querySelector(".mk-vslot video") === v && !v.paused; });
+  assert.ok(same, "the video survives the redraw");
+  await page.waitForFunction(() => MK_PLAYING === null && MK.plays["l0.1"] === 1, null, { timeout: 15000 });
+  assert.equal(await page.locator(".mk-vslot video").count(), 0, "the player is removed when it ends");
+  // Leaving the page stops a recording at once
+  await page.click('.mk-media [data-act="mk-play"]');
+  await page.evaluate(() => { location.hash = "#mock"; });
+  await page.waitForFunction(() => !MK_MEDIA && MK_PLAYING === null);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

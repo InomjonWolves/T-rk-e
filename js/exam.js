@@ -101,7 +101,7 @@ function mkBegin() {
 }
 function mkAway() {
   if (!MK) return;
-  if (MK_PLAYING) { MK_PLAYING = null; ttsCancel(); }
+  if (MK_PLAYING) { MK_PLAYING = null; ttsCancel(); mkMediaStop(); }
   // Strict: a spoken answer left half-way counts as it is; otherwise the turn starts again on return
   if (MK.sp && MK.sp.st === "talk" && MK.strict && MK.phase === "run") mkSpStop();
   else if (MK.sp && (MK.sp.st === "prep" || MK.sp.st === "talk")) { mkMicStop(); mkRecStop(); MK.sp.st = "ready"; }
@@ -270,6 +270,7 @@ function mkRender(top) {
   const y = window.scrollY, box = document.createElement("div");
   box.innerHTML = viewMock(MK.id);
   v.replaceChildren(...box.childNodes);
+  mkMediaMount();
   document.documentElement.classList.toggle("mk-run", MK.phase === "run");
   CatLife.scan();
   window.scrollTo(0, top ? 0 : y);
@@ -328,8 +329,101 @@ function mkUnanswered(t, sec) {
   return parts.reduce((a, _, i) => { const [x, n] = mkPartCount(t, sec, i); return a + n - x; }, 0);
 }
 const mkParas = s => String(s).split(/\n\n+/).map(x => `<p>${esc(x).replace(/\n/g, "<br>").replace(/\((\d+)\) ___/g, '<b class="mk-gapno">($1) ___</b>')}</p>`).join("");
+/* ---------- Recorded listening: big audio and video streamed from the release "mock-media" ----------
+   A part's (or question's) audio can be a recording instead of voiced lines: audio: {media: "<id>", from?, to?}
+   (seconds within the file). media/index.json (tools/media.js) gives its address, type and length. It is streamed
+   straight from there — the service worker leaves other sites alone, nothing goes into Cache Storage, nothing into the
+   app — by one media element, emptied as soon as it stops, so the downloaded bytes are let go. No download button, no
+   seeking, no speed: own controls (play, progress, time) and the same play count as the voiced dialogues. A broken
+   connection resumes where it stopped (twice); a recording that never started gives the play back. */
+let MEDIA_IDX = null, MEDIA_P = null, MEDIA_ERR = false, MK_MEL = null, MK_MEDIA = null;
+function loadMedia() {
+  if (MEDIA_IDX) return Promise.resolve(MEDIA_IDX);
+  return MEDIA_P || (MEDIA_P = fetch(AUDIO_BASE + "media/index.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => { MEDIA_ERR = false; return (MEDIA_IDX = j.items || {}); })
+    // Offline: the part says so and offers to try again (no endless retrying)
+    .catch(() => { MEDIA_P = null; MEDIA_ERR = true; return null; }));
+}
+const mkMediaOf = au => au && au.media && MEDIA_IDX ? MEDIA_IDX[au.media] || null : null;
+const mkMediaLen = (au, m) => Math.max(0, (+au.to || (m && m.dur) || 0) - (+au.from || 0));
+function mkMediaHTML(key, au, n, on, left) {
+  if (!MEDIA_IDX) {
+    if (MEDIA_ERR) return `<div class="mk-audio"><p class="mk-nosound">Yozuvlar roʻyxati yuklanmadi — internetni tekshiring.</p><button class="btn btn-soft" data-act="mk-media-retry">Qayta urinish</button></div>`;
+    if (!MEDIA_P) loadMedia().then(() => mkRender());
+    return `<div class="mk-audio"><small>Yozuv tayyorlanmoqda…</small></div>`;
+  }
+  const m = mkMediaOf(au), vid = m && m.type === "video", len = mkMediaLen(au, m);
+  if (!m) return `<div class="mk-audio"><p class="mk-nosound">Bu qismning yozuvi hali joylanmagan.</p></div>`;
+  const st = on && MK_MEDIA && MK_MEDIA.key === key ? MK_MEDIA : null, cur = st ? Math.max(0, st.last - st.from) : 0;
+  return `<div class="mk-audio mk-media${on ? " on" : ""}${vid ? " vid" : ""}">
+    ${vid ? `<div class="mk-vslot" data-mkv="${key}">${on ? "" : `<span>${ICON.play || ICON.speak}<small>Video «Koʻrish» tugmasi bosilganda boshlanadi</small></span>`}</div>` : ""}
+    <button class="btn ${on ? "btn-soft" : "btn-grad"}" data-act="mk-play" data-k="${key}" ${on || left <= 0 || MK_PLAYING ? "disabled" : ""}>${vid ? ICON.play || ICON.speak : ICON.speak}${on ? (st && !st.started ? "Yuklanmoqda…" : vid ? "Koʻrsatilmoqda…" : "Eshitilmoqda…") : n ? (vid ? "Yana koʻrish" : "Yana tinglash") : vid ? "Koʻrish" : "Tinglash"}</button>
+    <span class="mk-mprog" role="progressbar" aria-label="Yozuv" aria-valuemin="0" aria-valuemax="${Math.round(len)}" aria-valuenow="${Math.round(cur)}"><i id="mk-mp-${key}" style="width:${len ? Math.min(100, cur / len * 100).toFixed(1) : 0}%"></i></span>
+    <small id="mk-mt-${key}">${on ? `${mkClock(cur)} / ${mkClock(len)}` : left > 0 ? `${mkClock(len)} · ${left} marta ${vid ? "koʻrish" : "tinglash"} mumkin` : `${vid ? "Koʻrish" : "Tinglash"} imkoniyati tugadi`}</small></div>`;
+}
+// The playing video stays the same element across redraws: it moves into the new page's slot (within the same task,
+// so it does not pause)
+function mkMediaMount() {
+  const st = MK_MEDIA;
+  if (!st || st.el.tagName !== "VIDEO") return;
+  const slot = document.querySelector(`.mk-vslot[data-mkv="${st.key}"]`);
+  if (slot && st.el.parentNode !== slot) slot.replaceChildren(st.el);
+}
+function mkMediaProg(st) {
+  const len = st.to - st.from, cur = Math.max(0, st.last - st.from), bar = $("mk-mp-" + st.key), t = $("mk-mt-" + st.key);
+  if (bar) { bar.style.width = (len ? Math.min(100, cur / len * 100) : 0).toFixed(1) + "%"; bar.parentNode.setAttribute("aria-valuenow", Math.round(cur)); }
+  if (t) t.textContent = `${mkClock(cur)} / ${mkClock(len)}`;
+}
+// done(ok): ok — the recording played (to its end or until stopped); false — it never started
+function mkMediaPlay(key, au, done) {
+  mkMediaStop();
+  const m = mkMediaOf(au);
+  if (!m) { done(false); return; }
+  const vid = m.type === "video";
+  if (!MK_MEL || (MK_MEL.tagName === "VIDEO") !== vid) {
+    MK_MEL = document.createElement(vid ? "video" : "audio");
+    MK_MEL.setAttribute("controlslist", "nodownload noplaybackrate noremoteplayback");
+    MK_MEL.disableRemotePlayback = true;
+    if (vid) { MK_MEL.className = "mk-video"; MK_MEL.playsInline = true; MK_MEL.setAttribute("playsinline", ""); MK_MEL.disablePictureInPicture = true; MK_MEL.setAttribute("disablepictureinpicture", ""); }
+    MK_MEL.addEventListener("contextmenu", e => e.preventDefault());
+  }
+  const el = MK_MEL, from = +au.from || 0, st = MK_MEDIA = { key, el, done, from, to: from + mkMediaLen(au, m), last: from, tries: 0, started: false };
+  if (st.to <= from) st.to = Infinity;
+  const on = f => (...a) => { if (MK_MEDIA === st) f(...a); };
+  el.onloadedmetadata = on(() => { if (!isFinite(st.to) && isFinite(el.duration)) st.to = el.duration; if (st.last > 0.2) try { el.currentTime = st.last; } catch (e) {} });
+  el.ontimeupdate = on(() => {
+    if (el.currentTime + 0.3 < st.last && st.started) return; // a resumed stream before its seek
+    if (!st.started && el.currentTime > 0) { st.started = true; mkRender(); }
+    st.last = el.currentTime; mkMediaProg(st);
+    if (el.currentTime >= st.to - 0.05) mkMediaEnd(st, true);
+  });
+  el.onended = on(() => mkMediaEnd(st, true));
+  el.onerror = on(() => {
+    // A lost connection: try again from where it stopped
+    if (st.tries++ < 2) setTimeout(on(() => { el.src = m.url; el.load(); el.play().catch(() => {}); }), 1500);
+    else mkMediaEnd(st, false);
+  });
+  el.src = m.url + (from ? `#t=${from}` : "");
+  el.preload = "auto";
+  mkMediaMount();
+  const p = el.play();
+  if (p && p.catch) p.catch(on(e => { if (e && e.name === "NotAllowedError") mkMediaEnd(st, false); }));
+}
+function mkMediaEnd(st, ok) {
+  if (MK_MEDIA !== st) return;
+  MK_MEDIA = null;
+  const el = st.el;
+  try { el.pause(); } catch (e) {}
+  el.removeAttribute("src");
+  try { el.load(); } catch (e) {}
+  if (el.parentNode) el.remove();
+  st.done(!!(ok && st.started));
+}
+function mkMediaStop() { if (MK_MEDIA) mkMediaEnd(MK_MEDIA, true); }
+
 function mkAudioHTML(key, au) {
   const n = MK.plays[key] || 0, on = MK_PLAYING === key, left = mkPlays() - n;
+  if (au.media) return mkMediaHTML(key, au, n, on, left);
   return `<div class="mk-audio${on ? " on" : ""}"><button class="btn ${on ? "btn-soft" : "btn-grad"}" data-act="mk-play" data-k="${key}" ${on || left <= 0 || MK_PLAYING ? "disabled" : ""}>${ICON.speak}${on ? "Eshitilmoqda…" : n ? "Yana tinglash" : "Tinglash"}</button>
     <small>${on ? "Diqqat bilan tinglang" : left > 0 ? `${left} marta tinglash mumkin` : "Tinglash imkoniyati tugadi"}</small>
     ${!on && !n && !canSpeak() ? `<p class="mk-nosound">Bu qurilmada turkcha ovoz topilmadi. Internetga ulaning (yozuvlar saytdan keladi) yoki Chrome brauzerida oching.</p>` : ""}</div>`;
@@ -867,6 +961,7 @@ function mkRight(sec, x) {
 function mkEnd() {
   const sec = MK.secs[MK.si];
   if (sec === "s") { mkMicStop(); mkRecStop(); }
+  if (MK_PLAYING) { MK_PLAYING = null; ttsCancel(); mkMediaStop(); }
   MK.phase = "wait";
   const fin = () => {
     const t = mkTest(MK.id), sc = mkScoreSec(t, sec);
@@ -1074,7 +1169,7 @@ function mkfAct(act, b) {
   const m = MKF.items[MKF.i];
   if (act === "mk-fo") mkfAnswer(+b.dataset.o === m.x.q.a, +b.dataset.o);
   else if (act === "mk-fcheck") { const v = ($("mk-fin") || {}).value || ""; if (!v.trim()) { toast("Avval javob yozing"); return; } MKF.v = v; const ok = ansMatch(v, m.x.q.a) === 2; mkfAnswer(ok, ok ? 1 : 0); }
-  else if (act === "mk-fplay") { const au = mkAuOf(m.x); speakSeq(au.lines.map(l => [l[0], l[1]]), null, { rate: 1 }); }
+  else if (act === "mk-fplay") { const au = mkAuOf(m.x); if (au.media) loadMedia().then(() => mkMediaPlay("fix", au, () => {})); else speakSeq(au.lines.map(l => [l[0], l[1]]), null, { rate: 1 }); }
   else if (act === "mk-fnext") {
     ttsCancel();
     if (MKF.i + 1 < MKF.items.length) { MKF.i++; MKF.a = null; MKF.v = ""; mkfRender(); window.scrollTo(0, 0); return; }
@@ -1120,6 +1215,7 @@ function mkAct(act, b) {
   if (act === "mk-go") mkBegin();
   else if (act === "mk-again") { const which = MK.full ? "all" : MK.secs[0]; MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} mkStart(t.id, which); }
   else if (act === "mk-skip") { MK.score.s = { v: 0, p: 0, items: mkTurns(t).map(() => 0), skipped: true }; MK.secs = MK.secs.filter(s => s !== "s"); if (!MK.secs.length) { MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} go("mock"); return; } mkDone(t); mkSave(); mkRender(true); }
+  else if (act === "mk-media-retry") { MEDIA_ERR = false; loadMedia().then(() => mkRender()); mkRender(); }
   else if (act === "mk-part") { const p = +b.dataset.p; if (mkFwd(sec) && p < MK.pi) return; MK.pi = p; mkSave(); mkRender(true); }
   else if (act === "mk-o") { MK.ans[sec][b.dataset.k] = +b.dataset.o; mkSave(); mkRender(); }
   else if (act === "mk-end") {
@@ -1132,6 +1228,16 @@ function mkAct(act, b) {
     if (MK_PLAYING || (MK.plays[key] || 0) >= mkPlays()) return;
     MK.plays[key] = (MK.plays[key] || 0) + 1; MK_PLAYING = key; mkSave(); mkRender();
     const n = MK.plays[key], stop = () => { if (MK_PLAYING !== key || (MK && MK.plays[key] !== n)) return; MK_PLAYING = null; if (MK && location.hash === "#mock-" + MK.id) mkRender(); };
+    // A recording streamed from the release; one that never started (no connection) gives the play back
+    if (au.media) {
+      mkMediaPlay(key, au, ok => {
+        if (MK_PLAYING !== key || !MK) return;
+        MK_PLAYING = null;
+        if (!ok) { MK.plays[key] = Math.max(0, (MK.plays[key] || 1) - 1); mkSave(); toast("Yozuv yuklanmadi — internetni tekshirib, qayta bosing"); }
+        if (location.hash === "#mock-" + MK.id) mkRender();
+      });
+      return;
+    }
     speakSeq(au.lines.map(l => [l[0], l[1]]), stop, { rate: 1 });
     // A voice that never reports its end (some browsers) does not lock the button for good
     setTimeout(stop, 4000 + au.lines.reduce((a, l) => a + l[1].length * 110 + 600, 0));

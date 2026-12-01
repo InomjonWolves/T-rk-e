@@ -1,0 +1,82 @@
+# Big listening audio and video of the mock exams, kept outside the site and the app (tools/media.js):
+# originals in the draft release "media-src" → cut (credits naming another centre), compressed, tagged © Türkçe Yoʻl →
+# the public prerelease "mock-media"; media/index.json (what the site may stream) is committed and the site deployed.
+# The first run creates "media-src" if it is missing. sample=true — a check of the chain on a made-up recording only.
+name: Media (tinglash audio/video)
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Faqat nomida shu boʻlgan fayl (boʻsh — hammasi yangilari)"
+        type: string
+        default: ""
+      force:
+        description: "Oldin ishlangan boʻlsa ham qayta ishlash"
+        type: boolean
+        default: false
+      no_cut:
+        description: "Boshqa markaz nomini qidirmasdan (kesmasdan)"
+        type: boolean
+        default: false
+      sample:
+        description: "Sinov: soxta yozuvda butun zanjirni tekshirish (hech narsa yuklanmaydi)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: media
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vositalar (ffmpeg, faster-whisper)
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q faster-whisper==1.1.1 ${{ inputs.sample && 'edge-tts' || '' }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium-v1
+      - name: Sinov yozuvi (turkcha gaplar + oxirida boshqa markaz nomi, oʻzbekcha ham)
+        if: inputs.sample
+        run: |
+          python -m edge_tts --voice tr-TR-EmelNeural --text "Dinleme bölümü. Birinci bölümde kısa konuşmalar dinleyeceksiniz. Ayşe ile Can hafta sonu planlarını konuşuyor. Ayşe pazar günü sinemaya gitmek istiyor, Can ise denize gitmeyi öneriyor. Sonunda ikisi de sahilde kahvaltı yapmaya karar veriyor. Dinleme bölümü burada sona erdi. Bu sınav Hilol Edu eğitim merkezi tarafından hazırlanmıştır." --write-media /tmp/tr.mp3
+          python -m edge_tts --voice uz-UZ-MadinaNeural --text "Ushbu test Hilol edu oʻquv markazi tomonidan tayyorlandi. Rahmat." --write-media /tmp/uz.mp3
+          ffmpeg -v error -y -i /tmp/tr.mp3 -i /tmp/uz.mp3 -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1" /tmp/sinov-dinleme.mp3
+          SAMPLE=/tmp/sinov-dinleme.mp3 node tools/media.js | tee /tmp/sample.json
+          node -e 'const o=JSON.parse(require("fs").readFileSync("/tmp/sample.json","utf8").replace(/^[^{]*/,""));console.log("kesildi:",JSON.stringify(o.cuts),"| asl:",o.src,"s → natija:",o.dur,"s");if(!o.cuts.length){console.log("::error::Markaz nomi topilmadi");process.exit(1)}'
+      - name: Siqish, kesish va mock-media ga yuklash
+        if: ${{ !inputs.sample }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+          NO_CUT: ${{ inputs.no_cut && '1' || '' }}
+        run: node tools/media.js
+      - name: Roʻyxatni commit qilish va saytni qayta joylash
+        if: ${{ !inputs.sample }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add media/index.json
+          if git diff --cached --quiet; then echo "Roʻyxat oʻzgarmadi"; exit 0; fi
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Media roʻyxati yangilandi"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run firebase-hosting.yml --ref main
