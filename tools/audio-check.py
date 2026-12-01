@@ -19,9 +19,55 @@ FOLD = str.maketrans("çğıöşüâîûéè", "cgiosuaiuee")
 RATE = 16000
 
 
+ONES = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+TENS = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+ORD = {"bir": "birinci", "iki": "ikinci", "üç": "üçüncü", "dört": "dördüncü", "beş": "beşinci", "altı": "altıncı", "yedi": "yedinci",
+       "sekiz": "sekizinci", "dokuz": "dokuzuncu", "on": "onuncu", "yirmi": "yirminci", "otuz": "otuzuncu", "kırk": "kırkıncı",
+       "elli": "ellinci", "yüz": "yüzüncü", "bin": "bininci"}
+
+
+def say_num(n):
+    """A whole number in Turkish words (Whisper writes numbers in digits: «350 lira» for «üç yüz elli lira»)."""
+    if n == 0:
+        return "sıfır"
+    out = []
+    if n >= 1000000:
+        out += [say_num(n // 1000000), "milyon"]; n %= 1000000
+    if n >= 1000:
+        k = n // 1000
+        out += ([] if k == 1 else [say_num(k)]) + ["bin"]; n %= 1000
+    if n >= 100:
+        h = n // 100
+        out += ([] if h == 1 else [ONES[h]]) + ["yüz"]; n %= 100
+    out += [TENS[n // 10], ONES[n % 10]]
+    return " ".join(w for w in out if w)
+
+
+def words_of_digits(tok):
+    """«350» → üç yüz elli, «2.000» → iki bin, «11.30'da» → on bir buçuk-da, «2.» → ikinci, «1,5» → bir buçuk."""
+    m = re.fullmatch(r"(\d{1,2})[.:](30)(\D*)", tok)
+    if m:
+        return f"{say_num(int(m[1]))} buçuk{m[3]}"
+    m = re.fullmatch(r"(\d{1,2})[.:](\d{2})(\D*)", tok)
+    if m:
+        return f"{say_num(int(m[1]))} {say_num(int(m[2]))}{m[3]}"
+    m = re.fullmatch(r"(\d+),5(\D*)", tok)
+    if m:
+        return f"{say_num(int(m[1]))} buçuk{m[2]}"
+    m = re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+)(\.?)(\D*)", tok)
+    if m:
+        w = say_num(int(m[1].replace(".", ""))).split()
+        if m[2] and not m[3]:  # «2.» — an ordinal
+            w[-1] = ORD.get(w[-1], w[-1])
+        return " ".join(w) + m[3]
+    return tok
+
+
 def norm(s):
+    s = " ".join(words_of_digits(t) if re.search(r"\d", t) else t for t in s.split())
     s = unicodedata.normalize("NFC", s).replace("I", "ı").replace("İ", "i").lower()
-    return re.sub(r"[^a-zçğıöşüâîûéè0-9]", "", s).translate(FOLD)
+    s = re.sub(r"[^a-zçğıöşüâîûéè]", "", s).translate(FOLD)
+    return s.replace("agabey", "abi")
 
 
 def exp_len(chars):  # the same estimate as tools/audio-gen.js
@@ -61,27 +107,31 @@ def align(text, words):
         heard += t
         owner += [i] * len(t)
     if not exp:
-        return 1.0, [True] * len(words)
+        return 1.0, [True] * len(words), None, None
     sm = difflib.SequenceMatcher(None, exp, heard, autojunk=False)
     got = [0] * len(words)
-    matched = 0
+    matched, by = 0, [None] * len(exp)  # by[i]: the heard word that said letter i of the line
     for a, b, size in sm.get_matching_blocks():
         if size < 2 and len(exp) > 4:  # single letters matching by chance do not count
             continue
         matched += size
-        for k in range(b, b + size):
-            got[owner[k]] += 1
+        for k in range(size):
+            got[owner[b + k]] += 1; by[a + k] = owner[b + k]
     belongs = [got[i] >= max(1, len(norm(w["w"])) * 0.5) for i, w in enumerate(words)]
-    return matched / len(exp), belongs
+    # The heard words that said the line's first and last word (None — that word was not heard)
+    tw = [norm(t) for t in text.split() if norm(t)]
+    first = next((x for x in by[:len(tw[0])] if x is not None), None) if tw else None
+    last = next((x for x in reversed(by[len(exp) - len(tw[-1]):]) if x is not None), None) if tw else None
+    return matched / len(exp), belongs, first, last
 
 
 def judge(row, audio, words):
     dur = len(audio) / RATE
-    cov, belongs = align(row["text"], words)
+    cov, belongs, w_first, w_last = align(row["text"], words)
     idx = [i for i, b in enumerate(belongs) if b]
     exp_chars = max(1, len(norm(row["text"])))
     res = {"key": row["key"], "g": row.get("g", ""), "v": row["v"], "text": row["text"], "heard": " ".join(w["w"] for w in words),
-           "cov": round(cov, 2), "dur": round(dur, 2), "exp": round(exp_len(len(row["text"])), 2)}
+           "cov": round(float(cov), 2), "dur": round(float(dur), 2), "exp": round(exp_len(len(row["text"])), 2)}
     if not idx:
         res.update(verdict="bad", why="gap eshitilmadi")
         return res
@@ -91,11 +141,13 @@ def judge(row, audio, words):
     inner = sum(len(norm(w["w"])) for i, w in enumerate(words[f:l + 1], f) if not belongs[i])
     # Extra words at an edge are cut only when a pause parts them from the line or there are several of them; one or
     # two glued to the line may be the line itself heard wrong — those stay (or, when long, the line is recorded again)
+    # ... and only when the line's own first (last) word was heard inside what stays: otherwise the "extra" word may be
+    # that word heard wrong («Vaaay!» for «Vay!»)
     def apart(extra, gap):
         return len(extra) >= 3 or gap >= 0.12
-    if lead and not apart(lead, words[f]["s"] - lead[-1]["e"]):
+    if lead and not (apart(lead, words[f]["s"] - lead[-1]["e"]) and w_first is not None and w_first >= f):
         inner += sum(len(norm(w["w"])) for w in lead); lead = []
-    if tail and not apart(tail, tail[0]["s"] - words[l]["e"]):
+    if tail and not (apart(tail, tail[0]["s"] - words[l]["e"]) and w_last is not None and w_last <= l):
         inner += sum(len(norm(w["w"])) for w in tail); tail = []
     res.update(lead=" ".join(w["w"] for w in lead), tail=" ".join(w["w"] for w in tail))
     # Where the line is: from its first heard word to its last, widened to the sound around them, never into
@@ -111,7 +163,15 @@ def judge(row, audio, words):
     if tail:
         e = min(e, tail[0]["s"] - 0.02)
     s, e = max(0.0, s - 0.06), min(dur, e + 0.14)
-    res["cut"] = [round(s, 2), round(e, 2)]
+    res["cut"] = [round(float(s), 2), round(float(e), 2)]
+    short = exp_chars <= 7
+    if short and cov < 0.75:
+        segs = energy_segments(audio)
+        speech = (segs[-1][1] - segs[0][0]) if segs else 0
+        if len(segs) <= 2 and 0.25 <= speech <= 2 * exp_len(len(row["text"])) + 0.4:
+            res.update(verdict="ok", why="qisqa gap — ovozi boʻyicha", cut=[round(max(0.0, segs[0][0] - 0.06), 2), round(min(dur, segs[-1][1] + 0.14), 2)])
+            res["edge"] = bool(res["cut"][0] > 0.05 or dur - res["cut"][1] > 0.12)
+            return res
     if cov < 0.75:
         res.update(verdict="bad", why=f"gapning {round(cov * 100)}% i eshitildi")
     elif inner > 0.25 * exp_chars:
@@ -122,7 +182,7 @@ def judge(row, audio, words):
         res.update(verdict="trim", why="chetda ortiqcha nutq")
     else:
         res["verdict"] = "ok"
-    res["edge"] = s > 0.05 or dur - e > 0.12
+    res["edge"] = bool(s > 0.05 or dur - e > 0.12)
     return res
 
 
