@@ -6,24 +6,16 @@ function wordOfDay(n = dayNum()) {
   const pool = kNext().level === "A1" ? ALL.filter(w => w.unit < 36) : ALL;
   return pool[(n * 7) % pool.length];
 }
-// Home: one status card (level, streak, today's XP, words, the week), today's plan, where to continue, tasks, the word of the day
-function statusCard() {
-  const L = lvlInfo(), wk = weekDays(), tn = dayNum(), learned = learnedCount();
-  return `<section class="glass status-card">
-    <a class="lvl-card" href="#profile">
-      <div class="lvl-cat">${catSVG({ pose: "head", look: L.st.id })}</div>
-      <div class="lvl-body"><div class="pcard-head"><b>${L.lv}-daraja · ${esc(L.st.uz)}</b>${lgBadge(S.lg)}</div>
-        <div class="bar"><i style="width:${Math.round(L.p * 100)}%"></i></div>
-        <small class="muted">${S.xp - L.from}/${L.to - L.from} XP · ${L.next ? `${L.next.lv}-darajada: ${esc(L.next.uz)}` : "Pamuk afsonaga aylandi!"}</small></div></a>
-    <div class="stat-row">
-      <button class="st-item st-btn" data-act="streak"><span class="ico orange-t">${ICON.flame}</span><b>${streakNow()}</b> <small>kun ketma-ket</small>${S.frz ? `<span class="frz-badge"><span class="sr">, muzlatgich: </span>${ICON.snow}${S.frz}</span>` : ""}<span class="sr"> — seriya kalendarini ochish</span></button>
-      <div class="st-item"><span class="ico ${S.dayXp >= S.goal ? "green-t" : "sky-t"}">${S.dayXp >= S.goal ? ICON.check : ICON.bolt}</span><b>${S.dayXp}<i>/${S.goal}</i></b><small>bugungi XP</small></div>
-      <div class="st-item"><span class="ico green-t">${ICON.book}</span><b>${learned}</b><small>soʻz oʻrganildi</small></div>
-    </div>
+// The week row (days practised, days a freeze kept) with today's XP — on the profile, under Statistika (2026-12-01: the
+// status card left the home page; the level is in the profile's hero card)
+function weekCard() {
+  const wk = weekDays(), tn = dayNum(), done = S.dayXp >= S.goal;
+  return `<div class="glass week-card">
+    <div class="week-head"><b>Shu hafta</b><span class="tag ${done ? "green-t" : "sky-t"}">${done ? ICON.check : ICON.bolt}Bugun ${S.dayXp}/${S.goal} XP</span></div>
     <div class="week" aria-label="Shu hafta">
       ${wk.map(d => { const on = dayGet(d.k).xp || dayGet(d.k).rev, fz = !on && (S.frzD || []).includes(d.k); return `<div class="day${d.n === tn ? " today" : ""}${on ? " on" : ""}${fz ? " frz" : ""}"><small>${d.l}</small><b>${new Date(d.n * DAY).getUTCDate()}</b>${fz ? `<span class="mark" role="img" aria-label="Muzlatgich saqlab qoldi">${ICON.snow}</span>` : `<svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-label="${on ? "Mashq qilingan" : "Mashq yoʻq"}">${pawPath}</svg>`}</div>`; }).join("")}
     </div>
-  </section>`;
+  </div>`;
 }
 /* Personal advice (Duolingo darajasi, 3): what to practise next, from the learner's own numbers — the weakest of the
    four skills over 14 days (accuracy below 75% with enough answers, or hardly practised), the fullest mistake
@@ -56,14 +48,16 @@ function recsCard() {
   return `<section class="section recs-sec"><div class="section-head"><h2>Pamuk tavsiyasi</h2><span class="tag violet-t">Siz uchun</span></div>
     <div class="recs glass">${r.map(x => `<button class="rec-row" data-act="rec" data-id="${x.id}"><span class="ico ${x.c}-t">${ICON[x.ico] || ICON.star}</span><span class="rec-txt"><b>${esc(x.t)}</b><small>${esc(x.why)}</small></span>${ICON.chev}</button>`).join("")}</div></section>`;
 }
-// The home page, short (2026-11-28): the mock exam first, then today's tasks; the rest of the learning lives in Oʻrganish
-// (the course and the placement test on the course page, Pamuk's advice and the weekly challenge on the practice page)
+// The home page, short (2026-11-28, 2026-12-01): the mock exam first, then today's tasks and plan; the level, streak and
+// week live on the profile, the rest of the learning in Oʻrganish (course, practice, advice, weekly challenge)
 function viewHome() {
   const due = dueWords().length, fresh = Math.min(newLeft(), newWords(NEW_PER_DAY).length), todo = due + fresh;
+  // Cards that appear only sometimes; on a wide screen they stand beside today's tasks, otherwise those take the width
+  const side = [guestCard(), comebackCard(), gtHomeCard(), installCard()].join("").trim();
   return `${topbar()}
   ${greeting()}
   ${mkHomeHub()}
-  <div class="home-main">
+  <div class="home-main${side ? "" : " solo"}">
   ${dqCard()}
   ${todo ? `<section class="hero">
     <span class="hero-chip"><i>${ICON.spark}</i>Bugungi reja</span>
@@ -79,13 +73,7 @@ function viewHome() {
     <div class="hero-cat">${catSVG({ pose: "cheer", ears: "up", look: catLook(), cls: "mascot" })}</div>
   </section>`}
   </div>
-  <div class="home-side">
-  ${guestCard()}
-  ${comebackCard()}
-  ${gtHomeCard()}
-  ${statusCard()}
-  ${installCard()}
-  </div>`;
+  ${side ? `<div class="home-side">${side}</div>` : ""}`;
 }
 
 /* ---------- Level, Pamuk's growth, daily tasks, weekly challenge (home and profile cards) ---------- */
@@ -630,11 +618,12 @@ function viewProfile() {
   <section class="section">
     <div class="section-head"><h2>Statistika</h2></div>
     <div class="stat-grid">
-      <div class="stat glass"><span class="ico orange-t">${ICON.flame}</span><span><b>${streakNow()}</b><span>Ketma-ket kun · eng yaxshi ${S.best}</span></span></div>
+      <button class="stat glass stat-btn" data-act="streak"><span class="ico orange-t">${ICON.flame}</span><span><b>${streakNow()}${S.frz ? `<span class="frz-badge"><span class="sr">, muzlatgich: </span>${ICON.snow}${S.frz}</span>` : ""}</b><span>Ketma-ket kun · eng yaxshi ${S.best}</span></span><span class="sr"> — seriya kalendarini ochish</span></button>
       <div class="stat glass"><span class="ico violet-t">${ICON.star}</span><span><b>${S.xp}</b><span>Jami XP · ${lvlOf(S.xp)}-daraja</span></span></div>
       <div class="stat glass"><span class="ico sky-t">${ICON.book}</span><span><b>${learnedCount()}</b><span>Oʻrganilgan soʻz</span></span></div>
       <div class="stat glass"><span class="ico green-t">${ICON.quiz}</span><span><b>${S.acc[1] ? pct(S.acc[0], S.acc[1]) + "%" : "—"}</b><span>Toʻgʻri javoblar</span></span></div>
     </div>
+    ${weekCard()}
   </section>
 
   ${skillsProfileCard()}

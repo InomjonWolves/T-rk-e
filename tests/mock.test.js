@@ -190,7 +190,6 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.evaluate(() => { location.hash = "#home"; });
   await page.waitForSelector(".mk-dn-best");
   assert.match(await page.textContent(".mk-dn-best"), new RegExp(`${res.res.v}/75`));
-  assert.match(await page.textContent('.mk-sk[data-s="l"]'), /75/);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -360,15 +359,20 @@ test("mock: history and its chart, the change since last time, the mistakes dril
   await page.close();
 });
 
-test("mock: the home page shows the exam first — Deneme and the four skills, no extra card in Mashq", async () => {
+test("mock: the home page shows the exam first — the Deneme card only; one section starts from #mock; no extra card in Mashq", async () => {
   const { page, errors } = await openApp(browser, "#home");
   await page.waitForSelector(".mk-hub");
   // Right after the greeting, before everything else
   assert.equal(await page.evaluate(() => { const v = document.querySelector('.view[data-v="home"]'), a = [...v.children]; return a.indexOf(v.querySelector(".mk-hub")) === a.indexOf(v.querySelector(".greet")) + 1; }), true);
-  assert.equal(await page.locator(".mk-sk").count(), 4);
+  // No separate skill tiles on the home page (2026-12-01): the Deneme card lists the sections
+  assert.equal(await page.locator(".mk-sk, .mk-sks").count(), 0);
+  assert.doesNotMatch(await page.textContent(".mk-hub"), /Yoki bitta koʻnikmani sinang/);
+  assert.equal(await page.locator('.mk-hub a[href="#mock"]').count(), 1);
   assert.equal(await page.evaluate(() => typeof MOCK), "undefined", "the tests load only when needed");
-  // One skill: the writing section, not strict unless chosen
-  await page.click('.mk-sk[data-s="w"]');
+  // One skill from the list of tests: the writing section, not strict unless chosen
+  await page.click('.mk-hub a[href="#mock"]');
+  await page.waitForSelector(".mk-test");
+  await page.click('[data-act="mk-start"][data-s="w"]');
   await page.waitForSelector(".mk-intro");
   assert.match(await page.textContent(".mk-intro"), /Yozish/);
   assert.deepEqual(await page.evaluate(() => [MK.secs.join(), MK.full, MK.strict]), ["w", false, false]);

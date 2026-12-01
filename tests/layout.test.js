@@ -10,7 +10,7 @@ after(async () => { await browser.close(); });
 
 const text = page => page.evaluate(() => document.getElementById("app").innerText);
 
-test("home: one status card, no duplicated stats or old lesson lists", async () => {
+test("home: short — no status card (it lives on the profile), no duplicated stats or old lesson lists", async () => {
   const { page, errors } = await openApp(browser, "#home", { state: { xp: 230 } });
   const r = await page.evaluate(() => ({
     status: document.querySelectorAll(".status-card").length,
@@ -19,13 +19,14 @@ test("home: one status card, no duplicated stats or old lesson lists", async () 
     cards: document.querySelectorAll("#app .view > .glass, #app .view > section, #app .view > a.pcard, #app .view > div.pcard").length,
     old: [".tiles", ".goals", ".time-card", ".carousel", ".pcard.ai", ".sk-row"].filter(q => document.querySelector("#app " + q))
   }));
-  assert.equal(r.status, 1); assert.equal(r.lvl, 1); assert.equal(r.week, 1);
+  // 2026-12-01: the level, streak and week moved to the profile
+  assert.equal(r.status, 0); assert.equal(r.lvl, 0); assert.equal(r.week, 0);
   assert.deepEqual(r.old, [], "old duplicate home blocks are gone");
   assert.ok(r.cards <= 6, `home has ${r.cards} blocks`);
   const t = await text(page);
-  // Short (2026-11-28): the exam, today's tasks, the status and the plan; the rest lives in Oʻrganish
+  // Short (2026-11-28, 2026-12-01): the exam, today's tasks and the plan; the rest lives in Oʻrganish and the profile
   assert.match(t, /Deneme sınavı/); assert.match(t, /Bugungi vazifalar/); assert.match(t, /Bugungi reja/);
-  for (const gone of [/Pamuk tavsiyasi/, /Bugungi soʻz/, /Pamuk maslahati/, /Hafta:/, /Kursni davom ettiring/, /Turkchani biroz bilasizmi/]) assert.doesNotMatch(t, gone);
+  for (const gone of [/Yoki bitta koʻnikmani sinang/, /kun ketma-ket/, /Bilimdon|Mushukcha/, /Pamuk tavsiyasi/, /Bugungi soʻz/, /Pamuk maslahati/, /Hafta:/, /Kursni davom ettiring/, /Turkchani biroz bilasizmi/]) assert.doesNotMatch(t, gone);
   assert.equal((t.match(/Kunlik vazifalar|Haftalik challenge/g) || []).length, 0);
   // The weekly challenge moved to the practice page
   await page.evaluate(() => { location.hash = "#practice"; });

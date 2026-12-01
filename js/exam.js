@@ -204,19 +204,15 @@ function mkPick(which) {
   const r = id => (S.mk || {})[id] || {}, n = t => which === "all" ? r(t.id).n || 0 : mkHistList(t.id).filter(h => !h.f && h.s[which] != null).length;
   return MOCK.tests.slice().sort((a, b) => n(a) - n(b))[0].id;
 }
-/* The home page's first block: the full mock exam (always strict) and each section on its own.
-   Works before mock.js is loaded: counts and times come from MOCK_INFO, the scores from S.mk */
+/* The home page's first block: the full mock exam (always strict); one section on its own starts from #mock (2026-12-01:
+   the four skill tiles left the home page — the Deneme card lists the same sections). Works before mock.js is loaded:
+   counts and times come from MOCK_INFO, the scores from S.mk */
 const MOCK_INFO = { l: [35, 45, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
 function mkBest(sec) { let b = null; Object.values(S.mk || {}).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
 function mkHomeHub() {
   const busy = mkLoad() && mkBusy() && MK.started, best = mkBest(), max = 75, nfix = Object.values(S.mkm || {}).filter(mkmSt).length;
   const steps = MK_SECS.map(sec => { const k = mkSk(sec), [, m, tr] = MOCK_INFO[sec];
     return `<li><span class="mk-dn-si">${ICON[k.ico]}</span><b lang="tr">${tr}</b><small>${m} daq</small></li>`; }).join("");
-  const tile = sec => { const k = mkSk(sec), [n, m] = MOCK_INFO[sec], b = mkBest(sec);
-    return `<button class="mk-sk" data-act="mk-start" data-id="auto" data-s="${sec}">
-      <span class="mk-sk-ico ${k.c}-t">${ICON[k.ico]}</span>
-      <span class="mk-sk-txt"><b>${k.uz}</b><small>${n} ${mkSecUnit(sec)} · ${m} daq</small></span>
-      ${b != null ? `<span class="mk-sk-best"><b>${b}</b><span class="sr">ball — eng yaxshi natija</span></span>` : `<span class="mk-sk-go">${ICON.chev}</span>`}</button>`; };
   return `<section class="mk-hub" aria-labelledby="mk-hub-h">
     <div class="mk-deneme">
       <div class="mk-dn-top"><span class="hero-chip"><i>${ICON.trophy}</i><span data-lat="">CEFR · Multilevel</span></span>
@@ -227,8 +223,6 @@ function mkHomeHub() {
       ${busy ? `<a class="btn btn-white btn-block mk-dn-go" href="#mock-${MK.id}">${ICON.play}Boshlangan sinovni davom ettirish</a>`
         : `<button class="btn btn-white btn-block mk-dn-go go" data-act="mk-start" data-id="auto" data-s="all">Sinovni boshlash<span class="mk-dn-arrow">${ICON.chev}</span></button>`}
     </div>
-    <h3 class="mk-hub-or">Yoki bitta koʻnikmani sinang</h3>
-    <div class="mk-sks">${MK_SECS.map(tile).join("")}</div>
     <div class="mk-hub-links"><a class="link" href="#mock">${ICON.list}Natijalar va baholash</a>${nfix ? `<a class="link" href="#mock-fix">${ICON.target}Xatolar ustida ishlash · ${nfix}</a>` : ""}</div>
   </section>`;
 }

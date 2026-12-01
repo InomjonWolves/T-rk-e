@@ -294,24 +294,9 @@ a.glass:active, button.glass:active, .pcard[data-act]:active, a.pcard:active { t
 .home-main > .dq-today { order: 0; }
 .home-side > .install-card { order: 5; }
 
-.status-card { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-.status-card .lvl-card { display: flex; color: inherit; text-decoration: none; }
-.lvl-card { flex-direction: row; align-items: center; gap: 12px; }
 .lvl-cat { flex: none; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 18px; background: var(--accent-soft); overflow: hidden; }
 .lvl-cat .cat { width: 56px; height: 56px; margin-top: 6px; }
-.lvl-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
-.lvl-body .pcard-head b { font-size: 16px; }
-.lvl-body small { line-height: 1.35; }
-.lvl-card .bar > i { background: var(--grad-gold); }
-.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.st-item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 10px 10px 9px; border-radius: 16px; background: var(--surface-2); min-width: 0; }
-.st-item .ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 6px; }
-.st-item .ico svg { width: 17px; height: 17px; }
-.st-item b { font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
-.st-item b i { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: 0; }
-.st-item small { font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.25; }
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.status-card .week { padding: 12px 0 0; border-top: 1px solid var(--hair); }
 .day { display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .day small { font-size: 12px; color: var(--muted); font-weight: 600; }
 .day b { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: var(--ink-2); background: var(--surface-2); }
@@ -1576,7 +1561,6 @@ details.fold > .list .unit:active { box-shadow: 0 1px 0 var(--line-2); }
   .k-hero h2 { font-size: 26px; }
   .greet h1, .page-title, .lesson-head h1 { font-size: 26px; }
   .btn { padding-left: 16px; padding-right: 16px; }
-  .st-item b { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1866,8 +1850,12 @@ html.native-nogoogle [data-act="auth-google"] { display: none; }
 @media (prefers-reduced-motion: reduce) { .pn-bubble { animation: none; } }
 
 /* ---------- Streak freeze, streak calendar (6-bosqich, 2-qism) ---------- */
-.st-btn { position: relative; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; box-shadow: 0 3px 0 var(--line-2); transition: transform 0.1s ease, box-shadow 0.1s ease; }
-.st-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line-2); }
+/* Profile: the streak opens its calendar; the week row with today's XP under Statistika */
+.stat.stat-btn { position: relative; width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.week-card { margin-top: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.week-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.week-head b { font-size: 15px; font-weight: 800; }
+.week-head .tag svg { width: 14px; height: 14px; }
 .frz-badge { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 2px; padding: 2px 7px 2px 5px; border-radius: 999px; background: var(--sky-soft); color: var(--sky-ink); font-size: 12px; font-weight: 800; }
 .frz-badge svg { width: 13px; height: 13px; }
 .day.frz b { background: var(--sky-soft); color: var(--sky-ink); }
@@ -2502,35 +2490,15 @@ details.glass.mk-rvbox > summary { display: grid; grid-template-columns: 36px mi
 .mk-dn-go.go { justify-content: space-between; border-radius: 999px; padding: 2px 6px 6px 22px; font-weight: 800; font-size: 17px; }
 .mk-dn-arrow { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-ink); color: var(--gold); }
 .mk-dn-arrow svg { width: 18px; height: 18px; }
-.mk-hub-or { margin: 4px 2px 0; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; }
-.mk-sks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mk-sk {
-  min-width: 0; min-height: 108px; padding: 12px; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "ico . go" "txt txt txt"; gap: 12px 8px; align-content: space-between; align-items: start;
-  border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
-  box-shadow: 0 3px 0 var(--line-2), var(--shadow); transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-}
-.mk-sk:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line-2), var(--shadow); }
-@media (hover: hover) { .mk-sk:hover { border-color: var(--line-2); } }
-.mk-sk-ico { grid-area: ico; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
-.mk-sk-ico svg { width: 23px; height: 23px; }
-.mk-sk-txt { grid-area: txt; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.mk-sk-txt b { font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; }
-.mk-sk-txt small { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.mk-sk-best, .mk-sk-go { grid-area: go; }
-.mk-sk-best b { display: inline-block; padding: 3px 9px; border-radius: 10px; background: var(--orange-soft); color: var(--orange-ink); font-size: 15px; font-weight: 800; }
-.mk-sk-go { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--muted); }
-.mk-sk-go svg { width: 16px; height: 16px; }
 .mk-hub-links { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0 2px; }
 .mk-hub-links .link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 .mk-hub-links svg { width: 17px; height: 17px; }
-@media (max-width: 360px) { .mk-deneme { padding: 16px 14px; } .mk-deneme h2 { font-size: 30px; } .mk-dn-steps b { font-size: 11.5px; } .mk-sk { padding: 10px; } .mk-sk-txt b { font-size: 15.5px; } }
-@media (min-width: 1000px) { .mk-sks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 360px) { .mk-deneme { padding: 16px 14px; } .mk-deneme h2 { font-size: 30px; } .mk-dn-steps b { font-size: 11.5px; } }
 @media (min-width: 1180px) {
-  .view[data-v="home"] > .mk-hub { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: minmax(0, 1fr) 372px; grid-template-rows: auto auto 1fr; gap: 12px 22px; align-items: start; }
-  .mk-hub > .mk-deneme { grid-column: 1; grid-row: 1 / 4; align-self: stretch; padding: 22px 24px; }
-  .mk-hub > .mk-hub-or, .mk-hub > .mk-sks, .mk-hub > .mk-hub-links { grid-column: 2; }
-  .mk-hub .mk-sks { grid-template-columns: 1fr 1fr; }
+  .view[data-v="home"] > .mk-hub { grid-column: 1 / -1; grid-row: 3; }
+  .mk-hub > .mk-deneme { padding: 22px 24px; }
   .view[data-v="home"] .home-main, .view[data-v="home"] .home-side { grid-row: 4; }
+  .view[data-v="home"] .home-main.solo { grid-column: 1 / -1; }
 }
 
 /* ---------- Sinov ichida: xarita, rasmlar, xulosa, vaziyat, bir parcha ichidagi savollar ---------- */
@@ -2636,7 +2604,7 @@ details.glass.mk-rvbox > summary { display: grid; grid-template-columns: 36px mi
 
 /* ---------- Liquid Glass (2026-11-30): jelly icons, glass hero cards, an iridescent rim, fallbacks ----------
    Icon tiles keep their category colour (.violet-t …) and gain a glossy top, a bright rim and a glow of their own colour. */
-:is(.st-item .ico, .stat .ico, .mode .ico, .sk-tile .ico, .sk-line .ico, .sk-lv-item .ico, .dq-ico, .rec-row .ico, .lrow-ico, .mk-cell .ico, .mk-srow .ico, .mk-intro-ico, .mk-sk-ico, .lvl-cat) {
+:is(.stat .ico, .mode .ico, .sk-tile .ico, .sk-line .ico, .sk-lv-item .ico, .dq-ico, .rec-row .ico, .lrow-ico, .mk-cell .ico, .mk-srow .ico, .mk-intro-ico, .lvl-cat) {
   background-image: linear-gradient(180deg, var(--ico-hi), rgba(255, 255, 255, 0) 55%);
   border: 1px solid var(--rim-line);
   box-shadow: inset 0 1px 0 var(--rim), inset 0 -3px 6px -3px currentColor, 0 6px 14px -8px currentColor;

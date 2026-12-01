@@ -115,22 +115,27 @@ test("tab bar: five tabs with visible names; a side rail with the brand on a wid
 test("home: one column in reading order on a phone, two columns on a wide screen", async () => {
   const { page, errors } = await openApp(browser, "#home", { state: { xp: 230 } });
   const boxes = () => page.evaluate(() => {
-    const b = q => { const r = document.querySelector(q).getBoundingClientRect(); return { y: Math.round(r.top + scrollY), x: Math.round(r.left), w: Math.round(r.width) }; };
-    return { exam: b(".mk-hub"), status: b(".status-card"), hero: b(".hero"), tasks: b(".dq-today"), sw: document.documentElement.scrollWidth, W: innerWidth };
+    const b = q => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { y: Math.round(r.top + scrollY), x: Math.round(r.left), w: Math.round(r.width) }; };
+    return { exam: b(".mk-hub"), status: b(".status-card"), hero: b(".hero"), tasks: b(".dq-today"), side: b(".home-side"), sw: document.documentElement.scrollWidth, W: innerWidth };
   });
   let t = await boxes();
-  assert.ok(t.exam.y < t.tasks.y && t.tasks.y < t.status.y && t.status.y < t.hero.y, "exam → tasks → status → plan: " + JSON.stringify(t));
+  assert.equal(t.status, null, "the status card lives on the profile");
+  assert.ok(t.exam.y < t.tasks.y && t.tasks.y < t.hero.y, "exam → tasks → plan: " + JSON.stringify(t));
   assert.ok(t.hero.w > 300 && t.sw <= t.W);
   // The plan's button is the saffron one and Pamuk sits in the card
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".hero .btn")).getPropertyValue("--b").trim()), "#ffb422");
   assert.equal(await page.locator(".hero .hero-cat .cat").count(), 1);
   await page.setViewportSize({ width: 1280, height: 800 });
   t = await boxes();
-  assert.ok(t.status.x >= t.hero.x + t.hero.w, "the status card stands beside the plan");
-  assert.ok(Math.abs(t.status.y - t.tasks.y) < 4, "both columns start on one line");
   assert.equal(t.tasks.x, t.hero.x, "today's tasks and the plan are the main column");
-  assert.ok(t.exam.y < t.tasks.y && t.exam.w > t.hero.w, "the exam spans both columns above");
+  assert.ok(t.exam.y < t.tasks.y && t.exam.w >= t.hero.w, "the exam spans the width above");
+  if (t.side) assert.ok(t.side.x >= t.hero.x + t.hero.w && Math.abs(t.side.y - t.tasks.y) < 4, "the occasional cards stand beside the plan");
+  else assert.ok(t.hero.w >= t.exam.w - 2, "with nothing beside it the plan takes the width");
   assert.ok(t.sw <= t.W);
+  // Without the occasional cards the main column takes the whole width
+  await page.evaluate(() => { document.querySelector(".home-side") && document.querySelector(".home-side").remove(); document.querySelector(".home-main").classList.add("solo"); });
+  t = await boxes();
+  assert.ok(t.hero.w >= t.exam.w - 2, "a lone main column is as wide as the exam card");
   assert.deepEqual(errors, []);
   await page.close();
 });

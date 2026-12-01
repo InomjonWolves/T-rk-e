@@ -130,10 +130,11 @@ test("levels from XP and Pamuk's look: kitten → legend, a party on level up", 
   assert.deepEqual(c.cel[0], ["10-daraja ochildi!", "smart"]);
   await page.waitForSelector("#celebrate:not([hidden]) .cat-glasses");
   await closeCelebrate(page);
-  await page.evaluate(() => { location.hash = "#home"; });
-  await page.waitForTimeout(150);
-  assert.match(await page.textContent(".lvl-card"), /10-daraja · Bilimdon mushuk/);
-  assert.ok(await page.locator(".lvl-card .cat-glasses").count());
+  // The level card lives on the profile (2026-12-01: not on the home page)
+  await page.evaluate(() => route());
+  await page.waitForFunction(() => /Bilimdon mushuk/.test((document.querySelector(".ph-card") || {}).textContent || ""));
+  assert.match(await page.textContent(".ph-card"), /10-daraja/);
+  assert.ok(await page.locator(".ph-card .cat-glasses").count());
   assert.deepEqual(errors, []);
 });
 

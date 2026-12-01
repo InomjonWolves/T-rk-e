@@ -62,7 +62,8 @@ test("result screen: fanfare, accuracy, best streak and time; XP counts up; conf
 const DAY = 864e5, dn = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / DAY), key = n => new Date(n * DAY).toISOString().slice(0, 10);
 
 test("streak freeze: a missed day is kept when a freeze is there, shown in the week row; earned every 7 days, 2 at most", async () => {
-  const { page, errors } = await openApp(browser, "#home", { state: { lastDay: key(dn() - 2), streak: 9, frz: 1, xp: 500 } });
+  // The week row and the streak live on the profile (2026-12-01)
+  const { page, errors } = await openApp(browser, "#profile", { state: { lastDay: key(dn() - 2), streak: 9, frz: 1, xp: 500 } });
   const r = await page.evaluate(() => [S.frz, S.lastDay === keyOf(dayNum() - 1), S.frzD.length, streakNow(), !!document.querySelector(".day.frz"), document.querySelector(".frz-badge")]);
   // The week row starts on Monday: on a Monday the kept day (yesterday) belongs to last week and is not in the row
   assert.deepEqual(r, [0, true, 1, 9, new Date().getDay() !== 1, null]);
@@ -84,7 +85,12 @@ test("streak freeze: a missed day is kept when a freeze is there, shown in the w
 
 test("streak calendar and the daily goal: the flame opens a month view; reaching the goal is celebrated once a day", async () => {
   const days = { [key(dn() - 1)]: { xp: 40, sec: 100, rev: 4 } };
-  const { page, errors } = await openApp(browser, "#home", { state: { lastDay: key(dn() - 1), streak: 3, best: 5, frz: 1, frzD: [key(dn() - 2)], days } });
+  const { page, errors } = await openApp(browser, "#profile", { state: { lastDay: key(dn() - 1), streak: 3, best: 5, frz: 1, frzD: [key(dn() - 2)], days } });
+  // The profile's streak (with its freeze) opens the calendar; the week row shows today's XP
+  assert.match(await page.textContent('.stat-btn[data-act="streak"]'), /3/);
+  assert.equal(await page.locator('.stat-btn .frz-badge').count(), 1);
+  assert.match(await page.textContent(".week-card .week-head"), /Bugun \d+\/\d+ XP/);
+  assert.equal(await page.locator(".week-card .day").count(), 7);
   await page.evaluate(() => document.querySelector('[data-act="streak"]').click());
   await page.waitForSelector("#sheet:not([hidden]) .cal-grid");
   const r = await page.evaluate(() => [document.querySelector(".stk-head b").textContent, document.querySelectorAll(".cd.today").length, document.querySelector(".stk-frz b").textContent,
