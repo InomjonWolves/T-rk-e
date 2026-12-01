@@ -18,6 +18,9 @@ const { spawnSync } = require("child_process");
 const ROOT = path.resolve(__dirname, "..");
 const DIR = path.join(ROOT, "audio");
 const DONE = path.join(DIR, "gemini.txt");
+// Lines tools/audio-check.py found said wrong (deleted): "<key> <times>" — recorded again one a request, with no
+// instruction at all (just the line), up to REDO_MAX times; a line that still fails keeps the plain voice
+const REDO = path.join(DIR, "redo.txt"), REDO_MAX = 4;
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const CHUNK = 8, CHUNK_CHARS = 700, FILL_N = 12, sleep = ms => new Promise(r => setTimeout(r, ms));
 const P_ONE = "Say the following in Turkish, naturally and clearly, a little slowly, for people learning Turkish:";
@@ -104,7 +107,7 @@ function rmsFrames(pcm, rate) {
 }
 // Expected length of a line: a moment plus the letters (Gemini reads a little slowly); far from it — the cut went wrong
 const expLen = chars => 0.35 + 0.085 * chars;
-const okLen = (sec, chars) => sec >= 0.6 * expLen(chars) && sec <= 2.4 * expLen(chars);
+const okLen = (sec, chars) => sec >= 0.6 * expLen(chars) && sec <= 2.0 * expLen(chars);
 /* n pieces of speech, or null when they cannot be found for sure (lens — the letters of each line). Line breaks are
    found by both cues at once: the pauses, and where each line should end by its length (a line of two sentences has a
    pause inside, which alone looks like a break). Among the pauses, the cut points are chosen together (dynamic
@@ -185,7 +188,7 @@ function splitPcm(pcm, rate, n, lens, why) {
 // Length of one of our MP3s from its size (48 kbit/s)
 const mp3Sec = file => fs.statSync(file).size / 6000;
 function mp3(pcm, rate) {
-  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-f", "s16le", "-ar", String(rate), "-ac", "1", "-i", "pipe:0", "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", "-f", "mp3", "pipe:1"], { input: pcm, maxBuffer: 64e6 });
+  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-f", "s16le", "-ar", String(rate), "-ac", "1", "-i", "pipe:0", "-af", "afade=t=in:d=0.012,areverse,afade=t=in:d=0.05,areverse", "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", "-f", "mp3", "pipe:1"], { input: pcm, maxBuffer: 64e6 });
   if (r.status !== 0 || !r.stdout || r.stdout.length < 300) throw new Error("ffmpeg: " + String(r.stderr || r.error || "").slice(0, 200));
   return r.stdout;
 }
@@ -204,7 +207,8 @@ function jobsOf(lines, voices) {
   if (who.length <= 2 && who.length > 1) return [{ lines, multi: who.map(w => [label(w), voices.get(w)]) }];
   return who.map(w => ({ lines: lines.filter(l => l.who === w), voice: voices.get(w) }));
 }
-function plan(cfg, list, done) {
+const redoRead = () => new Map(readList(REDO).map(l => l.split(" ")).map(([k, n]) => [k, +n || 1]));
+function plan(cfg, list, done, redo = new Map()) {
   const want = new Map(list.map(([v, t]) => [audioKey(t, v), [v, t]])), expect = new Map(), jobs = [];
   const fresh = (k, chars) => !(done.get(k) === expect.get(k) && fs.existsSync(fileOf(k)) && (chars === undefined || okLen(mp3Sec(fileOf(k)), chars)));
   // Characters: every story and dialog, in order (stories first)
@@ -214,6 +218,7 @@ function plan(cfg, list, done) {
       const key = audioKey(text, "p:" + who);
       if (!want.has(key) || expect.has(key)) continue;
       expect.set(key, voices.get(who));
+      if (redo.has(key)) { if (redo.get(key) <= REDO_MAX && !fs.existsSync(fileOf(key))) jobs.push({ lines: [{ key, who, text }], voice: voices.get(who), solo: true }); continue; }
       if (fresh(key, text.length)) need.push({ key, who, text });
     }
     for (const c of chunks(need, CHUNK, CHUNK_CHARS)) jobs.push(...jobsOf(c, voices));
@@ -231,7 +236,7 @@ async function run(key) {
   const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, "audio-voice.json"), "utf8"));
   const list = await require("./audio-texts.js").collect();
   const done = new Map(readList(DONE).map(l => l.split(" ")));
-  const { want, expect, jobs } = plan(cfg, list, done);
+  const { want, expect, jobs } = plan(cfg, list, done, redoRead());
   const models = await listModels(key, cfg.models || []);
   console.log(`TTS modellari: ${models.join(", ") || "yoʻq"}`);
   console.log(`${want.size} ta matn; yoziladigan: ${jobs.reduce((a, j) => a + j.lines.length, 0)} gap, ${jobs.length} ta soʻrov`);
@@ -241,7 +246,9 @@ async function run(key) {
   while (jobs.length) {
     if (Date.now() > until) { stop = "vaqt"; break; }
     const job = jobs.shift(), n = job.lines.length, t0 = Date.now();
-    const text = job.multi ? `${P_DLG}\n\n${job.lines.map(l => `${label(l.who)}: ${l.text}`).join("\n")}` : n === 1 ? `${P_ONE}\n${job.lines[0].text}` : `${P_LIST}\n\n${job.lines.map(l => l.text).join("\n")}`;
+    // A line recorded again: the line alone (an instruction may be read aloud with it); the model sometimes answers
+    // a bare question instead of saying it — then once more with the short instruction
+    const text = job.solo && !job.p1 ? job.lines[0].text : job.multi ? `${P_DLG}\n\n${job.lines.map(l => `${label(l.who)}: ${l.text}`).join("\n")}` : n === 1 ? `${P_ONE}\n${job.lines[0].text}` : `${P_LIST}\n\n${job.lines.map(l => l.text).join("\n")}`;
     try {
       const r = await gen(key, models, gBody(text, job.multi || job.voice)); reqs++;
       const why = [], parts = splitClean(r.pcm, r.rate, n, job.lines.map(l => l.text.length), why);
@@ -258,6 +265,7 @@ async function run(key) {
       }
     } catch (e) {
       if (e instanceof Stop) { stop = e.message; if (!/limit/.test(e.message)) process.exitCode = 1; break; }
+      if (job.solo && !job.p1 && /generate text/.test(e.message)) { jobs.unshift(Object.assign({}, job, { p1: 1 })); continue; }
       if (++fails > 10) { stop = e.message; break; }
       console.log(`Xato (${fails}): ${e.message}`);
     }
