@@ -126,6 +126,13 @@ def judge(row, audio, words):
     return res
 
 
+def load(path):
+    """The recording as 16 kHz mono float samples (ffmpeg; faster-whisper's own reader depends on the PyAV version)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(RATE), "-"], capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+
+
 def cut(path, s, e):
     d = e - s
     tmp = path + ".tmp.mp3"
@@ -163,13 +170,13 @@ def main():
     ap.add_argument("list"); ap.add_argument("--report", default="report"); ap.add_argument("--fix", action="store_true")
     ap.add_argument("--model", default=os.environ.get("WHISPER_MODEL", "medium"))
     a = ap.parse_args()
-    from faster_whisper import WhisperModel, decode_audio
+    from faster_whisper import WhisperModel
     rows = json.load(open(a.list, encoding="utf8"))
     model = WhisperModel(a.model, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
     redo, out = redo_read(), []
     for n, row in enumerate(rows, 1):
         path = os.path.join(ROOT, row["file"])
-        audio = decode_audio(path, sampling_rate=RATE)
+        audio = load(path)
         segs, _ = model.transcribe(audio, language="tr", beam_size=5, word_timestamps=True, condition_on_previous_text=False, vad_filter=False)
         words = [{"w": w.word.strip(), "s": w.start, "e": w.end} for sg in segs for w in (sg.words or []) if norm(w.word)]
         r = judge(row, audio, words)
