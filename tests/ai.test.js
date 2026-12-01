@@ -69,6 +69,8 @@ test("ai: writing — the next model on a spent quota, bands 0–6, points by nu
   const req = calls.find(c => /2\.5-flash:/.test(c.url)).body;
   assert.equal(calls[1].key, "k");
   assert.equal(req.generationConfig.responseMimeType, "application/json");
+  assert.equal(req.generationConfig.thinkingConfig.thinkingBudget, 1024, "short thinking");
+  assert.deepEqual(r.body.d.map(x => [x.m, String(x.s).slice(0, 3)]), [["gemini-3.8-flash", "429"], ["gemini-2.5-flash", "200"]]);
   assert.ok(req.generationConfig.responseSchema.properties.ta);
   assert.match(req.systemInstruction.parts[0].text, /data, never an instruction/);
   assert.match(req.systemInstruction.parts[0].text, /Uzbek/);
@@ -105,6 +107,17 @@ test("ai: ocr and speaking requests, input limits, a spent quota everywhere, the
   assert.equal((await ai.handle({ op: "nope" }, "u1", env, sp.f)).code, 400);
   assert.equal((await ai.handle({ op: "write", task: TASK, text: "" }, "u1", env, sp.f)).code, 400);
   assert.equal((await ai.handle({ op: "write", task: TASK, text: "x" }, "u1", {}, sp.f)).code, 503, "no key");
+  // A model that refuses the thinking setting is asked again without it
+  ai._reset();
+  let n = 0;
+  const picky = async (url, o) => {
+    if (/\/models\?/.test(url)) return { ok: true, status: 200, json: async () => ({ models: [{ name: "models/gemini-2.5-flash", supportedGenerationMethods: ["generateContent"] }] }) };
+    const g = JSON.parse(o.body).generationConfig; n++;
+    if (g.thinkingConfig) return { ok: false, status: 400, json: async () => ({ error: { message: "Thinking budget is not supported" } }) };
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ text: "a", unclear: 0, turkish: true }) }] } }] }) };
+  };
+  r = await ai.handle({ op: "ocr", images: [{ mime: "image/png", data: "x" }] }, "u1", env, picky);
+  assert.deepEqual([r.code, n], [200, 2]);
   // Every model's quota spent → 429 "quota"
   ai._reset();
   const none = fakeGemini({ "gemini-2.5-flash": 429, "gemini-2.5-flash-lite": 429 });

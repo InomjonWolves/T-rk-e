@@ -481,6 +481,7 @@ function mkSpStop() {
    recognizer gives one sentence at a time) until the speaking time is over; what is heard adds up */
 function mkMicStart() {
   mkMicStop();
+  if (!SR) return;
   const rec = { on: true, text: "", part: "", done: null };
   MK_MIC = rec;
   const run = () => {
@@ -584,7 +585,7 @@ async function mkAi(op, body, tries = 2) {
       if (r.ok && j.r) return j.r;
     } catch (e) {}
     // A bad request, a refused account or a spent quota does not get better by asking again
-    if (i + 1 >= tries || code === 400 || code === 401 || code === 429) throw Object.assign(new Error("ai " + code), { code, kind: j.error || "" });
+    if (i + 1 >= tries || code === 400 || code === 401 || code === 429 || code === 504) throw Object.assign(new Error("ai " + code), { code, kind: j.error || "" });
     await new Promise(res => setTimeout(res, 2500 * (i + 1)));
   }
 }

@@ -14,6 +14,7 @@ const API = "https://generativelanguage.googleapis.com/v1beta";
 const ORIGINS = ["https://turkceyol.web.app", "https://t-rk-e.web.app", "https://localhost"];
 const BUDGET_MS = 56000;               // the function may run 60 s
 const LIMIT = { ocr: 20, write: 30, speak: 60 }; // a day, per learner (per running instance — a guard, not a bill)
+const THINK = { ocr: 0, write: 1024, speak: 1024 }; // thinking tokens: reading needs none, grading a little
 const MAX = { text: 8000, img: 3, imgB64: 2600000, audioB64: 4100000 };
 
 /* ---------- Firebase ID token ---------- */
@@ -80,31 +81,45 @@ async function models(env, f) {
   return MODELS;
 }
 const answerText = j => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.filter(p => p.text && !p.thought).map(p => p.text).join("");
-// One request; on a quota, overload or model error the next model is tried (at most 4, within the time budget)
-async function gemini(env, sys, parts, schema, f, t0 = Date.now()) {
-  const list = (await models(env, f)).slice(0, 4);
+// One request; on a quota, overload, slow or broken model the next one is tried (at most 4, within the time budget).
+// Each try gets at most TRY_MS, so one slow model cannot use up the whole minute. Thinking is kept short (think —
+// tokens; a model that refuses the setting is asked again without it). d — the tries, for the deploy check's log.
+const TRY_MS = 26000;
+async function gemini(env, sys, parts, schema, f, think, t0 = Date.now()) {
+  const list = (await models(env, f)).slice(0, 4), d = [];
   let last = "";
   for (const m of list) {
-    const left = t0 + BUDGET_MS - Date.now();
-    if (left < 5000) break;
-    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), left - 1500);
-    try {
-      const r = await f(`${API}/models/${m}:generateContent`, {
-        method: "POST", signal: ctl.signal,
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts }],
-          generationConfig: { temperature: 0.2, maxOutputTokens: 8192, responseMimeType: "application/json", responseSchema: schema } })
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) { last = r.status + " " + String((j.error && j.error.message) || "").slice(0, 160); continue; }
-      const text = answerText(j);
-      if (!text) { last = "empty " + (((j.candidates || [])[0] || {}).finishReason || ""); continue; }
-      return { out: JSON.parse(text), model: m };
-    } catch (e) { last = e.name === "AbortError" ? "timeout" : String(e.message).slice(0, 160); }
-    finally { clearTimeout(tm); }
+    for (let k = 0; k < 2; k++) {
+      const left = t0 + BUDGET_MS - Date.now();
+      if (left < 5000) break;
+      const gen = { temperature: 0.2, maxOutputTokens: 8192, responseMimeType: "application/json", responseSchema: schema };
+      if (!k && think != null) gen.thinkingConfig = { thinkingBudget: think };
+      const ctl = new AbortController(), ms = Math.min(left - 1500, TRY_MS), at = Date.now(), tm = setTimeout(() => ctl.abort(), ms);
+      let again = false;
+      try {
+        const r = await f(`${API}/models/${m}:generateContent`, {
+          method: "POST", signal: ctl.signal,
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts }], generationConfig: gen })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          last = r.status + " " + String((j.error && j.error.message) || "").slice(0, 160);
+          again = !k && r.status === 400 && /thinking/i.test(last);
+        } else {
+          const text = answerText(j);
+          if (!text) last = "empty " + (((j.candidates || [])[0] || {}).finishReason || "");
+          else { d.push({ m, s: 200, ms: Date.now() - at }); return { out: JSON.parse(text), model: m, d }; }
+        }
+      } catch (e) { last = e.name === "AbortError" ? "timeout" : String(e.message).slice(0, 160); }
+      finally { clearTimeout(tm); }
+      d.push({ m, s: last.slice(0, 60), ms: Date.now() - at });
+      if (!again) break;
+    }
   }
   const err = new Error("ai " + last);
   err.code = /^429/.test(last) ? 429 : last === "timeout" ? 504 : 502;
+  err.d = d;
   throw err;
 }
 
@@ -218,11 +233,11 @@ async function handle(b, uid, env, f = fetch, now = Date.now()) {
   }
   if (!allow(uid, op, now)) return { code: 429, body: { error: "limit" } };
   try {
-    const { out, model } = await gemini(env, SYS[op], parts, SCHEMA[op], f);
-    return { code: 200, body: { ok: true, model, r: tidy(op, out || {}, b) } };
+    const { out, model, d } = await gemini(env, SYS[op], parts, SCHEMA[op], f, THINK[op]);
+    return { code: 200, body: { ok: true, model, d, r: tidy(op, out || {}, b) } };
   } catch (e) {
-    console.error(op, e.message);
-    return { code: e.code || 502, body: { error: e.code === 429 ? "quota" : "ai" } };
+    console.error(op, e.message, JSON.stringify(e.d || []));
+    return { code: e.code || 502, body: { error: e.code === 429 ? "quota" : "ai", d: e.d } };
   }
 }
 

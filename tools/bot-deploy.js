@@ -120,7 +120,8 @@ async function aiCheck(url, idToken) {
     text: "Merhaba Ayşe! Geçen hafta yeni eve taşındık. Ev çok güzel ama biraz küçük. İki oda ve büyük bir balkon var. Hafta sonu bize gel, birlikte çay içeriz. Görüşürüz!" };
   const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + idToken, Origin: "https://turkceyol.web.app" }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (r.status !== 200 || !j.r || !j.r.b) throw new Error(r.status + " " + JSON.stringify(j).slice(0, 200));
+  if (r.status !== 200 || !j.r || !j.r.b) throw new Error(r.status + " " + JSON.stringify(j).slice(0, 400));
+  console.log("Urinishlar:", JSON.stringify(j.d));
   console.log("AI tekshiruvi ishlayapti ✔", j.model, JSON.stringify(j.r.b), j.r.level, "xatolar:", j.r.errors.length);
 }
 module.exports = { assemble };
