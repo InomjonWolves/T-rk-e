@@ -86,11 +86,14 @@ async function models(env, f) {
 }
 const answerText = j => (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.filter(p => p.text && !p.thought).map(p => p.text).join("");
 // One request; on a quota, overload, slow or broken model the next one is tried (at most 4, within the time budget).
-// Each try gets at most TRY_MS, so one slow model cannot use up the whole minute. Thinking is kept short (think —
-// tokens; a model that refuses the setting is asked again without it). d — the tries, for the deploy check's log.
-const TRY_MS = 26000;
+// Each try gets at most TRY_MS, so one slow model cannot use up the whole minute (three tries fit). Thinking is kept short
+// (think — tokens; a model that refuses the setting is asked again without it). d — the tries, for the deploy check's log.
+// A model that just timed out, failed or ran out of quota goes to the end of the list for a while (SICK, this instance):
+// 2026-12-04 two new models timed out one after another and the one that answers in 3 s was never reached.
+const TRY_MS = 18000, SICK = new Map(), SICK_MS = { timeout: 15 * 60e3, quota: 60 * 60e3, other: 5 * 60e3 };
 async function gemini(env, sys, parts, schema, f, think, t0 = Date.now()) {
-  const list = (await models(env, f)).slice(0, 4), d = [];
+  const all = (await models(env, f)).slice(0, 4), now0 = Date.now(), sick = m => (SICK.get(m) || 0) > now0;
+  const list = all.filter(m => !sick(m)).concat(all.filter(sick)), d = [];
   let last = "";
   for (const m of list) {
     for (let k = 0; k < 2; k++) {
@@ -113,12 +116,12 @@ async function gemini(env, sys, parts, schema, f, think, t0 = Date.now()) {
         } else {
           const text = answerText(j);
           if (!text) last = "empty " + (((j.candidates || [])[0] || {}).finishReason || "");
-          else { d.push({ m, s: 200, ms: Date.now() - at }); return { out: JSON.parse(text), model: m, d }; }
+          else { SICK.delete(m); d.push({ m, s: 200, ms: Date.now() - at }); return { out: JSON.parse(text), model: m, d }; }
         }
       } catch (e) { last = e.name === "AbortError" ? "timeout" : String(e.message).slice(0, 160); }
       finally { clearTimeout(tm); }
       d.push({ m, s: last.slice(0, 60), ms: Date.now() - at });
-      if (!again) break;
+      if (!again) { SICK.set(m, Date.now() + (last === "timeout" ? SICK_MS.timeout : /^429/.test(last) ? SICK_MS.quota : SICK_MS.other)); break; }
     }
   }
   const err = new Error("ai " + last);
@@ -298,4 +301,4 @@ module.exports = async (req, res) => {
   } catch (e) { console.error(e); out = { code: 500, body: { error: "server" } }; }
   res.status(out.code).json(out.body);
 };
-Object.assign(module.exports, { certMake, certVerify, verifyIdToken, rankModels, handle, tidy, allow, writeParts, speakParts, SCHEMA, SYS, LIMIT, _reset: () => { MODELS = null; JWKS = null; USES.clear(); } });
+Object.assign(module.exports, { certMake, certVerify, verifyIdToken, rankModels, handle, tidy, allow, writeParts, speakParts, SCHEMA, SYS, LIMIT, _reset: () => { MODELS = null; JWKS = null; USES.clear(); SICK.clear(); } });

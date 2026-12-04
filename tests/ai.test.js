@@ -166,3 +166,16 @@ test("ai: practice certificates — signed when the result holds together (38+),
   for (let i = 0; i < 9; i++) await ai.handle({ op: "cert", cert }, "u1", env);
   assert.equal((await ai.handle({ op: "cert", cert }, "u1", env)).code, 429, "ten a day");
 });
+
+test("ai: a model that just failed goes to the end of the list for a while — the next request starts with one that answers", async () => {
+  ai._reset();
+  const env = { GEMINI_API_KEY: "k" }, ok = { ta: 3, gr: 3, lx: 3, co: 3, sp: 3, level: "B1", points: [], errors: [], fixed: "", good: [], tips: [], summary: "" };
+  const g = fakeGemini({ "gemini-3.8-flash": 503, "gemini-2.5-flash": ok });
+  const order = () => g.calls.filter(c => /generateContent/.test(c.url)).map(c => c.url.match(/models\/([^:]+):/)[1]);
+  await ai.handle({ op: "write", task: TASK, text: "Sayın Müdür, salon çok güzel." }, "u1", env, g.f);
+  assert.deepEqual(order(), ["gemini-3.8-flash", "gemini-2.5-flash"]);
+  g.calls.length = 0;
+  const r = await ai.handle({ op: "write", task: TASK, text: "Sayın Müdür, salon çok güzel." }, "u1", env, g.f);
+  assert.equal(r.code, 200);
+  assert.deepEqual(order(), ["gemini-2.5-flash"], "the failing model is not asked first");
+});

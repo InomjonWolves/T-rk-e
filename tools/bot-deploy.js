@@ -110,6 +110,7 @@ async function authCheck(url, aiUrl) {
   const fb = await post("https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=" + apiKey, { token: a.j.token, returnSecureToken: true });
   if (fb.status !== 200 || !fb.j.idToken) throw new Error("Firebase custom tokenni qabul qilmadi: " + fb.status + " " + JSON.stringify(fb.j.error || fb.j).slice(0, 300));
   if (aiUrl) await aiCheck(aiUrl, fb.j.idToken).catch(e => console.log("::warning::AI tekshiruvi: " + e.message));
+  if (aiUrl) await certCheck(aiUrl, fb.j.idToken);
   await post("https://identitytoolkit.googleapis.com/v1/accounts:delete?key=" + apiKey, { idToken: fb.j.idToken }).catch(() => {});
   console.log("Telegram orqali kirish ishlayapti ✔", url);
 }
@@ -123,7 +124,9 @@ async function aiCheck(url, idToken) {
   if (r.status !== 200 || !j.r || !j.r.b) throw new Error(r.status + " " + JSON.stringify(j).slice(0, 400));
   console.log("Urinishlar:", JSON.stringify(j.d));
   console.log("AI tekshiruvi ishlayapti ✔", j.model, JSON.stringify(j.r.b), j.r.level, "xatolar:", j.r.errors.length);
-  // The practice certificate: signed with the test account, checked without one, an edited token refused
+}
+// The practice certificate (no Gemini): signed with the test account, checked without one, an edited token refused — a failure stops the deploy
+async function certCheck(url, idToken) {
   const post = b => fetch(url, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Origin: "https://turkceyol.web.app" }, b.op === "cert" ? { Authorization: "Bearer " + idToken } : {}), body: JSON.stringify(b) }).then(async x => ({ s: x.status, j: await x.json().catch(() => ({})) }));
   const c = await post({ op: "cert", cert: { n: "Sinov", t: "1", tt: "Deneme", v: 53.5, lv: "B2", s: { l: 60, r: 55, w: 47, s: 52 } } });
   if (c.s !== 200 || !c.j.token) throw new Error("Sertifikat: " + c.s + " " + JSON.stringify(c.j).slice(0, 200));
