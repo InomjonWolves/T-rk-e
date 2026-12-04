@@ -132,21 +132,21 @@ function mkTick() {
 setInterval(mkTick, 1000);
 
 /* ---------- Pages ---------- */
-function mkSecGrid(t) {
-  return `<div class="mk-grid">${MK_SECS.map(sec => { const k = mkSk(sec);
-    return `<div class="mk-cell"><span class="ico ${k.c}-t">${ICON[k.ico]}</span><b>${k.uz}</b><small>${mkSecCount(t, sec)} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daq</small></div>`; }).join("")}</div>`;
+// The four sections are also the buttons for practising one section (2026-12-04: no second row of buttons)
+function mkSecGrid(t, r = {}) {
+  return `<div class="mk-grid">${MK_SECS.map(sec => { const k = mkSk(sec), v = r.s && r.s[sec];
+    return `<button class="mk-cell" data-act="mk-start" data-id="${t.id}" data-s="${sec}"><span class="ico ${k.c}-t">${ICON[k.ico]}</span><b>${k.uz}${v != null ? ` <em>${v}</em>` : ""}</b><small>${mkSecCount(t, sec)} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daq</small></button>`; }).join("")}</div>`;
 }
 function mkTestCard(t) {
-  const r = (S.mk || {})[t.id] || {}, k = (sec, n) => `<button class="btn btn-soft mk-one" data-act="mk-start" data-id="${t.id}" data-s="${sec}">${ICON[mkSk(sec).ico]}${mkSk(sec).uz}${r.s && r.s[sec] != null ? ` <small>${r.s[sec]}</small>` : ""}</button>`;
+  const r = (S.mk || {})[t.id] || {};
   const total = MK_SECS.reduce((a, s) => a + mkSecMin(t, s), 0);
   return `<div class="glass pad mk-test">
     <div class="mk-test-head"><div><b lang="tr">${esc(t.tr)}</b><small>${esc(t.uz)} · ~${Math.round(total / 6) / 10} soat</small></div>
       ${r.b != null ? `<span class="mk-best" title="Eng yaxshi natija"><b>${r.b}</b><small>/ ${MOCK.scale.max}</small></span>` : ""}</div>
-    ${mkSecGrid(t)}
     <button class="btn btn-grad btn-block" data-act="mk-start" data-id="${t.id}" data-s="all">${ICON.trophy}Toʻliq sinov · qatʼiy rejimda</button>
-    <p class="muted mk-or">Yoki faqat bitta boʻlim:</p>
-    <div class="mk-ones">${MK_SECS.map(s => k(s)).join("")}</div>
-    <button class="set-row mk-strict" data-act="mk-strict" role="switch" aria-checked="${!!S.mkStrict}"><span><b>Boʻlim mashqida ham qatʼiy rejim</b><small>Vaqt toʻxtamaydi, audio 1 marta, orqaga qaytib boʻlmaydi. Toʻliq sinov doim shunday</small></span><span class="switch"></span></button>
+    <p class="muted mk-or">Yoki bitta boʻlimni mashq qiling:</p>
+    ${mkSecGrid(t, r)}
+    <button class="set-row mk-strict" data-act="mk-strict" role="switch" aria-checked="${!!S.mkStrict}"><span><b>Boʻlim mashqida ham qatʼiy rejim</b><small>Vaqt toʻxtamaydi, audio 1 marta, orqaga qaytilmaydi</small></span><span class="switch"></span></button>
   </div>
   ${mkHistHTML(t)}`;
 }
@@ -235,8 +235,7 @@ function viewMockList() {
   const sc = MOCK.scale;
   return `${topbar()}
   <div><a class="back" href="#home">${ICON.back}Asosiy</a></div>
-  <div class="lesson-head"><div class="tags"><span class="tag orange-t">${ICON.trophy}Imtihon sinovi</span></div>
-    <h1>Imtihon sinovi</h1><p class="sub">Haqiqiy imtihondagidek: toʻrt boʻlim, vaqt chegarasi, avtomatik baholash va har bir xatoning izohi.</p></div>
+  <div class="lesson-head"><h1>Imtihon sinovi</h1><p class="sub">Toʻrt boʻlim, rasmiy vaqt, baho va har bir xatoning izohi.</p></div>
   ${mkResumeCard()}
   ${mkFixCard()}
   ${MOCK.tests.map(mkTestCard).join("")}

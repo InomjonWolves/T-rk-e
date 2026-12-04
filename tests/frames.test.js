@@ -43,19 +43,19 @@ test("frames: the topbar shows my frame small; a new frame is celebrated once", 
   assert.deepEqual(errors, []);
 });
 
-test("frames: the profile shows my frame with the level chip; the big Pamuk stands in the same frame; only the next frame is shown as the goal", async () => {
+test("frames: the profile avatar is the big Pamuk in my frame with the level chip; only the next frame is shown as the goal", async () => {
   const { page, errors } = await openApp(browser, "#home");
   await page.evaluate(() => { S.xp = 4600; S.frm = 3; save(); location.hash = "#profile"; });
   await page.waitForTimeout(300);
   const p = await page.evaluate(() => ({
-    head: [...document.querySelector(".profile-card .fr").classList].includes("fr3"), chip: document.querySelector(".profile-card .fr-lv").textContent,
+    head: [...document.querySelector(".ph-card .avatar-edit .fr").classList].includes("fr3"), chip: document.querySelector(".ph-card .avatar-edit .fr-lv").textContent,
     hero: [...document.querySelector(".ph-card .fr-hero").classList].includes("fr3") && !!document.querySelector(".ph-card .fr-hero .ph-av svg.cat"),
     frames: document.querySelectorAll("#app .fr").length, nextFr: [...document.querySelector(".ph-next .fr").classList].includes("fr4"),
     name: document.querySelector(".ph-next-txt b").textContent, next: document.querySelector(".fr-next").textContent, tag: document.querySelector(".ph-tags").textContent
   }));
   assert.deepEqual(p.head && p.chip, "10");
   assert.equal(p.hero, true, "Pamuk inside the Oltin frame");
-  assert.equal(p.frames, 3, "my avatar, Pamuk and the next frame — no gallery of all seven");
+  assert.equal(p.frames, 2, "my avatar (the big Pamuk) and the next frame — no gallery of all seven, no second avatar");
   assert.equal(p.nextFr, true); assert.equal(p.name, "Platina"); assert.match(p.tag, /Oltin ramka/);
   assert.match(p.next, /20-darajaga yana \d+ XP yoki Platina ligasiga chiqing/);
   // The highest frame has nothing above it
@@ -93,11 +93,11 @@ test("frames on the profile: the gender sticker and the camera sit outside the r
   await page.waitForTimeout(300);
   await hideOverlays(page);
   const r = await page.evaluate(() => {
-    const box = s => document.querySelector(".profile-card " + s).getBoundingClientRect();
+    const box = s => document.querySelector(".ph-card .avatar-edit " + s).getBoundingClientRect();
     const av = box(".avatar"), cx = av.left + av.width / 2, cy = av.top + av.height / 2, rad = av.width / 2 + 5;
     const out = s => { const b = box(s); const r2 = b.width / 2; return Math.hypot(b.left + r2 - cx, b.top + r2 - cy) - r2 >= rad - 1; };
-    const chip = getComputedStyle(document.querySelector(".profile-card .fr-lv"));
-    return { sticker: out(".sticker"), cam: out(".cam"), chip: chip.fontSize, anim: getComputedStyle(document.querySelector(".profile-card .fr-lv")).animationName };
+    const chip = getComputedStyle(document.querySelector(".ph-card .fr-lv"));
+    return { sticker: out(".sticker"), cam: out(".cam"), chip: chip.fontSize, anim: getComputedStyle(document.querySelector(".ph-card .fr-lv")).animationName };
   });
   assert.deepEqual(r, { sticker: true, cam: true, chip: "13px", anim: "lv-flow, lv-pulse" });
   // Higher frames move: the ring turns from Platina, the chip shines; wings flap on Usta and Afsona

@@ -45,8 +45,7 @@ function recRun(id) { const x = REC_LAST.find(r => r.id === id) || recs().find(r
 function recsCard() {
   const r = recs();
   if (!r.length) return "";
-  return `<section class="section recs-sec"><div class="section-head"><h2>Pamuk tavsiyasi</h2><span class="tag violet-t">Siz uchun</span></div>
-    <div class="recs glass">${r.map(x => `<button class="rec-row" data-act="rec" data-id="${x.id}"><span class="ico ${x.c}-t">${ICON[x.ico] || ICON.star}</span><span class="rec-txt"><b>${esc(x.t)}</b><small>${esc(x.why)}</small></span>${ICON.chev}</button>`).join("")}</div></section>`;
+  return `<div class="recs glass"><div class="recs-head">${ICON.spark}Siz uchun tavsiya</div>${r.map(x => `<button class="rec-row" data-act="rec" data-id="${x.id}"><span class="ico ${x.c}-t">${ICON[x.ico] || ICON.star}</span><span class="rec-txt"><b>${esc(x.t)}</b><small>${esc(x.why)}</small></span>${ICON.chev}</button>`).join("")}</div>`;
 }
 // The home page, short (2026-11-28, 2026-12-01, 2026-12-04): the mock exam first, then the plan and today's tasks; the level, streak and
 // week live on the profile, the rest of the learning in Oʻrganish (course, practice, advice, weekly challenge)
@@ -144,20 +143,26 @@ function frameNextRow() {
       <small class="fr-next">${nx.lv}-darajaga yana ${Math.max(0, goal - S.xp)} XP${(S.lg || 1) < nx.n ? ` yoki ${nx.uz} ligasiga chiqing` : ""}</small></span>
   </div>`;
 }
+// The profile card (2026-12-04, compact): the big framed avatar is the avatar itself (tap to change), the name under it,
+// the stage and level progress, the main medals, the next frame, heroes and achievements side by side
 function pamukHero() {
   const L = lvlInfo(), fr = myFrame(), top = achTop(), done = ACH.filter(achDone).length, hm = myHero(), H = HEROES[hm];
   const medal = ([a, on], i) => `<a class="ph-medal${on ? "" : " locked"}" href="#achievements" title="${esc(a.d)}">${on ? achSticker(a, i) : `<span class="ach-st ach-lock">${ICON.lock}</span>`}<small>${esc(a.t)}</small></a>`;
+  const face = MYPHOTO ? `<span class="avatar ph-av ph-photo"><img src="${esc(MYPHOTO)}" alt=""></span>`
+    : `<span class="avatar ph-av" data-hero="${hm}">${hm === "pamuk" ? catSVG({ pose: "sit", look: L.st.id, cls: "mascot" }) : heroSVG(hm, { cls: "mascot" })}</span>`;
   return `<section class="section">
     <div class="glass pad grow-card ph-card ph-fr${fr}">
-      <div class="ph-stage"><div class="ph-cat">${framed(`<span class="avatar ph-av">${hm === "pamuk" ? catSVG({ pose: "sit", look: L.st.id, cls: "mascot" }) : heroSVG(hm, { cls: "mascot" })}</span>`, fr, { cls: "fr-hero" })}</div></div>
+      <div class="ph-stage"><button class="avatar-edit ph-cat" data-act="avatar"><span class="sr">Avatarni oʻzgartirish, daraja: </span>${framed(face, fr, { cls: "fr-hero", lv: L.lv })}<span class="cam">${ICON.camera}</span>${genderSticker()}</button></div>
+      <input type="file" id="photo-input" accept="image/*" hidden>
+      <div class="ph-who"><b>${esc(USERNAME || (USER ? "Oʻquvchi" : "Mehmon"))}</b><span>${esc(USER ? USER.email || (/^tg\d+$/.test(USER.uid) ? "Telegram hisobi" : "") : "Hisobsiz rejim")}${USER && USER.emailVerified ? ` · <i class="ph-ok">${ICON.check}Tasdiqlangan</i>` : ""}</span>${PROFILE.birth ? `<span>${esc(birthText(PROFILE.birth))}</span>` : ""}</div>
+      <div class="ph-lvl"><div class="tags ph-tags"><span class="tag violet-t">${L.lv}-daraja</span><span class="tag orange-t">${FRAMES[fr - 1].uz} ramka</span></div>
+        <b>${hm === "pamuk" ? esc(L.st.uz) : `<span lang="tr">${H.tr}</span> · ${esc(H.t)}`}</b>
+        <div class="bar"><i style="width:${Math.round(L.p * 100)}%"></i></div>
+        <small class="muted">${L.lv + 1}-darajagacha ${L.to - S.xp} XP${L.next ? ` · ${L.next.lv}-darajada «${esc(L.next.uz)}»` : ""}</small></div>
       <div class="ph-shelf" role="group" aria-label="Asosiy yutuqlar">${top.map(medal).join("")}</div>
-      <div class="tags ph-tags"><span class="tag violet-t">${L.lv}-daraja</span><span class="tag orange-t">${FRAMES[fr - 1].uz} ramka</span></div>
-      ${hm === "pamuk" ? `<b>${esc(L.st.uz)}</b><p class="muted">${esc(L.st.d)}</p>` : `<b><span lang="tr">${H.tr}</span> · ${esc(H.t)}</b><p class="muted">${esc(H.d)}</p>`}
-      <div class="bar"><i style="width:${Math.round(L.p * 100)}%"></i></div>
-      <small class="muted">${L.lv + 1}-darajagacha ${L.to - S.xp} XP${L.next ? ` · ${L.next.lv}-darajada «${esc(L.next.uz)}»` : ""}</small>
       ${frameNextRow()}
-      <a class="ph-all" href="#heroes"><span>${ICON.users}<b>Qahramonlar</b></span><span>${HERO_IDS.filter(heroOpen).length}/${HERO_IDS.length}${ICON.chev}</span></a>
-      <a class="ph-all" href="#achievements"><span>${ICON.trophy}<b>Yutuqlar</b></span><span>${done}/${ACH.length}${ICON.chev}</span></a>
+      <div class="ph-links"><a class="ph-all" href="#heroes"><span>${ICON.users}<b>Qahramonlar</b></span><span>${HERO_IDS.filter(heroOpen).length}/${HERO_IDS.length}${ICON.chev}</span></a>
+        <a class="ph-all" href="#achievements"><span>${ICON.trophy}<b>Yutuqlar</b></span><span>${done}/${ACH.length}${ICON.chev}</span></a></div>
     </div>
   </section>`;
 }
@@ -473,19 +478,19 @@ function viewPractice() {
   const due = dueWords(), fresh = newWords(Math.min(newLeft(), NEW_PER_DAY)), items = due.slice(0, 20).concat(fresh);
   const done = skToday(), adv = (recs().find(x => x.sk) || {}).sk;
   const mis = mistakeWords().length + lsmList("l").length + lsmList("s").length + gxMistakes().length;
-  const stat = id => { const v = id === "s" ? S.pron : S.sk[id]; return v[1] ? `${pct(v[0], v[1])}% toʻgʻri` : "Boshlanmagan"; };
+  const stat = id => { const v = id === "s" ? S.pron : S.sk[id]; return v[1] ? `${pct(v[0], v[1])}%` : "—"; };
   const SK_GO = { r: 'href="#oqish"', l: 'data-act="sk-go" data-s="l"', w: 'data-act="sk-go" data-s="w"', s: 'data-act="sk-go" data-s="s"' };
   return `${topbar()}${learnTabs("practice")}
   <button class="pcard ai" data-act="start" data-mode="review" ${items.length ? "" : "disabled"}>
     <div class="pcard-head"><b>${ICON.spark}Aqlli takrorlash</b><span>~${mins(items.length)} daq</span></div>
-    <p>${items.length ? `${due.length} ta takrorlash va ${fresh.length} ta yangi soʻz — maʼno, yozish, tinglash va talaffuz bitta mashqda.` : "Bugungi takrorlash bajarildi. Ertaga yangi soʻzlar keladi."}</p>
+    <p>${items.length ? `${due.length} ta takrorlash · ${fresh.length} ta yangi soʻz` : "Bugungi takrorlash bajarildi. Ertaga yangi soʻzlar keladi."}</p>
   </button>
 
 
   <section class="section">
     <div class="section-head"><h2>Koʻnikmalar</h2><a class="link" href="#skills">Natijalar</a></div>
-    <div class="sk-grid">${SKILLS.map(sk => { const g = SK_GO[sk.id], off = sk.id === "s" && !canListen(), on = done.includes(sk), tip = adv === sk.id;
-      const inner = `<span class="ico ${sk.c}-t">${ICON[sk.ico]}</span><b>${sk.uz}</b><span class="sk-stat">${off ? "Bu brauzerda ishlamaydi" : stat(sk.id)}</span>${tip ? `<span class="tag violet-t sk-tip">Tavsiya</span>` : ""}${on ? `<span class="sk-done" aria-label="Bugun bajarildi">${ICON.check}</span>` : ""}`;
+    <div class="sk-grid sk-row">${SKILLS.map(sk => { const g = SK_GO[sk.id], off = sk.id === "s" && !canListen(), on = done.includes(sk), tip = adv === sk.id;
+      const inner = `<span class="ico ${sk.c}-t">${ICON[sk.ico]}</span><b>${sk.uz}</b><span class="sk-stat"${off ? ' title="Bu brauzerda ishlamaydi"' : ""}>${off ? "—" : stat(sk.id)}<span class="sr"> toʻgʻri javob${off ? ", bu brauzerda ishlamaydi" : ""}</span></span>${tip ? `<span class="sk-tip" aria-hidden="true"></span><span class="sr">, Tavsiya</span>` : ""}${on ? `<span class="sk-done" aria-label="Bugun bajarildi">${ICON.check}</span>` : ""}`;
       return g.startsWith("href") ? `<a class="sk-tile glass${tip ? " tip" : ""}" ${g}>${inner}</a>` : `<button class="sk-tile glass${tip ? " tip" : ""}" ${g} ${off ? "disabled" : ""}>${inner}</button>`; }).join("")}</div>
   </section>
 
@@ -606,30 +611,23 @@ function viewProfile() {
   const range = `${keyOf(dayNum() - 6).slice(5).split("-").reverse().join(".")} – ${todayKey().slice(5).split("-").reverse().join(".")}`;
   const th = (() => { try { return localStorage.getItem("ty-theme") || "auto"; } catch (e) { return "auto"; } })();
   return `<div class="top"><h1 class="page-title">Profil</h1><a class="icon-btn gear-btn" href="#settings" aria-label="Sozlamalar">${ICON.gear}</a></div>
-  <div class="profile-card glass">
-    <button class="avatar-edit" data-act="avatar"><span class="sr">Avatarni oʻzgartirish, daraja: </span>${avatarHTML(MYPHOTO, USER ? USER.uid : "me", "lg", { n: myFrame(), lv: lvlOf(S.xp) })}<span class="cam">${ICON.camera}</span>${genderSticker()}</button>
-    <input type="file" id="photo-input" accept="image/*" hidden>
-    <div class="pc-txt"><b>${esc(USERNAME || (USER ? "Oʻquvchi" : "Mehmon"))}</b><span>${esc(USER ? USER.email || (/^tg\d+$/.test(USER.uid) ? "Telegram hisobi" : "") : "Hisobsiz rejim")}</span>
-      ${PROFILE.birth ? `<span style="display:block">${esc(birthText(PROFILE.birth))}</span>` : ""}
-      <div class="tags" style="margin-top:6px">${USER && USER.emailVerified ? `<span class="tag green-t">${ICON.check}Tasdiqlangan</span>` : ""}<button class="tag violet-t" data-act="avatar">Avatarni oʻzgartirish</button></div></div>
-  </div>
   ${isPass && !USER.emailVerified ? `<div class="notice"><div><b>Pochtangizni tasdiqlang.</b> ${esc(USER.email)} manziliga xat yubordik.</div><button class="btn btn-ghost" data-act="verify-again">Xatni qayta yuborish</button></div>` : ""}
 
   ${pamukHero()}
 
   <section class="section">
-    <div class="section-head"><h2>Statistika</h2></div>
-    <div class="stat-grid">
-      <button class="stat glass stat-btn" data-act="streak"><span class="ico orange-t">${ICON.flame}</span><span><b>${streakNow()}${S.frz ? `<span class="frz-badge"><span class="sr">, muzlatgich: </span>${ICON.snow}${S.frz}</span>` : ""}</b><span>Ketma-ket kun · eng yaxshi ${S.best}</span></span><span class="sr"> — seriya kalendarini ochish</span></button>
-      <div class="stat glass"><span class="ico violet-t">${ICON.star}</span><span><b>${S.xp}</b><span>Jami XP · ${lvlOf(S.xp)}-daraja</span></span></div>
-      <div class="stat glass"><span class="ico sky-t">${ICON.book}</span><span><b>${learnedCount()}</b><span>Oʻrganilgan soʻz</span></span></div>
-      <div class="stat glass"><span class="ico green-t">${ICON.quiz}</span><span><b>${S.acc[1] ? pct(S.acc[0], S.acc[1]) + "%" : "—"}</b><span>Toʻgʻri javoblar</span></span></div>
+    <div class="glass pstats">
+      <button class="ps-cell stat-btn" data-act="streak"><b>${ICON.flame}${streakNow()}${S.frz ? `<span class="frz-badge"><span class="sr">, muzlatgich: </span>${ICON.snow}${S.frz}</span>` : ""}</b><small>kun ketma-ket</small><span class="sr"> · eng yaxshi ${S.best} — seriya kalendarini ochish</span></button>
+      <div class="ps-cell"><b>${ICON.star}${S.xp}</b><small>jami XP</small></div>
+      <div class="ps-cell"><b>${ICON.book}${learnedCount()}</b><small>soʻz</small></div>
+      <div class="ps-cell"><b>${ICON.quiz}${S.acc[1] ? pct(S.acc[0], S.acc[1]) + "%" : "—"}</b><small>toʻgʻri</small></div>
     </div>
     ${weekCard()}
   </section>
 
   ${skillsProfileCard()}
-  <div class="chart-card glass"><h3>Haftalik faollik</h3><span class="range">${range} · XP</span>${lineChart(xpv, l7.map(d => d.l))}
-    <h3 style="margin-top:14px">Oʻqish vaqti</h3><span class="range">daqiqa</span>${barChart(minv, l7.map(d => d.l))}</div>
+  <div class="chart-card glass" data-m="xp"><div class="chart-head"><div><h3>Haftalik faollik</h3><span class="range">${range}</span></div>
+    <div class="mini-seg" role="group" aria-label="Grafik"><button data-act="chart-m" data-m="xp" aria-pressed="true">XP</button><button data-act="chart-m" data-m="min" aria-pressed="false">Daqiqa</button></div></div>
+    <div class="ch-xp">${lineChart(xpv, l7.map(d => d.l))}</div><div class="ch-min">${barChart(minv, l7.map(d => d.l))}</div></div>
 `;
 }

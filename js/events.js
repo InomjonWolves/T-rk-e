@@ -61,6 +61,7 @@ function onAct(e) {
   else if (act === "streak") { STK_M = 0; openSheet(streakSheetHTML()); }
   else if (act === "stk-m") { STK_M = Math.max(-3, Math.min(0, STK_M + (+b.dataset.d || 0))); openSheet(streakSheetHTML()); }
   else if (act === "sheet-close-btn") closeSheet();
+  else if (act === "chart-m") { const c = b.closest(".chart-card"); c.dataset.m = b.dataset.m; c.querySelectorAll("[data-act=chart-m]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
   else if (act === "k-view") { S.kView = b.dataset.v === "list" ? "list" : "path"; save(); route(); }
   else if (act === "sfx") { S.sfx = S.sfx === false; save(); if (S.sfx) beep("ok"); const y = window.scrollY; route(); window.scrollTo(0, y); }
   else if (act === "hap") { S.hap = S.hap === false; save(); haptic(true); const y = window.scrollY; route(); window.scrollTo(0, y); }

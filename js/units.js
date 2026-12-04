@@ -188,20 +188,24 @@ function kUnitRow(u) {
   </a>`;
 }
 let KLV = null;
+// The course card (2026-12-04, compact): overall progress and one clear button to the next unit or level test
+function kHero(done, total) {
+  const nx = kNext(), gate = kGate(), all = done >= total;
+  const go = gate ? `${gate} testi` : `${nx.level}.${nx.n}`, say = all ? "Takrorlash" : done || kProgress(nx.id) > 0 ? "Davom etish" : "Boshlash";
+  return `<div class="k-hero slim">
+    <div class="k-hero-txt"><h2>Turk tili <span class="hl">A1 → C1</span></h2>
+      <div class="hero-prog"><div><small>${done}/${total} boʻlim tugallangan</small>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Kurs: ${done}/${total} boʻlim"><i style="width:${pct(done, total)}%"></i></div></div></div></div>
+    <div class="k-hero-cat">${catSVG({ pose: "read", acc: "cap", ears: "up", look: catLook(), cls: "mascot" })}</div>
+    <a class="btn btn-white hero-pill k-go" href="#${gate ? `ktest-${gate.toLowerCase()}` : `k-${nx.id}`}">${say}${all ? "" : ` · ${go}`}<span class="hero-pill-go">${ICON.chev}</span></a>
+  </div>`;
+}
 function viewCourse() {
   const lvl = KLEVEL(KLV || kNext().level);
   const total = COURSE.units.length, done = kDoneCount();
   return `${topbar()}
   ${learnTabs("course")}
-  <div class="k-hero">
-    <div class="k-hero-txt"><span class="hero-chip"><i>${ICON.check}</i>100% bepul</span>
-      <h2>Turk tili <span class="hl">A1 → C1</span></h2>
-      <div class="hero-note"><span class="hero-ico">${HERO_CHART}</span><p>${COURSE.units.length} boʻlim, ${COURSE.levels.length} ta daraja testi va ${Object.values(KWORDS).reduce((a, w) => a + w.length, 0)} ta soʻz. Oʻzbek tilida tushuntirilgan, reklamasiz.</p></div></div>
-    <div class="k-hero-cat"><span class="hero-bubble" aria-hidden="true">Aa</span><span class="hero-mini" aria-hidden="true">${ICON.book}</span>${catSVG({ pose: "read", acc: "cap", ears: "up", look: catLook(), cls: "mascot" })}</div>
-    <div class="hero-prog"><span class="hero-ico">${ICON.trophy}</span><div><small>${done}/${total} boʻlim tugallangan</small>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Kurs: ${done}/${total} boʻlim"><i style="width:${pct(done, total)}%"></i></div></div></div>
-    <a class="hero-go" href="#${kGate() ? `ktest-${kGate().toLowerCase()}` : `k-${kNext().id}`}" aria-label="Kursni davom ettirish">${ICON.arrow}</a>
-  </div>
+  ${kHero(done, total)}
   ${S.place || done ? "" : `<a class="pcard glass" href="#placement" style="color:inherit;text-decoration:none;padding:14px 16px">
     <div class="pcard-head"><b>${ICON.target}Darajani aniqlash testi</b>${ICON.chev}</div>
     <p class="muted" style="margin:0">Turkchani biroz bilsangiz, 5–7 daqiqada mos boʻlimni topamiz.</p>
@@ -240,7 +244,7 @@ function kPath(lvl) {
   return `<section class="path lv-${LV_COLOR[lvl.id]}" aria-label="${lvl.id} darajasi yoʻli">
     <div class="path-banner"><div><small>${lvl.id} · ${dn}/${units.length} boʻlim</small><b>${esc(lvl.title)}</b></div>
       <button class="path-toggle" data-act="k-view" data-v="list" aria-label="Roʻyxat koʻrinishi">${ICON.list}</button></div>
-    ${lvOpen(lvl.id) ? `<p class="sub path-intro">${esc(lvl.intro)}</p>` : `<div class="lock-note">${ICON.lock}<div><b>${lvl.id} darajasi hali yopiq</b><span>${esc(lockWhy(lvl.id))}</span><a class="link" href="#placement">Darajani aniqlash testi</a></div></div>`}
+    ${lvOpen(lvl.id) ? "" : `<div class="lock-note">${ICON.lock}<div><b>${lvl.id} darajasi hali yopiq</b><span>${esc(lockWhy(lvl.id))}</span><a class="link" href="#placement">Darajani aniqlash testi</a></div></div>`}
     <div class="path-road">${steps.join("")}</div>
   </section>`;
 }

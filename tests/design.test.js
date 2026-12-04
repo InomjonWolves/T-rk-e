@@ -266,7 +266,7 @@ test("home plan and course cards (2026-11): chip, accented title, pill button; P
   for (const [xp, hat] of [[600, ".cat-acc"], [4600, ".cat-glasses"], [80000, ".cat-crown"]]) {
     await page.evaluate(xp => { S.xp = xp; S.lvl = lvlOf(xp); ACH_QUEUE.length = 0; save(); location.hash = "#course"; route(); }, xp);
     await page.waitForTimeout(150);
-    const k = await page.evaluate(sel => { const c = document.querySelector(".k-hero"), cat = c.querySelector(".k-hero-cat .cat"); return [cat.dataset.pose, !!cat.querySelector(".cat-read"), !!cat.querySelector(sel), !!c.querySelector(".hero-prog [role=progressbar]"), /^#k-/.test(c.querySelector(".hero-go").getAttribute("href")), c.querySelector("h2 .hl").textContent]; }, hat);
+    const k = await page.evaluate(sel => { const c = document.querySelector(".k-hero"), cat = c.querySelector(".k-hero-cat .cat"); return [cat.dataset.pose, !!cat.querySelector(".cat-read"), !!cat.querySelector(sel), !!c.querySelector(".hero-prog [role=progressbar]"), /^#k-/.test(c.querySelector(".k-go").getAttribute("href")), c.querySelector("h2 .hl").textContent]; }, hat);
     assert.deepEqual(k, ["read", true, true, true, true, "A1 → C1"], `${xp} XP`);
   }
   for (const w of [320, 390]) { await page.setViewportSize({ width: w, height: 800 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${w}px`); }

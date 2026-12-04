@@ -87,7 +87,6 @@ const logo = `<span class="logo" aria-hidden="true">${catSVG({ pose: "head", lit
 { const nb = $("nav-brand"); if (nb) nb.innerHTML = `${logo}<span>Türkçe Yoʻl</span>`; }
 
 /* Brand cat poses used across the app (drawn in cat.js) */
-const HERO_CHART = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1.2"/><rect x="10" y="9" width="4" height="11" rx="1.2"/><rect x="16" y="4" width="4" height="16" rx="1.2"/></svg>`;
 function mascot(kind, cls = "") {
   const opt = { wave: { pose: "wave" }, cap: { pose: "sit", acc: "cap" }, trophy: { pose: "sit", acc: "stars" }, sit: { pose: "sit" }, head: { pose: "head" } }[kind] || { pose: "sit" };
   return catSVG(Object.assign({ cls: "mascot " + cls, look: catLook() }, opt));
