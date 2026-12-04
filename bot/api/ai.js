@@ -139,8 +139,8 @@ const CHECK = LIST(OBJ({ i: INT, ok: BOOL }));
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const SCHEMA = {
   ocr: OBJ({ text: STR, unclear: INT, turkish: BOOL }),
-  write: OBJ({ ta: INT, gr: INT, lx: INT, co: INT, sp: INT, level: { type: "STRING", enum: LEVELS }, points: CHECK, errors: LIST(ERR), fixed: STR, good: LIST(STR), tips: LIST(STR), summary: STR }),
-  speak: OBJ({ said: STR, pr: INT, fl: INT, gr: INT, lx: INT, co: INT, level: { type: "STRING", enum: LEVELS }, points: CHECK, errors: LIST(ERR), good: LIST(STR), tips: LIST(STR), summary: STR })
+  write: OBJ({ ta: INT, gr: INT, lx: INT, co: INT, sp: INT, level: { type: "STRING", enum: LEVELS }, off: BOOL, mix: LIST(STR), points: CHECK, errors: LIST(ERR), fixed: STR, model: STR, good: LIST(STR), tips: LIST(STR), summary: STR }),
+  speak: OBJ({ said: STR, pr: INT, fl: INT, gr: INT, lx: INT, co: INT, level: { type: "STRING", enum: LEVELS }, off: BOOL, mix: LIST(STR), points: CHECK, errors: LIST(ERR), model: STR, good: LIST(STR), tips: LIST(STR), summary: STR })
 };
 const BANDS = `Rate every criterion with an integer band from 0 to 6, the CEFR level the learner shows in it:
 0 — nothing to assess: empty, silent, not Turkish, or not about the task at all.
@@ -156,7 +156,10 @@ const RULES = `Rules:
 - "why", "good", "tips" and "summary" are written in Uzbek, Latin script, with the letters oʻ, gʻ and the sign ʼ (for example: "Oʻtgan zamon qoʻshimchasi unli uygʻunligiga boʻysunadi"). Keep them short and concrete; Turkish words and examples stay in Turkish.
 - "errors": the most important real mistakes (at most 12), each with the exact wrong fragment as the learner produced it, the corrected fragment, its type and a one-sentence reason in Uzbek. Style preferences are not mistakes.
 - "good": at most 3 strengths; "tips": at most 3 concrete next steps; "summary": one sentence.
-- "level": the overall CEFR level of this answer.`;
+- "level": the overall CEFR level of this answer.
+- Language interference: words of Uzbek, Russian, English or another language used instead of Turkish (for example "yahşi" for "iyi", "men" for "ben", "kerak" for "lazım/gerek", "lekin" for "ama", "okay", "konechno") are mistakes: list each such word once in "mix" exactly as produced, add it to "errors" (type "word") and lower lx; several of them also lower co. Turkish words that merely look Uzbek (kitap, okul, güzel) are Turkish — never list them. "mix" is [] when there are none.
+- "off": true if the answer is not about this task or question — another topic, a memorised template that does not fit, a picture that is not described when the question asks about it; then ta (writing) or co (speaking) is at most 1 and the "summary" says so. A partly relevant answer is not "off": lower ta / co instead.
+- "model": a model answer at C1 level in Turkish, built on the candidate's own ideas and content (improve the language, keep what they meant to say; add what the task requires and they left out), about the required length (writing) or what fits in the speaking time (speaking); "" if there is nothing to build on.`
 const SYS = {
   ocr: `You read photos of a page a Turkish learner wrote by hand in an exam. Return in "text" exactly what is written, word for word, in reading order: keep every spelling and grammar mistake, missing Turkish letters and punctuation exactly as written; never correct, complete or improve anything. Keep paragraph breaks as a blank line. Write a word you cannot read as [?] and count those in "unclear". Ignore crossed-out words, page numbers and doodles. "turkish": false if the page has no Turkish text. Several photos are consecutive pages of one text.`,
   write: `You are an examiner of the CEFR Multilevel Turkish exam (scale 0–75, levels B1/B2/C1). The candidate is an adult whose native language is Uzbek. Assess one writing task.
@@ -219,6 +222,12 @@ function tidy(op, o, b) {
   r.b = {}; keys.forEach(k => { r.b[k] = band(o[k]); });
   if (op === "write") { r.points = checks(o.points, ((b.task || {}).need || []).length); r.fixed = clean(o.fixed, MAX.text); }
   else { r.points = checks(o.points, ((b.q || {}).points || []).length); r.said = clean(o.said, 4000); }
+  r.model = clean(o.model, MAX.text);
+  r.mix = strs(o.mix, 12, 40);
+  r.off = o.off === true;
+  // The exam's rules, whatever the model weighed: an answer off the task, many words of another language
+  if (r.off) { if (op === "write") r.b.ta = Math.min(r.b.ta, 1); else r.b.co = Math.min(r.b.co, 1); }
+  if (r.mix.length >= 3) r.b.lx = Math.min(r.b.lx, 2);
   return r;
 }
 /* ---------- Practice certificates ----------

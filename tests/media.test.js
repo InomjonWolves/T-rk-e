@@ -108,7 +108,7 @@ test("media: the workflow, the index and the hosting rules — recordings never 
 });
 
 test("media: the exam streams a recording — own controls, the play count, nothing kept; a lost one gives the play back; a video across redraws", async () => {
-  const { page, errors } = await openApp(browser, "#mock");
+  const { page, errors } = await openApp(browser, "#mock-1");
   let served = 0, fail = false;
   await page.route("https://media.test/**", r => { served++; return fail ? r.fulfill({ status: 404, body: "" }) : r.fulfill({ status: 200, contentType: "audio/wav", body: wav(1.2) }); });
   await page.waitForSelector(".mk-test");

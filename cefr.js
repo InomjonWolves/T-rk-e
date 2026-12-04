@@ -32,6 +32,9 @@ var CEFR = (function () {
     for (const [lv, min] of BANDS) if (v >= min) return [lv, true];
     return [BELOW, false];
   }
+  // The report's level: below B1 the agency's tables name A2 (25–37) and A1 (0–24); no certificate there
+  const FINE = BANDS.concat([["A2", 25], ["A1", 0]]);
+  function fine(score) { const v = pyRound(score); for (const [lv, min] of FINE) if (v >= min) return lv; return "A1"; }
   // A line through the given points (x ascending)
   function through(pts, x) {
     for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; if (x0 <= x && x <= x1) return y0 + (x - x0) * (y1 - y0) / (x1 - x0); }
@@ -129,6 +132,6 @@ var CEFR = (function () {
     return { avg, lv, cert, strongest: hi, weakest: lo };
   }
 
-  return { pyr, fsum, BANDS, BELOW, BETA, WLIM, WCRIT, SKILLS, level, pyRound, raschTheta, raschTo75, receptive, spread, words, wordCheck, taskScore, writing18to75, writing, speaking36to75, speaking, final };
+  return { pyr, fsum, BANDS, FINE, fine, BELOW, BETA, WLIM, WCRIT, SKILLS, level, pyRound, raschTheta, raschTo75, receptive, spread, words, wordCheck, taskScore, writing18to75, writing, speaking36to75, speaking, final };
 })();
 if (typeof module !== "undefined") module.exports = CEFR;

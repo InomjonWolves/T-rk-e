@@ -81,3 +81,9 @@ test("cefr.js: the reference's own examples and the edges", () => {
   assert.deepEqual([C.spread("B1", 0, 4), C.spread("B1", 3, 4), C.spread("C1", 0, 1)], [-1.2, -0.3, 1.8]);
   assert.equal(C.words("Hâlâ İzmir'de yaşıyorum, değil mi?"), 5);
 });
+
+test("cefr.js: the report's levels below B1 — A2 from 25, A1 below; the certificate still from 38", () => {
+  assert.deepEqual([0, 24.4, 24.5, 25, 37.4, 37.5, 50.6, 64.5, 65].map(C.fine), ["A1", "A1", "A1", "A2", "A2", "B1", "B2", "B2", "C1"]);
+  assert.deepEqual(C.FINE.map(x => x[0]), ["C1", "B2", "B1", "A2", "A1"]);
+  assert.equal(C.level(30)[1], false);
+});

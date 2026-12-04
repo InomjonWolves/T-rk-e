@@ -179,3 +179,22 @@ test("ai: a model that just failed goes to the end of the list for a while — t
   assert.equal(r.code, 200);
   assert.deepEqual(order(), ["gemini-2.5-flash"], "the failing model is not asked first");
 });
+
+test("ai: the exam's rules on top of the model — words of another language, an answer off the task, a C1 answer on the learner's ideas", () => {
+  const { tidy, SYS, SCHEMA } = ai;
+  // The prompt names the interference and the off-topic rules; the schema asks for them
+  for (const op of ["write", "speak"]) {
+    assert.match(SYS[op], /yahşi[^]*kerak[^]*"mix"/);
+    assert.match(SYS[op], /"off": true[^]*at most 1/);
+    assert.match(SYS[op], /"model": a model answer at C1 level[^]*own ideas/);
+    assert.ok(["off", "mix", "model"].every(k => SCHEMA[op].properties[k] && SCHEMA[op].required.includes(k)), op);
+  }
+  const task = { task: { need: [["a", "x"], ["b", "y"]] } };
+  const w = tidy("write", { ta: 5, gr: 4, lx: 5, co: 4, sp: 4, off: true, mix: ["men", "kerak", "lekin", "okay"], model: "Sayın Yetkili,\n…", points: [] }, task);
+  assert.deepEqual([w.b.ta, w.b.lx, w.b.gr, w.off, w.mix.length], [1, 2, 4, true, 4], "off the task → ta ≤ 1; three or more foreign words → lx ≤ 2");
+  assert.match(w.model, /^Sayın Yetkili/);
+  const s = tidy("speak", { pr: 4, fl: 4, gr: 4, lx: 4, co: 5, off: true, mix: ["yahşi"], said: "…", points: [] }, { q: { points: [] } });
+  assert.deepEqual([s.b.co, s.b.lx, s.model], [1, 4, ""], "speaking: off the question → co ≤ 1; one foreign word only marked");
+  const ok = tidy("write", { ta: 5, gr: 5, lx: 5, co: 5, sp: 5, mix: "x", off: "yes", points: [] }, task);
+  assert.deepEqual([ok.b.ta, ok.b.lx, ok.off, ok.mix], [5, 5, false, []], "only a real true and a real list count");
+});
