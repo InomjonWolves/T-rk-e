@@ -208,3 +208,17 @@ test("error log: a confirmed account adds a kind of error or raises its count; o
   assert.equal(snap.docs.find(d => d.id === "eabc1").data().n, 5);
   await assertSucceeds(deleteDoc(doc(adm, "errs/eabc1")));
 });
+
+test("mock calibration answers: a confirmed account adds an anonymous row of 0/1; wrong shapes are refused; only an admin reads", async () => {
+  const me = as("u1", "emailOk"), row = (o = {}) => Object.assign({ t: "1", s: "l", th: 0.84, r: "0110101", n: 7, at: serverTimestamp() }, o);
+  await assertSucceeds(setDoc(doc(me, "mkr/a1"), row()));
+  await assertSucceeds(setDoc(doc(as("tg42", "telegram"), "mkr/a2"), row({ s: "r", th: -4 })));
+  await assertFails(setDoc(doc(as("u3", "emailNo"), "mkr/a3"), row()));
+  await assertFails(setDoc(doc(me, "mkr/a4"), row({ s: "w" })));
+  await assertFails(setDoc(doc(me, "mkr/a5"), row({ th: 5 })));
+  await assertFails(setDoc(doc(me, "mkr/a6"), row({ r: "0120", n: 4 })));
+  await assertFails(setDoc(doc(me, "mkr/a7"), row({ n: 6 })));
+  await assertFails(setDoc(doc(me, "mkr/a8"), row({ uid: "u1" })));
+  await assertFails(getDoc(doc(me, "mkr/a1")));
+  await assertFails(updateDoc(doc(me, "mkr/a1"), { th: 1 }));
+});

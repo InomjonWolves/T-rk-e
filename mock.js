@@ -3,20 +3,25 @@
    Tuzilma — CEFR multilevel imtihoni qolipida: tinglash 6 qism / 35 savol, oʻqish 5 qism / 35 savol (60 daq), yozish 1.1 + 1.2
    (bitta vaziyat) + 2 (60 daq), gapirish 1.1, 1.2 (ikki rasm), 2 (rasm), 3 (munozara).
    Test: {id, tr, uz, free, l, r, w, s} — toʻrt boʻlim:
-     l (tinglash), r (oʻqish): {min — daqiqa, parts: [qism]}
+     l (tinglash), r (oʻqish): {min — daqiqa, extra? — qoʻshimcha daqiqa, parts: [qism]}
        qism: {t — nomi, d — koʻrsatma, k: "mc" | "gap", lv, audio?: {cast: {ism: "f"|"m"}, lines: [[ism, gap]]}, title?, text?,
               sum? — xulosa matni «(n) ___» boʻsh joylari bilan, map? — xarita {w, h, paths, boxes: [{l, x, y, w, h}], marks, gate},
               o? — hamma savolga umumiy variantlar (uzun boʻlsa harf bilan: A, B…), qs: [savol]}
        savol: {q, k? — shu savolning turi (qismnikidan farq qilsa), h? — sarlavha («1-parcha»), audio?, e — izoh}
        mc: {o?, a — toʻgʻri variant raqami}; gap: {q — «___» joyi bilan, a — «a / b» variantlar}
      w (yozish): {min, ctx? — 1.1 va 1.2 uchun umumiy vaziyat, tasks: [{id, t, d, tr — topshiriq matni, ctx? — vaziyatni koʻrsatish,
-       min, max — soʻz, w — vazn, lv, need: [[talab, qolip]], m — namunaviy javob}]}
+       min, max — soʻz, lv, need: [[talab, qolip]], m — namunaviy javob}]}
        qolip — soʻz boshlari: "merhaba|selam" (js/exam.js soʻz chegarasini oʻzi qoʻshadi)
      s (gapirish): {parts: [{t, d, prep, talk — soniya, pics? — rasmlar (MK_PICS kalitlari),
        qs: [{q, prep?, talk? — shu savolniki, cues?, pro?, con?, kw — mavzu soʻzlari qolipi, m — namunaviy javob}]}]}
-   lv — qismning darajasi (A2…C1): tinglash va oʻqishda qiyinroq qism savoli koʻproq ball beradi (scale.w), gapirishda imtihonchiga aytiladi.
-   Ball: har boʻlim 0–75, umumiy — boʻlimlar oʻrtachasi; daraja — scale.bands. Tinglash/oʻqish: toʻplangan ball ulushi → 0–75
-   (scale.lr nuqtalari orasida chiziqli); yozish va gapirish — AI imtihonchi mezonlari (0–6 → 0–75, js/exam.js MK_BANDPTS). */
+   lv — qismning darajasi (A2…C1): tinglash va oʻqishda savolning boshlangʻich qiyinligi shundan (cefr.js CEFR.spread: A2 −2,2…−1,3,
+     B1 −1,2…−0,3, B2 −0,2…+1,0, C1 +1,1…+2,5 — qism ichida tartib bilan); savolda d — oʻz qiyinligi (logit), boʻlsa shu olinadi;
+     gapirishda imtihonchiga aytiladi.
+   l.extra — tinglashdan keyin javoblarni koʻrib chiqish uchun qoʻshimcha daqiqalar (imtihondagidek 45 + 10).
+   Ball (2026-12-04, Bilim va malakalarni baholash agentligining 75 ballik usuli — cefr.js, tools/cefr/): har boʻlim 0–75,
+   umumiy — toʻrt boʻlim oʻrtachasi; daraja va sertifikat — ball yaxlitlanganda scale.bands boʻyicha (38+). Tinglash/oʻqish — Rasch
+   modeli (θ → 50 + 10·Z), yozish — 3 topshiriq × 5 mezon (0–6, hajm cheklovi bilan) → 0–18 → 0–75, gapirish — 0–36 → 0–75.
+   Topshiriqlar min/max — koʻrsatiladigan talab; hajm meʼyori (cheklov uchun) — CEFR.WLIM (1.1: 35–70, 1.2: 110–165, 2: 165–220). */
 var MOCK = {
  "scale": {
   "max": 75,
@@ -33,39 +38,7 @@ var MOCK = {
     "B1",
     38
    ]
-  ],
-  "lr": [
-   [
-    0,
-    0
-   ],
-   [
-    0.3,
-    20
-   ],
-   [
-    0.55,
-    38
-   ],
-   [
-    0.72,
-    51
-   ],
-   [
-    0.88,
-    65
-   ],
-   [
-    1,
-    75
-   ]
-  ],
-  "w": {
-   "A2": 1,
-   "B1": 1,
-   "B2": 1.25,
-   "C1": 1.5
-  }
+  ]
  },
  "tests": [
   {
@@ -75,6 +48,7 @@ var MOCK = {
    "free": true,
    "l": {
     "min": 45,
+    "extra": 10,
     "parts": [
      {
       "t": "1-qism · Qisqa suhbatlar",
@@ -1149,9 +1123,8 @@ var MOCK = {
      {
       "id": "1.1",
       "t": "1.1-topshiriq · Doʻstga xabar",
-      "min": 45,
-      "max": 65,
-      "w": 1,
+      "min": 40,
+      "max": 60,
       "lv": "A2",
       "ctx": 1,
       "d": "Eʼlonni oʻqing. Shu sport zaliga birga qatnaydigan doʻstingizga norasmiy xabar yozing (taxminan 50 soʻz).",
@@ -1181,7 +1154,6 @@ var MOCK = {
       "t": "1.2-topshiriq · Rasmiy xat",
       "min": 120,
       "max": 150,
-      "w": 1.5,
       "lv": "B1",
       "ctx": 1,
       "d": "Xuddi shu eʼlon boʻyicha sport zali direktoriga rasmiy xat yozing (120–150 soʻz).",
@@ -1219,7 +1191,6 @@ var MOCK = {
       "t": "2-topshiriq · Insho",
       "min": 180,
       "max": 200,
-      "w": 2.5,
       "lv": "B2",
       "m": "Çocukların yabancı dil öğrenmeye ne zaman başlaması gerektiği, ailelerin ve öğretmenlerin sık sık tartıştığı bir konudur. Bence yabancı dil eğitimi ilkokulun ilk yılında başlamalıdır; ancak bu, ana dilin ihmal edilmesi anlamına gelmemelidir.\n\nHer şeyden önce, küçük çocuklar yeni sesleri büyüklerden çok daha kolay taklit eder. Örneğin altı yaşında şarkılar ve oyunlarla İngilizce öğrenen bir çocuk, yıllar sonra bile doğal bir telaffuzla konuşabilir. Ayrıca erken yaşta başka bir dille tanışmak, çocuğun farklı kültürlere karşı merakını artırır ve dünyaya daha açık bakmasını sağlar. Üstelik dil öğrenen çocuklar problem çözmede ve dikkat gerektiren işlerde de daha başarılı olabilir.\n\nÖte yandan, ana dilini henüz iyi bilmeyen bir çocuğun iki dili karıştırabileceği de doğrudur. Bu nedenle bazı uzmanlar önce ana dilin sağlamlaştırılmasını önerir. Ne var ki araştırmalar, bu karışıklığın genellikle kısa sürdüğünü gösteriyor. Asıl önemli olan, derslerin çocuğun yaşına uygun ve eğlenceli olmasıdır. Bu yüzden derslerde oyun, şarkı ve hikâye gibi yöntemler kullanılmalıdır.\n\nSonuç olarak, yabancı dil eğitimine erken başlamanın faydaları zararlarından fazladır. Okullar ana dil derslerine de yeterli zaman ayırırsa, çocuklar iki dili de başarıyla öğrenebilir. Bunun için ailelerin de evde çocuklarıyla bol bol kitap okuması gerekir. Kısacası, iki dil birbirinin rakibi değil, tamamlayıcısıdır.",
       "d": "Berilgan mavzu boʻyicha fikringizni dalillar va misollar bilan asoslab, insho yozing (180–200 soʻz).",

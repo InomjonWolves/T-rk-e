@@ -22,14 +22,17 @@
 let MK = null, MK_P = null, MK_PLAYING = null, MK_FOCUS = null, MK_MIC = null, MK_TK = 0, MK_SAVE_T = 0;
 const MK_KEY = "ty-mock-run", MK_PLAYS = 2, MK_SECS = ["l", "r", "w", "s"], MK_HIST = 40;
 let MK_RECS = {}, MK_REC = null, MK_RECOFF = false, MKF = null;
-const mkPlays = () => (MK && MK.strict ? 1 : MK_PLAYS);
+const mkPlays = () => MK_PLAYS;  // the real exam plays every recording twice — in the strict mode too
 const mkFwd = sec => MK && MK.strict && (sec === "l" || sec === "r");
 const MK_KIND = { l: "listening", r: "reading", w: "writing", s: "speaking" };
 const mkReady = () => typeof MOCK !== "undefined";
 function loadMock() {
   if (mkReady()) return Promise.resolve();
-  return MK_P || (MK_P = loadScript("mock.js").catch(e => { MK_P = null; throw e; }));
+  // The cohort's μ and σ (mock-calib.json, measured weekly) come with the tests; without them the scores use 0 and 1
+  const cal = fetch(AUDIO_BASE + "mock-calib.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { MOCK_CAL = j; }, () => {});
+  return MK_P || (MK_P = Promise.all([loadScript("mock.js"), Promise.race([cal, new Promise(r => setTimeout(r, 2500))])]).then(() => {}).catch(e => { MK_P = null; throw e; }));
 }
+let MOCK_CAL = null;
 const mkTest = id => mkReady() ? MOCK.tests.find(t => t.id === id) : null;
 const mkSk = sec => SKILLS.find(x => x.id === sec);
 const mkClock = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
@@ -37,16 +40,30 @@ const mkRe = src => new RegExp(`(^|[^a-zçğıöşü])(${src})`);
 const mkKind = x => x.q.k || x.p.k;
 // The audio a listening question is about: its own, the part's, or the extract heard just before it (two questions an extract)
 const mkAuOf = x => { if (x.q.audio || x.p.audio) return x.q.audio || x.p.audio; for (let i = x.qi - 1; i >= 0; i--) if (x.p.qs[i].audio) return x.p.qs[i].audio; return null; };
-const mkWords = t => String(t || "").trim().split(/\s+/).filter(w => /[a-zçğıöşüA-ZÇĞİÖŞÜ]/.test(w)).length;
-function mkLevel(v) { for (const [lv, min] of MOCK.scale.bands) if (v >= min) return lv; return "B1 dan past"; }
-/* Listening and reading → 0–75: a question of a harder part weighs more (scale.w by the part's level), and the share of
-   points goes through the scale's anchors (scale.lr): about 55% for B1, 72% for B2, 88% for C1 */
-function mkScale(p) {
-  const a = MOCK.scale.lr || [[0, 0], [1, MOCK.scale.max]];
-  for (let i = 1; i < a.length; i++) if (p <= a[i][0]) return a[i - 1][1] + (a[i][1] - a[i - 1][1]) * (p - a[i - 1][0]) / (a[i][0] - a[i - 1][0]);
-  return a[a.length - 1][1];
+const mkWords = t => CEFR.words(t);  // the agency's word count (cefr.js)
+/* Scoring — the agency's 0–75 method (cefr.js, CEFR): the level by the score rounded; listening and reading by the
+   Rasch ability of the answers and the questions' difficulties; writing 0–18 and speaking 0–36 turned into 0–75 */
+const mkLevel = v => CEFR.level(v)[0];
+const mkLevelOf = mkLevel;
+// A score as people read it: one decimal at most, with a comma (53,5 · 47)
+const mkN = v => v == null ? "—" : String(Math.round(v * 10) / 10).replace(".", ",");
+const mkN2 = v => v == null ? "—" : String(Math.round(v * 100) / 100).replace(".", ",").replace("-", "−");
+// The length of a written answer against its window
+const MK_WCST = { mos: ["ok", "Hajm meʼyorda"], biroz_chetlashgan: ["warn", "Hajm meʼyordan biroz chetlashgan — topshiriq bali 4,5 dan oshmaydi"], keskin_buzilgan: ["bad", "Hajm meʼyordan keskin chetlashgan — topshiriq bali 3 dan oshmaydi"] };
+const mkWcNote = w => `<p class="mk-wcnote ${MK_WCST[w.status][0]}">${w.wc} soʻz (meʼyor ${w.range}) · ${MK_WCST[w.status][1]}</p>`;
+// Each question's difficulty β (logit): its own q.d, or the first value by its part's level, spread through the level
+function mkBetas(t, sec) {
+  const qs = mkQs(t, sec), by = {};
+  qs.forEach(x => { if (x.q.d == null) (by[x.p.lv || "B1"] = by[x.p.lv || "B1"] || []).push(x); });
+  const b = new Map();
+  Object.entries(by).forEach(([lv, xs]) => xs.forEach((x, i) => b.set(x, CEFR.spread(lv, i, xs.length))));
+  return qs.map(x => x.q.d != null ? x.q.d : b.get(x));
 }
-const mkQw = x => (MOCK.scale.w || {})[x.p.lv] || 1;
+// The cohort's μ and σ of a test's section: measured from 200+ learners (mock-calib.json, tools/mock-calib.js), else 0 and 1
+function mkCal(t, sec) {
+  const c = (((typeof MOCK_CAL !== "undefined" && MOCK_CAL) || {}).tests || {})[t.id], x = c && c[sec];
+  return x && x.sigma > 0 && x.n >= 200 ? { mu: x.mu, sigma: x.sigma } : { mu: 0, sigma: 1 };
+}
 // The questions of a listening or reading section, numbered through the section
 function mkQs(t, sec) {
   const out = [];
@@ -59,7 +76,7 @@ function mkTurns(t) {
   t.s.parts.forEach((p, pi) => p.qs.forEach((q, qi) => out.push({ p, pi, q, qi, prep: q.prep != null ? q.prep : p.prep, talk: q.talk || p.talk })));
   return out;
 }
-const mkSecMin = (t, sec) => sec === "s" ? Math.ceil(mkTurns(t).reduce((a, x) => a + x.prep + x.talk + 20, 0) / 60) : t[sec].min;
+const mkSecMin = (t, sec) => sec === "s" ? Math.ceil(mkTurns(t).reduce((a, x) => a + x.prep + x.talk + 20, 0) / 60) : t[sec].min + (t[sec].extra || 0);
 const mkSecCount = (t, sec) => sec === "w" ? t.w.tasks.length : sec === "s" ? mkTurns(t).length : mkQs(t, sec).length;
 const mkSecUnit = sec => sec === "w" ? "topshiriq" : sec === "s" ? "savol" : "savol";
 
@@ -96,7 +113,7 @@ function mkBegin() {
   MK.phase = "run"; MK.pi = 0; MK.t = 0; MK.started = MK.started || Date.now();
   if (sec === "w" || sec === "s") MK.ai = mkAiCan() && S.aiOk === true && (sec === "w" || mkRecAble());
   if (sec === "s") MK.sp = { i: 0, st: "ready" };
-  else { MK.left = t[sec].min * 60; MK.dl = Date.now() + MK.left * 1000; }
+  else { MK.left = mkSecMin(t, sec) * 60; MK.dl = Date.now() + MK.left * 1000; }
   mkSave(); mkRender(true);
 }
 function mkAway() {
@@ -135,18 +152,18 @@ setInterval(mkTick, 1000);
 // The four sections are also the buttons for practising one section (2026-12-04: no second row of buttons)
 function mkSecGrid(t, r = {}) {
   return `<div class="mk-grid">${MK_SECS.map(sec => { const k = mkSk(sec), v = r.s && r.s[sec];
-    return `<button class="mk-cell" data-act="mk-start" data-id="${t.id}" data-s="${sec}"><span class="ico ${k.c}-t">${ICON[k.ico]}</span><b>${k.uz}${v != null ? ` <em>${v}</em>` : ""}</b><small>${mkSecCount(t, sec)} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daq</small></button>`; }).join("")}</div>`;
+    return `<button class="mk-cell" data-act="mk-start" data-id="${t.id}" data-s="${sec}"><span class="ico ${k.c}-t">${ICON[k.ico]}</span><b>${k.uz}${v != null ? ` <em>${mkN(v)}</em>` : ""}</b><small>${mkSecCount(t, sec)} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daq</small></button>`; }).join("")}</div>`;
 }
 function mkTestCard(t) {
   const r = (S.mk || {})[t.id] || {};
   const total = MK_SECS.reduce((a, s) => a + mkSecMin(t, s), 0);
   return `<div class="glass pad mk-test">
     <div class="mk-test-head"><div><b lang="tr">${esc(t.tr)}</b><small>${esc(t.uz)} · ~${Math.round(total / 6) / 10} soat</small></div>
-      ${r.b != null ? `<span class="mk-best" title="Eng yaxshi natija"><b>${r.b}</b><small>/ ${MOCK.scale.max}</small></span>` : ""}</div>
+      ${r.b != null ? `<span class="mk-best" title="Eng yaxshi natija"><b>${mkN(r.b)}</b><small>/ ${MOCK.scale.max}</small></span>` : ""}</div>
     <button class="btn btn-grad btn-block" data-act="mk-start" data-id="${t.id}" data-s="all">${ICON.trophy}Toʻliq sinov · qatʼiy rejimda</button>
     <p class="muted mk-or">Yoki bitta boʻlimni mashq qiling:</p>
     ${mkSecGrid(t, r)}
-    <button class="set-row mk-strict" data-act="mk-strict" role="switch" aria-checked="${!!S.mkStrict}"><span><b>Boʻlim mashqida ham qatʼiy rejim</b><small>Vaqt toʻxtamaydi, audio 1 marta, orqaga qaytilmaydi</small></span><span class="switch"></span></button>
+    <button class="set-row mk-strict" data-act="mk-strict" role="switch" aria-checked="${!!S.mkStrict}"><span><b>Boʻlim mashqida ham qatʼiy rejim</b><small>Vaqt toʻxtamaydi, orqaga qaytilmaydi</small></span><span class="switch"></span></button>
   </div>
   ${mkHistHTML(t)}`;
 }
@@ -166,27 +183,27 @@ function mkChart(runs) {
   const x = i => pts.length < 2 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (pts.length - 1), y = v => T + (1 - v / max) * (H - T - B);
   const bands = MOCK.scale.bands.map(([lv, min]) => `<line class="mk-ch-band" x1="${L}" x2="${W - R}" y1="${y(min)}" y2="${y(min)}"/><text class="mk-ch-lab" x="${W - R + 4}" y="${y(min) + 4}">${lv}</text>`).join("");
   const line = pts.length > 1 ? `<polyline class="mk-ch-line" points="${pts.map((p, i) => `${x(i)},${y(p.v)}`).join(" ")}"/>` : "";
-  const dots = pts.map((p, i) => `<g class="mk-ch-pt"><circle class="mk-ch-hit" cx="${x(i)}" cy="${y(p.v)}" r="13"/><circle class="mk-ch-dot" cx="${x(i)}" cy="${y(p.v)}" r="4.5"/><title>${mkDay(p.at)} · ${p.v}/${max} (${mkLevel(p.v)})${p.x ? " · qatʼiy" : ""}</title></g>`).join("");
+  const dots = pts.map((p, i) => `<g class="mk-ch-pt"><circle class="mk-ch-hit" cx="${x(i)}" cy="${y(p.v)}" r="13"/><circle class="mk-ch-dot" cx="${x(i)}" cy="${y(p.v)}" r="4.5"/><title>${mkDay(p.at)} · ${mkN(p.v)}/${max} (${mkLevel(p.v)})${p.x ? " · qatʼiy" : ""}</title></g>`).join("");
   const last = pts[pts.length - 1];
   const axis = `<text class="mk-ch-ax" x="${L - 6}" y="${y(0) + 4}" text-anchor="end">0</text><text class="mk-ch-ax" x="${L - 6}" y="${y(max) + 4}" text-anchor="end">${max}</text><line class="mk-ch-base" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`;
   const days = pts.map((p, i) => i === 0 || i === pts.length - 1 ? `<text class="mk-ch-ax" x="${x(i)}" y="${H - 6}" text-anchor="middle">${mkDay(p.at)}</text>` : "").join("");
-  return `<svg class="mk-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Toʻliq sinov natijalari: ${pts.map(p => p.v).join(", ")} (0–${max})">${axis}${bands}${line}${dots}${days}
-    <text class="mk-ch-val" x="${Math.min(x(pts.length - 1), W - R - 8)}" y="${y(last.v) - 10}" text-anchor="middle">${last.v}</text></svg>`;
+  return `<svg class="mk-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Toʻliq sinov natijalari: ${pts.map(p => mkN(p.v)).join("; ")} (0–${max})">${axis}${bands}${line}${dots}${days}
+    <text class="mk-ch-val" x="${Math.min(x(pts.length - 1), W - R - 8)}" y="${y(last.v) - 10}" text-anchor="middle">${mkN(last.v)}</text></svg>`;
 }
 function mkHistHTML(t) {
   const all = mkHistList(t.id);
   if (!all.length) return "";
   const full = all.filter(h => h.f), max = MOCK.scale.max;
   const row = h => `<div class="mk-hrow"><span class="mk-hday">${mkDay(h.at)}</span>
-    <span class="mk-hsecs">${MK_SECS.filter(s => h.s[s] != null).map(s => `<span class="mk-hs ${mkSk(s).c}-t" title="${mkSk(s).uz}">${ICON[mkSk(s).ico]}${h.s[s]}</span>`).join("")}${h.x ? `<span class="tag pink-t">qatʼiy</span>` : ""}</span>
-    <b>${h.f ? `${h.v}<small>/${max}</small>` : `<small>${mkSk(Object.keys(h.s)[0]).uz}</small>`}</b></div>`;
+    <span class="mk-hsecs">${MK_SECS.filter(s => h.s[s] != null).map(s => `<span class="mk-hs ${mkSk(s).c}-t" title="${mkSk(s).uz}">${ICON[mkSk(s).ico]}${mkN(h.s[s])}</span>`).join("")}${h.x ? `<span class="tag pink-t">qatʼiy</span>` : ""}</span>
+    <b>${h.f ? `${mkN(h.v)}<small>/${max}</small>` : `<small>${mkSk(Object.keys(h.s)[0]).uz}</small>`}</b></div>`;
   return `<section class="section"><div class="section-head"><h2>Natijalar tarixi</h2><span class="muted">${all.length} ta urinish</span></div>
     <div class="glass pad mk-hist">
       ${full.length ? `<p class="mk-ch-title"><b>Toʻliq sinov · umumiy ball</b>${full.length > 1 ? ` <span class="mk-delta ${full[full.length - 1].v >= full[full.length - 2].v ? "up" : "down"}">${mkDelta(full[full.length - 1].v - full[full.length - 2].v)}</span>` : ""}</p>${mkChart(full)}` : `<p class="muted">Toʻliq sinov topshirsangiz, umumiy ball oʻsishi shu yerda grafikda koʻrinadi.</p>`}
       <div class="mk-hrows">${all.slice(-8).reverse().map(row).join("")}</div>
     </div></section>`;
 }
-const mkDelta = d => (d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "±0");
+const mkDelta = d => { d = Math.round(d * 10) / 10; return d > 0 ? `+${mkN(d)}` : d < 0 ? `−${mkN(-d)}` : "±0"; };
 // The run before this one of the same kind (the full test, or the same single section)
 function mkPrev() {
   const runs = mkHistList(MK.id).filter(h => MK.full ? h.f : !h.f && h.s[MK.secs[0]] != null);
@@ -207,7 +224,7 @@ function mkPick(which) {
 /* The home page's first block: the full mock exam (always strict); one section on its own starts from #mock (2026-12-01:
    the four skill tiles left the home page — the Deneme card lists the same sections). Works before mock.js is loaded:
    counts and times come from MOCK_INFO, the scores from S.mk */
-const MOCK_INFO = { l: [35, 45, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
+const MOCK_INFO = { l: [35, 55, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
 function mkBest(sec) { let b = null; Object.values(S.mk || {}).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
 function mkHomeHub() {
   // Compact (2026-12-04): the sections on one line, the button and the results link in one row — the plan fits the first screen too
@@ -216,7 +233,7 @@ function mkHomeHub() {
   return `<section class="mk-hub" aria-labelledby="mk-hub-h">
     <div class="mk-deneme">
       <div class="mk-dn-top"><span class="hero-chip"><i>${ICON.trophy}</i><span data-lat="">CEFR · Multilevel</span></span>
-        ${best != null ? `<span class="mk-dn-best"><small>Eng yaxshi</small><b>${best}<small>/${max}</small></b><small>${mkLevelOf(best)}</small></span>` : `<span class="mk-dn-time">~${hours} soat</span>`}</div>
+        ${best != null ? `<span class="mk-dn-best"><small>Eng yaxshi</small><b>${mkN(best)}<small>/${max}</small></b><small>${mkLevel(best)}</small></span>` : `<span class="mk-dn-time">~${hours} soat</span>`}</div>
       <h2 id="mk-hub-h" lang="tr">Deneme <span class="hl">sınavı</span></h2>
       <p class="mk-dn-secs" lang="tr">${secs}</p>
       <p>Rasmiy vaqt, qatʼiy tartib, 0–${max} ball va daraja.</p>
@@ -229,7 +246,6 @@ function mkHomeHub() {
     ${nfix ? `<div class="mk-hub-links"><a class="link" href="#mock-fix">${ICON.target}Xatolar ustida ishlash · ${nfix}</a></div>` : ""}
   </section>`;
 }
-const mkLevelOf = v => mkReady() ? mkLevel(v) : v >= 65 ? "C1" : v >= 51 ? "B2" : v >= 38 ? "B1" : "B1 dan past";
 function viewMockList() {
   if (!mkReady()) return `${topbar()}${catLoader()}`;
   const sc = MOCK.scale;
@@ -242,9 +258,13 @@ function viewMockList() {
   <details class="glass mk-how"><summary><b>Qanday baholanadi?</b></summary>
     <div class="mk-how-body">
       <p>Har bir boʻlim <b>0–${sc.max}</b> ball bilan baholanadi, umumiy ball — toʻrt boʻlimning oʻrtachasi.</p>
-      <div class="mk-bands">${sc.bands.map(([lv, min], i) => `<span class="tag ${LV_COLOR[lv] || "sky"}-t">${lv}: ${min}${i ? `–${sc.bands[i - 1][1] - 1}` : `–${sc.max}`}</span>`).join("")}<span class="tag">B1 dan past: 0–${sc.bands[sc.bands.length - 1][1] - 1}</span></div>
-      <p>Tinglash va oʻqish — toʻgʻri javoblar soni boʻyicha. Yozish va gapirish avtomatik tekshiriladi: hajm, topshiriq talablari, bogʻlovchilar, imlo, mavzu soʻzlari. Bu <b>taxminiy</b> baho — rasmiy imtihonda ularni imtihonchilar baholaydi.</p>
-      <p>Vaqt faqat sinov oynasi ochiq turganda yuradi: chiqib ketsangiz, sinov toʻxtab turadi va javoblaringiz saqlanadi. <b>Qatʼiy rejimda</b> esa vaqt toʻxtamaydi, har bir audio bir marta eshittiriladi va oldingi qismga qaytib boʻlmaydi.</p>
+      <div class="mk-bands">${sc.bands.map(([lv, min], i) => `<span class="tag ${LV_COLOR[lv] || "sky"}-t">${lv}: ${min}${i ? `–${sc.bands[i - 1][1] - 1}` : `–${sc.max}`}</span>`).join("")}<span class="tag">${CEFR.BELOW}: 0–${sc.bands[sc.bands.length - 1][1] - 1}</span></div>
+      <p>Baholash Bilim va malakalarni baholash agentligining 75 ballik usuli boʻyicha: daraja — ball yaxlitlanganda; <b>38 va undan yuqori</b> (B1, B2, C1) natijaga sinov sertifikati beriladi.</p>
+      <p><b>Tinglash va oʻqish</b> — Rasch modeli: har bir savolning qiyinligi hisobga olinadi, javoblaringizdan qobiliyat (θ, logit) topiladi va 0–75 ga oʻtkaziladi: 50 + 10 × Z. Qiyin savolga toʻgʻri javob koʻproq taʼsir qiladi.</p>
+      <p><b>Yozish</b> — 3 topshiriq, har biri 5 mezon boʻyicha 0–6: topshiriq va uslub, grammatika, lugʻat, matn yaxlitligi, imlo. Hajm meʼyordan chetlashsa, topshiriq bali 4,5 yoki 3 dan oshmaydi. Uch topshiriq yigʻindisi (0–18) 0–75 ga oʻtkaziladi.</p>
+      <p><b>Gapirish</b> — talaffuz, ravonlik, grammatika, lugʻat va mantiqiy bogʻliqlik; umumiy baho (0–36) 0–75 ga oʻtkaziladi.</p>
+      <p>Yozish va gapirishni AI imtihonchi baholaydi (hisobga kirgan boʻlsangiz), aks holda sayt qoidalari bilan — bu <b>taxminiy</b> baho. Rasmiy imtihonda ularni imtihonchilar baholaydi.</p>
+      <p>Vaqt faqat sinov oynasi ochiq turganda yuradi: chiqib ketsangiz, sinov toʻxtab turadi va javoblaringiz saqlanadi. <b>Qatʼiy rejimda</b> esa vaqt toʻxtamaydi va oldingi qismga qaytib boʻlmaydi. Har bir audio, imtihondagidek, ikki marta eshittiriladi.</p>
     </div></details>`;
 }
 function viewMock(id) {
@@ -283,7 +303,7 @@ function mkRunHTML(t) {
   const sec = MK.secs[MK.si], k = mkSk(sec);
   if (MK.phase === "intro") {
     const parts = sec === "w" ? t.w.tasks : t[sec].parts, n = mkSecCount(t, sec);
-    const st = MK.strict, rules = { l: st ? "Har bir audio faqat 1 marta eshittiriladi. Keyingi qismga oʻtgach, orqaga qaytib boʻlmaydi. Savollarni audio boshlanishidan oldin oʻqib oling." : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. Savollarni audio boshlanishidan oldin oʻqib oling.`, r: st ? "Keyingi qismga oʻtgach, oldingisiga qaytib boʻlmaydi. Vaqt sinovdan chiqib ketsangiz ham yuradi." : "Qismlar orasida bemalol oʻtishingiz mumkin. Javobni oʻzgartirish mumkin — boʻlim yakunlanguncha.", w: "Matnni klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki oq qogʻozga qoʻlda yozib, rasmini yuklang (AI imtihonchi bilan)" : "") + ". Soʻz soni pastda koʻrinib turadi." + (st ? " Vaqt sinovdan chiqib ketsangiz ham yuradi." : ""), s: "Har bir savolda avval tayyorlanish, keyin gapirish vaqti bor. Mikrofon gapirish vaqtida oʻzi yoqiladi." + (st ? " Javobni qayta yozib boʻlmaydi." : "") }[sec];
+    const st = MK.strict, rules = { l: `Har bir audio ${MK_PLAYS} marta eshittiriladi. ${t.l.extra ? `${t.l.min} daqiqa tinglash va ${t.l.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}${st ? "Keyingi qismga oʻtgach, orqaga qaytib boʻlmaydi. " : ""}Savollarni audio boshlanishidan oldin oʻqib oling.`, r: st ? "Keyingi qismga oʻtgach, oldingisiga qaytib boʻlmaydi. Vaqt sinovdan chiqib ketsangiz ham yuradi." : "Qismlar orasida bemalol oʻtishingiz mumkin. Javobni oʻzgartirish mumkin — boʻlim yakunlanguncha.", w: "Matnni klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki oq qogʻozga qoʻlda yozib, rasmini yuklang (AI imtihonchi bilan)" : "") + ". Soʻz soni pastda koʻrinib turadi." + (st ? " Vaqt sinovdan chiqib ketsangiz ham yuradi." : ""), s: "Har bir savolda avval tayyorlanish, keyin gapirish vaqti bor. Mikrofon gapirish vaqtida oʻzi yoqiladi." + (st ? " Javobni qayta yozib boʻlmaydi." : "") }[sec];
     return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Imtihon sinovi</a></div>
     <div class="glass pad mk-intro">
       <span class="mk-intro-ico ${k.c}-t">${ICON[k.ico]}</span>
@@ -498,7 +518,7 @@ function mkTaskHTML(tk, t) {
     ${tk.ctx && t.w.ctx ? `<article class="mk-text mk-situ" lang="tr">${mkParas(t.w.ctx)}</article>` : ""}
     <article class="mk-text mk-task" lang="tr">${mkParas(tk.tr)}</article>
     <textarea class="mk-write" data-mkw="${tk.id}" lang="tr" spellcheck="false" autocapitalize="sentences" rows="10" aria-label="${esc(tk.t)} — matningiz" placeholder="Shu yerga turkcha yozing…">${esc(v)}</textarea>
-    <div class="mk-wc"><span id="mk-wc-${tk.id.replace(".", "-")}" class="${wc >= tk.min && wc <= tk.max ? "ok" : ""}">${wc} soʻz</span><small>talab: ${tk.min}–${tk.max} soʻz</small></div>
+    <div class="mk-wc"><span id="mk-wc-${tk.id.replace(".", "-")}" class="${wc ? MK_WCST[mkWc(tk, v).status][0] : ""}">${wc} soʻz</span><small>talab: ${tk.min}–${tk.max} soʻz · meʼyor ${mkWc(tk, "").range}</small></div>
     ${mkChars()}
     ${MK.ai ? mkOcrHTML(tk) : ""}
   </section>`;
@@ -653,16 +673,16 @@ const mkRecAudio = i => MK_RECS[i] ? `<div class="mk-myrec"><small>${ICON.ear}Ja
 
 /* ---------- The AI examiner (bot/api/ai.js, Google Gemini) ----------
    Writing and speaking are graded the way the exam's examiners do it: a band 0–6 per criterion (0 — nothing, 1 A1 …
-   5 C1, 6 C2), turned into 0–75 (MK_BANDPTS). Only for signed-in learners who agreed (S.aiOk); otherwise, offline, or
-   when the free daily quota is spent, the site's own rules grade as before. MK.ai — this run uses it. */
-const MK_BANDPTS = [0, 13, 26, 38, 51, 65, 75];
+   5 C1, 6 C2) — writing in five criteria (CEFR.WCRIT), speaking in five (MK_CRIT_AI.s); the section's 0–18 / 0–36 →
+   0–75 by the agency's tables (cefr.js). Only for signed-in learners who agreed (S.aiOk); otherwise, offline, or when the
+   free daily quota is spent, the site's own rules grade (their bands at most C1). MK.ai — this run uses it. */
 const MK_BANDLV = ["—", "A1", "A2", "B1", "B2", "C1", "C2"];
 const mkAiURL = () => window.AI_URL || "";
 const mkAiUser = () => !!(USER && auth && auth.currentUser && !needsVerify(auth.currentUser));
 const mkAiCan = () => !!mkAiURL() && mkAiUser() && navigator.onLine !== false;
 const mkAiFor = sec => (sec === "w" || sec === "s") && MK && MK.ai;
-// A band average (fractions too) → 0–75
-function mkBandPts(b) { b = Math.max(0, Math.min(6, b)); const i = Math.floor(b); return i >= 6 ? 75 : MK_BANDPTS[i] + (MK_BANDPTS[i + 1] - MK_BANDPTS[i]) * (b - i); }
+// The level a band (0–6, fractions too) stands for
+const mkBandLv = b => MK_BANDLV[Math.max(0, Math.min(6, Math.round(b)))];
 async function mkAi(op, body, tries = 2) {
   const u = auth && auth.currentUser;
   if (!u || !mkAiURL()) throw Object.assign(new Error("off"), { code: 0 });
@@ -756,29 +776,27 @@ async function mkAiWrite(t) {
   }));
   if (MK) MK.wait = null;
 }
-// The examiner's bands with the length rules every examiner keeps: far too short cannot show range, too long loses
-function mkWriteBands(r, tk, wc) {
-  const b = Object.assign({}, r.b);
-  if (wc < tk.min * 0.5) { b.ta = Math.min(b.ta, 1); ["co", "lx", "gr"].forEach(k => { b[k] = Math.min(b[k], 2); }); }
-  else if (wc < tk.min * 0.8) b.ta = Math.min(b.ta, 3);
-  if (wc > tk.max * 1.5) b.ta = Math.max(0, b.ta - 1);
-  return b;
-}
-const mkAvg = b => { const v = Object.values(b); return v.reduce((a, x) => a + x, 0) / v.length; };
-// One writing task → { v (0–75), s (0–100), ai } — by the examiner if there is a grade for this very text
+// The average of the criteria a grade has (an older grade may miss one)
+const mkAvgOf = (b, ks) => { const v = ks.map(k => b[k]).filter(x => typeof x === "number"); return v.length ? CEFR.fsum(v) / v.length : 0; };
+// A task's length window: the agency's for the three tasks of the format, its own range otherwise
+const mkWc = (tk, txt) => CEFR.wordCheck(txt, tk.id, CEFR.WLIM[tk.id] ? null : { min: Math.round(tk.min * 0.8), max: Math.round(tk.max * 1.15) });
+/* One writing task → { score (0–6), s (0–100), ai, b, wc } — the examiner's five criteria averaged (or the site's rules'),
+   capped by the length: a bit off the window → at most 4,5, far off → at most 3 */
 function mkWriteTask(t, tk) {
-  const txt = MK.ans.w[tk.id] || "", wc = mkWords(txt), r = (MK.aw || {})[tk.id];
-  if (!wc) return { v: 0, s: 0, ai: false };
-  if (r && r.b && r.txt === txt) { const b = mkWriteBands(r, tk, wc), v = Math.round(mkBandPts(mkAvg(b))); return { v, s: Math.round(v / 75 * 100), ai: true, b }; }
-  const h = mkWriteCheck(txt, tk);
-  return { v: Math.round(h.s / 100 * 75), s: h.s, ai: false, h };
+  const txt = MK.ans.w[tk.id] || "", wc = mkWc(tk, txt), r = (MK.aw || {})[tk.id];
+  if (!wc.wc) return { score: 0, s: 0, ai: false, wc };
+  let b, ai = false, h = null;
+  if (r && r.b && r.txt === txt) { b = Object.assign({}, r.b); ai = true; }
+  else { h = mkWriteCheck(txt, tk); b = h.b; }
+  const score = CEFR.taskScore(Object.assign({}, b, Object.fromEntries(CEFR.WCRIT.filter(k => typeof b[k] !== "number").map(k => [k, mkAvgOf(b, CEFR.WCRIT)]))), wc.cap);
+  return { score, s: Math.round(score / 6 * 100), ai, b, wc, h };
 }
 // The examiner's report on one answer: bands, points, mistakes, the corrected text, strengths and advice
 const MK_ERRT = { grammar: "grammatika", spelling: "imlo", word: "soʻz", punct: "tinish belgisi", style: "uslub", pron: "talaffuz" };
-const MK_CRIT_AI = { w: [["ta", "Topshiriqni bajarish", "Talablar, uslub, hajm"], ["co", "Bogʻlanish va tuzilish", "Tartib, xatboshilar, bogʻlovchilar"], ["lx", "Lugʻat boyligi", "Soʻzlarning xilma-xilligi va aniqligi"], ["gr", "Grammatika va imlo", "Qoʻshimchalar, zamonlar, tinish belgilari"]],
-  s: [["ta", "Mavzuni ochish", "Savolga javob, fikrlar, misollar"], ["fl", "Ravonlik va izchillik", "Toʻxtalishlar, tartib, bogʻlovchilar"], ["lx", "Lugʻat boyligi", "Soʻzlarning xilma-xilligi va aniqligi"], ["gr", "Grammatika", "Toʻgʻriligi va xilma-xilligi"], ["pr", "Talaffuz", "Tovushlar, urgʻu, ohang"]] };
-const mkBandsHTML = (b, sec) => `<div class="mk-rub">${MK_CRIT_AI[sec].map(([k, name, sub]) => `<div class="mk-rrow"><span><b>${name}</b><small>${sub}</small></span>
-  <span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${b[k]}" aria-label="${name}"><i style="width:${Math.round(b[k] / 6 * 100)}%"></i></span><b class="mk-rv5">${MK_BANDLV[b[k]]}</b></div>`).join("")}</div>`;
+const MK_CRIT_AI = { w: [["ta", "Topshiriq va uslub", "Talablar, rasmiy yoki norasmiy uslub"], ["gr", "Grammatika", "Qoʻshimchalar, zamonlar, gap tuzilishi"], ["lx", "Lugʻat boyligi", "Soʻzlarning xilma-xilligi va aniqligi"], ["co", "Matn yaxlitligi", "Tartib, xatboshilar, bogʻlovchilar"], ["sp", "Imlo va tinish belgilari", "Harflar, bosh harf, tinish belgilari"]],
+  s: [["pr", "Talaffuz", "Tovushlar, urgʻu, ohang"], ["fl", "Ravonlik", "Toʻxtalishlar, pauzalar, tezlik"], ["gr", "Grammatika", "Toʻgʻriligi va xilma-xilligi"], ["lx", "Lugʻat boyligi", "Soʻzlarning xilma-xilligi va aniqligi"], ["co", "Mantiqiy bogʻliqlik", "Savolga javob, fikrlar tartibi, misollar"]] };
+const mkBandsHTML = (b, sec) => `<div class="mk-rub">${MK_CRIT_AI[sec].filter(([k]) => typeof b[k] === "number").map(([k, name, sub]) => `<div class="mk-rrow"><span><b>${name}</b><small>${sub}</small></span>
+  <span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${b[k]}" aria-label="${name}"><i style="width:${Math.round(b[k] / 6 * 100)}%"></i></span><b class="mk-rv5">${mkBandLv(b[k])}</b></div>`).join("")}</div>`;
 // The corrected text with what changed marked (a word diff)
 function mkDiff(a, b) {
   const x = String(a).split(/(\s+)/), y = String(b).split(/(\s+)/);
@@ -882,44 +900,43 @@ function mkMeter(rec) {
   } catch (e) {}
 }
 // One spoken answer → { v (0–75), s (0–100), ai, b } — by the examiner, or by the site's rules from the words heard
+// One spoken answer → { band (0–6), s (0–100), ai, b } — the examiner's five criteria averaged, or the site's rules'
+const MK_SCRIT = MK_CRIT_AI.s.map(c => c[0]);
 function mkSpeakTurn(x, i) {
   const r = (MK.as || {})[i], heard = (MK.ans.s[i] || {}).text || "";
   if (r && r.b) {
     const wc = mkWords(r.said), b = Object.assign({}, r.b);
     // Too little speech cannot show much, whatever was said
     if (wc < x.talk * 0.15) Object.keys(b).forEach(k => { b[k] = Math.min(b[k], 2); });
-    else if (wc < x.talk * 0.35) b.ta = Math.min(b.ta, 3);
-    const v = Math.round(mkBandPts(mkAvg(b)));
-    return { v, s: Math.round(v / 75 * 100), ai: true, b, wc };
+    else if (wc < x.talk * 0.35) ["co", "ta"].forEach(k => { if (typeof b[k] === "number") b[k] = Math.min(b[k], 3); });
+    const band = mkAvgOf(b, MK_SCRIT.concat(MK_SCRIT.some(k => typeof b[k] === "number") ? [] : ["ta"]));
+    return { band, s: Math.round(band / 6 * 100), ai: true, b, wc };
   }
-  const h = mkSpeakScore(r && r.said ? r.said : heard, x);
-  return { v: Math.round(h.s / 100 * 75), s: h.s, ai: false, h };
+  const h = mkSpeakScore(r && r.said ? r.said : heard, x), band = h.s / 100 * 5;
+  return { band, s: Math.round(band / 6 * 100), ai: false, h };
 }
 
 /* ---------- Scoring ---------- */
-/* Writing in four criteria, each 0–1, the way examiners look at a text: the task (its points and length), grammar and
-   spelling, the range of words, and how the text holds together. The task score is their average. */
-const MK_CRIT = [["ta", "Topshiriqni bajarish", "Talablar va hajm"], ["gr", "Grammatika va imlo", "Qoʻshimchalar, harflar, tinish belgilari"], ["lx", "Lugʻat boyligi", "Xilma-xil soʻzlar, takrorlarsiz"], ["co", "Bogʻlanish va tuzilish", "Bogʻlovchilar, gaplar uzunligi"]];
+/* The site's own writing check when the examiner is not there: five criteria, each 0–1 (bands 0–5) */
 function mkWriteCheck(text, tk) {
   const r = wrCheck(text || "", { u: { id: "", level: tk.lv || "B1" }, tgt: { min: tk.min, max: tk.max, unit: "soʻz" }, goals: tk.need.map(([l, src]) => [l, mkRe(src)]) });
-  if (!r.wc) return { s: 0, r, c: { ta: 0, gr: 0, lx: 0, co: 0 } };
+  if (!r.wc) return { s: 0, r, c: { ta: 0, gr: 0, lx: 0, co: 0, sp: 0 }, b: { ta: 0, gr: 0, lx: 0, co: 0, sp: 0 } };
   const vol = Math.min(1, r.wc / tk.min), goals = r.goals.length ? r.goals.filter(g => g.ok).length / r.goals.length : 1;
   const ta = Math.max(0, 0.6 * goals + 0.4 * vol - (r.wc > tk.max * 1.6 ? 0.15 : 0));
   const sp = 1 - Math.min(1, r.spell.length / Math.max(3, r.wc / 15)), pu = r.sc ? 1 - Math.min(1, (r.lowerStart + r.noEnd) / r.sc) : 0;
-  const gr = 0.7 * sp + 0.3 * pu;
+  const gr = 0.6 * goals + 0.4 * sp, spl = 0.6 * sp + 0.4 * pu;
   const ws = String(text).toLocaleLowerCase("tr").match(/[a-zçğıöşüâîû]{3,}/g) || [], ttr = ws.length ? new Set(ws).size / ws.length : 0;
   const lx = Math.max(0, Math.min(1, ttr / 0.7) - 0.1 * r.reps.length) * vol;
   const avg = r.sc ? r.wc / r.sc : r.wc, sent = avg >= 5 && avg <= 26 ? 1 : avg < 5 ? avg / 5 : Math.max(0, 1 - (avg - 26) / 20);
   const co = (0.7 * Math.min(1, r.conns.length / r.needC) + 0.3 * sent) * Math.min(1, vol * 1.25);
-  const c = { ta, gr, lx, co };
-  let s = Math.round(100 * (ta + gr + lx + co) / 4);
+  const c = { ta, gr, lx, co, sp: spl };
+  let s = Math.round(100 * (ta + gr + lx + co + spl) / 5);
   // Far too short is not a text yet
   if (r.wc < tk.min * 0.5) s = Math.round(s * r.wc / tk.min);
-  return { s, r, c };
+  // The site's rules cannot tell a C2 text: their bands reach C1 (5) at most
+  const b = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Math.round(Math.max(0, Math.min(1, v)) * 50) / 10]));
+  return { s, r, c, b };
 }
-const mkBand = v => Math.round(v * 5);
-const mkRubric = c => `<div class="mk-rub">${MK_CRIT.map(([k, name, sub]) => `<div class="mk-rrow"><span><b>${name}</b><small>${sub}</small></span>
-  <span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${mkBand(c[k])}" aria-label="${name}"><i style="width:${mkBand(c[k]) * 20}%"></i></span><b class="mk-rv5">${mkBand(c[k])}/5</b></div>`).join("")}</div>`;
 const mkModel = (m, say) => m ? `<details class="mk-model"><summary>${ICON.spark}Namunaviy javob</summary><div class="mk-model-body"><p lang="tr">${esc(m).replace(/\n/g, "<br>")}</p>${say ? `<button class="btn btn-soft" data-act="say" data-t="${esc(m)}">${ICON.speak}Tinglash</button>` : ""}<small class="muted">Bu — yaxshi javobning bir namunasi. Uni yodlash shart emas: tuzilishi, bogʻlovchilari va soʻzlariga eʼtibor bering.</small></div></details>` : "";
 function mkSpeakScore(text, x) {
   const ws = String(text || "").toLocaleLowerCase("tr").split(/\s+/).filter(w => /[a-zçğıöşü]/.test(w)), wc = ws.length;
@@ -932,22 +949,33 @@ function mkSpeakScore(text, x) {
 }
 function mkScoreSec(t, sec) {
   const max = MOCK.scale.max;
+  // Writing: the three tasks' 0–6 add up to 0–18 → 0–75
   if (sec === "w") {
-    const items = t.w.tasks.map(tk => mkWriteTask(t, tk)), wsum = t.w.tasks.reduce((a, x) => a + x.w, 0);
-    const v = t.w.tasks.reduce((a, tk, i) => a + items[i].v * tk.w, 0) / wsum;
-    return { v: Math.round(v), p: v / max, items: items.map(x => x.s), ai: items.filter(x => x.ai).length };
+    const items = t.w.tasks.map(tk => mkWriteTask(t, tk)), raw = Math.round(CEFR.fsum(items.map(x => x.score)) * 100) / 100, v = CEFR.writing18to75(raw);
+    return { v, raw, p: v / max, items: items.map(x => x.s), ai: items.filter(x => x.ai).length };
   }
+  // Speaking: the answers' bands, weighted by their speaking time, as one rater's 0–36 (band × 6) → 0–75
   if (sec === "s") {
-    const turns = mkTurns(t), items = turns.map((x, i) => mkSpeakTurn(x, i)), wsum = turns.reduce((a, x) => a + x.talk, 0);
-    const v = turns.reduce((a, x, i) => a + items[i].v * x.talk, 0) / wsum;
-    return { v: Math.round(v), p: v / max, items: items.map(x => x.s), ai: items.filter(x => x.ai).length };
+    const turns = mkTurns(t), items = turns.map((x, i) => mkSpeakTurn(x, i)), wsum = CEFR.fsum(turns.map(x => x.talk));
+    const raw = Math.round(6 * CEFR.fsum(turns.map((x, i) => items[i].band * x.talk)) / wsum * 100) / 100, sp = CEFR.speaking([raw]);
+    return { v: sp.v, raw, p: sp.v / max, items: items.map(x => x.s), ai: items.filter(x => x.ai).length };
   }
-  const qs = mkQs(t, sec), ok = qs.map(x => mkRight(sec, x)), right = ok.filter(Boolean).length;
-  const tot = qs.reduce((a, x) => a + mkQw(x), 0), got = qs.reduce((a, x, i) => a + (ok[i] ? mkQw(x) : 0), 0);
+  // Listening and reading: the Rasch ability of the answers (0/1) on the questions' difficulties, Z on the cohort → 0–75
+  const qs = mkQs(t, sec), ok = qs.map(x => mkRight(sec, x)), cal = mkCal(t, sec);
+  const rc = CEFR.receptive(ok.map(o => (o ? 1 : 0)), mkBetas(t, sec), cal.mu, cal.sigma);
   // Right answers by the level of their part — what the learner already masters and where it stops
   const lvs = {};
   qs.forEach((x, i) => { const l = x.p.lv || "—", c = lvs[l] = lvs[l] || [0, 0]; c[1]++; if (ok[i]) c[0]++; });
-  return { v: Math.round(mkScale(got / tot)), p: right / qs.length, right, n: qs.length, ok, lvs };
+  return { v: rc.v, p: rc.right / qs.length, right: rc.right, n: qs.length, ok, lvs, th: rc.th, z: rc.z, mu: cal.mu, sigma: cal.sigma };
+}
+/* Calibration: a finished listening or reading section's answers (0/1 in question order) and θ go to mkr/ — no name, no
+   account id — for tools/mock-calib.js, which measures each test's μ and σ once 200+ learners took it (mock-calib.json).
+   Only signed-in learners with the anonymous statistics on (S.anon), like the other statistics. */
+function mkrPush(t, sec, sc) {
+  if (typeof USER === "undefined" || !USER || !db || S.anon === false || !sc.ok || sc.th == null) return;
+  try {
+    db.collection("mkr").add({ t: t.id, s: sec, th: sc.th, r: sc.ok.map(o => (o ? 1 : 0)).join(""), n: sc.ok.length, at: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+  } catch (e) {}
 }
 function mkRight(sec, x) {
   const v = MK.ans[sec][x.k];
@@ -963,8 +991,8 @@ function mkEnd() {
     const t = mkTest(MK.id), sc = mkScoreSec(t, sec);
     MK.score[sec] = sc;
     // Every answer counts for its skill; the section's XP like any practice of that skill
-    if (sec === "l" || sec === "r") { sc.ok.forEach(ok => skillLog(sec, ok)); mkQs(t, sec).forEach((x, i) => mkmMark(`${t.id}|${sec}|${x.k}`, sc.ok[i])); }
-    else sc.items.forEach(s => skillLog(sec, s >= 70));
+    if (sec === "l" || sec === "r") { sc.ok.forEach(ok => skillLog(sec, ok)); mkQs(t, sec).forEach((x, i) => mkmMark(`${t.id}|${sec}|${x.k}`, sc.ok[i])); mkrPush(t, sec, sc); }
+    else sc.items.forEach(s => skillLog(sec, s >= 50));
     skillTime(sec, MK.used[sec] || 0);
     const a = xpAward(MK_KIND[sec], { acc: sc.p, key: `mk|${MK.id}|${sec}`, sk: sec });
     MK.xp[sec] = a.xp;
@@ -979,8 +1007,9 @@ function mkEnd() {
   else fin();
 }
 function mkDone(t) {
-  const vs = MK.secs.map(s => MK.score[s].v), v = Math.round(vs.reduce((a, x) => a + x, 0) / vs.length);
-  MK.phase = "done"; MK.res = { v, lv: mkLevel(v), at: Date.now() };
+  // The final score: the average of the sections (the four skills in a full test), the level and the certificate by it rounded
+  const f = CEFR.final(Object.fromEntries(MK.secs.map(s => [s, MK.score[s].v]))), v = f.avg;
+  MK.phase = "done"; MK.res = { v, lv: f.lv, cert: MK.full && f.cert, weak: f.weakest, strong: f.strongest, at: Date.now() };
   S.mk = S.mk || {};
   const r = S.mk[t.id] = S.mk[t.id] || {};
   r.s = r.s || {};
@@ -997,19 +1026,20 @@ function mkDone(t) {
 function mkResultHTML(t) {
   const res = MK.res, max = MOCK.scale.max, k = s => mkSk(s), many = MK.secs.length > 1, prev = mkPrev(), nfix = mkmActive().length;
   const dl = (a, b) => b == null ? "" : `<span class="mk-delta ${a >= b ? "up" : "down"}" title="Oldingi urinishga nisbatan">${mkDelta(a - b)}</span>`;
-  const weak = many ? MK.secs.slice().sort((a, b) => MK.score[a].v - MK.score[b].v)[0] : null;
+  const weak = many ? res.weak || MK.secs.slice().sort((a, b) => MK.score[a].v - MK.score[b].v)[0] : null;
   const xp = MK.secs.reduce((a, s) => a + (MK.xp[s] || 0), 0);
   const tips = { l: ['data-act="sk-go" data-s="l"', "Tinglash mashqi", "Suhbat va gaplarni matnsiz tinglab tushunish"], r: ['href="#oqish"', "Oʻqish matnlari", "Matn va savollar — har kuni bittadan"], w: ['href="#gx"', "Qoidalar mashqi", "Qoʻshimchalar, zamonlar va bogʻlovchilar"], s: ['data-act="sk-go" data-s="s"', "Gapirish mashqi", "Gaplarni ovoz chiqarib takrorlash va talaffuz"] };
   const row = s => { const v = MK.score[s].v, sc = MK.score[s]; return `<div class="mk-srow"><span class="ico ${k(s).c}-t">${ICON[k(s).ico]}</span><span class="mk-sname"><b>${k(s).uz}</b><small>${mkLevel(v)}${sc.n ? ` · ${sc.right}/${sc.n} toʻgʻri` : sc.ai ? " · AI imtihonchi" : ""}</small></span>
-    <span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${v}" aria-label="${k(s).uz}"><i style="width:${Math.round(v / max * 100)}%"></i></span><b class="mk-sv">${v}${prev ? dl(v, prev.s[s]) : ""}</b></div>`; };
+    <span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.round(v)}" aria-label="${k(s).uz}"><i style="width:${Math.round(v / max * 100)}%"></i></span><b class="mk-sv">${mkN(v)}${prev ? dl(v, prev.s[s]) : ""}</b></div>`; };
   return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Imtihon sinovi</a></div>
   <div class="glass pad mk-res">
     ${catSVG({ pose: res.v >= MOCK.scale.bands[1][1] ? "cheer" : "sit", cls: "mascot" })}
     <small class="muted">${many ? "Umumiy natija" : `${k(MK.secs[0]).uz} boʻlimi`} · <span lang="tr">${esc(t.tr)}</span></small>
-    <div class="mk-score"><b>${res.v}</b><small>/ ${max}</small>${prev ? dl(res.v, prev.f ? prev.v : prev.s[MK.secs[0]]) : ""}</div>
-    ${prev ? `<small class="muted">Oldingi urinish (${mkDay(prev.at)}): ${prev.f ? prev.v : prev.s[MK.secs[0]]}</small>` : ""}
+    <div class="mk-score"><b>${mkN(res.v)}</b><small>/ ${max}</small>${prev ? dl(res.v, prev.f ? prev.v : prev.s[MK.secs[0]]) : ""}</div>
+    ${prev ? `<small class="muted">Oldingi urinish (${mkDay(prev.at)}): ${mkN(prev.f ? prev.v : prev.s[MK.secs[0]])}</small>` : ""}
     <span class="tag ${LV_COLOR[res.lv] || "pink"}-t mk-lv">Taxminiy daraja: ${res.lv}</span>
     ${mkLadder(res.v)}
+    ${MK.full ? mkCertBlock(res) : ""}
     <span class="mk-tags">${xp ? `<span class="tag orange-t">+${xp} XP</span>` : ""}${MK.strict ? `<span class="tag pink-t">Qatʼiy rejim</span>` : ""}</span>
     <p class="muted">${res.v >= MOCK.scale.bands[0][1] ? "Ajoyib natija! Imtihonga tayyorgarligingiz yuqori." : res.v >= MOCK.scale.bands[1][1] ? "Yaxshi natija! Zaif boʻlimni kuchaytirsangiz, yanada yuqori ball olasiz." : res.v >= MOCK.scale.bands[2][1] ? "Yomon emas! Pastdagi xatolar tahlilini koʻrib chiqing." : "Boshlanishi yaxshi. Kursni davom ettirib, sinovni keyinroq qayta topshiring."}</p>
   </div>
@@ -1023,8 +1053,8 @@ function mkResultHTML(t) {
 // Where the score stands on the 0–75 scale with its B1 / B2 / C1 thresholds
 function mkLadder(v) {
   const sc = MOCK.scale, max = sc.max, b = sc.bands.slice().reverse(), pc = x => (x / max * 100).toFixed(1);
-  const segs = [["B1 dan past", 0], ...b].map(([lv, min], i, a) => `<span class="mk-lseg${mkLevel(v) === lv ? " on" : ""}" style="left:${pc(min)}%;width:${pc((i + 1 < a.length ? a[i + 1][1] : max) - min)}%"><small>${lv === "B1 dan past" ? "&lt;B1" : lv}</small><em>${min}</em></span>`).join("");
-  return `<div class="mk-ladder" role="img" aria-label="${v} ball: ${mkLevel(v)}">${segs}<i class="mk-lpin" style="left:${pc(Math.min(v, max))}%"></i></div>`;
+  const segs = [[CEFR.BELOW, 0], ...b].map(([lv, min], i, a) => `<span class="mk-lseg${mkLevel(v) === lv ? " on" : ""}" style="left:${pc(min)}%;width:${pc((i + 1 < a.length ? a[i + 1][1] : max) - min)}%"><small>${lv === CEFR.BELOW ? "&lt;B1" : lv}</small><em>${min}</em></span>`).join("");
+  return `<div class="mk-ladder" role="img" aria-label="${mkN(v)} ball: ${mkLevel(v)}">${segs}<i class="mk-lpin" style="left:${pc(Math.min(v, max))}%"></i></div>`;
 }
 function mkReviewHTML(t, sec) {
   const k = mkSk(sec), sc = MK.score[sec];
@@ -1033,7 +1063,8 @@ function mkReviewHTML(t, sec) {
     const qs = mkQs(t, sec), lvs = sc.lvs || {};
     const parts = t[sec].parts.map((p, pi) => { const n = qs.filter(x => x.pi === pi), r = n.filter(x => sc.ok[x.n - 1]).length; return `<li><span>${esc(p.t)}${p.lv ? ` <small class="muted">${p.lv}</small>` : ""}</span><b>${r}/${n.length}</b></li>`; }).join("");
     body = `<div class="mk-lvacc">${Object.keys(lvs).map(l => { const [r, n] = lvs[l], pc = Math.round(r / n * 100); return `<span class="mk-lva ${pc >= 60 ? "ok" : "no"}"><b>${l}</b><small>${r}/${n} · ${pc}%</small></span>`; }).join("")}</div>
-      <p class="muted mk-lvnote">Qiyinroq qism savoli koʻproq ball beradi: toʻplangan ball ulushi 0–75 shkalaga oʻtkaziladi (B1 — taxminan 55%, B2 — 72%, C1 — 88%).</p>
+      <p class="mk-rasch">${sc.th != null ? `Toʻgʻri javoblar: <b>${sc.right}/${sc.n}</b> · qobiliyat θ = <b>${mkN2(sc.th)}</b> logit · Z = <b>${mkN2(sc.z)}</b> → <b>${mkN(sc.v)}/${MOCK.scale.max}</b>` : ""}</p>
+      <p class="muted mk-lvnote">Rasch modeli: har bir savolning qiyinligi hisobga olinadi — qiyin savolga toʻgʻri javob koʻproq taʼsir qiladi. Ball = 50 + 10 × Z${sc.sigma && (sc.mu || sc.sigma !== 1) ? ` (Z — shu sinovni topshirganlarga nisbatan: μ = ${mkN2(sc.mu)}, σ = ${mkN2(sc.sigma)})` : ""}, 0–75 oraligʻida.</p>
       <ul class="mk-plist">${parts}</ul>` + qs.map((x, i) => {
       const ok = sc.ok[i], v = MK.ans[sec][x.k], o = x.q.o || x.p.o, letters = x.p.o && x.p.o.some(s => s.length > 14);
       const gap = mkKind(x) === "gap", lt = letters && !x.q.o;
@@ -1046,25 +1077,123 @@ function mkReviewHTML(t, sec) {
     }).join("");
   } else if (sec === "w") {
     body = t.w.tasks.map(tk => {
-      const mine = MK.ans.w[tk.id] || "", x = mkWriteTask(t, tk), r = (MK.aw || {})[tk.id];
-      const head = `<b>${esc(tk.t)}</b><span class="mk-wrv-sc"><span class="tag ${LV_COLOR[mkLevel(x.v)] || "pink"}-t">${mkLevel(x.v)}</span>${x.v}/${MOCK.scale.max}${(MK.hw || {})[tk.id] ? ` · <span class="muted">qoʻlyozma</span>` : ""}</span>`;
+      const mine = MK.ans.w[tk.id] || "", x = mkWriteTask(t, tk), r = (MK.aw || {})[tk.id], lv = mkBandLv(x.score);
+      const head = `<b>${esc(tk.t)}</b><span class="mk-wrv-sc"><span class="tag ${LV_COLOR[lv] || "pink"}-t">${lv}</span>${mkN2(x.score)}/6${(MK.hw || {})[tk.id] ? ` · <span class="muted">qoʻlyozma</span>` : ""}</span>${mine.trim() ? mkWcNote(x.wc) : ""}`;
       if (!mine.trim()) return `<div class="mk-wrv">${head}<p class="muted">Bu topshiriq yozilmagan.</p>${mkModel(tk.m)}</div>`;
       const body2 = x.ai ? mkAiReport(r, "w", x.b, tk.need.map(n => n[0]), mine)
-        : `${r && r.err ? `<p class="mk-ocr-note err">${esc(r.err)} — oddiy tekshiruv bilan baholandi.</p>` : ""}${mkRubric(x.h.c)}<details class="mk-more"><summary>Batafsil tekshiruv</summary>${wrResultHtml(x.h.r, "Topshiriq talablari")}</details>`;
+        : `${r && r.err ? `<p class="mk-ocr-note err">${esc(r.err)} — oddiy tekshiruv bilan baholandi.</p>` : ""}${mkBandsHTML(x.b, "w")}<details class="mk-more"><summary>Batafsil tekshiruv</summary>${wrResultHtml(x.h.r, "Topshiriq talablari")}</details>`;
       return `<div class="mk-wrv">${head}${body2}<details class="mk-more"><summary>Sizning matningiz · ${mkWords(mine)} soʻz</summary><div class="mk-mine" lang="tr">${esc(mine)}</div></details>${mkModel(tk.m)}</div>`;
     }).join("");
   } else {
     const turns = mkTurns(t);
     body = turns.map((x, i) => {
       const a = MK.ans.s[i], y = mkSpeakTurn(x, i), r = (MK.as || {})[i], said = y.ai ? r.said : a && a.text, br = mkTurnBrief(t, x);
-      const head = `<b lang="tr">${esc(x.q.q)}</b><span class="mk-wrv-sc"><span class="tag ${LV_COLOR[mkLevel(y.v)] || "pink"}-t">${mkLevel(y.v)}</span>${y.v}/${MOCK.scale.max}</span>`;
+      const lv = mkBandLv(y.band), head = `<b lang="tr">${esc(x.q.q)}</b><span class="mk-wrv-sc"><span class="tag ${LV_COLOR[lv] || "pink"}-t">${lv}</span>${mkN2(y.band)}/6</span>`;
       const rep2 = y.ai ? mkAiReport(r, "s", y.b, br.points)
         : `${r && r.err ? `<p class="mk-ocr-note err">${esc(r.err)} — oddiy tekshiruv bilan baholandi.</p>` : ""}<small class="muted">${y.h.wc || 0} soʻz${y.h.wc ? ` · bogʻlovchilar: ${y.h.conns} · mavzu soʻzlari: ${y.h.hits}` : ""}</small>`;
       return `<div class="mk-wrv">${head}<div class="mk-mine" lang="tr">${said ? esc(said) : '<span class="muted">Javob yozib olinmagan</span>'}</div>${mkRecAudio(i)}${rep2}${mkModel(x.q.m, true)}</div>`;
     }).join("") + `<p class="muted mk-note">${sc.ai ? "Nutqingizni AI imtihonchi tingladi va matnga aylantirdi." : "Nutqingizni brauzer matnga aylantirdi — baʼzi soʻzlar notoʻgʻri eshitilgan boʻlishi mumkin."}</p>`;
   }
-  const sum = sec === "l" || sec === "r" ? `${sc.right}/${sc.n} toʻgʻri` : mkLevel(sc.v);
-  return `<details class="glass mk-rvbox"><summary><span class="ico ${k.c}-t">${ICON[k.ico]}</span><b>${k.uz}</b><small>${sum} · ${sc.v}/${MOCK.scale.max}</small></summary><div class="mk-rvbody">${body}</div></details>`;
+  const sum = sec === "l" || sec === "r" ? `${sc.right}/${sc.n} toʻgʻri` : sc.raw != null ? `${mkN2(sc.raw)}/${sec === "w" ? 18 : 36}` : mkLevel(sc.v);
+  const conv = sc.raw != null ? `<p class="mk-rasch">${sec === "w" ? `Uch topshiriq yigʻindisi: <b>${mkN2(sc.raw)}/18</b>` : `Umumiy baho: <b>${mkN2(sc.raw)}/36</b>`} → <b>${mkN(sc.v)}/${MOCK.scale.max}</b> · ${mkLevel(sc.v)}</p>` : "";
+  return `<details class="glass mk-rvbox"><summary><span class="ico ${k.c}-t">${ICON[k.ico]}</span><b>${k.uz}</b><small>${sum} · ${mkN(sc.v)}/${MOCK.scale.max}</small></summary><div class="mk-rvbody">${conv}${body}</div></details>`;
+}
+
+/* ---------- The practice certificate ----------
+   A full test with 38 or more (B1, B2, C1 — the score rounded) earns a practice certificate: the AI server signs the result
+   (op "cert", bot/api/ai.js; nothing is stored), the page draws it with a QR code that opens #cert-<token>, where anyone can
+   check the signature (op "verify"). Below 38 — the weakest section's advice instead (the result's "Keyingi qadam"). */
+function mkCertBlock(res) {
+  if (!res.cert) return `<div class="mk-cert no"><span class="mk-cert-ico">${ICON.target}</span><span><b>Sertifikat uchun kamida 38 ball kerak</b><small>Eng zaif boʻlim — ${mkSk(res.weak || MK.secs[0]).uz}. Pastdagi tavsiyadan boshlang.</small></span></div>`;
+  return `<div class="mk-cert"><span class="mk-cert-ico">${ICON.trophy}</span><span><b>Sinov sertifikati</b><small>${res.lv} darajasi · QR kod bilan tekshiriladi</small></span>
+    <button class="btn btn-grad" data-act="mk-cert">${res.tok ? "Koʻrish" : "Olish"}</button></div>`;
+}
+function mkCertData(t) {
+  const s = {}; MK_SECS.forEach(k => { s[k] = MK.score[k].v; });
+  return { n: USERNAME || "", t: t.id, tt: t.tr, v: MK.res.v, lv: MK.res.lv, s, x: MK.strict ? 1 : 0 };
+}
+async function mkCert() {
+  const t = mkTest(MK.id);
+  if (!MK.res || !MK.res.cert) return;
+  if (!MK.res.tok) {
+    if (!mkAiUser()) { openSheet(`<div class="sheet-center"><h3>Sertifikat hisob bilan beriladi</h3><p class="muted">Sertifikat imzolanadi va QR kod orqali tekshiriladi — buning uchun hisobingizga kiring. Natijangiz saqlanib qoladi.</p><button class="btn btn-grad btn-block" data-act="guest-signup">Hisobga kirish</button></div>`); return; }
+    if (!USERNAME) { toast("Sertifikatdagi ism uchun Sozlamalar → Shaxsiy maʼlumotlarda ismingizni yozing"); return; }
+    toast("Sertifikat tayyorlanmoqda…");
+    try { const r = await mkAiRaw({ op: "cert", cert: mkCertData(t) }, true); MK.res.tok = r.token; MK.res.cid = r.id; mkSave(); mkRender(); }
+    catch (e) { toast("Sertifikatni hozir olib boʻlmadi. Keyinroq urinib koʻring"); return; }
+  }
+  const png = await mkCertPng(Object.assign(mkCertData(t), { d: todayKey() }), MK.res.tok, MK.res.cid).catch(() => null);
+  const url = mkCertUrl(MK.res.tok);
+  openSheet(`<h3>Sinov sertifikati</h3>${png ? `<img class="mk-cert-img" src="${png}" alt="Sinov sertifikati: ${esc(USERNAME)}, ${MK.res.lv}, ${mkN(MK.res.v)} ball">` : ""}
+    <p class="muted mk-cert-note">Bu rasmiy sertifikat emas: Türkçe Yoʻl platformasidagi sinov natijasi. QR kod sertifikatni tekshirish sahifasini ochadi.</p>
+    <div class="fr-actions">${png ? `<a class="btn btn-grad" href="${png}" download="turkce-yol-sertifikat-${MK.res.cid}.png">${ICON.download || ""}Yuklab olish</a>` : ""}
+    <button class="btn btn-soft" data-act="mk-cert-share">Havolani ulashish</button></div>`);
+  MK_CERT_URL = url;
+}
+let MK_CERT_URL = "";
+const mkCertUrl = tok => `https://turkceyol.web.app/#cert-${tok}`;
+// A request to the AI server without the examiner's retries (the certificate, its check); auth — with the ID token
+async function mkAiRaw(body, auth2) {
+  const h = { "Content-Type": "application/json" };
+  if (auth2) { const u = auth && auth.currentUser; if (!u) throw new Error("auth"); h.Authorization = "Bearer " + await u.getIdToken(); }
+  const r = await fetch(mkAiURL(), { method: "POST", headers: h, body: JSON.stringify(body) }), j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok && body.op !== "verify") throw Object.assign(new Error("ai " + r.status), { code: r.status });
+  return j;
+}
+let QR_P = null;
+const loadQr = () => typeof qrcode === "function" ? Promise.resolve() : QR_P || (QR_P = loadScript("qrcode.js").catch(e => { QR_P = null; throw e; }));
+// The certificate as a picture (1600 × 1130): the colours are the certificate's own (--cert-*), the same in a dark theme
+async function mkCertPng(c, tok, id) {
+  await loadQr();
+  try { await document.fonts.load("800 40px Onest"); } catch (e) {}
+  const W = 1600, H = 1130, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), css = getComputedStyle(document.documentElement), col = k => css.getPropertyValue("--cert-" + k).trim();
+  const F = (w, px) => `${w} ${px}px Onest, system-ui, sans-serif`, text = (t, x, y, f, c2, al = "center") => { g.font = f; g.fillStyle = c2; g.textAlign = al; g.fillText(t, x, y); };
+  g.fillStyle = col("paper"); g.fillRect(0, 0, W, H);
+  g.strokeStyle = col("ink"); g.lineWidth = 10; g.strokeRect(36, 36, W - 72, H - 72);
+  g.strokeStyle = col("gold"); g.lineWidth = 3; g.strokeRect(60, 60, W - 120, H - 120);
+  text("Türkçe Yoʻl", W / 2, 150, F(800, 46), col("ink"));
+  text("turkceyol.web.app", W / 2, 192, F(500, 24), col("muted"));
+  text("SINOV SERTIFIKATI", W / 2, 290, F(800, 64), col("ink"));
+  text("Turk tili · CEFR multilevel formatidagi deneme imtihoni", W / 2, 338, F(500, 28), col("muted"));
+  text(c.n, W / 2, 450, F(800, 62), col("accent"));
+  g.fillStyle = col("gold"); g.fillRect(W / 2 - 220, 478, 440, 4);
+  text(c.lv, W / 2 - 150, 610, F(800, 120), col("ink"));
+  text(`${mkN(c.v)} / 75`, W / 2 + 130, 590, F(800, 64), col("ink"));
+  text("umumiy ball", W / 2 + 130, 630, F(500, 26), col("muted"));
+  const secs = [["Tinglash", c.s.l], ["Oʻqish", c.s.r], ["Yozish", c.s.w], ["Gapirish", c.s.s]], bw = 250;
+  secs.forEach(([nm, v], i) => { const x = W / 2 + (i - 1.5) * (bw + 30); g.fillStyle = col("soft"); g.fillRect(x - bw / 2, 690, bw, 120); text(mkN(v), x, 760, F(800, 48), col("ink")); text(nm, x, 795, F(600, 24), col("muted")); });
+  text(`Sana: ${c.d.split("-").reverse().join(".")}`, 120, 905, F(600, 26), col("ink"), "left");
+  text(`Raqam: ${id}`, 120, 945, F(600, 26), col("ink"), "left");
+  text(`Sinov: ${c.tt}`, 120, 985, F(500, 24), col("muted"), "left");
+  text("Bu rasmiy sertifikat emas: Türkçe Yoʻl platformasidagi sinov natijasi (75 ballik baholash usuli).", 120, 1040, F(500, 22), col("muted"), "left");
+  const q = qrcode(0, "M"); q.addData(mkCertUrl(tok)); q.make();
+  const n = q.getModuleCount(), sz = 220, cell = sz / (n + 8), qx = W - 120 - sz, qy = 790;
+  g.fillStyle = "#fff"; g.fillRect(qx, qy, sz, sz); g.fillStyle = col("qr");
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(qx + (k + 4) * cell, qy + (r + 4) * cell, Math.ceil(cell), Math.ceil(cell));
+  text("Tekshirish", qx + sz / 2, qy + sz + 34, F(600, 22), col("muted"));
+  return cv.toDataURL("image/png");
+}
+// #cert-<token>: anyone opening the QR code sees whether this site signed the certificate, and what it says
+const CERT_V = {};
+function viewCert(tok) {
+  let p = null;
+  try { p = JSON.parse(decodeURIComponent(escape(atob(tok.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) {}
+  const v = CERT_V[tok];
+  if (v === undefined && mkAiURL()) {
+    CERT_V[tok] = null;
+    mkAiRaw({ op: "verify", token: tok }).then(j => { CERT_V[tok] = j; }, () => { CERT_V[tok] = { off: 1 }; }).then(() => { if (location.hash === "#cert-" + tok) route(); });
+  }
+  const st = !p ? ["no", "Sertifikat oʻqilmadi"] : v && v.ok ? ["ok", `Haqiqiy: Türkçe Yoʻl tomonidan berilgan · ${esc(v.id)}`] : v && v.off ? ["wait", "Tekshirib boʻlmadi — internetni tekshiring"] : v && !v.ok ? ["no", "Tasdiqlanmadi: bu sertifikat soxta yoki oʻzgartirilgan"] : ["wait", "Tekshirilmoqda…"];
+  const q = v && v.ok ? v.p : p;
+  return `${topbar()}<div><a class="back" href="#home">${ICON.back}Asosiy</a></div>
+  <div class="lesson-head"><h1>Sinov sertifikati</h1></div>
+  <div class="glass pad mk-certv"><p class="mk-certv-st ${st[0]}">${st[0] === "ok" ? ICON.check : ""}${st[1]}</p>
+    ${q ? `<b class="mk-certv-name">${esc(q.n)}</b><div class="mk-score"><b>${mkN(q.v)}</b><small>/ 75</small></div><span class="tag ${LV_COLOR[q.lv] || "pink"}-t">${esc(q.lv)}</span>
+    <div class="mk-certv-secs">${MK_SECS.map(k => `<span><b>${mkN(q.s && q.s[k])}</b><small>${mkSk(k).uz}</small></span>`).join("")}</div>
+    <p class="muted">${esc(q.tt || "")}${q.d ? ` · ${esc(String(q.d).split("-").reverse().join("."))}` : ""}</p>` : ""}
+    <p class="muted mk-cert-note">Bu rasmiy sertifikat emas: Türkçe Yoʻl platformasidagi sinov (deneme) natijasi. Ball 75 ballik baholash usuli boʻyicha hisoblangan.</p>
+    <a class="btn btn-grad btn-block" href="#mock">Siz ham sinab koʻring</a></div>`;
 }
 
 /* ---------- Mistakes (#mock-fix) ----------
@@ -1238,6 +1367,8 @@ function mkAct(act, b) {
     // A voice that never reports its end (some browsers) does not lock the button for good
     setTimeout(stop, 4000 + au.lines.reduce((a, l) => a + l[1].length * 110 + 600, 0));
   }
+  else if (act === "mk-cert") mkCert();
+  else if (act === "mk-cert-share") shareLink(MK_CERT_URL, `Turk tili sinov imtihonidan ${MK && MK.res ? `${MK.res.lv} darajasi, ${mkN(MK.res.v)}/75 ball` : "natijam"} — Türkçe Yoʻl`);
   else if (act === "mk-sp-go" || act === "mk-sp-again") {
     if (act === "mk-sp-again") { if (MK.strict) return; delete MK.ans.s[MK.sp.i]; if (MK.as) delete MK.as[MK.sp.i]; delete MK_BLOBS[MK.sp.i]; if (MK_RECS[MK.sp.i]) { try { URL.revokeObjectURL(MK_RECS[MK.sp.i]); } catch (e) {} delete MK_RECS[MK.sp.i]; } MK.sp.st = "ready"; }
     mkSpGo();
@@ -1258,7 +1389,7 @@ document.addEventListener("input", e => {
   else {
     MK.ans.w[d.mkw] = e.target.value;
     const tk = mkTest(MK.id).w.tasks.find(x => x.id === d.mkw), wc = mkWords(e.target.value), el = $("mk-wc-" + d.mkw.replace(".", "-"));
-    if (el) { el.textContent = wc + " soʻz"; el.classList.toggle("ok", wc >= tk.min && wc <= tk.max); }
+    if (el) { el.textContent = wc + " soʻz"; el.className = wc ? MK_WCST[mkWc(tk, e.target.value).status][0] : ""; }
     const tab = document.querySelector(".mk-ptab.on small"); if (tab) tab.textContent = (wc >= tk.min * 0.5 ? 1 : 0) + "/1";
   }
   mkSaveSoon();

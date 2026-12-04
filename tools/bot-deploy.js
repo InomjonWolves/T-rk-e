@@ -123,6 +123,13 @@ async function aiCheck(url, idToken) {
   if (r.status !== 200 || !j.r || !j.r.b) throw new Error(r.status + " " + JSON.stringify(j).slice(0, 400));
   console.log("Urinishlar:", JSON.stringify(j.d));
   console.log("AI tekshiruvi ishlayapti ✔", j.model, JSON.stringify(j.r.b), j.r.level, "xatolar:", j.r.errors.length);
+  // The practice certificate: signed with the test account, checked without one, an edited token refused
+  const post = b => fetch(url, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Origin: "https://turkceyol.web.app" }, b.op === "cert" ? { Authorization: "Bearer " + idToken } : {}), body: JSON.stringify(b) }).then(async x => ({ s: x.status, j: await x.json().catch(() => ({})) }));
+  const c = await post({ op: "cert", cert: { n: "Sinov", t: "1", tt: "Deneme", v: 53.5, lv: "B2", s: { l: 60, r: 55, w: 47, s: 52 } } });
+  if (c.s !== 200 || !c.j.token) throw new Error("Sertifikat: " + c.s + " " + JSON.stringify(c.j).slice(0, 200));
+  const v = await post({ op: "verify", token: c.j.token }), no = await post({ op: "verify", token: c.j.token.slice(0, -2) + (c.j.token.endsWith("AA") ? "BB" : "AA") });
+  if (!v.j.ok || no.j.ok) throw new Error("Sertifikat tekshiruvi: " + JSON.stringify([v.j.ok, no.j.ok]));
+  console.log("Sertifikat imzosi ishlayapti ✔", c.j.id);
 }
 module.exports = { assemble };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });

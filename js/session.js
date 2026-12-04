@@ -47,6 +47,7 @@ function routeNow() {
   else if (h === "rank") { html = viewRank(); after = loadRank; }
   else if (h === "oqish") { html = viewOqish(); tab = "practice"; if (!oqReady()) after = () => loadOq().then(route, () => toast("Matnlar yuklanmadi. Internetni tekshiring")); }
   else if (h === "lenta") { html = viewLenta(); tab = "lenta"; after = GRAM_FULL && typeof HK !== "undefined" ? lnMount : () => Promise.all([loadGram(), loadHk()]).then(route, () => toast("Lenta yuklanmadi. Internetni tekshiring")); }
+  else if (h.startsWith("cert-")) { html = viewCert(h.slice(5)); tab = "home"; }
   else if (h === "mock") { html = viewMockList(); tab = "home"; if (!mkReady()) after = () => loadMock().then(route, () => toast("Sinov yuklanmadi. Internetni tekshiring")); }
   else if (/^mock-[a-z0-9]+$/.test(h)) { html = viewMock(h.slice(5)); tab = "home"; if (!mkReady()) after = () => loadMock().then(route, () => toast("Sinov yuklanmadi. Internetni tekshiring")); }
   else if (h === "hikoya") { html = viewHikoyalar(); tab = "practice"; if (!hkReady()) after = () => loadHk().then(route, () => toast("Hikoyalar yuklanmadi. Internetni tekshiring")); }

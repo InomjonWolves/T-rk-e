@@ -57,7 +57,7 @@ test("mock: four sections, valid answers, explanations, speakers with voices, ta
     }
     assert.ok(t.w.min > 0 && t.w.tasks.length >= 2);
     for (const tk of t.w.tasks) {
-      assert.ok(tk.id && tk.t && tk.d && tk.tr && tk.min < tk.max && tk.w > 0, tk.id);
+      assert.ok(tk.id && tk.t && tk.d && tk.tr && tk.min < tk.max && require("../cefr.js").WLIM[tk.id], tk.id);
       assert.ok(tk.need.length >= 3, tk.id);
       tk.need.forEach(([l, src]) => { assert.ok(l); new RegExp(src); });
     }
@@ -83,13 +83,13 @@ const GOOD = {
 const calm = page => page.evaluate(() => { for (let i = 0; i < 6 && !document.getElementById("celebrate").hidden; i++) nextCelebrate(); });
 const SPOKEN = "Boş zamanlarımda kitap okumayı ve arkadaşlarımla yürüyüş yapmayı çok seviyorum çünkü bu beni rahatlatıyor ayrıca hafta sonları müzik dinliyorum ve bazen film izliyorum";
 
-test("mock: the full test from the home page — always strict, sections in order, clock, one play, a reload, scores, review, XP", async () => {
+test("mock: the full test from the home page — always strict, sections in order, clock, two plays, a reload, scores, review, XP, certificate", async () => {
   const { page, errors } = await openApp(browser, "#home", { sr: true });
   await page.waitForSelector(".mk-deneme");
   await page.click(".mk-dn-go");
   await page.waitForSelector(".mk-intro");
   assert.match(await page.textContent(".mk-intro"), /Tinglash/);
-  assert.match(await page.textContent(".mk-intro"), /1 marta eshittiriladi/);
+  assert.match(await page.textContent(".mk-intro"), /2 marta eshittiriladi\. 45 daqiqa tinglash va 10 daqiqa/);
   assert.deepEqual(await page.evaluate(() => [MK.full, MK.strict, MK.id]), [true, true, "1"]);
   // The home page's numbers are the test's own
   assert.equal(await page.evaluate(() => { const t = mkTest("1"); return MK_SECS.every(s => MOCK_INFO[s][0] === mkSecCount(t, s) && MOCK_INFO[s][1] === mkSecMin(t, s)); }), true);
@@ -99,9 +99,11 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.waitForSelector(".mk-bar #mk-time");
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("mk-run")), true);
   assert.equal(await page.isVisible(".nav"), false);
-  assert.match(await page.textContent("#mk-time"), /^(45:00|44:5\d)$/);
-  // Listening: one play of every audio in the full test
+  assert.match(await page.textContent("#mk-time"), /^(55:00|54:5\d)$/);
+  // Listening: every audio twice, as in the exam — in the full (strict) test too
   await page.evaluate(() => { speakSeq = (lines, done) => setTimeout(done, 30); });
+  await page.click('[data-act="mk-play"] >> nth=0'); await page.waitForFunction(() => !MK_PLAYING);
+  assert.equal(await page.locator('[data-act="mk-play"] >> nth=0').isDisabled(), false);
   await page.click('[data-act="mk-play"] >> nth=0'); await page.waitForFunction(() => !MK_PLAYING);
   assert.equal(await page.locator('[data-act="mk-play"] >> nth=0').isDisabled(), true);
   assert.match(await page.textContent(".mk-audio >> nth=0"), /tugadi/);
@@ -112,7 +114,7 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.reload();
   await page.waitForSelector(".mk-bar");
   assert.equal(await page.locator(".mk-q >> nth=0 >> .opt.picked").count(), 1);
-  assert.equal(await page.evaluate(() => MK.plays["l0.0"]), 1);
+  assert.equal(await page.evaluate(() => MK.plays["l0.0"]), 2);
   assert.match(await page.textContent(".mk-where small"), /^1\/4-boʻlim · 1\/35 javob$/);
   // A gap answer typed with the Turkish letter buttons (forward only: the next part by the button below)
   await page.click('.mk-nav [data-act="mk-part"][data-p="1"]');
@@ -138,9 +140,9 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.click('[data-act="mk-end"]');
   await page.waitForSelector(".mk-write, .mk-intro");
   await calm(page);
-  const r = await page.evaluate(() => MK.score.r);
+  const r = await page.evaluate(() => Object.assign({ want: CEFR.receptive(MK.score.r.ok.map(o => +o), mkBetas(mkTest("1"), "r")) }, MK.score.r));
   assert.equal(r.n - r.right, 3);
-  assert.equal(r.v, Math.round(r.right / r.n * 75));
+  assert.deepEqual([r.v, r.th, r.z], [r.want.v, r.want.th, r.want.th], "Rasch: θ on the questions' difficulties, Z with μ 0 and σ 1");
   // Writing: the live word count, then the check
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-write");
@@ -152,7 +154,8 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.waitForSelector(".mk-intro");
   await calm(page);
   const w = await page.evaluate(() => MK.score.w);
-  assert.ok(w.items.every(s => s >= 70), `writing ${w.items}`);
+  assert.ok(w.items.every(s => s >= 50), `writing ${w.items}`);
+  assert.equal(w.v, await page.evaluate(raw => CEFR.writing18to75(raw), w.raw), "three tasks' 0–18 → 0–75");
   // Speaking: preparation, the microphone, what was heard
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-speak");
@@ -169,15 +172,19 @@ test("mock: the full test from the home page — always strict, sections in orde
   // The result: the score, the level, sections, the review, XP and the saved best
   await page.waitForSelector(".mk-res");
   await calm(page);
-  const res = await page.evaluate(() => ({ res: MK.res, v: MK.secs.map(s => MK.score[s].v), mk: S.mk["1"], xp: MK.secs.map(s => MK.xp[s]), sk: S.sk.l[1] }));
-  assert.equal(res.res.v, Math.round(res.v.reduce((a, x) => a + x, 0) / 4));
-  assert.ok(res.res.v >= 51, `score ${res.res.v}`);
-  assert.ok(["B2", "C1"].includes(res.res.lv));
+  const res = await page.evaluate(() => ({ res: MK.res, v: MK.secs.map(s => MK.score[s].v), mk: S.mk["1"], xp: MK.secs.map(s => MK.xp[s]), sk: S.sk.l[1], n: mkN(MK.res.v), sraw: MK.score.s.raw, sv: MK.score.s.v, s36: CEFR.speaking36to75(MK.score.s.raw) }));
+  assert.equal(res.res.v, Math.round(res.v.reduce((a, x) => a + x, 0) / 4 * 100) / 100, "the final score: the four sections' average");
+  assert.equal(res.sv, res.s36, "speaking 0–36 → 0–75");
+  assert.ok(res.res.v >= 38, `score ${res.res.v}`);
+  assert.equal(res.res.cert, true);
+  assert.ok(["B1", "B2", "C1"].includes(res.res.lv));
   assert.deepEqual([res.mk.b, res.mk.l, res.mk.n], [res.res.v, res.res.v, 1]);
   assert.equal(res.mk.s.l, 75);
   assert.ok(res.xp.every(x => x > 0), `xp ${res.xp}`);
   assert.ok(res.sk >= 21, "listening answers counted for the skill");
-  assert.match(await page.textContent(".mk-score"), new RegExp(`^${res.res.v}\\s*/\\s*75$`));
+  assert.match(await page.textContent(".mk-score"), new RegExp(`^${res.n}\\s*/\\s*75$`));
+  assert.match(await page.textContent(".mk-cert"), /Sinov sertifikati/);
+  assert.match(await page.textContent(".mk-rvbox >> nth=0"), /θ = .* logit · Z = /);
   assert.equal(await page.locator(".mk-srow").count(), 4);
   assert.equal(await page.locator(".mk-rvbox").count(), 4);
   assert.equal(await page.locator(".mk-rv.no").count(), 3);
@@ -185,11 +192,11 @@ test("mock: the full test from the home page — always strict, sections in orde
   // The list shows the best result
   await page.click('a.btn[href="#mock"]');
   await page.waitForSelector(".mk-best");
-  assert.match(await page.textContent(".mk-best"), new RegExp(String(res.res.v)));
+  assert.match(await page.textContent(".mk-best"), new RegExp(res.n));
   // …and so does the home page
   await page.evaluate(() => { location.hash = "#home"; });
   await page.waitForSelector(".mk-dn-best");
-  assert.match(await page.textContent(".mk-dn-best"), new RegExp(`${res.res.v}/75`));
+  assert.match(await page.textContent(".mk-dn-best"), new RegExp(`${res.n}/75`));
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -233,17 +240,20 @@ test("mock: one section only, leaving pauses the clock, cancelling a started run
   await page.close();
 });
 
-test("mock: strict mode — one play, forward only, the clock runs away from the page", async () => {
+test("mock: strict mode — two plays as in the exam, forward only, the clock runs away from the page", async () => {
   const { page, errors } = await openApp(browser, "#mock");
   await page.waitForSelector('[data-act="mk-strict"]');
   await page.click('[data-act="mk-strict"]');
   assert.equal(await page.getAttribute('[data-act="mk-strict"]', "aria-checked"), "true");
   await page.click('[data-act="mk-start"][data-s="l"]');
   await page.waitForSelector(".mk-intro");
-  assert.match(await page.textContent(".mk-intro"), /1 marta eshittiriladi/);
+  assert.match(await page.textContent(".mk-intro"), /2 marta eshittiriladi/);
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-bar");
   await page.evaluate(() => { speakSeq = (lines, done) => setTimeout(done, 30); });
+  await page.click('[data-act="mk-play"] >> nth=0');
+  await page.waitForFunction(() => !MK_PLAYING);
+  assert.equal(await page.locator('[data-act="mk-play"] >> nth=0').isDisabled(), false, "a second play");
   await page.click('[data-act="mk-play"] >> nth=0');
   await page.waitForFunction(() => !MK_PLAYING);
   assert.equal(await page.locator('[data-act="mk-play"] >> nth=0').isDisabled(), true);
@@ -314,8 +324,9 @@ test("mock: history and its chart, the change since last time, the mistakes dril
   assert.ok(await page.locator(".mk-score .mk-delta").count());
   assert.match(await page.textContent(".mk-res"), /Oldingi urinish/);
   assert.equal(await page.evaluate(() => Object.keys(S.mkh).length), 3);
-  // Writing: four criteria per task, the detailed check folded, the model answers score high
-  assert.equal(await page.locator(".mk-rub .mk-rrow").count(), 12);
+  // Writing: the agency's five criteria per task, the length note, the detailed check folded, the model answers score high
+  assert.equal(await page.locator(".mk-rub .mk-rrow").count(), 15);
+  assert.equal(await page.locator(".mk-wcnote").count(), 3);
   assert.equal(await page.locator(".mk-model").count(), 3 + 8);
   const models = await page.evaluate(() => mkTest("1").w.tasks.map(tk => mkWriteCheck(tk.m, tk).s));
   assert.ok(models.every(s => s >= 80), `model answers ${models}`);
@@ -420,8 +431,8 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
     seen.push({ op: b.op, auth: r.request().headers().authorization, b });
     let out = null;
     if (b.op === "ocr") out = { text: "Sayın Müdür,\n\nsalonun yeni saatleri bana uygun degil. [?] Saygılarımla", unclear: 1, turkish: true };
-    else if (b.op === "write" && b.task.id !== "2") out = { b: b.task.id === "1.1" ? { ta: 4, co: 4, lx: 3, gr: 3 } : { ta: 3, co: 3, lx: 3, gr: 3 }, level: "B1", points: b.task.need.map((_, i) => i !== 1), errors: [{ wrong: "degil", right: "değil", type: "spelling", why: "ğ harfi tushib qolgan" }], fixed: b.text.replace("degil", "değil"), good: ["Uslub toʻgʻri"], tips: ["Koʻproq bogʻlovchi ishlating"], summary: "Topshiriq asosan bajarilgan." };
-    else if (b.op === "speak") out = { said: SAID, b: { ta: 4, fl: 3, lx: 3, gr: 3, pr: 4 }, level: "B1", points: b.q.points.map(() => true), errors: [{ wrong: "lazım", right: "gerekli", type: "word", why: "Rasmiyroq soʻz" }], good: [], tips: ["Misol keltiring"], summary: "Yaxshi javob." };
+    else if (b.op === "write" && b.task.id !== "2") out = { b: b.task.id === "1.1" ? { ta: 4, gr: 3, lx: 3, co: 4, sp: 3 } : { ta: 3, gr: 3, lx: 3, co: 3, sp: 3 }, level: "B1", points: b.task.need.map((_, i) => i !== 1), errors: [{ wrong: "degil", right: "değil", type: "spelling", why: "ğ harfi tushib qolgan" }], fixed: b.text.replace("degil", "değil"), good: ["Uslub toʻgʻri"], tips: ["Koʻproq bogʻlovchi ishlating"], summary: "Topshiriq asosan bajarilgan." };
+    else if (b.op === "speak") out = { said: SAID, b: { pr: 4, fl: 3, gr: 3, lx: 3, co: 4 }, level: "B1", points: b.q.points.map(() => true), errors: [{ wrong: "lazım", right: "gerekli", type: "word", why: "Rasmiyroq soʻz" }], good: [], tips: ["Misol keltiring"], summary: "Yaxshi javob." };
     if (!out) return r.fulfill({ status: 429, contentType: "application/json", body: JSON.stringify({ error: "quota" }) });
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, model: "m", r: out }) });
   });
@@ -452,17 +463,19 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   if (!(await page.locator(".mk-res").count())) await page.click('[data-act="mk-end"]');
   await page.waitForSelector(".mk-res", { timeout: 15000 });
   await calm(page);
-  const w = await page.evaluate(() => { const t = mkTest("1"); return { v: MK.score.w.v, ai: MK.score.w.ai, items: t.w.tasks.map(tk => mkWriteTask(t, tk).v), h: Math.round(mkWriteCheck(t.w.tasks[2].m, t.w.tasks[2]).s / 100 * 75) }; });
-  // 1.1: bands 4 4 3 3 → B1+ (44.5 → 45); 1.2: far too short — the task capped at A1, the rest at A2; 2: the quota was spent → the site's rules
-  assert.deepEqual(w.items, [45, 23, w.h]);
+  const w = await page.evaluate(() => { const t = mkTest("1"), tk = t.w.tasks[2]; return { v: MK.score.w.v, raw: MK.score.w.raw, ai: MK.score.w.ai, items: t.w.tasks.map(x => mkWriteTask(t, x).score), wc: t.w.tasks.map(x => mkWriteTask(t, x).wc.status), h: CEFR.taskScore(mkWriteCheck(tk.m, tk).b, mkWc(tk, tk.m).cap) }; });
+  // 1.1: five bands 4 3 3 4 3 → 3,4 (the length fits); 1.2: far too short — capped at 3; 2: the quota was spent → the site's rules
+  assert.deepEqual(w.items, [3.4, 3, w.h]);
+  assert.deepEqual(w.wc, ["mos", "keskin_buzilgan", "mos"]);
   assert.equal(w.ai, 2);
-  assert.equal(w.v, Math.round((45 * 1 + 23 * 1.5 + w.h * 2.5) / 5));
+  assert.equal(w.raw, Math.round((6.4 + w.h) * 100) / 100);
+  assert.equal(w.v, await page.evaluate(raw => CEFR.writing18to75(raw), w.raw));
   assert.equal(seen.filter(s => s.op === "write").length, 3);
   assert.match(seen.find(s => s.op === "write" && s.b.task.id === "1.2").b.task.tr, /müdür/i);
   assert.equal(seen.find(s => s.op === "write" && s.b.task.id === "1.2").b.task.formal, true);
   await page.click(".mk-rvbox summary");
   assert.equal(await page.locator(".mk-errs").count(), 2);
-  assert.equal(await page.locator(".mk-rub .mk-rrow").count(), 8 + 4, "AI criteria for two tasks, the site's four for the third");
+  assert.equal(await page.locator(".mk-rub .mk-rrow").count(), 15, "five criteria a task — the examiner's for two, the site's for the third");
   assert.match(await page.locator(".mk-fixed mark").first().textContent(), /değil/);
   assert.ok(await page.locator(".mk-pts li.no").count() >= 2);
   assert.match(await page.textContent(".mk-rvbox"), /qoʻlyozma/);
@@ -487,10 +500,12 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   await page.click('[data-act="mk-end"]');
   await page.waitForSelector(".mk-res", { timeout: 15000 });
   await calm(page);
-  const s = await page.evaluate(() => ({ v: MK.score.s.v, ai: MK.score.s.ai, talks: mkTurns(mkTest("1")).map(x => x.talk) }));
-  const words = SAID.split(/\s+/).length, per = s.talks.map(tk => words < tk * 0.15 ? 26 : 43);
+  const s = await page.evaluate(() => ({ v: MK.score.s.v, raw: MK.score.s.raw, ai: MK.score.s.ai, talks: mkTurns(mkTest("1")).map(x => x.talk) }));
+  // Bands 4 3 3 3 4 → 3,4 an answer; too little speech for a long question → every band at most 2 → 2; band × 6 = 0–36
+  const words = SAID.split(/\s+/).length, per = s.talks.map(tk => words < tk * 0.15 ? 2 : 3.4);
   assert.equal(s.ai, n);
-  assert.equal(s.v, Math.round(per.reduce((a, x, i) => a + x * s.talks[i], 0) / s.talks.reduce((a, x) => a + x, 0)));
+  assert.equal(s.raw, Math.round(6 * per.reduce((a, x, i) => a + x * s.talks[i], 0) / s.talks.reduce((a, x) => a + x, 0) * 100) / 100);
+  assert.equal(s.v, await page.evaluate(raw => CEFR.speaking36to75(raw), s.raw));
   const sp = seen.filter(x => x.op === "speak");
   assert.equal(sp.length, n);
   const wav = Buffer.from(sp[0].b.audio.data, "base64");
@@ -500,18 +515,19 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   assert.equal(sp[n - 1].b.q.lv, "C1");
   await page.click(".mk-rvbox summary");
   assert.equal(await page.locator(".mk-rvbox .mk-rub .mk-rrow").count(), 5 * n);
-  assert.match(await page.textContent(".mk-rvbox"), /Mavzuni ochish[^]*Talaffuz/);
+  assert.match(await page.textContent(".mk-rvbox"), /Talaffuz[^]*Ravonlik[^]*Mantiqiy bogʻliqlik/);
+  assert.match(await page.textContent(".mk-rvbox"), /Umumiy baho: \d+(,\d+)?\/36 →/);
   assert.deepEqual(errors, []);
   await page.close();
 });
 
-test("mock: listening and reading on the 0–75 scale — harder parts weigh more, right answers by level, the scale's thresholds", async () => {
+test("mock: listening and reading by the Rasch model — the questions' difficulties by level, θ and Z shown, right answers by level", async () => {
   const { page, errors } = await openApp(browser, "#mock");
   await page.waitForSelector(".mk-test");
   await page.click('[data-act="mk-start"][data-s="l"]');
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-bar");
-  // Every A2 and B1 question right, every B2 and C1 one wrong: 23 of 39.5 points (58%) → B1
+  // Every A2 and B1 question right, every B2 and C1 one wrong
   const lv = await page.evaluate(() => {
     const t = mkTest("1");
     mkQs(t, "l").forEach(x => { const ok = x.p.lv === "A2" || x.p.lv === "B1"; MK.ans.l[x.k] = mkKind(x) === "gap" ? (ok ? x.q.a.split(" / ")[0] : "yok") : ok ? x.q.a : (x.q.a + 1) % (x.q.o || x.p.o).length; });
@@ -521,17 +537,72 @@ test("mock: listening and reading on the 0–75 scale — harder parts weigh mor
   assert.deepEqual(lv, ["A2", "B1", "B1", "B1", "B2", "C1"]);
   await page.waitForSelector(".mk-res");
   await calm(page);
-  const sc = await page.evaluate(() => MK.score.l);
+  const sc = await page.evaluate(() => Object.assign({ b: mkBetas(mkTest("1"), "l"), lv: mkLevel(MK.score.l.v) }, MK.score.l));
   assert.equal(sc.right, 23);
-  assert.equal(sc.v, Math.round(38 + 13 * (23 / 39.5 - 0.55) / 0.17));
+  // The first difficulties: within each level's range, rising through it (A2 −2,2…−1,3, B1 −1,2…−0,3, B2 −0,2…+1, C1 +1,1…+2,5)
+  assert.deepEqual([sc.b[0], sc.b[7], sc.b[8], sc.b[22], sc.b[23], sc.b[28], sc.b[29], sc.b[34]], [-2.2, -1.3, -1.2, -0.3, -0.2, 1, 1.1, 2.5]);
+  const want = require("../cefr.js").receptive(sc.ok.map(o => +o), sc.b);
+  assert.deepEqual([sc.th, sc.v], [want.th, want.v]);
   assert.deepEqual(sc.lvs, { A2: [8, 8], B1: [15, 15], B2: [0, 6], C1: [0, 6] });
-  assert.match(await page.textContent(".mk-ladder .mk-lseg.on"), /B1/);
+  assert.match(await page.textContent(".mk-ladder .mk-lseg.on"), new RegExp(sc.lv));
   await page.click(".mk-rvbox summary");
   assert.equal(await page.locator(".mk-lva").count(), 4);
   assert.equal(await page.locator(".mk-lva.ok").count(), 2);
   assert.equal(await page.locator(".mk-plist li").count(), 6);
-  // The scale's anchors: 55% → 38 (B1), 72% → 51 (B2), 88% → 65 (C1), all → 75
-  assert.deepEqual(await page.evaluate(() => [0, 0.55, 0.72, 0.88, 1].map(p => Math.round(mkScale(p)))), [0, 38, 51, 65, 75]);
+  assert.match(await page.textContent(".mk-rasch"), new RegExp(`θ = ${String(Math.round(sc.th * 100) / 100).replace(".", ",").replace("-", "−")} logit`));
+  // The cohort's μ and σ (mock-calib.json) count only from 200 learners
+  assert.deepEqual(await page.evaluate(() => { const t = mkTest("1"); MOCK_CAL = { tests: { 1: { l: { n: 199, mu: 0.5, sigma: 1.2 }, r: { n: 240, mu: 0.5, sigma: 1.2 } } } }; const a = [mkCal(t, "l"), mkCal(t, "r")]; MOCK_CAL = null; return a; }), [{ mu: 0, sigma: 1 }, { mu: 0.5, sigma: 1.2 }]);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("mock: the practice certificate — 38+ signed by the server, drawn with a QR code, checked at #cert-; an edit is caught; below 38 the advice", async () => {
+  const ai = require("../bot/api/ai.js"), env = { TG_BOT_TOKEN: "123:test" };
+  const { page, errors } = await openApp(browser, "#mock");
+  await page.waitForSelector(".mk-test");
+  const calls = [];
+  await page.route("https://ai.test/**", async r => {
+    const b = JSON.parse(r.request().postData());
+    calls.push(b.op);
+    const out = await ai.handle(b, r.request().headers().authorization ? "u1" : "-", env);
+    return r.fulfill({ status: out.code, contentType: "application/json", body: JSON.stringify(out.body) });
+  });
+  // A finished full test (scores set directly): 60 · 55 · 47 · 52 → 53,5, B2
+  const fin = sc => page.evaluate(sc => {
+    window.AI_URL = "https://ai.test/api/ai"; USER = { uid: "u1" }; USERNAME = "Dilnoza Karimova";
+    auth = { currentUser: { uid: "u1", emailVerified: true, providerData: [{ providerId: "google.com" }], getIdToken: async () => "tok" } };
+    MK = null; localStorage.removeItem("ty-mock-run"); mkStart("1", "all");
+    MK_SECS.forEach((s, i) => { MK.score[s] = { v: sc[i], p: sc[i] / 75, items: [], ok: [] }; });
+    MK.si = 3; mkDone(mkTest("1")); mkSave(); mkRender(true);
+  }, sc);
+  await fin([60, 55, 47, 52]);
+  await page.waitForSelector(".mk-res .mk-cert");
+  await calm(page);
+  assert.deepEqual(await page.evaluate(() => [MK.res.v, MK.res.lv, MK.res.cert, MK.res.weak]), [53.5, "B2", true, "w"]);
+  assert.match(await page.textContent(".mk-score"), /^53,5\s*\/\s*75$/);
+  await page.click('[data-act="mk-cert"]');
+  await page.waitForSelector(".mk-cert-img");
+  assert.match(await page.getAttribute(".mk-cert-img", "src"), /^data:image\/png;base64,/);
+  assert.equal(await page.evaluate(() => typeof qrcode), "function", "the QR library came only now");
+  assert.deepEqual(calls, ["cert"]);
+  const tok = await page.evaluate(() => MK.res.tok);
+  assert.match(await page.evaluate(() => MK.res.cid), /^TY-[0-9A-F]{4}-[0-9A-F]{4}$/);
+  // The QR code's page: signed by this site
+  await page.evaluate(t => { location.hash = "#cert-" + t; }, tok);
+  await page.waitForSelector(".mk-certv-st.ok");
+  assert.match(await page.textContent(".mk-certv"), /Dilnoza Karimova[^]*53,5[^]*B2[^]*47/);
+  // An edited certificate is not
+  const fake = await page.evaluate(t => { const [b, s] = t.split("."), p = JSON.parse(atob(b.replace(/-/g, "+").replace(/_/g, "/"))); p.v = 70; p.lv = "C1"; return btoa(JSON.stringify(p)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") + "." + s; }, tok);
+  await page.evaluate(t => { location.hash = "#cert-" + t; }, fake);
+  await page.waitForSelector(".mk-certv-st.no");
+  assert.match(await page.textContent(".mk-certv-st"), /Tasdiqlanmadi/);
+  // Below 38: no certificate, the weakest section instead
+  await page.evaluate(() => { location.hash = "#mock"; });
+  await page.waitForSelector(".mk-test");
+  await fin([40, 35, 30, 36]);
+  await page.waitForSelector(".mk-res .mk-cert.no");
+  assert.match(await page.textContent(".mk-cert.no"), /kamida 38 ball[^]*Yozish/);
+  assert.equal(await page.locator('[data-act="mk-cert"]').count(), 0);
   assert.deepEqual(errors, []);
   await page.close();
 });

@@ -1,0 +1,43 @@
+name: Imtihon kalibrlash
+
+# Har dushanba: imtihon sinovlarining tinglash va oʻqish natijalaridan (Firestore mkr/, ismsiz) har bir sinovning μ va σ si
+# hisoblanadi — 200 tadan koʻp natija boʻlganda (tools/mock-calib.js → mock-calib.json). Oʻzgarsa — commit va sayt qayta joylanadi.
+# Kalit: PUSH_SERVICE_ACCOUNT ("Cloud Datastore User") — boʻlmasa hech narsa qilinmaydi.
+on:
+  schedule:
+    - cron: "37 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  calib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SA: ${{ secrets.PUSH_SERVICE_ACCOUNT }}
+    steps:
+      - name: Kalit tekshiruvi
+        if: env.SA == ''
+        run: echo "PUSH_SERVICE_ACCOUNT sozlanmagan — kalibrlash oʻtkazib yuborildi."
+      - uses: actions/checkout@v5
+        if: env.SA != ''
+      - uses: actions/setup-node@v5
+        if: env.SA != ''
+        with:
+          node-version: 22
+      - name: μ va σ ni hisoblash
+        if: env.SA != ''
+        run: node tools/mock-calib.js
+      - name: Commit va joylash
+        if: env.SA != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add mock-calib.json
+          if git diff --cached --quiet; then echo "Oʻzgarmadi"; exit 0; fi
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Imtihon kalibrlash yangilandi"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run firebase-hosting.yml --ref main

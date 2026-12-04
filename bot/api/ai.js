@@ -1,19 +1,23 @@
 // Vercel serverless function: the mock exam's examiner (js/exam.js), with Google Gemini.
 //   op "ocr"   — photos of a text written by hand → the text exactly as written (the learner's mistakes kept)
-//   op "write" — a writing task + the learner's text → bands 0–6 on four criteria, covered points, mistakes with fixes,
+//   op "write" — a writing task + the learner's text → bands 0–6 on the agency's five criteria (task and register, grammar,
+//                vocabulary, cohesion, spelling and punctuation), covered points, mistakes with fixes,
 //                the text with only its mistakes corrected, strengths and advice (Uzbek)
-//   op "speak" — a speaking question + the recorded answer (WAV) → what was said, bands 0–6 on five criteria,
-//                covered points, mistakes (also mispronounced words), strengths and advice
-// Bands follow the CEFR: 0 nothing to assess · 1 A1 · 2 A2 · 3 B1 · 4 B2 · 5 C1 · 6 C2; the site turns them into 0–75.
-// Only signed-in learners: Authorization: Bearer <Firebase ID token>, checked with Google's public keys. Nothing is stored.
-// Env (set at deploy by tools/bot-deploy.js): GEMINI_API_KEY; GEMINI_MODEL — optional, the model tried first.
+//   op "speak" — a speaking question + the recorded answer (WAV) → what was said, bands 0–6 on five criteria (pronunciation,
+//                fluency, grammar, vocabulary, logical coherence), covered points, mistakes (also mispronounced words), advice
+//   op "cert"  — a full mock test's result (≥ 38) → a signed practice certificate (a token for its QR code); nothing stored
+//   op "verify" — no sign-in: a certificate token → whether this server signed it, and what it says
+// Bands follow the CEFR: 0 nothing to assess · 1 A1 · 2 A2 · 3 B1 · 4 B2 · 5 C1 · 6 C2; the site turns them into 0–75 (cefr.js).
+// Only signed-in learners (but "verify"): Authorization: Bearer <Firebase ID token>, checked with Google's public keys. Nothing is stored.
+// Env (set at deploy by tools/bot-deploy.js): GEMINI_API_KEY; GEMINI_MODEL — optional, the model tried first;
+// CERT_SECRET — optional (the certificates' key; without it one is derived from TG_BOT_TOKEN).
 const crypto = require("crypto");
 
 const PROJECT = "t-rk-e";
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const ORIGINS = ["https://turkceyol.web.app", "https://t-rk-e.web.app", "https://localhost"];
 const BUDGET_MS = 56000;               // the function may run 60 s
-const LIMIT = { ocr: 20, write: 30, speak: 60 }; // a day, per learner (per running instance — a guard, not a bill)
+const LIMIT = { ocr: 20, write: 30, speak: 60, cert: 10 }; // a day, per learner (per running instance — a guard, not a bill)
 const THINK = { ocr: 0, write: 1024, speak: 1024 }; // thinking tokens: reading needs none, grading a little
 const MAX = { text: 8000, img: 3, imgB64: 2600000, audioB64: 4100000 };
 
@@ -132,8 +136,8 @@ const CHECK = LIST(OBJ({ i: INT, ok: BOOL }));
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const SCHEMA = {
   ocr: OBJ({ text: STR, unclear: INT, turkish: BOOL }),
-  write: OBJ({ ta: INT, co: INT, lx: INT, gr: INT, level: { type: "STRING", enum: LEVELS }, points: CHECK, errors: LIST(ERR), fixed: STR, good: LIST(STR), tips: LIST(STR), summary: STR }),
-  speak: OBJ({ said: STR, ta: INT, fl: INT, lx: INT, gr: INT, pr: INT, level: { type: "STRING", enum: LEVELS }, points: CHECK, errors: LIST(ERR), good: LIST(STR), tips: LIST(STR), summary: STR })
+  write: OBJ({ ta: INT, gr: INT, lx: INT, co: INT, sp: INT, level: { type: "STRING", enum: LEVELS }, points: CHECK, errors: LIST(ERR), fixed: STR, good: LIST(STR), tips: LIST(STR), summary: STR }),
+  speak: OBJ({ said: STR, pr: INT, fl: INT, gr: INT, lx: INT, co: INT, level: { type: "STRING", enum: LEVELS }, points: CHECK, errors: LIST(ERR), good: LIST(STR), tips: LIST(STR), summary: STR })
 };
 const BANDS = `Rate every criterion with an integer band from 0 to 6, the CEFR level the learner shows in it:
 0 — nothing to assess: empty, silent, not Turkish, or not about the task at all.
@@ -154,11 +158,12 @@ const SYS = {
   ocr: `You read photos of a page a Turkish learner wrote by hand in an exam. Return in "text" exactly what is written, word for word, in reading order: keep every spelling and grammar mistake, missing Turkish letters and punctuation exactly as written; never correct, complete or improve anything. Keep paragraph breaks as a blank line. Write a word you cannot read as [?] and count those in "unclear". Ignore crossed-out words, page numbers and doodles. "turkish": false if the page has no Turkish text. Several photos are consecutive pages of one text.`,
   write: `You are an examiner of the CEFR Multilevel Turkish exam (scale 0–75, levels B1/B2/C1). The candidate is an adult whose native language is Uzbek. Assess one writing task.
 ${BANDS}
-Criteria:
-- ta — task achievement: every required point covered and developed, the right register (formal / informal) and format (greeting, closing, paragraphs), length within the range.
-- co — coherence and cohesion: logical order, paragraphs, connectors (çünkü, ancak, bu yüzden, öte yandan, sonuç olarak…), clear references.
-- lx — vocabulary: range, precision, collocations, spelling of words.
-- gr — grammar: suffixes and vowel harmony, tenses, cases, word order, sentence variety, punctuation.
+Criteria (the five official criteria of the writing paper):
+- ta — task achievement and register: every required point covered and developed, the right register (formal / informal) and format (greeting, closing, paragraphs). Do not lower it for length: the length rule is applied separately.
+- gr — grammar: suffixes and vowel harmony, tenses, cases, word order, sentence variety and accuracy.
+- lx — vocabulary: range, precision, collocations, word choice.
+- co — cohesion and coherence: logical order, paragraphs, connectors (çünkü, ancak, bu yüzden, öte yandan, sonuç olarak…), clear references.
+- sp — spelling and punctuation: Turkish letters (ı/i, ğ, ş, ç, ö, ü), capital letters, the apostrophe with proper names (İzmir'de), punctuation marks.
 "points": one item for every required point listed, by its number i; ok = true only if the text clearly covers it.
 "fixed": the learner's text with only its mistakes corrected — keep their words, order and paragraphs; "" if there is no text.
 ${RULES}`,
@@ -166,11 +171,11 @@ ${RULES}`,
 "said": a verbatim transcript in Turkish of what the candidate actually says — keep their mistakes, never correct them; [?] for a word you cannot make out; "" if there is no speech.
 ${BANDS}
 Criteria:
-- ta — topic: answers the question, covers the points given, develops the ideas with reasons, examples or comparisons, uses the time.
-- fl — fluency and coherence: flow, pauses and hesitation, logical order, connectors.
-- lx — vocabulary: range and precision.
-- gr — grammar: accuracy and range of structures.
 - pr — pronunciation: Turkish sounds (ı, ö, ü, ğ, ş, ç), stress and intonation, how easy it is to understand.
+- fl — fluency: flow, the number and length of pauses and hesitations, speed.
+- gr — grammar: accuracy and range of structures.
+- lx — vocabulary: range and precision.
+- co — logical coherence: answers the question, covers the points given, develops the ideas with reasons, examples or comparisons in a logical order with connectors, uses the time.
 "points": one item for every point listed, by its number i; ok = true only if the answer covers it.
 "errors": grammar and word mistakes heard (the fragment as said → the correct form) and clearly mispronounced words (type "pron", "why" says how to say it).
 ${RULES}`
@@ -207,14 +212,47 @@ const errs = a => (Array.isArray(a) ? a : []).slice(0, 12).map(e => ({ wrong: cl
 function tidy(op, o, b) {
   if (op === "ocr") return { text: clean(o.text, MAX.text), unclear: Math.max(0, Math.round(+o.unclear || 0)), turkish: o.turkish !== false };
   const r = { level: LEVELS.includes(o.level) ? o.level : "", errors: errs(o.errors), good: strs(o.good, 3, 300), tips: strs(o.tips, 3, 300), summary: clean(o.summary, 400) };
-  const keys = op === "write" ? ["ta", "co", "lx", "gr"] : ["ta", "fl", "lx", "gr", "pr"];
+  const keys = op === "write" ? ["ta", "gr", "lx", "co", "sp"] : ["pr", "fl", "gr", "lx", "co"];
   r.b = {}; keys.forEach(k => { r.b[k] = band(o[k]); });
   if (op === "write") { r.points = checks(o.points, ((b.task || {}).need || []).length); r.fixed = clean(o.fixed, MAX.text); }
   else { r.points = checks(o.points, ((b.q || {}).points || []).length); r.said = clean(o.said, 4000); }
   return r;
 }
-// → { code, body }; uid has been checked already
+/* ---------- Practice certificates ----------
+   A full mock test's result, signed (HMAC-SHA256) so that its QR code can show it was issued here and not edited since.
+   The token is the result itself (base64url JSON) and a 128-bit signature; nothing is stored. The scores come from the
+   learner's device: the server checks they hold together (the average, the level, 38+), not how they were earned. */
+const LV = v => { const f = Math.floor(v), d = v - f, r = d > 0.5 ? f + 1 : d < 0.5 ? f : f % 2 ? f + 1 : f; return r >= 65 ? "C1" : r >= 51 ? "B2" : r >= 38 ? "B1" : ""; };
+function certKey(env) {
+  if (env.CERT_SECRET) return String(env.CERT_SECRET);
+  return env.TG_BOT_TOKEN ? crypto.createHash("sha256").update("ty-cert|" + env.TG_BOT_TOKEN).digest("hex") : "";
+}
+const certSig = (key, body) => crypto.createHmac("sha256", key).update(body).digest();
+function certMake(c, env, now = Date.now()) {
+  const key = certKey(env), num = x => typeof x === "number" && isFinite(x) && x >= 0 && x <= 75;
+  if (!key) return { code: 503, body: { error: "not-configured" } };
+  if (!c || typeof c !== "object" || !c.s || !["l", "r", "w", "s"].every(k => num(c.s[k])) || !num(c.v)) return { code: 400, body: { error: "cert" } };
+  const name = clean(c.n, 60).replace(/\s+/g, " ").trim(), avg = (c.s.l + c.s.r + c.s.w + c.s.s) / 4;
+  if (!name || Math.abs(avg - c.v) > 0.011 || !LV(c.v) || c.lv !== LV(c.v)) return { code: 400, body: { error: "cert" } };
+  const r2 = x => Math.round(x * 100) / 100;
+  const p = { n: name, t: clean(c.t, 20), tt: clean(c.tt, 80), v: r2(c.v), lv: c.lv, s: { l: r2(c.s.l), r: r2(c.s.r), w: r2(c.s.w), s: r2(c.s.s) }, d: new Date(now + 5 * 3600e3).toISOString().slice(0, 10), x: c.x ? 1 : 0 };
+  const body = Buffer.from(JSON.stringify(p)).toString("base64url"), sig = certSig(key, body);
+  return { code: 200, body: { ok: true, token: body + "." + sig.subarray(0, 16).toString("base64url"), id: certId(sig) } };
+}
+const certId = sig => { const h = sig.toString("hex").slice(0, 8).toUpperCase(); return `TY-${h.slice(0, 4)}-${h.slice(4)}`; };
+function certVerify(token, env) {
+  const key = certKey(env), m = /^([A-Za-z0-9_-]{20,1200})\.([A-Za-z0-9_-]{22})$/.exec(String(token || ""));
+  if (!key) return { code: 503, body: { error: "not-configured" } };
+  if (!m) return { code: 200, body: { ok: false } };
+  const sig = certSig(key, m[1]), got = Buffer.from(m[2], "base64url");
+  if (got.length !== 16 || !crypto.timingSafeEqual(got, sig.subarray(0, 16))) return { code: 200, body: { ok: false } };
+  try { return { code: 200, body: { ok: true, p: b64json(m[1]), id: certId(sig) } }; } catch (e) { return { code: 200, body: { ok: false } }; }
+}
+
+// → { code, body }; uid has been checked already ("verify" needs none)
 async function handle(b, uid, env, f = fetch, now = Date.now()) {
+  if (b && b.op === "verify") return certVerify(b.token, env);
+  if (b && b.op === "cert") return allow(uid, "cert", now) ? certMake(b.cert, env, now) : { code: 429, body: { error: "limit" } };
   if (!env.GEMINI_API_KEY) return { code: 503, body: { error: "not-configured" } };
   const op = b && b.op;
   if (!SCHEMA[op]) return { code: 400, body: { error: "op" } };
@@ -251,15 +289,13 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") { res.status(405).json({ error: "method" }); return; }
   let out;
   try {
+    let b = req.body;
+    if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = null; } }
     const tok = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-    const uid = tok ? verifyIdToken(tok, await jwks(fetch)) : null;
+    const uid = b && b.op === "verify" ? "-" : tok ? verifyIdToken(tok, await jwks(fetch)) : null;
     if (!uid) out = { code: 401, body: { error: "auth" } };
-    else {
-      let b = req.body;
-      if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = null; } }
-      out = await handle(b, uid, process.env);
-    }
+    else out = await handle(b, uid, process.env);
   } catch (e) { console.error(e); out = { code: 500, body: { error: "server" } }; }
   res.status(out.code).json(out.body);
 };
-Object.assign(module.exports, { verifyIdToken, rankModels, handle, tidy, allow, writeParts, speakParts, SCHEMA, SYS, LIMIT, _reset: () => { MODELS = null; JWKS = null; USES.clear(); } });
+Object.assign(module.exports, { certMake, certVerify, verifyIdToken, rankModels, handle, tidy, allow, writeParts, speakParts, SCHEMA, SYS, LIMIT, _reset: () => { MODELS = null; JWKS = null; USES.clear(); } });
