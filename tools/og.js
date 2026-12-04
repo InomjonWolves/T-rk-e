@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
     @font-face{font-family:Onest;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:400 900}
     body{margin:0;width:1200px;height:630px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:0 70px 0 80px;box-sizing:border-box;
       font-family:Onest,system-ui,sans-serif;color:#fff;overflow:hidden;
-      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 56 56' fill='none' stroke='%23fff' stroke-opacity='.12' stroke-width='1.1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Cpath d='M28 11 45 28 28 45 11 28zM0-5l5 5-5 5-5-5zM56-5l5 5-5 5-5-5zM0 51l5 5-5 5-5-5zM56 51l5 5-5 5-5-5z'/%3E%3C/svg%3E"),linear-gradient(150deg,#4c6ff2 0%,#3654d4 55%,#2a41b3 100%)}
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Ccircle cx='18' cy='18' r='2.4' fill='%23fff' fill-opacity='.16'/%3E%3C/svg%3E"),linear-gradient(150deg,#4c6ff2 0%,#3654d4 55%,#2a41b3 100%)}
     .sun{position:relative;width:430px;height:430px;flex:none;display:grid;place-items:center}
     .sun::before{content:"";position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffe08a 0%,#ffbe3d 55%,#ff9f1c 100%);box-shadow:0 0 0 26px rgba(255,190,61,.16),0 0 0 58px rgba(255,190,61,.08)}
     .cat{position:relative;width:400px;height:400px;filter:drop-shadow(0 22px 26px rgba(8,16,70,.4))} .cat svg{width:100%;height:100%} .cat-cover{opacity:0}

@@ -10,7 +10,7 @@
   --rim: rgba(255, 255, 255, 0.92); --rim-line: rgba(255, 255, 255, 0.78);
   --aur-1: rgba(163, 140, 255, 0.6); --aur-2: rgba(110, 220, 200, 0.5); --aur-3: rgba(255, 160, 210, 0.45); --aur-4: rgba(130, 176, 255, 0.55);
   --grad: linear-gradient(150deg, #7c7dff 0%, #5b5cf0 55%, #4743d8 100%);
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Cpath d='M28 11 45 28 28 45 11 28zM0-5l5 5-5 5-5-5zM56-5l5 5-5 5-5-5zM0 51l5 5-5 5-5-5zM56 51l5 5-5 5-5-5z'/%3E%3C/svg%3E");
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='1.3' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {

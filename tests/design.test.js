@@ -120,7 +120,7 @@ test("home: one column in reading order on a phone, two columns on a wide screen
   });
   let t = await boxes();
   assert.equal(t.status, null, "the status card lives on the profile");
-  assert.ok(t.exam.y < t.tasks.y && t.tasks.y < t.hero.y, "exam → tasks → plan: " + JSON.stringify(t));
+  assert.ok(t.exam.y < t.hero.y && t.hero.y < t.tasks.y, "exam → plan → tasks: " + JSON.stringify(t));
   assert.ok(t.hero.w > 300 && t.sw <= t.W);
   // The plan's button is the saffron one and Pamuk sits in the card
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".hero .btn")).getPropertyValue("--b").trim()), "#ffb422");
@@ -129,13 +129,35 @@ test("home: one column in reading order on a phone, two columns on a wide screen
   t = await boxes();
   assert.equal(t.tasks.x, t.hero.x, "today's tasks and the plan are the main column");
   assert.ok(t.exam.y < t.tasks.y && t.exam.w >= t.hero.w, "the exam spans the width above");
-  if (t.side) assert.ok(t.side.x >= t.hero.x + t.hero.w && Math.abs(t.side.y - t.tasks.y) < 4, "the occasional cards stand beside the plan");
+  if (t.side) assert.ok(t.side.x >= t.hero.x + t.hero.w && Math.abs(t.side.y - t.hero.y) < 4, "the occasional cards stand beside the plan");
   else assert.ok(t.hero.w >= t.exam.w - 2, "with nothing beside it the plan takes the width");
   assert.ok(t.sw <= t.W);
   // Without the occasional cards the main column takes the whole width
   await page.evaluate(() => { document.querySelector(".home-side") && document.querySelector(".home-side").remove(); document.querySelector(".home-main").classList.add("solo"); });
   t = await boxes();
   assert.ok(t.hero.w >= t.exam.w - 2, "a lone main column is as wide as the exam card");
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("home 2026-12-04: no eight-point stars or rhombi, a compact exam card, the plan on the first screen, tasks as tiles", async () => {
+  const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8") + fs.readFileSync(path.join(ROOT, "pages.css"), "utf8") + fs.readFileSync(path.join(ROOT, "tools", "og.js"), "utf8");
+  assert.doesNotMatch(css, /M28 11 45 28/, "the eight-point star tile is gone everywhere");
+  assert.doesNotMatch(css, /\.rules li::before \{[^}]*rotate\(45deg\)/, "rule bullets are round, not rhombi");
+  const { page, errors } = await openApp(browser, "#home", { state: { xp: 230 } });
+  await page.waitForSelector(".mk-deneme");
+  const m = await page.evaluate(() => {
+    const r = q => document.querySelector(q).getBoundingClientRect();
+    const tiles = [...document.querySelectorAll(".dq-tiles .dq-row")].map(e => Math.round(e.getBoundingClientRect().top));
+    return { exam: r(".mk-deneme").height, plan: r(".hero").bottom + scrollY, tiles, pat: getComputedStyle(document.documentElement).getPropertyValue("--pattern"),
+      bar: !!document.querySelector(".dq-today .bar"), steps: document.querySelectorAll(".mk-dn-steps").length, secs: document.querySelector(".mk-dn-secs").textContent };
+  });
+  assert.ok(m.exam < 260, "the exam card is compact: " + m.exam);
+  assert.ok(m.plan <= 844, "the plan ends on the first screen: " + m.plan);
+  assert.equal(m.tiles.length, 3);
+  assert.ok(m.tiles.every(y => y === m.tiles[0]), "three tiles in one row");
+  assert.match(m.pat, /circle/);
+  assert.deepEqual([m.bar, m.steps, m.secs], [true, 0, "Dinleme · Okuma · Yazma · Konuşma"]);
   assert.deepEqual(errors, []);
   await page.close();
 });

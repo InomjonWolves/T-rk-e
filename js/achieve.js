@@ -273,10 +273,12 @@ const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 function installCard() {
   if (isStandalone()) return "";
   try { if (localStorage.getItem("ty-install-hide")) return ""; } catch (e) {}
-  return `<div class="pcard glass install-card">
-    <div class="pcard-head"><b>${ICON.download}Ilovani oʻrnating</b><button class="link" data-act="install-hide">Keyinroq</button></div>
-    <p class="muted">Türkçe Yoʻl telefoningizda ilova boʻlib ochiladi, internetsiz ham ishlaydi. Bepul, 1 daqiqa.</p>
-    ${INSTALL_EVT ? `<button class="btn btn-grad btn-block" data-act="install">Oʻrnatish</button>` : `<a class="btn btn-soft btn-block" href="#help">Qanday oʻrnatiladi?</a>`}
+  // One slim row (2026-12-04): icon, two lines with the way to install, a close button
+  return `<div class="pcard glass install-card slim">
+    <span class="dq-ico">${ICON.download}</span>
+    <div class="install-txt"><b>Ilovani oʻrnating</b><small>Internetsiz ham ishlaydi. Bepul, 1 daqiqa.</small>
+      ${INSTALL_EVT ? `<button class="link" data-act="install">Oʻrnatish</button>` : `<a class="link" href="#help">Qanday oʻrnatiladi?</a>`}</div>
+    <button class="install-x" data-act="install-hide" aria-label="Keyinroq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>`;
 }
 async function doInstall() {

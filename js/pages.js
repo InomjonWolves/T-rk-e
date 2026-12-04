@@ -48,7 +48,7 @@ function recsCard() {
   return `<section class="section recs-sec"><div class="section-head"><h2>Pamuk tavsiyasi</h2><span class="tag violet-t">Siz uchun</span></div>
     <div class="recs glass">${r.map(x => `<button class="rec-row" data-act="rec" data-id="${x.id}"><span class="ico ${x.c}-t">${ICON[x.ico] || ICON.star}</span><span class="rec-txt"><b>${esc(x.t)}</b><small>${esc(x.why)}</small></span>${ICON.chev}</button>`).join("")}</div></section>`;
 }
-// The home page, short (2026-11-28, 2026-12-01): the mock exam first, then today's tasks and plan; the level, streak and
+// The home page, short (2026-11-28, 2026-12-01, 2026-12-04): the mock exam first, then the plan and today's tasks; the level, streak and
 // week live on the profile, the rest of the learning in Oʻrganish (course, practice, advice, weekly challenge)
 function viewHome() {
   const due = dueWords().length, fresh = Math.min(newLeft(), newWords(NEW_PER_DAY).length), todo = due + fresh;
@@ -58,7 +58,6 @@ function viewHome() {
   ${greeting()}
   ${mkHomeHub()}
   <div class="home-main${side ? "" : " solo"}">
-  ${dqCard()}
   ${todo ? `<section class="hero">
     <span class="hero-chip"><i>${ICON.spark}</i>Bugungi reja</span>
     <h2>Kuniga <span class="hl">10 daqiqa</span> yetarli</h2>
@@ -72,6 +71,7 @@ function viewHome() {
     <button class="btn hero-pill" data-act="go" data-to="practice">Erkin mashq<span class="hero-pill-go">${ICON.chev}</span></button>
     <div class="hero-cat">${catSVG({ pose: "cheer", ears: "up", look: catLook(), cls: "mascot" })}</div>
   </section>`}
+  ${dqCard()}
   </div>
   ${side ? `<div class="home-side">${side}</div>` : ""}`;
 }
@@ -92,11 +92,13 @@ function dqBtn(k) {
   return g[3] === "gx" ? `data-act="gx-start" data-c="${esc(gxNext())}"` : `data-act="start" data-mode="${g[4]}" data-u="all"`;
 }
 function dqCard() {
+  // Three tiles under a progress bar (2026-12-04); the condition of each task stays in its accessible name
   const q = dqToday(), done = q.k.filter(k => q.ok[k]).length;
   return `<section class="glass pad dq-card dq-today">
     <div class="pcard-head"><b>${ICON.target}Bugungi vazifalar</b><span class="tag ${q.paid ? "green-t" : "violet-t"}">${q.paid ? `${ICON.check}+${XP_VAL.daily} XP olindi` : `${done}/3 · +${XP_VAL.daily} XP`}</span></div>
-    ${q.k.map(k => { const g = DQ_GO[k], ok = q.ok[k]; return `<button class="dq-row${ok ? " ok" : ""}" ${ok ? "disabled" : dqBtn(k)}>
-      <span class="dq-ico">${ok ? ICON.check : ICON[g[2]]}</span><span><b>${g[0]}</b><small>${g[1]}</small></span><span class="dq-xp">+${XP_VAL[k]} XP</span>${ok ? "" : ICON.chev}</button>`; }).join("")}
+    <span class="bar" role="img" aria-label="${done} / 3 vazifa bajarildi"><i style="width:${Math.round(done / 3 * 100)}%"></i></span>
+    <div class="dq-tiles">${q.k.map(k => { const g = DQ_GO[k], ok = q.ok[k]; return `<button class="dq-row${ok ? " ok" : ""}" ${ok ? "disabled" : dqBtn(k)} title="${esc(g[1])}">
+      <span class="dq-ico">${ok ? ICON.check : ICON[g[2]]}</span><b>${g[0]}</b><span class="sr">${esc(g[1])}</span><span class="dq-xp">+${XP_VAL[k]} XP</span></button>`; }).join("")}</div>
   </section>`;
 }
 function dqMini() {

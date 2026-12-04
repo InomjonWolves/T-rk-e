@@ -210,20 +210,23 @@ function mkPick(which) {
 const MOCK_INFO = { l: [35, 45, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
 function mkBest(sec) { let b = null; Object.values(S.mk || {}).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
 function mkHomeHub() {
+  // Compact (2026-12-04): the sections on one line, the button and the results link in one row — the plan fits the first screen too
   const busy = mkLoad() && mkBusy() && MK.started, best = mkBest(), max = 75, nfix = Object.values(S.mkm || {}).filter(mkmSt).length;
-  const steps = MK_SECS.map(sec => { const k = mkSk(sec), [, m, tr] = MOCK_INFO[sec];
-    return `<li><span class="mk-dn-si">${ICON[k.ico]}</span><b lang="tr">${tr}</b><small>${m} daq</small></li>`; }).join("");
+  const secs = MK_SECS.map(sec => MOCK_INFO[sec][2]).join(" · "), hours = Math.round(MK_SECS.reduce((a, sec) => a + MOCK_INFO[sec][1], 0) / 60);
   return `<section class="mk-hub" aria-labelledby="mk-hub-h">
     <div class="mk-deneme">
       <div class="mk-dn-top"><span class="hero-chip"><i>${ICON.trophy}</i><span data-lat="">CEFR · Multilevel</span></span>
-        ${best != null ? `<span class="mk-dn-best"><small>Eng yaxshi</small><b>${best}<small>/${max}</small></b><small>${mkLevelOf(best)}</small></span>` : ""}</div>
+        ${best != null ? `<span class="mk-dn-best"><small>Eng yaxshi</small><b>${best}<small>/${max}</small></b><small>${mkLevelOf(best)}</small></span>` : `<span class="mk-dn-time">~${hours} soat</span>`}</div>
       <h2 id="mk-hub-h" lang="tr">Deneme <span class="hl">sınavı</span></h2>
-      <p>Haqiqiy imtihondagidek: rasmiy vaqt, qatʼiy tartib, 0–${max} ball va daraja.</p>
-      <ol class="mk-dn-steps" aria-label="Sinov boʻlimlari">${steps}</ol>
-      ${busy ? `<a class="btn btn-white btn-block mk-dn-go" href="#mock-${MK.id}">${ICON.play}Boshlangan sinovni davom ettirish</a>`
-        : `<button class="btn btn-white btn-block mk-dn-go go" data-act="mk-start" data-id="auto" data-s="all">Sinovni boshlash<span class="mk-dn-arrow">${ICON.chev}</span></button>`}
+      <p class="mk-dn-secs" lang="tr">${secs}</p>
+      <p>Rasmiy vaqt, qatʼiy tartib, 0–${max} ball va daraja.</p>
+      <div class="mk-dn-row">
+        ${busy ? `<a class="btn btn-white mk-dn-go" href="#mock-${MK.id}">${ICON.play}Boshlangan sinovni davom ettirish</a>`
+          : `<button class="btn btn-white mk-dn-go go" data-act="mk-start" data-id="auto" data-s="all">Sinovni boshlash<span class="mk-dn-arrow">${ICON.chev}</span></button>`}
+        <a class="link" href="#mock">Natijalar</a>
+      </div>
     </div>
-    <div class="mk-hub-links"><a class="link" href="#mock">${ICON.list}Natijalar va baholash</a>${nfix ? `<a class="link" href="#mock-fix">${ICON.target}Xatolar ustida ishlash · ${nfix}</a>` : ""}</div>
+    ${nfix ? `<div class="mk-hub-links"><a class="link" href="#mock-fix">${ICON.target}Xatolar ustida ishlash · ${nfix}</a></div>` : ""}
   </section>`;
 }
 const mkLevelOf = v => mkReady() ? mkLevel(v) : v >= 65 ? "C1" : v >= 51 ? "B2" : v >= 38 ? "B1" : "B1 dan past";
