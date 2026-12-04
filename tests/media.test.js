@@ -155,3 +155,15 @@ test("media: the exam streams a recording — own controls, the play count, noth
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test("media: an original pushed on the branch media-in (from a session that cannot write releases), the full transcript on the processed file's timeline", () => {
+  // The transcript's times follow the file as it is served: the cut start is taken out, a sentence inside a cut is gone
+  assert.deepEqual(media.onTimeline([[0, 4, "Hilol edu sunar."], [5, 9, "Birinci bölüm."], [20, 26, "İkinci bölüm."]], [[0, 4.2, "Hilol edu sunar."]]),
+    [[0.8, 4.8, "Birinci bölüm."], [15.8, 21.8, "İkinci bölüm."]]);
+  const js = fs.readFileSync(path.join(ROOT, "tools", "media.js"), "utf8"), wf = fs.readFileSync(path.join(ROOT, ".github", "workflows", "media.yml"), "utf8");
+  assert.match(js, /importBranch[^]*git\/blobs[^]*upload\(src/);
+  assert.match(js, /git\/refs\/heads\/\$\{IN\}`, \{ method: "DELETE" \}/, "the branch with the big file is deleted once processed");
+  assert.match(wf, /full:[^]*FULL: \$\{\{ inputs\.full/);
+  assert.match(fs.readFileSync(path.join(ROOT, ".github", "workflows", "test.yml"), "utf8"), /branches-ignore: \[media-in\]/);
+  assert.match(fs.readFileSync(path.join(ROOT, "tools", "media-clean.py"), "utf8"), /--full[^]*"segments"[^]*"mid"/);
+});

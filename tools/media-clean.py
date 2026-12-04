@@ -6,8 +6,10 @@ Only the start and the end are listened to (credits live there): faster-whisper 
 that names the centre (BRAND) is cut: at the start — from 0 to the end of that sentence, at the end — from the start of
 that sentence to the end of the file (whatever follows it is credits too).
 
-  python3 tools/media-clean.py <file> --dur <seconds> [--head 150] [--tail 240] [--json out.json]
+  python3 tools/media-clean.py <file> --dur <seconds> [--head 150] [--tail 240] [--json out.json] [--full]
   → {"cuts": [[from, to, "what was said"]], "heard": {"head": "...", "tail": "..."}}
+--full: the whole recording is transcribed (Turkish) — "segments": [[from, to, text]] for placing the exam's parts on
+its timeline, "mid": sentences in the middle that name the centre (not cut: reported for a look by ear).
 find_cuts() is pure (tests/media.test.js calls it with made-up segments).
 """
 import argparse
@@ -80,12 +82,35 @@ def main():
     ap.add_argument("--tail", type=float, default=240)
     ap.add_argument("--json")
     ap.add_argument("--model", default="medium")
+    ap.add_argument("--full", action="store_true")
     a = ap.parse_args()
     from faster_whisper import WhisperModel
     model = WhisperModel(a.model, device="cpu", compute_type="int8")
     head = min(a.head, a.dur / 2)
     tail_from = max(head, a.dur - a.tail)
     segs, heard = [], {}
+    if a.full:
+        with tempfile.TemporaryDirectory() as d:
+            wav = f"{d}/all.wav"
+            clip(a.file, 0, a.dur, wav)
+            segs = transcribe(model, wav, 0.0, "tr")
+            # The edges once more with the language detected: a closing line may be in Uzbek
+            for name, start, length in [("head", 0.0, head), ("tail", tail_from, a.dur - tail_from)]:
+                if length <= 1 or any(names_brand(t) for s0, s1, t in segs if start <= s0 < start + length):
+                    continue
+                part = f"{d}/{name}.wav"
+                clip(a.file, start, length, part)
+                segs += [x for x in transcribe(model, part, start, None) if names_brand(x[2])]
+        heard = {"head": " ".join(t.strip() for s0, _, t in segs if s0 < head)[:4000], "tail": " ".join(t.strip() for s0, _, t in segs if s0 >= tail_from)[:4000]}
+        out = {"cuts": find_cuts(segs, a.dur, head, a.dur - tail_from), "heard": heard,
+               "segments": [[round(s0, 2), round(s1, 2), t.strip()] for s0, s1, t in sorted(segs)],
+               "mid": [[round(s0, 2), round(s1, 2), t.strip()] for s0, s1, t in sorted(segs) if head <= s0 and s1 <= tail_from and names_brand(t)]}
+        if a.json:
+            with open(a.json, "w", encoding="utf-8") as f:
+                json.dump(out, f, ensure_ascii=False)
+        else:
+            json.dump(out, sys.stdout, ensure_ascii=False)
+        return
     with tempfile.TemporaryDirectory() as d:
         parts = [("head", 0.0, head)]
         if a.dur - tail_from > 1:

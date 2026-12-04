@@ -2,6 +2,8 @@
 # originals in the draft release "media-src" → cut (credits naming another centre), compressed, tagged © Türkçe Yoʻl →
 # the public prerelease "mock-media"; media/index.json (what the site may stream) is committed and the site deployed.
 # The first run creates "media-src" if it is missing. sample=true — a check of the chain on a made-up recording only.
+# Originals may also come on the branch "media-in" (copied into "media-src", the branch deleted afterwards).
+# full=true — the whole recording transcribed with times into the log (to place the exam's parts on its timeline).
 name: Media (tinglash audio/video)
 
 on:
@@ -17,6 +19,10 @@ on:
         default: false
       no_cut:
         description: "Boshqa markaz nomini qidirmasdan (kesmasdan)"
+        type: boolean
+        default: false
+      full:
+        description: "Toʻliq matn vaqtlari bilan (logda; qismlarni joylash uchun)"
         type: boolean
         default: false
       sample:
@@ -69,6 +75,7 @@ jobs:
           ONLY: ${{ inputs.only }}
           FORCE: ${{ inputs.force && '1' || '' }}
           NO_CUT: ${{ inputs.no_cut && '1' || '' }}
+          FULL: ${{ inputs.full && '1' || '' }}
         run: node tools/media.js
       - name: Roʻyxatni commit qilish va saytni qayta joylash
         if: ${{ !inputs.sample }}

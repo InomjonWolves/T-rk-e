@@ -2,6 +2,8 @@ name: Testlar
 
 on:
   push:
+    # media-in: only an original recording on its way to the media workflow (no code)
+    branches-ignore: [media-in]
   pull_request:
 
 permissions:

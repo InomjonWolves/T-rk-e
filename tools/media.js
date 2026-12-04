@@ -7,6 +7,9 @@
 // The site streams from there (js/exam.js mkMedia*): never cached by the service worker, never part of the app.
 //   node tools/media.js            process what is new (env GITHUB_TOKEN, GITHUB_REPOSITORY)
 //   ONLY=<part of a name> FORCE=1 NO_CUT=1 SAMPLE=<file>  — one file, again, without cutting, a local file instead
+//   FULL=1 — the whole recording transcribed with times, printed to the run's log (to place the exam's parts on it)
+// Originals may also come on the branch "media-in" (pushed from a session that cannot write releases): its media files
+// are copied into "media-src" first and the branch is deleted once they are processed.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -96,7 +99,7 @@ async function upload(rel, file, name, type) {
 function cutsOf(file, dur, id) {
   if (process.env.NO_CUT) return { cuts: [], heard: {} };
   const out = path.join(os.tmpdir(), id + ".cuts.json");
-  const r = spawnSync("python3", [path.join(__dirname, "media-clean.py"), file, "--dur", String(dur), "--json", out], { stdio: ["ignore", "inherit", "inherit"] });
+  const r = spawnSync("python3", [path.join(__dirname, "media-clean.py"), file, "--dur", String(dur), "--json", out].concat(process.env.FULL ? ["--full"] : []), { stdio: ["ignore", "inherit", "inherit"] });
   if (r.status !== 0) throw new Error("media-clean.py yiqildi: " + id);
   return JSON.parse(fs.readFileSync(out, "utf8"));
 }
@@ -108,7 +111,34 @@ function encode(file, id, kind, title) {
   // The result must be as long as the pieces kept: a cut that did not happen stops the run
   const got = probe(dst), want = filters(c.cuts, dur, kind, au).left;
   if (Math.abs(got - want) > Math.max(1.5, want * 0.01)) throw new Error(`${id}: natija ${got.toFixed(1)} s, kutilgani ${want.toFixed(1)} s — kesish bajarilmadi`);
-  return { dst, dur: Math.round(got * 10) / 10, size: fs.statSync(dst).size, src: dur, cuts: c.cuts, heard: c.heard };
+  return { dst, dur: Math.round(got * 10) / 10, size: fs.statSync(dst).size, src: dur, cuts: c.cuts, heard: c.heard, segments: c.segments, mid: c.mid };
+}
+// The transcript on the processed file's own timeline (the cut pieces taken out): [from, to, text] → log lines
+function onTimeline(segs, cuts) {
+  const shift = t => t - cuts.filter(([, b]) => b <= t).reduce((a, [x, y]) => a + (y - x), 0);
+  return segs.filter(([a, b]) => !cuts.some(([x, y]) => a >= x - 0.01 && b <= y + 0.01)).map(([a, b, t]) => [Math.round(Math.max(0, shift(a)) * 100) / 100, Math.round(shift(b) * 100) / 100, t]);
+}
+
+/* ---------- Originals on the branch "media-in" → the draft release ---------- */
+const IN = process.env.MEDIA_IN || "media-in";
+async function importBranch(src) {
+  const ref = await gh(`/git/ref/heads/${IN}`);
+  if (!ref) return null;
+  const tree = await gh(`/git/trees/${ref.object.sha}?recursive=1`), got = [];
+  for (const f of (tree && tree.tree) || []) {
+    const name = path.basename(f.path);
+    if (f.type !== "blob" || !kindOf(name)) continue;
+    if ((src.assets || []).some(a => a.name === name && a.size === f.size)) { got.push(name); continue; }
+    const tmp = path.join(os.tmpdir(), "in-" + f.sha);
+    curl(["-H", "Accept: application/vnd.github.raw", "-o", tmp, `https://api.github.com/repos/${REPO}/git/blobs/${f.sha}`]);
+    if (fs.statSync(tmp).size !== f.size) throw new Error(`${name}: ${IN} dan toʻliq olinmadi`);
+    console.log(`${IN} → ${SRC}: ${name} (${mb(f.size)})`);
+    const up = await upload(src, tmp, name, kindOf(name) === "video" ? "video/mp4" : "audio/mpeg");
+    src.assets = (src.assets || []).filter(a => a.name !== name).concat([up]);
+    fs.rmSync(tmp, { force: true });
+    got.push(name);
+  }
+  return got;
 }
 const mb = n => (n / 1048576).toFixed(1) + " MB";
 const clock = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
@@ -126,6 +156,8 @@ async function main() {
   if (!TOKEN) throw new Error("GITHUB_TOKEN yoʻq");
   const src = await release(SRC, { name: "Media manbalari (yopiq)", draft: true, prerelease: true, body: "Yopiq: asl audio/video va kitob shu yerga yuklanadi (Edit → Attach binaries → Save draft). Keyin Actions → «Media» → Run workflow." });
   const out = await release(OUT, { name: "Imtihon audio va videolari", prerelease: true, body: `Türkçe Yoʻl imtihon sinovlarining tinglash qismi uchun audio va videolar. ${COPY}. Sayt va ilova ularni shu yerdan oqim bilan ijro etadi.` });
+  const fromBranch = await importBranch(src);
+  if (fromBranch) report.push(`- ${IN} branch'idan: ${fromBranch.join(", ") || "media fayl yoʻq"}`);
   const used = new Set();
   for (const a of src.assets || []) {
     const kind = kindOf(a.name);
@@ -144,11 +176,16 @@ async function main() {
     out.assets = (out.assets || []).filter(x => x.name !== file).concat([up]);
     idx.items[id] = { type: kind, file, url: urlOf(file), dur: r.dur, size: r.size, src: { name: a.name, id: a.id, size: a.size }, cut: r.cuts, at: new Date().toISOString().slice(0, 10) };
     fs.rmSync(tmp, { force: true }); fs.rmSync(r.dst, { force: true });
-    report.push(`- **${id}** (${kind}): ${mb(a.size)} → ${mb(r.size)}, ${clock(r.src)} → ${clock(r.dur)}` + (r.cuts.length ? `; kesildi: ${r.cuts.map(([x, y, t]) => `${clock(x)}–${clock(y)} «${t}»`).join("; ")}` : "; kesilgan joy yoʻq") + (r.heard.tail ? `\n  - oxiri: «…${r.heard.tail.slice(-220)}»` : ""));
+    report.push(`- **${id}** (${kind}): ${mb(a.size)} → ${mb(r.size)}, ${clock(r.src)} → ${clock(r.dur)}` + (r.cuts.length ? `; kesildi: ${r.cuts.map(([x, y, t]) => `${clock(x)}–${clock(y)} «${t}»`).join("; ")}` : "; kesilgan joy yoʻq") + (r.heard.tail ? `\n  - oxiri: «…${r.heard.tail.slice(-220)}»` : "")
+      + (r.mid && r.mid.length ? `\n  - ⚠ oʻrtada markaz nomi (kesilmadi, tinglab koʻring): ${r.mid.map(([x, , t]) => `${clock(x)} «${t}»`).join("; ")}` : ""));
+    // The transcript on the processed file's timeline (log only: the exam's parts are placed on it by their times)
+    if (r.segments) { console.log(`::group::${id} — toʻliq matn (natija faylining vaqti bilan)`); onTimeline(r.segments, r.cuts).forEach(([x, y, t]) => console.log(`[${x.toFixed(1)}–${y.toFixed(1)}] ${t}`)); console.log("::endgroup::"); }
   }
   // Files gone from the sources leave the index too (their copy in mock-media stays until deleted by hand)
   const names = new Set((src.assets || []).map(a => a.name));
   Object.keys(idx.items).forEach(id => { if (idx.items[id].src && !names.has(idx.items[id].src.name)) { report.push(`- ${id}: manbada yoʻq — roʻyxatdan chiqarildi`); delete idx.items[id]; } });
+  // Everything from the branch is in the release now and processed: the branch (with its big file) goes
+  if (fromBranch) { await gh(`/git/refs/heads/${IN}`, { method: "DELETE" }); report.push(`- ${IN} branch'i oʻchirildi`); }
   idx.base = `https://github.com/${REPO}/releases/download/${OUT}/`;
   fs.mkdirSync(path.dirname(INDEX), { recursive: true });
   fs.writeFileSync(INDEX, JSON.stringify(idx, null, 1) + "\n");
@@ -156,5 +193,5 @@ async function main() {
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
 }
-module.exports = { slug, kindOf, outName, keeps, filters, ffmpegArgs, urlOf };
+module.exports = { slug, kindOf, outName, keeps, filters, ffmpegArgs, urlOf, onTimeline };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
