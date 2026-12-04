@@ -22,7 +22,15 @@
 let MK = null, MK_P = null, MK_PLAYING = null, MK_FOCUS = null, MK_MIC = null, MK_TK = 0, MK_SAVE_T = 0;
 const MK_KEY = "ty-mock-run", MK_PLAYS = 2, MK_SECS = ["l", "r", "w", "s"], MK_HIST = 40;
 let MK_RECS = {}, MK_REC = null, MK_RECOFF = false, MKF = null;
-const mkPlays = () => MK_PLAYS;  // the real exam plays every recording twice — in the strict mode too
+// The real exam plays every recording twice — in the strict mode too. A whole-section recording (once: its parts are
+// pieces of one file that already says every text twice, with the pauses to read the questions) plays once in the
+// exam's order and may be heard twice in practice.
+const mkPlays = au => au && au.once && (!MK || MK.strict) ? 1 : MK_PLAYS;
+// The sections a test has (a test may come section by section: the rest is added later) and whether it is whole
+const mkSecsOf = t => MK_SECS.filter(s => t && t[s]);
+const mkWhole = t => mkSecsOf(t).length === MK_SECS.length;
+// What the learner sees: a test still being prepared (draft: its recording or a picture is missing) opens only by link
+const mkListed = () => MOCK.tests.filter(t => !t.draft);
 // The sound and the text size of the exam (this device): the volume of every recording, a bigger text for long passages
 const mkVol = () => (S.mkVol == null ? 1 : S.mkVol);
 function mkVolApply() { const v = mkVol(); [typeof AEL !== "undefined" && AEL, MK_MEL].forEach(a => { if (a) try { a.volume = v; } catch (e) {} }); }
@@ -70,7 +78,7 @@ function mkCal(t, sec) {
 // The questions of a listening or reading section, numbered through the section
 function mkQs(t, sec) {
   const out = [];
-  t[sec].parts.forEach((p, pi) => p.qs.forEach((q, qi) => out.push({ p, pi, q, qi, k: `${pi}.${qi}`, n: out.length + 1 })));
+  (t[sec] ? t[sec].parts : []).forEach((p, pi) => p.qs.forEach((q, qi) => out.push({ p, pi, q, qi, k: `${pi}.${qi}`, n: out.length + 1 })));
   return out;
 }
 // Speaking: every question of every part is one turn
@@ -102,10 +110,11 @@ function mkStart(id, which) {
   const t = mkTest(id);
   if (!t) return;
   if (mkLoad() && mkBusy() && MK.started) { toast("Boshlangan sinovni davom ettiring yoki bekor qiling"); go("mock-" + MK.id); return; }
-  const secs = which === "all" ? MK_SECS.slice() : [which];
+  // A test with some sections only: its "all" is those sections, not a full test (no final level, no certificate)
+  const secs = which === "all" ? mkSecsOf(t) : [which];
   Object.values(MK_RECS).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); MK_RECS = {}; MK_BLOBS = {}; MK_AIP = {};
   // The full test is always strict, like the real exam; a single section follows the learner's switch
-  MK = { id, secs, full: which === "all", strict: which === "all" || !!S.mkStrict, si: 0, pi: 0, phase: "intro", left: 0, t: 0, started: 0, ans: { l: {}, r: {}, w: {}, s: {} }, ord: {}, plays: {}, used: {}, score: {}, xp: {}, sp: { i: 0, st: "ready" }, res: null };
+  MK = { id, secs, full: which === "all" && mkWhole(t), strict: which === "all" || !!S.mkStrict, si: 0, pi: 0, phase: "intro", left: 0, t: 0, started: 0, ans: { l: {}, r: {}, w: {}, s: {} }, ord: {}, plays: {}, used: {}, score: {}, xp: {}, sp: { i: 0, st: "ready" }, res: null };
   // Options of a question with its own choices come in a new order every run (shared A–F options keep theirs)
   ["l", "r"].forEach(sec => mkQs(t, sec).forEach(x => { if (x.q.o) MK.ord[sec + x.k] = shuffle(x.q.o.map((_, i) => i)); }));
   mkSave();
@@ -160,16 +169,16 @@ setInterval(mkTick, 1000);
 /* ---------- Pages ---------- */
 // The four sections are also the buttons for practising one section (2026-12-04: no second row of buttons)
 function mkSecGrid(t, r = {}) {
-  return `<div class="mk-grid">${MK_SECS.map(sec => { const k = mkSk(sec), v = r.s && r.s[sec];
+  return `<div class="mk-grid">${mkSecsOf(t).map(sec => { const k = mkSk(sec), v = r.s && r.s[sec];
     return `<button class="mk-cell" data-act="mk-start" data-id="${t.id}" data-s="${sec}"><span class="ico ${k.c}-t">${ICON[k.ico]}</span><b>${k.uz}${v != null ? ` <em>${mkN(v)}</em>` : ""}</b><small>${mkSecCount(t, sec)} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daq</small></button>`; }).join("")}</div>`;
 }
 function mkTestCard(t) {
   const r = (S.mk || {})[t.id] || {};
-  const total = MK_SECS.reduce((a, s) => a + mkSecMin(t, s), 0);
+  const total = mkSecsOf(t).reduce((a, s) => a + mkSecMin(t, s), 0), whole = mkWhole(t);
   return `<div class="glass pad mk-test">
     <div class="mk-test-head"><div><b lang="tr">${esc(t.tr)}</b><small>${esc(t.uz)} · ~${Math.round(total / 6) / 10} soat</small></div>
       ${r.b != null ? `<span class="mk-best" title="Eng yaxshi natija"><b>${mkN(r.b)}</b><small>/ ${MOCK.scale.max}</small></span>` : ""}</div>
-    <button class="btn btn-grad btn-block" data-act="mk-start" data-id="${t.id}" data-s="all">${ICON.trophy}Toʻliq sinov · qatʼiy rejimda</button>
+    ${whole ? `<button class="btn btn-grad btn-block" data-act="mk-start" data-id="${t.id}" data-s="all">${ICON.trophy}Toʻliq sinov · qatʼiy rejimda</button>` : `<p class="notice mk-part-only">Bu sinovning ${mkSecsOf(t).map(x => mkSk(x).uz.toLowerCase()).join(", ")} boʻlimi tayyor — qolgan boʻlimlari tez orada qoʻshiladi.</p>`}
     <p class="muted mk-or">Yoki bitta boʻlimni mashq qiling:</p>
     ${mkSecGrid(t, r)}
     <button class="set-row mk-strict" data-act="mk-strict" role="switch" aria-checked="${!!S.mkStrict}"><span><b>Boʻlim mashqida ham qatʼiy rejim</b><small>Vaqt toʻxtamaydi, audio oʻzi ketma-ket eshittiriladi, gapirish vaqti oʻzi oʻtadi</small></span><span class="switch"></span></button>
@@ -228,7 +237,9 @@ function mkResumeCard() {
 // The test a button on the home page starts: the one tried least (for the full test — fewest full runs)
 function mkPick(which) {
   const r = id => (S.mk || {})[id] || {}, n = t => which === "all" ? r(t.id).n || 0 : mkHistList(t.id).filter(h => !h.f && h.s[which] != null).length;
-  return MOCK.tests.slice().sort((a, b) => n(a) - n(b))[0].id;
+  // The full test — only whole tests; one section — the tests that have it; never a draft
+  const can = mkListed().filter(t => which === "all" ? mkWhole(t) : t[which]);
+  return (can.length ? can : mkListed()).slice().sort((a, b) => n(a) - n(b))[0].id;
 }
 /* The home page's first block: the full mock exam (always strict); one section on its own starts from #mock (2026-12-01:
    the four skill tiles left the home page — the Deneme card lists the same sections). Works before mock.js is loaded:
@@ -260,10 +271,10 @@ const MOCK_PREMIUM = false;
 const mkLocked = t => MOCK_PREMIUM && !t.free;
 const MK_STEPS = () => MK_SECS.map((s, i) => `<li><span class="mk-rs-ico ${mkSk(s).c}-t">${ICON[mkSk(s).ico]}</span><b lang="tr">${mkSk(s).tr}</b><small>${MOCK_INFO[s][0]} ${s === "w" ? "topshiriq" : "savol"} · ${MOCK_INFO[s][1]} daq</small></li>`).join("");
 function mkMockCard(t, i) {
-  const r = (S.mk || {})[t.id] || {}, lock = mkLocked(t);
+  const r = (S.mk || {})[t.id] || {}, lock = mkLocked(t), whole = mkWhole(t), one = mkSecsOf(t)[0];
   return `<div class="glass mk-card${lock ? " locked" : ""}">
-    <a class="mk-card-top" href="#mock-${t.id}"><span class="mk-card-n">${i + 1}</span><span><b lang="tr">${esc(t.tr)}</b><small>${r.b != null ? `Eng yaxshi: ${mkN(r.b)} · ${mkLevel(r.b)}` : r.s ? "Boʻlimlar boshlangan" : t.free ? "Bepul" : "Yangi"}</small></span>${ICON.chev}</a>
-    ${lock ? `<button class="btn btn-soft" data-act="mk-lock">${ICON.lock}Ochish</button>` : `<button class="btn btn-grad" data-act="mk-start" data-id="${t.id}" data-s="all">${ICON.play}Boshlash</button>`}
+    <a class="mk-card-top" href="#mock-${t.id}"><span class="mk-card-n">${/^\d+$/.test(t.id) ? t.id : i + 1}</span><span><b lang="tr">${esc(t.tr)}</b><small>${r.b != null ? `Eng yaxshi: ${mkN(r.b)} · ${mkLevel(r.b)}` : !whole ? `Hozircha: ${mkSecsOf(t).map(x => mkSk(x).uz).join(", ")}` : r.s ? "Boʻlimlar boshlangan" : t.free ? "Bepul" : "Yangi"}</small></span>${ICON.chev}</a>
+    ${lock ? `<button class="btn btn-soft" data-act="mk-lock">${ICON.lock}Ochish</button>` : `<button class="btn btn-grad" data-act="mk-start" data-id="${t.id}" data-s="${whole ? "all" : one}">${ICON.play}${whole ? "Boshlash" : mkSk(one).uz}</button>`}
   </div>`;
 }
 function viewMockList() {
@@ -279,8 +290,8 @@ function viewMockList() {
     <button class="btn btn-grad btn-block" data-act="mk-start" data-id="auto" data-s="all">${ICON.spark}Tasodifiy imtihonni boshlash</button>
   </div>
   ${mkFixCard()}
-  <section class="section"><div class="section-head"><h2>Sinovlar</h2><span class="muted">${MOCK.tests.length} ta</span></div>
-    <div class="mk-cards">${MOCK.tests.map(mkMockCard).join("")}</div>
+  <section class="section"><div class="section-head"><h2>Sinovlar</h2><span class="muted">${mkListed().length} ta</span></div>
+    <div class="mk-cards">${mkListed().map(mkMockCard).join("")}</div>
     <p class="muted mk-more-soon">Yangi sinovlar qoʻshib borilmoqda.</p></section>
   <details class="glass mk-how"><summary><b>Qanday baholanadi?</b></summary>
     <div class="mk-how-body">
@@ -372,7 +383,8 @@ function mkRunHTML(t) {
   const sec = MK.secs[MK.si], k = mkSk(sec);
   if (MK.phase === "intro") {
     const parts = sec === "w" ? t.w.tasks : t[sec].parts, n = mkSecCount(t, sec);
-    const st = MK.strict, rules = { l: st ? `Audio boshlanganda oʻzi ketma-ket ijro etiladi: har bir yozuv ${MK_PLAYS} marta, toʻxtatish va qaytarish yoʻq. ${t.l.extra ? `${t.l.min} daqiqa tinglash va ${t.l.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollar orasida bemalol oʻtishingiz mumkin.` : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. ${t.l.extra ? `${t.l.min} daqiqa tinglash va ${t.l.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollarni audio boshlanishidan oldin oʻqib oling.`, r: (st ? "Vaqt sinovdan chiqib ketsangiz ham yuradi. " : "") + "Qismlar orasida bemalol oʻtishingiz mumkin; javobni boʻlim yakunlanguncha oʻzgartirsa boʻladi. Katta ekranda matn chapda, savollar oʻngda.", w: "Matnni klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki oq qogʻozga qoʻlda yozib, rasmini yuklang (AI imtihonchi bilan)" : "") + ". Soʻz va belgi soni pastda koʻrinib turadi." + (st ? " Vaqt sinovdan chiqib ketsangiz ham yuradi." : ""), s: "Har bir savol oʻqib eshittiriladi, keyin tayyorlanish va gapirish vaqti oʻzi boshlanadi: mikrofon oʻzi yoqiladi va oʻzi oʻchadi." + (st ? " Toʻxtatib, oʻtkazib yoki qayta javob berib boʻlmaydi." : " Mashqda «Tayyorman» va «Tugatdim» tugmalari bor.") }[sec];
+    const rec = sec === "l" && t.l.parts.every(p => p.audio && p.audio.once);
+    const st = MK.strict, rules = { l: rec ? `Tinglash imtihondagidek bitta yozuvda: har bir matn unda ikki marta aytiladi, oldidan savollarni oʻqish uchun vaqt beriladi. ${st ? "Yozuv boshlangach toʻxtamaydi va qaytarilmaydi; " : "Mashqda har bir qismni ikki marta tinglash mumkin; "}${t.l.extra ? `jami ${t.l.min} + ${t.l.extra} daqiqa.` : ""}` : st ? `Audio boshlanganda oʻzi ketma-ket ijro etiladi: har bir yozuv ${MK_PLAYS} marta, toʻxtatish va qaytarish yoʻq. ${t.l.extra ? `${t.l.min} daqiqa tinglash va ${t.l.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollar orasida bemalol oʻtishingiz mumkin.` : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. ${t.l.extra ? `${t.l.min} daqiqa tinglash va ${t.l.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollarni audio boshlanishidan oldin oʻqib oling.`, r: (st ? "Vaqt sinovdan chiqib ketsangiz ham yuradi. " : "") + "Qismlar orasida bemalol oʻtishingiz mumkin; javobni boʻlim yakunlanguncha oʻzgartirsa boʻladi. Katta ekranda matn chapda, savollar oʻngda.", w: "Matnni klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki oq qogʻozga qoʻlda yozib, rasmini yuklang (AI imtihonchi bilan)" : "") + ". Soʻz va belgi soni pastda koʻrinib turadi." + (st ? " Vaqt sinovdan chiqib ketsangiz ham yuradi." : ""), s: "Har bir savol oʻqib eshittiriladi, keyin tayyorlanish va gapirish vaqti oʻzi boshlanadi: mikrofon oʻzi yoqiladi va oʻzi oʻchadi." + (st ? " Toʻxtatib, oʻtkazib yoki qayta javob berib boʻlmaydi." : " Mashqda «Tayyorman» va «Tugatdim» tugmalari bor.") }[sec];
     return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Deneme sınavı</a></div>
     ${mkRoad()}
     ${mkSecDone()}
@@ -447,12 +459,13 @@ function mkCondGo() {
     if (run !== MK_COND_N || !mkCondOn() || location.hash !== "#mock-" + MK.id) return;
     const it = items[MK.cond.i];
     if (!it) { MK.cond.done = 1; mkSave(); mkRender(); return; }
-    if ((MK.plays[it.key] || 0) >= MK_PLAYS) { MK.cond.i++; mkSave(); step(); return; }
+    if ((MK.plays[it.key] || 0) >= mkPlays(it.au)) { MK.cond.i++; mkSave(); step(); return; }
     if (MK.pi !== it.pi) { MK.pi = it.pi; mkRender(true); }
     mkPlayKey(it.key, it.au, ok => {
       if (run !== MK_COND_N) return;
       if (!ok) { MK.cond.stop = 1; mkSave(); mkRender(); return; }
-      setTimeout(step, MK_GAP);
+      // A whole-section recording goes on at once (its pauses are in the recording)
+      setTimeout(step, it.au.once ? Math.min(MK_GAP, 400) : MK_GAP);
     });
   };
   step();
@@ -461,12 +474,13 @@ function mkCondPanel(t) {
   const items = mkCondItems(t), c = MK.cond || { i: 0 }, it = items[c.i], n = it ? (MK.plays[it.key] || 0) : 0;
   if (c.done) return `<div class="mk-cond done">${ICON.check}<span><b>Audio tugadi</b><small>Javoblaringizni tekshirib chiqing — vaqt tugaguncha oʻzgartirish mumkin.</small></span>${mkVolHTML()}</div>`;
   const on = !!MK_PLAYING, where = it ? `${it.pi + 1}-qism · ${items.filter(x => x.pi === it.pi).indexOf(it) + 1}-yozuv` : "";
-  return `<div class="mk-cond${on ? " on" : ""}"><span class="mk-cond-ico">${ICON.ear}</span><span><b>${on ? `Eshittirilmoqda: ${where}` : c.i || n ? "Audio toʻxtab qoldi" : "Audio tayyor"}</b><small>${on ? `${n}/${MK_PLAYS}-marta · toʻxtatib boʻlmaydi` : "Bosing — audio toʻxtagan joyidan davom etadi"}</small></span>
+  const pl = it ? mkPlays(it.au) : MK_PLAYS;
+  return `<div class="mk-cond${on ? " on" : ""}"><span class="mk-cond-ico">${ICON.ear}</span><span><b>${on ? `Eshittirilmoqda: ${where}` : c.i || n ? "Audio toʻxtab qoldi" : "Audio tayyor"}</b><small>${on ? `${pl > 1 ? `${n}/${pl}-marta · ` : ""}toʻxtatib boʻlmaydi` : "Bosing — audio toʻxtagan joyidan davom etadi"}</small></span>
     ${on ? "" : `<button class="btn btn-grad" data-act="mk-cond-go">${ICON.play}${c.i || n ? "Davom ettirish" : "Boshlash"}</button>`}${mkVolHTML()}</div>`;
 }
 // One play of a recording (a streamed file or the lines in their speakers' voices); done(ok) when it ends
 function mkPlayKey(key, au, done) {
-  if (MK_PLAYING || (MK.plays[key] || 0) >= mkPlays()) return false;
+  if (MK_PLAYING || (MK.plays[key] || 0) >= mkPlays(au)) return false;
   MK.plays[key] = (MK.plays[key] || 0) + 1; MK_PLAYING = key; mkSave(); mkRender(); mkVolApply();
   const n = MK.plays[key];
   if (au.media) {
@@ -581,8 +595,8 @@ function mkMediaEnd(st, ok) {
 function mkMediaStop() { if (MK_MEDIA) mkMediaEnd(MK_MEDIA, true); }
 
 function mkAudioHTML(key, au) {
-  const n = MK.plays[key] || 0, on = MK_PLAYING === key, left = mkPlays() - n;
-  if (mkCondOn()) return au.media && au.media && mkMediaOf(au) && mkMediaOf(au).type === "video" ? mkMediaHTML(key, au, n, on, 0) : `<div class="mk-audio mk-aust${on ? " on" : ""}">${ICON.ear}<small>${on ? `Eshittirilmoqda · ${n}/${MK_PLAYS}-marta` : n >= MK_PLAYS ? "Eshittirildi ✓" : n ? `${n}/${MK_PLAYS}-marta eshittirildi` : "Navbatda"}</small></div>`;
+  const n = MK.plays[key] || 0, on = MK_PLAYING === key, pl = mkPlays(au), left = pl - n;
+  if (mkCondOn()) return au.media && mkMediaOf(au) && mkMediaOf(au).type === "video" ? mkMediaHTML(key, au, n, on, 0) : `<div class="mk-audio mk-aust${on ? " on" : ""}">${ICON.ear}<small>${on ? `Eshittirilmoqda${pl > 1 ? ` · ${n}/${pl}-marta` : ""}` : n >= pl ? "Eshittirildi ✓" : n ? `${n}/${pl}-marta eshittirildi` : "Navbatda"}</small></div>`;
   if (au.media) return mkMediaHTML(key, au, n, on, left);
   return `<div class="mk-audio${on ? " on" : ""}"><button class="btn ${on ? "btn-soft" : "btn-grad"}" data-act="mk-play" data-k="${key}" ${on || left <= 0 || MK_PLAYING ? "disabled" : ""}>${ICON.speak}${on ? "Eshitilmoqda…" : n ? "Yana tinglash" : "Tinglash"}</button>
     <small>${on ? "Diqqat bilan tinglang" : left > 0 ? `${left} marta tinglash mumkin` : "Tinglash imkoniyati tugadi"}</small>
@@ -1428,7 +1442,7 @@ function mkFixStart() {
   const list = mkmActive().slice(0, 12), keys = new Set(list.map(m => m.key)), items = [];
   list.forEach(m => {
     items.push(m);
-    const sim = MOCK.tests.filter(t => t.id !== m.t.id).flatMap(t => mkQs(t, m.sec).filter(x => x.pi === m.x.pi).map(x => ({ key: `${t.id}|${m.sec}|${x.k}`, t, sec: m.sec, x, sim: 1 })))
+    const sim = mkListed().filter(t => t.id !== m.t.id).flatMap(t => mkQs(t, m.sec).filter(x => x.pi === m.x.pi).map(x => ({ key: `${t.id}|${m.sec}|${x.k}`, t, sec: m.sec, x, sim: 1 })))
       .filter(c => mkKind(c.x) === mkKind(m.x) && !keys.has(c.key) && !items.some(i => i.key === c.key));
     if (sim.length) items.push(sim[Math.floor(Math.random() * sim.length)]);
   });

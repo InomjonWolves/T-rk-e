@@ -126,7 +126,8 @@ test("lenta: a round is rated with stars; pause cards for long or fast scrolling
     LN.n = 80; lnNudgeCheck(LN.cur); out.long = LN.cards[LN.cur + 1].v === "long" || LN.cards[LN.cur + 2].v === "long";
     LN.n = 81; LN.fast = 6; lnNudgeCheck(LN.cur); out.fast = LN.cards.some(c => c.v === "fast");
     LN.n = 82; LN.t0 = Date.now() - 21 * 60000; lnNudgeCheck(LN.cur); out.time = LN.cards.some(c => c.v === "time");
-    S.ln.n = 150; LN.n = 83; lnNudgeCheck(LN.cur); out.day = LN.cards.some(c => c.v === "day") && S.ln.b === 1;
+    // (late at night the night card would come first: it has been shown already)
+    LN.nud.night = 0; S.ln.n = 150; LN.n = 83; lnNudgeCheck(LN.cur); out.day = LN.cards.some(c => c.v === "day") && S.ln.b === 1;
     out.html = document.querySelectorAll(".ln-card.t-b").length;
     out.x = LN.cards.every((c, i) => (i + 1) % 9 !== 0 || c.k === "x");
     return out;

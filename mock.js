@@ -2,11 +2,14 @@
    Hammasi original: matnlar, suhbatlar, savollar va topshiriqlar oʻzimiz yozgan; kitoblardan faqat imtihon qolipi olinadi.
    Tuzilma — CEFR multilevel imtihoni qolipida: tinglash 6 qism / 35 savol, oʻqish 5 qism / 35 savol (60 daq), yozish 1.1 + 1.2
    (bitta vaziyat) + 2 (60 daq), gapirish 1.1, 1.2 (ikki rasm), 2 (rasm), 3 (munozara).
-   Test: {id, tr, uz, free, l, r, w, s} — toʻrt boʻlim:
+   Test: {id, tr, uz, free, draft?, l, r, w, s} — toʻrt boʻlim; boʻlimlar bittalab qoʻshilishi mumkin (bor boʻlimlari mashq
+     qilinadi, toʻliq sinov va sertifikat — toʻrttasi boʻlganda). draft — tayyorlanmoqda: roʻyxatda yoʻq, faqat #mock-<id> havolasi.
      l (tinglash), r (oʻqish): {min — daqiqa, extra? — qoʻshimcha daqiqa, parts: [qism]}
        qism: {t — nomi, d — koʻrsatma, k: "mc" | "gap", lv, audio?: {cast: {ism: "f"|"m"}, lines: [[ism, gap]]}, title?, text?,
               sum? — xulosa matni «(n) ___» boʻsh joylari bilan, map? — xarita {w, h, paths, boxes: [{l, x, y, w, h}], marks, gate},
               o? — hamma savolga umumiy variantlar (uzun boʻlsa harf bilan: A, B…), qs: [savol]}
+       audio — {media: "<media/index.json id>", from?, to? — soniya, once?} ham boʻladi: katta yozuv (yoki uning boʻlagi) oqim
+              bilan; once — butun boʻlim yozuvi (har matn unda ikki marta, pauzalar bilan): imtihonda 1 marta, mashqda 2 marta.
        savol: {q, k? — shu savolning turi (qismnikidan farq qilsa), h? — sarlavha («1-parcha»), audio?, e — izoh}
        mc: {o?, a — toʻgʻri variant raqami}; gap: {q — «___» joyi bilan, a — «a / b» variantlar}
      w (yozish): {min, ctx? — 1.1 va 1.2 uchun umumiy vaziyat, tasks: [{id, t, d, tr — topshiriq matni, ctx? — vaziyatni koʻrsatish,
@@ -1315,6 +1318,402 @@ var MOCK = {
         ],
         "kw": "teknoloji|telefon|internet|insan|uzaklaş|yakınlaş|aile|arkadaş|görüş|sanal",
         "m": "Bu konuda iki farklı görüş var. Bir yandan teknolojinin insanları uzaklaştırdığı doğru. Örneğin birçok aile yemekte bile telefonuna bakıyor ve yüz yüze konuşmalar azalıyor. Sanal arkadaşlıklar da çoğu zaman yüzeysel kalıyor. Gençler bazen sokakta yürürken bile başlarını telefondan kaldırmıyor. Öte yandan teknoloji insanları birbirine yakınlaştırıyor da. Yurt dışında yaşayan akrabalarımla her hafta görüntülü konuşabiliyorum. Ayrıca yalnız yaşayan yaşlılar için internet büyük bir destek; torunlarını ekranda görerek yalnızlık hissinden biraz olsun kurtuluyorlar. Bence sorun teknolojinin kendisi değil, onu nasıl kullandığımız. Teknoloji bir araçtır; onu iyi ya da kötü yapan bizim alışkanlıklarımızdır. Sonuç olarak teknolojiyi bilinçli kullanırsak insanları uzaklaştırmaz, aksine yakınlaştırır."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "tr": "Deneme Sınavı 10",
+   "uz": "10-sinov",
+   "free": false,
+   "draft": true,
+   "l": {
+    "min": 45,
+    "extra": 10,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "audio": {
+       "media": "mock-10-dinleme",
+       "from": 0,
+       "to": 153.1,
+       "once": true
+      },
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C). Namuna: «Niye ona karşı özverili davranmıyorsun?» → B «Fedakâr olmayı artık bıraktım.»",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Her şey yolundaydı, zamanında teslim ettik.",
+         "İşler arapsaçına döndü.",
+         "Projeyi zamanında bitirdik ama eksikler vardı."
+        ],
+        "a": 1,
+        "e": "Savol: «Projeyi neden tamamlayamadınız?». «İşler arapsaçına döndü» — ishlar chigallashib ketdi: loyiha shu sababli tugamagan. A va C da loyiha tugagani aytiladi — savolga zid."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "İşler çığırından çıktı çünkü.",
+         "Her şey yolundaydı.",
+         "Çünkü güzel gelişmeler kaydettim."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu işi neden yarıda bıraktın?». «İşler çığırından çıktı» — ishlar izdan chiqdi, boshqarib boʻlmay qoldi: ishni yarim yoʻlda tashlashga sabab shu."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "İşler tıkırında.",
+         "Her şey yolunda.",
+         "İşler ters gidiyor, canım sıkkın."
+        ],
+        "a": 2,
+        "e": "Savol: «Neden bu kadar gerginsin?». Asabiylikning sababi: «İşler ters gidiyor, canım sıkkın» — ishlar teskari ketyapti. «İşler tıkırında» esa ishlar joyida degani."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Bu proje benim için ekmek kapısı.",
+         "Proje pek önemli değil.",
+         "Zaten farklı işlerle meşgulüm."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu projeye neden bu kadar önem veriyorsun?». «Ekmek kapısı» — non topadigan joy, tirikchilik manbai: loyiha shuning uchun muhim."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Fırsatı kaçırmak istemedim.",
+         "Her zamanki gibi, tereddütlü olduğumdan dolayı.",
+         "Karar vermek için daha fazla zamanım vardı."
+        ],
+        "a": 0,
+        "e": "Savol: «Neden bu kadar alelacele karar verdin?». Shoshilib qaror qilishning sababi: «Fırsatı kaçırmak istemedim» — imkoniyatni boy bermaslik uchun."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Zaten net bir fikrim var.",
+         "Bu iş kafamı patlattı.",
+         "Her kafadan bir ses çıkıyor, kafam karıştı."
+        ],
+        "a": 2,
+        "e": "Savol: «Bu konuda neden bu kadar kararsızsın?». «Her kafadan bir ses çıkıyor» — har kim har xil gapiryapti, shuning uchun qaror qila olmayapman."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Zaten her şey yolundaydı.",
+         "Pes etmeyi hiç düşünmedim.",
+         "İşler çok zorlaştı, baş edemedim."
+        ],
+        "a": 2,
+        "e": "Savol: «Neden bu kadar çabuk pes ettin?». Tez taslim boʻlishning sababi: «İşler çok zorlaştı, baş edemedim» — ishlar qiyinlashdi, eplay olmadim."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "İşler çoğalınca yetişmekte zorlandım.",
+         "Zaten her şeyi ben hallettim.",
+         "Başkasına güvenemedim."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu işi neden başkasına devrettin?». Ishni boshqaga topshirish sababi: «İşler çoğalınca yetişmekte zorlandım» — ishlar koʻpayib, ulgurmay qoldim."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "audio": {
+       "media": "mock-10-dinleme",
+       "from": 153.1,
+       "to": 323.4,
+       "once": true
+      },
+      "d": "Ona bolasiga ertak aytib beradi. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "qs": [
+       {
+        "q": "Çocuk, annesinden bir şiir okumasını ister.",
+        "a": 1,
+        "e": "Yanlış: bola onasidan sheʼr emas, ertak (masal) aytib berishni soʻraydi."
+       },
+       {
+        "q": "Çocuk bu masalı ilk defa dinlemektedir.",
+        "a": 1,
+        "e": "Yanlış: bola bu ertakni avval ham eshitgan — u unga tanish."
+       },
+       {
+        "q": "Küçük Kara Balık ve annesi denizde yaşamaktadır.",
+        "a": 1,
+        "e": "Yanlış: ular dengizda emas, soyda yashaydi: «annesiyle derede yaşayan küçük bir kara balık»."
+       },
+       {
+        "q": "Küçük Kara Balık'ın bir sıkıntısı var.",
+        "a": 0,
+        "e": "Doğru: baliqchaning dardi bor — «küçük kara balığın derdi ırmağın sonuna ulaşıp denize varmakmış»."
+       },
+       {
+        "q": "Küçük Kara Balık'ın annesi hastadır.",
+        "a": 1,
+        "e": "Yanlış: onasi kasal emas; aksincha, ona baliqchani kasal deb oʻylab xavotirlanadi: «hasta zannedip telaşlanmış»."
+       },
+       {
+        "q": "Küçük Kara Balık'ın hayali denize ulaşmaktır.",
+        "a": 0,
+        "e": "Doğru: baliqchaning orzusi — daryo oxiriga yetib, dengizga borish: «denize varmakmış»."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "audio": {
+       "media": "mock-10-dinleme",
+       "from": 323.4,
+       "to": 655.1,
+       "once": true
+      },
+      "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "En üst aşamaya giden yol, şimdi yeni bir alanda",
+       "Uçuşta elektronik cihaz kullanımının serbest olması",
+       "Sorun yaşamamanız için küçük hatırlatmalar",
+       "Değerlerle beslenen bir asırlık işletme",
+       "Gayrimenkul sektörünün sorunları",
+       "Kılavuzluk edici üretim kuruluşu"
+      ],
+      "qs": [
+       {
+        "q": "1. konuşmacı",
+        "a": 3,
+        "e": "1-notiq (Ahmet İpek) yuz yillik, oʻz qadriyatlariga tayangan oilaviy korxona haqida gapiradi — D."
+       },
+       {
+        "q": "2. konuşmacı",
+        "a": 5,
+        "e": "2-notiq (Corteva Agriscience) kompaniyasini sohada yoʻl koʻrsatuvchi ishlab chiqaruvchi sifatida tanishtiradi — F."
+       },
+       {
+        "q": "3. konuşmacı",
+        "a": 0,
+        "e": "3-notiq koʻchmas mulk haqida gapirsa ham, sektor muammolarini emas, yangi sohadagi eng yuqori bosqichga olib boruvchi yoʻlni taqdim etadi — A. E chalgʻituvchi."
+       },
+       {
+        "q": "4. konuşmacı",
+        "a": 2,
+        "e": "4-notiq — samolyotdagi eʼlon: yoʻlda muammo boʻlmasligi uchun kichik eslatmalar beriladi — C. B (elektron qurilmalar) chalgʻituvchi."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "audio": {
+       "media": "mock-10-dinleme",
+       "from": 655.1,
+       "to": 952,
+       "once": true
+      },
+      "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joyning harfini tanlang (A–H). Uchta harf ortiqcha.",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "qs": [
+       {
+        "q": "Özlem Eczanesi",
+        "a": 7,
+        "e": "Özlem Eczanesi — H. Ortiqcha uchta harf: D, E, G."
+       },
+       {
+        "q": "Can Kitabevi",
+        "a": 5,
+        "e": "Can Kitabevi — F. Ortiqcha uchta harf: D, E, G."
+       },
+       {
+        "q": "Arkeoloji Müzesi",
+        "a": 0,
+        "e": "Arkeoloji Müzesi — A. Ortiqcha uchta harf: D, E, G."
+       },
+       {
+        "q": "Otopark",
+        "a": 2,
+        "e": "Otopark — C. Ortiqcha uchta harf: D, E, G."
+       },
+       {
+        "q": "Demlik Kafe",
+        "a": 1,
+        "e": "Demlik Kafe — B. Ortiqcha uchta harf: D, E, G."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "audio": {
+       "media": "mock-10-dinleme",
+       "from": 952,
+       "to": 1395.2,
+       "once": true
+      },
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "h": "1-suhbat · Kemal Sunal",
+        "q": "Kemal Sunal'ın eğitim hayatındaki öncelikleri hakkında ne söylenebilir?",
+        "o": [
+         "Kemal Sunal, eğitimine büyük bir özen göstererek, okulda başarıyı hedeflemiştir.",
+         "Arkadaşlık ilişkilerini okuldan daha önemli bir faktör olarak görmüştür.",
+         "Eğitim süreci boyunca sadece okulun içeriğiyle ilgilenmiş, sosyal hayatını göz ardı etmiştir."
+        ],
+        "a": 1,
+        "e": "Kemal Sunal uchun maktabdagi doʻstlik munosabatlari darslardan muhimroq boʻlgan — B."
+       },
+       {
+        "q": "Kemal Sunal'ın eğitim hayatındaki tutumu hakkında aşağıdaki ifadelerden hangisi yanlıştır?",
+        "o": [
+         "Eğitim sürecinde tamamen kendi kimliğini silerek, sadece öğrenci olmaya odaklanmıştır.",
+         "Kemal Sunal, okulda geçirdiği süreyi arkadaş çevresiyle güçlü bağlar kurarak anlamlı hâle getirmiştir.",
+         "Eğitim hayatında yalnızca kendi bireysel başarısına odaklanmıştır."
+        ],
+        "a": 2,
+        "e": "Savol notoʻgʻri fikrni soʻraydi: Kemal Sunal faqat oʻz shaxsiy muvaffaqiyatiga intilmagan — doʻstlari bilan yaqin aloqani muhim bilgan. Javob — C."
+       },
+       {
+        "h": "2-suhbat · NASA astrofizigi",
+        "q": "Bilim kadınının küçük yaşlardan beri ilgi duyduğu alanın, çalışma hayatındaki başarısına etkisi nasıl tanımlanabilir?",
+        "o": [
+         "Çocukluk ilgisi, sadece eğlence amacı taşıyan bir merak olarak kalmıştır.",
+         "Küçük yaşlarda başlayan ilgisi, kariyerine yön veren en önemli etken olmuştur.",
+         "İlgisinin fazla etkisi olmamış, sadece tesadüfen bu alanda kariyer yapmıştır."
+        ],
+        "a": 1,
+        "e": "Bolalikdagi qiziqishi uning kasbini belgilagan eng muhim omil boʻlgan — B."
+       },
+       {
+        "q": "Bilim kadını, NASA'nın ona projeyi yürütmesi için teklif ettiği tarihten önce hangi pozisyonda yer alıyordu?",
+        "o": [
+         "Sadece akademik dersler vermekle sınırlıydı.",
+         "Uzay araştırmaları ve teleskop teknolojileri üzerine akademik projelerde yer alıyordu.",
+         "Sadece teorik astrofizik üzerinde çalışıyordu, pratikte bir projede yer almıyordu."
+        ],
+        "a": 1,
+        "e": "NASA taklifidan oldin u kosmik tadqiqotlar va teleskop texnologiyalari boʻyicha akademik loyihalarda ishlagan — B."
+       },
+       {
+        "h": "3-suhbat · Uğur Nabi Yalçın",
+        "q": "Uğur Nabi Yalçın, sosyal medya şirketlerinin Türkiye'de temsilci açmasının hukuki sürece olan etkisini nasıl değerlendirmektedir?",
+        "o": [
+         "Temsilci açılması, sürecin hukuki yönünün zayıflamasına yol açmıştır.",
+         "Temsilci açılmasının ardından, sürecin hızlanarak olumlu yönde ilerlediğini belirtmektedir.",
+         "Temsilci açılması, yalnızca ekonomik açıdan olumlu etkiler yaratmıştır."
+        ],
+        "a": 1,
+        "e": "Uning fikricha, kompaniyalar Turkiyada vakil ochgach, huquqiy jarayon tezlashib, ijobiy tomonga oʻzgargan — B."
+       },
+       {
+        "q": "Uğur Nabi Yalçın'ın söylemlerinden çıkarılabilecek en önemli mesaj nedir?",
+        "o": [
+         "Hukukçuların dijitalleşmeye uyum sağlaması, yalnızca kişisel veri güvenliği açısından önemlidir.",
+         "Teknolojiyle uyum sağlamak, hukukçular için zorunlu hale gelmiş ve gelecekte yargılama sürecinin verimliliğini artıracaktır.",
+         "Dijitalleşme sadece mahkemelerle sınırlıdır ve hukukun diğer alanlarında geçerli değildir."
+        ],
+        "a": 1,
+        "e": "Asosiy fikr: texnologiyaga moslashish huquqshunoslar uchun majburiy boʻlib qoldi va kelajakda sud jarayonini samaraliroq qiladi — B."
+       }
+      ]
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "audio": {
+       "media": "mock-10-dinleme",
+       "from": 1395.2,
+       "once": true
+      },
+      "d": "Endüstri mühendisliği (sanoat muhandisligi) haqidagi matnni tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Aşağıdakilerden hangisi endüstri mühendisliği mesleği gerektiren özelliklerden biri değildir?",
+        "o": [
+         "çok yönlü olarak karar verebilmek",
+         "insan ihtiyaçlarını karşılayabilmek üzere becerikli olmak",
+         "ikna etme yeteneği yüksek olmak"
+        ],
+        "a": 1,
+        "e": "Matnda sanab oʻtilgan xususiyatlar ichida «insonlar ehtiyojini qondirishga mohir boʻlish» yoʻq — B."
+       },
+       {
+        "q": "Endüstri mühendisliği mesleği gerektiren özelliği işaretleyiniz.",
+        "o": [
+         "çözümlemeli düşünme yeteneğine sahip olmak",
+         "yaratıcı düşünme yeteneğine sahip olmak",
+         "sosyal düşünme yeteneğine sahip olmak"
+        ],
+        "a": 0,
+        "e": "Kasb tahliliy (çözümlemeli) fikrlashni talab qiladi — A."
+       },
+       {
+        "q": "Dinlediğiniz parçaya göre hangi bilgi yanlıştır?",
+        "o": [
+         "Sanayi mühendisliği ülkemizde en çok tercih edilen mühendislik bölümleri arasında yer alır.",
+         "Endüstri mühendisleri üretim prosedürlerinin planlamasını yapmaktadır.",
+         "Enerji kaynaklarını daha verimli kullanmaya yönelik de çalışmalar yapılmaktadır."
+        ],
+        "a": 0,
+        "e": "Notoʻgʻri maʼlumot: matnda bu yoʻnalish mamlakatda eng koʻp tanlanadigan muhandislik boʻlimlaridan biri deyilmagan — A."
+       },
+       {
+        "q": "Dinlediğiniz metinde aşağıdaki kavramlardan hangisi yer almaz?",
+        "o": [
+         "proses",
+         "çözümleme",
+         "işlem"
+        ],
+        "a": 2,
+        "e": "Matnda «proses» va «çözümleme» soʻzlari bor, «işlem» soʻzi esa yoʻq — C."
+       },
+       {
+        "q": "Endüstri mühendisliği dalı …",
+        "o": [
+         "diğer dallara benzer yapıda kurulmaktadır",
+         "farklı çalışma sistemi oluşturmayı hedeflemektedir",
+         "sosyal bilimler ile iç içe çalışmamaktadır"
+        ],
+        "a": 1,
+        "e": "Endüstri mühendisliği boshqa yoʻnalishlardan farqli ish tizimini yaratishni maqsad qiladi — B."
+       },
+       {
+        "q": "Endüstri mühendisi olmak isteyenlerde bulunması ya da kazanması gereken son yeterlilik hangisidir?",
+        "o": [
+         "herhangi bir konuda yaratma yeteneğini kendinde bulundurmak",
+         "ilişki ve sosyal etkileşimlerde başarılı olmak",
+         "sorumluluk sahibi olmak"
+        ],
+        "a": 0,
+        "e": "Sanab oʻtilgan malakalarning oxirgisi — har qanday sohada yaratuvchanlik qobiliyatiga ega boʻlish — A."
        }
       ]
      }

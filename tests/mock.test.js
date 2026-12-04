@@ -22,9 +22,15 @@ test("mock: four sections, valid answers, explanations, speakers with voices, ta
   for (const t of MOCK.tests) {
     assert.match(t.id, /^[a-z0-9]+$/);
     assert.ok(t.tr && t.uz);
-    // The multilevel exam's frame: listening 45 minutes, reading 60, writing 60 (three tasks), 35 questions each
-    assert.deepEqual([t.l.min, t.r.min, t.w.min, t.w.tasks.length], [45, 60, 60, 3], t.id);
+    // The multilevel exam's frame: listening 45 minutes, reading 60, writing 60 (three tasks), 35 questions each.
+    // A test may come section by section (the rest later): only a draft or a test with some sections lacks one
+    assert.ok(t.l || t.r || t.w || t.s, t.id);
+    if (!t.draft && t.id === "1") assert.ok(t.l && t.r && t.w && t.s, "the sample test is whole");
+    if (t.l) assert.equal(t.l.min, 45, t.id);
+    if (t.r) assert.equal(t.r.min, 60, t.id);
+    if (t.w) assert.deepEqual([t.w.min, t.w.tasks.length], [60, 3], t.id);
     for (const sec of ["l", "r"]) {
+      if (!t[sec]) continue;
       assert.ok(t[sec].min > 0 && t[sec].parts.length >= 3, `${t.id} ${sec}`);
       let n = 0;
       for (const p of t[sec].parts) {
@@ -38,14 +44,14 @@ test("mock: four sections, valid answers, explanations, speakers with voices, ta
           assert.ok(q.e && q.e.length > 10, `${at}: explanation`);
           assert.ok(["mc", "gap"].includes(k), at);
           if (k === "gap") { assert.equal(q.q.split("___").length, 2, `${at}: one gap`); assert.ok(typeof q.a === "string" && q.a.trim(), at); }
-          else { const o = q.o || p.o; assert.ok(o && o.length >= 3, `${at}: options`); assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < o.length, `${at}: answer`); }
+          else { const o = q.o || p.o; assert.ok(o && o.length >= (o === p.o && /Doğru/.test(o[0]) ? 2 : 3), `${at}: options`); assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < o.length, `${at}: answer`); }
           // Listening: the part's audio, the question's own, or the extract heard just before (two questions per extract)
           heard = heard || !!q.audio;
           if (sec === "l") assert.ok(heard, `${at}: listening needs audio`);
         }
         for (const au of [p.audio].concat(p.qs.map(q => q.audio)).filter(Boolean)) {
-          // A recording: its id in media/index.json, an optional piece of it
-          if (au.media) { assert.match(au.media, /^[a-z0-9-]+$/, `${t.id}: media id`); assert.ok(!au.to || au.to > (au.from || 0), `${t.id}: media piece`); continue; }
+          // A recording: its id in media/index.json, an optional piece of it; a whole-section recording in every part
+          if (au.media) { assert.match(au.media, /^[a-z0-9-]+$/, `${t.id}: media id`); assert.ok(!au.to || au.to > (au.from || 0), `${t.id}: media piece`); if (au.once) assert.ok(t[sec].parts.every(x => x.audio && x.audio.once && x.audio.media === au.media), `${t.id}: once in every part`); continue; }
           for (const [who, line] of au.lines) {
             assert.ok(au.cast[who], `${t.id}: ${who} has no gender in cast`);
             assert.ok(VOICES.cast[who], `${t.id}: ${who} has no voice in tools/audio-voice.json`);
@@ -55,15 +61,15 @@ test("mock: four sections, valid answers, explanations, speakers with voices, ta
       }
       assert.equal(n, 35, `${t.id} ${sec}: ${n} questions`);
     }
-    assert.ok(t.w.min > 0 && t.w.tasks.length >= 2);
-    for (const tk of t.w.tasks) {
+    if (t.w) assert.ok(t.w.min > 0 && t.w.tasks.length >= 2);
+    for (const tk of t.w ? t.w.tasks : []) {
       assert.ok(tk.id && tk.t && tk.d && tk.tr && tk.min < tk.max && require("../cefr.js").WLIM[tk.id], tk.id);
       assert.ok(tk.need.length >= 3, tk.id);
       tk.need.forEach(([l, src]) => { assert.ok(l); new RegExp(src); });
     }
     const wc = x => x.trim().split(/\s+/).filter(w => /[a-zçğıöşüA-ZÇĞİÖŞÜ]/.test(w)).length;
-    for (const tk of t.w.tasks) assert.ok(tk.m && wc(tk.m) >= tk.min && wc(tk.m) <= tk.max, `${t.id} ${tk.id}: model answer ${tk.m ? wc(tk.m) : 0} words`);
-    for (const p of t.s.parts) {
+    for (const tk of t.w ? t.w.tasks : []) assert.ok(tk.m && wc(tk.m) >= tk.min && wc(tk.m) <= tk.max, `${t.id} ${tk.id}: model answer ${tk.m ? wc(tk.m) : 0} words`);
+    for (const p of t.s ? t.s.parts : []) {
       assert.ok(p.t && p.d && p.talk >= 20 && p.prep >= 0, p.t);
       (p.pics || []).forEach(k => assert.match(k, /^[a-z]+$/));
       p.qs.forEach(q => { assert.ok(q.q); new RegExp(q.kw); if (q.pro) assert.equal(q.pro.length, q.con.length); assert.ok(q.m && wc(q.m) >= (q.talk || p.talk) * 0.7, `${q.q}: model answer`); });
@@ -322,7 +328,7 @@ test("mock: the list — a random test, numbered cards, how it is scored; readin
   const { page, errors } = await openApp(browser, "#mock");
   await page.waitForSelector(".mk-cards");
   assert.equal(await page.locator(".mk-steps li").count(), 4);
-  assert.equal(await page.locator(".mk-card").count(), await page.evaluate(() => MOCK.tests.length));
+  assert.equal(await page.locator(".mk-card").count(), await page.evaluate(() => MOCK.tests.filter(t => !t.draft).length));
   assert.match(await page.textContent(".mk-card-n"), /^1$/);
   assert.match(await page.textContent(".mk-how"), /Rasch[^]*0–18[^]*0–36/);
   await page.click('.mk-start [data-act="mk-start"][data-id="auto"]');
@@ -687,6 +693,38 @@ test("mock: the practice certificate — 38+ signed by the server, drawn with a 
   assert.equal(await page.locator(".mk-ladder .mk-lseg").count(), 5);
   assert.match(await page.textContent(".mk-cert.no"), /kamida 38 ball[^]*Yozish/);
   assert.equal(await page.locator('[data-act="mk-cert"]').count(), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("mock: a test that comes section by section — test 10's listening (one recording for the whole section: once in the exam, twice in practice), a draft only by its link", async () => {
+  const { page, errors } = await openApp(browser, "#mock");
+  await page.waitForSelector(".mk-cards");
+  // A draft is not listed and never picked; its own link opens it
+  assert.equal(await page.locator('.mk-card-top[href="#mock-10"]').count(), 0);
+  assert.deepEqual(await page.evaluate(() => [mkPick("all"), mkPick("l")]), ["1", "1"]);
+  const t = await page.evaluate(() => { const t = mkTest("10"); return { secs: mkSecsOf(t), whole: mkWhole(t), n: mkQs(t, "l").length, lv: t.l.parts.map(p => p.lv), once: t.l.parts.every(p => p.audio.media === "mock-10-dinleme" && p.audio.once) }; });
+  assert.deepEqual(t, { secs: ["l"], whole: false, n: 35, lv: ["B1", "B1", "B2", "B1", "B2", "C1"], once: true });
+  await page.evaluate(() => { location.hash = "#mock-10"; });
+  await page.waitForSelector(".mk-test");
+  assert.equal(await page.locator('.mk-test [data-s="all"]').count(), 0, "no full test until all four sections are here");
+  assert.match(await page.textContent(".mk-part-only"), /tinglash boʻlimi tayyor/);
+  assert.equal(await page.locator(".mk-grid .mk-cell").count(), 1);
+  // The exam's order: every part's piece of the one recording once, one after another
+  await page.evaluate(() => { MK_GAP = 20; MEDIA_IDX = { "mock-10-dinleme": { type: "audio", url: "https://media.test/m.m4a", dur: 1850 } }; mkMediaPlay = (key, au, done) => setTimeout(() => done(true), 20); });
+  await page.click('[data-act="mk-strict"]');
+  await page.click('[data-act="mk-start"][data-s="l"]');
+  await page.waitForSelector(".mk-intro");
+  assert.match(await page.textContent(".mk-intro"), /bitta yozuvda: har bir matn unda ikki marta/);
+  assert.equal(await page.evaluate(() => MK.full), false);
+  await page.click('[data-act="mk-go"]');
+  await page.waitForFunction(() => MK.cond && MK.cond.done, null, { timeout: 15000 });
+  assert.deepEqual(await page.evaluate(() => mkCondItems(mkTest("10")).map(it => MK.plays[it.key])), [1, 1, 1, 1, 1, 1]);
+  // True / false: two options in a row; matching: the letter given twice is marked
+  await page.evaluate(() => { MK.pi = 1; mkRender(); });
+  assert.equal(await page.locator(".mk-q >> nth=0 >> .mk-opts.row .opt").count(), 2);
+  // Practice: each part's piece may be heard twice
+  assert.equal(await page.evaluate(() => { MK.strict = false; const n = mkPlays(mkTest("10").l.parts[0].audio); MK.strict = true; return n; }), 2);
   assert.deepEqual(errors, []);
   await page.close();
 });
