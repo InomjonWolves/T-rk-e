@@ -678,9 +678,39 @@ const MK_PICS = {
     <circle class="pc-skin" cx="102" cy="55" r="9"/><path class="pc-hair" d="M93 55 q0 -12 9 -12 q10 0 10 12 q-3 -6 -10 -7 q-6 1 -9 7z"/><rect class="pc-shirt" x="90" y="65" width="24" height="24" rx="8"/>
     <rect class="pc-table" x="66" y="86" width="118" height="6" rx="2"/><rect class="pc-table" x="72" y="92" width="5" height="16"/><rect class="pc-table" x="172" y="92" width="5" height="16"/>
     <rect class="pc-lap" x="122" y="67" width="30" height="19" rx="2"/><rect class="pc-lapb" x="118" y="85" width="38" height="3" rx="1"/>
-    <rect class="pc-bk0" x="160" y="80" width="18" height="5" rx="1"/><rect class="pc-bk1" x="161" y="75" width="16" height="5" rx="1"/>`]
+    <rect class="pc-bk0" x="160" y="80" width="18" height="5" rx="1"/><rect class="pc-bk1" x="161" y="75" width="16" height="5" rx="1"/>`],
+  // Test 10 (2026-12-05): a canteen counter and a home table; a woman greeting the sunset
+  lokanta: ["Lokanta: tezgâhta tepsilerde et, pilav ve salata; aşçı tabağa yemek koyup servis yapıyor", () => MK_PICS.lokanta[5](), "img/mock/10-lokanta.jpg", 580, 577, () => {
+    const food = ["f1", "f2", "f3", "f4"], tray = (x, y, w, h, i) => `<rect class="pc-tray" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/><rect class="pc-${food[i % 4]}" x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" rx="2"/>`
+      + [0, 1, 2].map(k => `<circle class="pc-${food[(i + 2) % 4]}" cx="${x + 8 + k * (w - 16) / 2}" cy="${y + h / 2 + (k % 2 ? 1 : -1)}" r="1.6"/>`).join("");
+    return `<rect class="pc-room" width="200" height="130"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<rect class="pc-tile" x="${i * 20 + 1}" y="0" width="18" height="18"/><rect class="pc-tile" x="${i * 20 + 1}" y="20" width="18" height="18"/><rect class="pc-tile" x="${i * 20 + 1}" y="40" width="18" height="18"/>`).join("")}
+    <circle class="pc-white" cx="92" cy="13" r="7"/><circle class="pc-white" cx="100" cy="9" r="8"/><circle class="pc-white" cx="108" cy="13" r="7"/><rect class="pc-white" x="90" y="14" width="20" height="9" rx="1"/>
+    <circle class="pc-skin" cx="100" cy="31" r="9"/><rect class="pc-white" x="83" y="41" width="34" height="36" rx="10"/><rect class="pc-steel" x="98.5" y="46" width="3" height="3" rx="1.5"/><rect class="pc-steel" x="98.5" y="54" width="3" height="3" rx="1.5"/>
+    <path class="pc-white" d="M114 49 l20 10 l-3 6 l-20 -10z"/><circle class="pc-skin" cx="134" cy="63" r="3.5"/><rect class="pc-steel" x="133" y="56" width="2.4" height="20" rx="1" transform="rotate(14 134 66)"/><ellipse class="pc-steel" cx="131" cy="77" rx="5" ry="2.6"/>
+    <polygon class="pc-steel2" points="10,66 190,66 200,92 0,92"/>
+    ${[14, 58, 102, 146].map((x, i) => tray(x, 68, 40, 10, i)).join("")}${[6, 54, 102, 150].map((x, i) => tray(x, 80, 44, 11, i + 1)).join("")}
+    <rect class="pc-steel" y="92" width="200" height="38"/><rect class="pc-steel2" y="96" width="200" height="2"/><rect class="pc-steel2" y="124" width="200" height="2"/>`;
+  }],
+  evyemek: ["Ev sofrası: patatesli et yemeği, pilav, salata, yoğurt, ekmek ve çay", () => MK_PICS.evyemek[5](), "img/mock/10-evyemek.jpg", 580, 583, () => `<rect class="pc-cloth" width="200" height="130"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<rect class="pc-cloth2" x="${i * 20 + 6}" y="0" width="8" height="130"/>`).join("")}
+    <circle class="pc-plate" cx="46" cy="40" r="25"/><circle class="pc-white" cx="46" cy="40" r="19"/><ellipse class="pc-f3" cx="40" cy="35" rx="9" ry="6"/><ellipse class="pc-f3" cx="52" cy="46" rx="8" ry="5"/>
+    <circle class="pc-tom" cx="52" cy="32" r="4.5"/><circle class="pc-tom" cx="38" cy="47" r="4"/><circle class="pc-cuc" cx="46" cy="41" r="3.6"/><circle class="pc-cuc" cx="58" cy="40" r="3"/>
+    <circle class="pc-plate" cx="152" cy="38" r="23"/><circle class="pc-white" cx="152" cy="38" r="17"/><circle class="pc-rice" cx="152" cy="38" r="12"/>${[[147, 34], [156, 33], [150, 42], [158, 40], [145, 40], [153, 37]].map(([x, y]) => `<ellipse class="pc-rice2" cx="${x}" cy="${y}" rx="1.6" ry="0.8"/>`).join("")}
+    <circle class="pc-plate" cx="94" cy="88" r="32"/><circle class="pc-white" cx="94" cy="88" r="25"/><circle class="pc-stew" cx="94" cy="88" r="19"/>${[[86, 82], [95, 79], [102, 86], [90, 92], [98, 95], [84, 89], [104, 93], [93, 87]].map(([x, y]) => `<ellipse class="pc-bean" cx="${x}" cy="${y}" rx="2.6" ry="1.7"/>`).join("")}<circle class="pc-cuc" cx="99" cy="83" r="1.4"/>
+    <circle class="pc-plate" cx="160" cy="98" r="19"/><circle class="pc-yog" cx="160" cy="98" r="13"/>${[[156, 95], [163, 94], [159, 101], [165, 100], [154, 100]].map(([x, y]) => `<circle class="pc-cuc" cx="${x}" cy="${y}" r="1.1"/>`).join("")}
+    <rect class="pc-steel" x="134" y="66" width="2.6" height="24" rx="1.2"/><ellipse class="pc-steel" cx="135.3" cy="64" rx="3.4" ry="5"/><rect class="pc-steel" x="16" y="78" width="2.6" height="30" rx="1.2"/><rect class="pc-steel" x="14.6" y="72" width="5.4" height="8" rx="1.4"/>`],
+  mutlu: ["Gün batımında çiçekli bir çayırda kollarını iki yana açmış, hasır şapkalı bir kadın; uzakta tepeler", () => MK_PICS.mutlu[5](), "img/mock/10-mutlu.jpg", 900, 440, () => `<rect class="pc-dusk1" width="200" height="130"/><rect class="pc-dusk2" y="40" width="200" height="90"/><rect class="pc-dusk3" y="68" width="200" height="62"/>
+    <circle class="pc-glow" cx="124" cy="86" r="38"/><circle class="pc-sun" cx="124" cy="86" r="22"/>
+    <polygon class="pc-mtn" points="0,98 30,80 62,92 96,74 132,90 168,76 200,88 200,130 0,130"/><ellipse class="pc-mtn2" cx="70" cy="132" rx="150" ry="22"/>
+    <path class="pc-arm" d="M57 82 L43 60 M67 82 L81 60"/><circle class="pc-skin" cx="43" cy="59" r="2"/><circle class="pc-skin" cx="81" cy="59" r="2"/>
+    <polygon class="pc-white" points="56,92 68,92 78,118 46,118"/><rect class="pc-shirt2" x="55.5" y="78" width="13" height="16" rx="4"/>
+    <circle class="pc-hair" cx="62" cy="72" r="5.5"/><path class="pc-hair" d="M58 74 q4 8 8 0z"/>
+    <ellipse class="pc-straw" cx="62" cy="67.5" rx="12" ry="2.8"/><ellipse class="pc-straw" cx="62" cy="65" rx="5.5" ry="4.2"/><rect class="pc-band" x="56.6" y="65.4" width="10.8" height="1.6"/>`]
 };
-const mkPic = (k, i, n) => { const p = MK_PICS[k]; return p ? `<figure class="mk-pic"><svg viewBox="0 0 200 130" role="img" lang="tr" aria-label="${esc(p[0])}">${p[1]()}</svg>${n > 1 ? `<figcaption>${i + 1}-rasm</figcaption>` : ""}</figure>` : ""; };
+// [label, drawing, photo?, width, height]: a photo (the author's own, 2026-12-05) is shown when there is one; if it cannot be
+// loaded (offline, not cached yet) the drawing takes its place
+const mkPicSvg = k => { const p = MK_PICS[k]; return `<svg viewBox="0 0 200 130" role="img" lang="tr" aria-label="${esc(p[0])}">${p[1]()}</svg>`; };
+const mkPic = (k, i, n) => { const p = MK_PICS[k]; return p ? `<figure class="mk-pic">${p[2] ? `<img src="${p[2]}" width="${p[3]}" height="${p[4]}" alt="${esc(p[0])}" lang="tr" decoding="async" data-pic="${k}">` : mkPicSvg(k)}${n > 1 ? `<figcaption>${i + 1}-rasm</figcaption>` : ""}</figure>` : ""; };
+document.addEventListener("error", e => { const im = e.target; if (im && im.tagName === "IMG" && im.dataset && im.dataset.pic && MK_PICS[im.dataset.pic]) im.outerHTML = mkPicSvg(im.dataset.pic); }, true);
 // Turkish letters a phone keyboard may not have at hand: they go into the field typed in last
 const mkChars = () => `<div class="mk-chars" lang="tr" aria-label="Turkcha harflar">${["ç", "ğ", "ı", "İ", "ö", "ş", "ü"].map(c => `<button data-act="mk-ch" data-c="${c}">${c}</button>`).join("")}</div>`;
 function mkTaskHTML(tk, t) {

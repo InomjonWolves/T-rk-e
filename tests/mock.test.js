@@ -703,6 +703,16 @@ test("mock: the practice certificate — 38+ signed by the server, drawn with a 
 test("mock: a test that comes section by section — test 10's listening (one recording for the whole section: once in the exam, twice in practice), drafts", async () => {
   const { page, errors } = await openApp(browser, "#mock");
   await page.waitForSelector(".mk-cards");
+  // Every speaking picture named in the data is drawn
+  assert.deepEqual(await page.evaluate(() => MOCK.tests.flatMap(t => t.s ? t.s.parts.flatMap(p => p.pics || []) : []).filter(k => !MK_PICS[k])), []);
+  assert.deepEqual(await page.evaluate(() => [mkWhole(mkTest("10")), mkTest("10").s.parts.map(p => p.qs.length)]), [true, [3, 3, 1, 1]]);
+  // The author's photos are in the repository (the drawing stays as their fallback)
+  const photos = await page.evaluate(() => Object.values(MK_PICS).filter(p => p[2]).map(p => [p[2], typeof p[5]]));
+  assert.ok(photos.length >= 3);
+  photos.forEach(([f, svg]) => { assert.ok(require("fs").statSync(path.join(__dirname, "..", f)).size < 150000, f); assert.equal(svg, "function", f); });
+  // Test 10 is whole since 2026-12-05: its speaking part is taken away here to see a test that is not
+  await page.evaluate(() => { delete mkTest("10").s; route(); });
+  await page.waitForSelector(".mk-cards");
   // Listed; the full test is only picked among whole tests. A draft is not listed and never picked
   assert.equal(await page.locator('.mk-card-top[href="#mock-10"]').count(), 1);
   assert.equal(await page.evaluate(() => mkPick("all")), "1");

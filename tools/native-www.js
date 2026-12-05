@@ -21,7 +21,7 @@ const FILES = [
   "course-core.js", "course.js", "oqish.js", "placement.js", "hikoya.js", "mock.js", "kirill-lex.js", "morph.js", "sync.js", "cefr.js", "qrcode.js", "mock-calib.json",
   "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"
 ];
-const DIRS = ["fonts", "js"];
+const DIRS = ["fonts", "js", "img/mock"]; // img/mock — imtihon gapirish rasmlari (internetsiz ham)
 // The app's own scripts (js/, as index.html loads them)
 const APP_JS = fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => "js/" + f);
 const FB_FILES = ["app", "auth", "firestore", "messaging"].map(n => `firebase-${n}-compat.js`);

@@ -93,6 +93,9 @@
   --pc-car1: #d53b41; --pc-car2: #ffb422; --pc-wheel: #1d2340; --pc-grass: #57b874; --pc-hill: #7fcf93; --pc-hill2: #3fa392; --pc-path: #e8cf9c;
   --pc-wall: #fff4e0; --pc-roof: #d53b41; --pc-wood: #9a5a2b; --pc-leaf: #2f9a56; --pc-room: #fff1dc; --pc-floor: #e7cfa6; --pc-frame: #ffffff;
   --pc-skin: #f3c6a0; --pc-hair: #4a2a18; --pc-shirt: #3b5bdb; --pc-lap: #2b3050; --pc-bk0: #d53b41; --pc-bk1: #3b5bdb; --pc-bk2: #0a827f; --pc-chair: #7a54e0;
+  --pc-tile: #ffe7c4; --pc-white: #ffffff; --pc-steel: #9aa3bd; --pc-steel2: #c9cfe0; --pc-tray: #7c859f; --pc-f1: #e8812e; --pc-f2: #f2c443; --pc-f3: #6dbb4f; --pc-f4: #c0492f;
+  --pc-cloth: #fbeee6; --pc-cloth2: #f3d9cb; --pc-plate: #e2e6f2; --pc-tom: #e0433a; --pc-cuc: #4f9d3a; --pc-rice: #fff8e6; --pc-rice2: #e8d6a8; --pc-stew: #d2552d; --pc-bean: #fbe7cf; --pc-yog: #f8faf5;
+  --pc-dusk1: #ffb36b; --pc-dusk2: #ff9d5c; --pc-dusk3: #f6824e; --pc-glow: #ffd98a; --pc-mtn: #a4474a; --pc-mtn2: #6d2d3c; --pc-shirt2: #f4ede0; --pc-straw: #e7c27a; --pc-band: #3b2a2a;
   --hl-gold: #ffd84d; --hl-vi: linear-gradient(90deg, #cdb6ff, #f2c9ff); --hl-sky: #ffd84d;
   --hero-chip-ink: #2f1d00; --hero-go: #f07a1a;
   --skyline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 130'%3E%3Cpath fill='%23fff' fill-opacity='.13' d='M0 130V104h18V74l3-16 3 16v30h12V92q0-22 26-30q26 8 26 30v12h8V64l3-18 3 18v40h14V96q0-14 15-18q15 4 15 18v8h16V40l5-22 5 22v64h12V86q0-34 38-46q38 12 38 46v18h10V58l3-20 3 20v46h22V74h-6l3-8h-3v-6h6l14-38 14 38h6v6h-3l3 8h-6v56z'/%3E%3C/svg%3E");
@@ -2585,14 +2588,21 @@ details.glass.mk-rvbox > summary { display: grid; grid-template-columns: 36px mi
 .mk-pics { display: grid; gap: 10px; }
 .mk-pics.two { grid-template-columns: 1fr 1fr; }
 .mk-pic { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.mk-pic svg { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+.mk-pic svg, .mk-pic img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+.mk-pics.two .mk-pic img { aspect-ratio: 1; object-fit: cover; }
 .mk-pics:not(.two) .mk-pic svg { max-width: 380px; }
+.mk-pics:not(.two) .mk-pic img { max-width: 560px; }
 .mk-pic figcaption { font-size: 12px; font-weight: 700; color: var(--muted); }
 .pc-sky { fill: var(--pc-sky); } .pc-sun { fill: var(--pc-sun); } .pc-b1 { fill: var(--pc-b1); } .pc-b2 { fill: var(--pc-b2); } .pc-b3 { fill: var(--pc-b3); }
 .pc-win, .pc-win2 { fill: var(--pc-win); } .pc-road { fill: var(--pc-road); } .pc-line { fill: var(--pc-mark); } .pc-c1 { fill: var(--pc-car1); } .pc-c2 { fill: var(--pc-car2); } .pc-wheel { fill: var(--pc-wheel); }
 .pc-grass { fill: var(--pc-grass); } .pc-hill { fill: var(--pc-hill); } .pc-hill2 { fill: var(--pc-hill2); } .pc-path { fill: var(--pc-path); }
 .pc-wall { fill: var(--pc-wall); } .pc-roof { fill: var(--pc-roof); } .pc-door, .pc-trunk, .pc-fence, .pc-shelf, .pc-table { fill: var(--pc-wood); } .pc-board { fill: var(--pc-floor); } .pc-leaf { fill: var(--pc-leaf); }
 .pc-room { fill: var(--pc-room); } .pc-floor { fill: var(--pc-floor); } .pc-frame { fill: var(--pc-frame); } .pc-skin { fill: var(--pc-skin); } .pc-hair { fill: var(--pc-hair); } .pc-shirt { fill: var(--pc-shirt); }
+.pc-tile { fill: var(--pc-tile); } .pc-white { fill: var(--pc-white); } .pc-steel { fill: var(--pc-steel); } .pc-steel2 { fill: var(--pc-steel2); } .pc-tray { fill: var(--pc-tray); }
+.pc-f1 { fill: var(--pc-f1); } .pc-f2 { fill: var(--pc-f2); } .pc-f3 { fill: var(--pc-f3); } .pc-f4 { fill: var(--pc-f4); } .pc-cloth { fill: var(--pc-cloth); } .pc-cloth2 { fill: var(--pc-cloth2); }
+.pc-plate { fill: var(--pc-plate); } .pc-tom { fill: var(--pc-tom); } .pc-cuc { fill: var(--pc-cuc); } .pc-rice { fill: var(--pc-rice); } .pc-rice2 { fill: var(--pc-rice2); } .pc-stew { fill: var(--pc-stew); } .pc-bean { fill: var(--pc-bean); } .pc-yog { fill: var(--pc-yog); }
+.pc-dusk1 { fill: var(--pc-dusk1); } .pc-dusk2 { fill: var(--pc-dusk2); } .pc-dusk3 { fill: var(--pc-dusk3); } .pc-glow { fill: var(--pc-glow); opacity: .55; } .pc-mtn { fill: var(--pc-mtn); } .pc-mtn2 { fill: var(--pc-mtn2); }
+.pc-shirt2 { fill: var(--pc-shirt2); } .pc-straw { fill: var(--pc-straw); } .pc-band { fill: var(--pc-band); } .pc-arm { fill: none; stroke: var(--pc-skin); stroke-width: 3.4; stroke-linecap: round; }
 .pc-lap, .pc-lapb { fill: var(--pc-lap); } .pc-bk0 { fill: var(--pc-bk0); } .pc-bk1 { fill: var(--pc-bk1); } .pc-bk2 { fill: var(--pc-bk2); } .pc-chair { fill: var(--pc-chair); }
 .mk-situ { background: var(--sky-soft); border-color: transparent; }
 .mk-sum { background: var(--surface); border-style: dashed; border-color: var(--line-2); }

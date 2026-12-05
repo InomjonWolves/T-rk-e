@@ -2268,6 +2268,110 @@ var MOCK = {
       ]
      }
     ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Mahallenizden bahsedebilir misiniz?",
+        "kw": "mahalle|komşu|park|sakin|market|fırın|ev|sokak|otur|yaşa",
+        "m": "Şehrin merkezine yakın, sakin bir mahallede oturuyorum. Mahallemizde küçük bir park, bir fırın ve birkaç market var. Komşularımız çok cana yakın; bayramlarda birbirimizi ziyaret ediyoruz. Tek sorun, akşamları park yeri bulmanın zor olması."
+       },
+       {
+        "q": "En sevdiğiniz yemek nedir?",
+        "kw": "yemek|sev|pilav|et|tat|lezzet|anne|aile|yap|pişir",
+        "m": "En sevdiğim yemek, annemin yaptığı Özbek pilavı. İçinde pirinç, havuç, et ve nohut var. Cuma günleri bütün aile bir araya gelip pilav yiyoruz. Bu yemeğin tadı çok güzel, ayrıca bana çocukluğumu hatırlatıyor."
+       },
+       {
+        "q": "En son kimden hediye aldınız?",
+        "kw": "hediye|al|doğum günü|arkadaş|aile|ver|mutlu|sürpriz|kitap",
+        "m": "En son geçen ay doğum günümde en yakın arkadaşımdan hediye aldım. Bana güzel bir kitap ve el yapımı bir ayraç verdi. Çok mutlu oldum, çünkü o kitabı uzun zamandır okumak istiyordum. Ben de onun doğum gününde ona bir sürpriz hazırlayacağım."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "lokanta",
+       "evyemek"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|lokanta|restoran|aşçı|tepsi|ev|sofra|tabak|pilav|et|patates|salata|ekmek|çay|karşılaştır|farklı",
+        "m": "Birinci resimde bir lokanta görüyorum. Tezgâhta tepsilerde birçok hazır yemek var ve aşçı bir tabağa yemek koyuyor. İkinci resimde ise evde kurulmuş bir sofra var: patatesli et yemeği, pilav, salata, yoğurt, ekmek ve çay. Lokantada çeşit fazla ve yemek hızlıca alınabiliyor; evdeki sofra ise daha sade ama daha sıcak ve samimi görünüyor."
+       },
+       {
+        "q": "Sizce ev yemekleri daha faydalı mı?",
+        "kw": "ev|faydalı|sağlık|sağlıklı|yağ|tuz|taze|malzeme|lokanta|bence|çünkü",
+        "m": "Bence evet, ev yemekleri genellikle daha faydalı. Çünkü evde hangi malzemeyi kullandığımızı biliyoruz ve daha az yağ, daha az tuz koyabiliyoruz. Lokantalarda ise yemekler lezzetli olsun diye çok yağ kullanılabiliyor. Elbette iyi lokantalar da var, ama her gün dışarıda yemek sağlık için iyi değil."
+       },
+       {
+        "q": "Restoranda yemek yemek mi yoksa ev yemekleri mi daha pahalı geliyor?",
+        "kw": "pahalı|ucuz|ekonomik|para|fiyat|restoran|lokanta|ev|bütçe|zaman",
+        "m": "Bana göre restoranda yemek yemek çok daha pahalı. Bir kişinin lokantada ödediği parayla evde bütün aileye yemek yapılabilir. Ancak evde yemek yapmak zaman ve emek istiyor. Yine de bütçeyi düşünürsek ev yemekleri daha ekonomik."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "mutlu"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Sizce mutluluk nedir?",
+         "Mutlu olmak için neler yapabiliriz?",
+         "İnsanlar hep mutlu olabilir mi?"
+        ],
+        "kw": "mutlu|mutluluk|huzur|sevgi|aile|arkadaş|doğa|sağlık|hayat|üzüntü|an|özgür",
+        "m": "Resimde gün batımında, çiçekli bir çayırda duran genç bir kadın görüyorum. Başında hasır bir şapka var, kollarını iki yana açmış ve güneşe bakıyor; çok özgür ve huzurlu görünüyor.\n\nBence mutluluk, sahip olduklarımızın değerini bilmek ve içimizde huzur hissetmektir. Mutluluk her zaman büyük başarılar ya da pahalı şeyler değildir. Sevdiklerimizle içilen bir çay ya da güzel bir manzara da bizi mutlu edebilir.\n\nMutlu olmak için önce sağlığımıza dikkat etmeliyiz: düzenli uyumak, spor yapmak ve doğada vakit geçirmek ruhumuza iyi gelir. Ayrıca ailemize ve arkadaşlarımıza zaman ayırmalı, başkalarına yardım etmeliyiz, çünkü başkasını mutlu eden insan genellikle kendisi de mutlu olur. Kendimizi sürekli başkalarıyla karşılaştırmamalıyız.\n\nPeki insanlar hep mutlu olabilir mi? Bence hayır. Hayatta üzüntü, kayıp ve stres de var ve bunlar çok doğal. Hatta üzüntüyü yaşamadan mutluluğun değerini anlamak zor. Önemli olan, zor zamanlarda umudumuzu kaybetmemek ve küçük güzel anları fark edebilmektir."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Televizyon izlemek bilgi ve kültür kazandırır mı?»",
+        "pro": [
+         "Eğitici yayınlar sayesinde bilgi edinilir.",
+         "Ailece keyifli vakit geçirilir.",
+         "Reklamlar sayesinde alışveriş kolaylaşır."
+        ],
+        "con": [
+         "Aşırı izlemek sağlığa zararlıdır.",
+         "Programların çoğu niteliksizdir.",
+         "İnsanı tembelleştirebilir."
+        ],
+        "kw": "televizyon|program|bilgi|kültür|belgesel|eğitici|aile|reklam|sağlık|tembel|zararlı|niteliksiz|izle",
+        "m": "Televizyonun bilgi ve kültür kazandırıp kazandırmadığı uzun zamandır tartışılan bir konudur ve bu konuda iki farklı görüş var.\n\nBir yandan televizyonun önemli faydaları olduğunu kabul etmek gerekir. Belgeseller, haber programları ve eğitici yayınlar sayesinde evden çıkmadan dünyanın farklı yerlerini, tarihini ve kültürlerini öğrenebiliyoruz. Örneğin bir doğa belgeseli, çocuklara hayvanları ders kitabından çok daha etkili bir şekilde tanıtabilir. Ayrıca akşamları ailece film izlemek, aileyi bir araya getiren keyifli bir etkinliktir. Bazı insanlar reklamlar sayesinde yeni ürünlerden haberdar olduklarını ve alışverişin kolaylaştığını da söylüyor.\n\nÖte yandan madalyonun bir de öbür yüzü var. Programların büyük bir kısmı niteliksiz; pek çok dizi ve yarışma izleyiciye bir şey katmıyor. Üstelik saatlerce ekran karşısında oturmak sağlığa zarar veriyor ve insanı tembelleştiriyor; kitap okumaya ya da spora ayrılacak zaman azalıyor. Reklamlar da çoğu zaman gereksiz tüketimi teşvik ediyor.\n\nBence televizyon kendi başına ne iyi ne de kötüdür; önemli olan onu nasıl kullandığımızdır. Sınırlı sürede ve doğru programlar seçilerek izlenirse bilgi ve kültür kazandırabilir. Ancak gelişigüzel ve saatlerce izlenirse faydadan çok zarar getirir. Kısacası seçici bir izleyici olmak gerekir."
+       }
+      ]
+     }
+    ]
    }
   }
  ]
