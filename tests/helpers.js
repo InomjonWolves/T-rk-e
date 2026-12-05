@@ -6,6 +6,7 @@ const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "file://" + path.join(ROOT, "index.html");
+const MOCK_SAMPLE = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "mock-sample.json"), "utf8"));
 
 // Content files evaluated without a browser: returns { UNITS, LETTERS, GRAMMAR, BX, COURSE, GUIDE }
 function loadContent() {
@@ -27,6 +28,12 @@ async function openApp(browser, hash = "#home", opts = {}) {
   if (opts.native) await page.addInitScript(() => { window.TY_NATIVE = 1; window.FB_SDK_BASE = "vendor/firebase/"; });
   // opts.init: a script run before the page (for example fake Capacitor plugins)
   if (opts.init) await page.addInitScript(opts.init);
+  // The old sample mock test (id "1", tests/fixtures/mock-sample.json) joins the site's tests once mock.js is loaded:
+  // the mock tests were written against it (2026-12-05: the site has the author's own tickets only)
+  if (!opts.noSample) await page.addInitScript(sample => {
+    let m;
+    Object.defineProperty(window, "MOCK", { configurable: true, get: () => m, set: v => { m = v; if (v && v.tests && !v.tests.some(t => t.id === sample.id)) v.tests.unshift(sample); } });
+  }, MOCK_SAMPLE);
   await page.addInitScript(({ sr, noSR, state }) => {
     sessionStorage["ty-welcomed"] = "1";
     if (!localStorage["turkce-yol-v1"]) localStorage["turkce-yol-v1"] = JSON.stringify(state);

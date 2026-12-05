@@ -13,6 +13,8 @@ function route() {
 }
 function routeNow() {
   let h = (location.hash || "#home").slice(1);
+  // An exam run half-way asks before the page changes (js/exam.js; it puts the exam's address back)
+  if (typeof mkLeaveGuard === "function" && mkLeaveGuard(h)) return;
   if (h === "learn") h = LEARN_SEG;
   if (/^(guide|grammar|gx|g-|practice|group-|translate|achievements|profile)/.test(h)) needGram();
   { const ps = $("pamuk-say"); if (ps) { clearTimeout(sayT); ps.classList.remove("show"); } }

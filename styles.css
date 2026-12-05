@@ -2364,6 +2364,9 @@ details.glass.mk-how[open] > summary::after, details.glass.mk-rvbox[open] > summ
 .mk-intro h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
 .mk-intro-ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; }
 .mk-intro-ico svg { width: 30px; height: 30px; }
+.mk-leave { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 4px 0 8px; }
+.mk-leave h2 { font-size: 20px; }
+.mk-leave .fr-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mk-intro .btn { align-self: stretch; }
 .mk-parts-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
 /* The exam itself: a bar with the clock on top, the bottom menu out of the way */

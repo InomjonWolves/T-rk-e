@@ -3,12 +3,14 @@
 
    #mock — the tests; #mock-<id> — one test: its start page, the exam itself (MK) or the result of the last run.
    A run (MK) goes section by section (Tinglash → Oʻqish → Yozish → Gapirish, or one of them): an intro page, then the
-   section with its own clock. The clock runs only while the exam page is open and visible (leaving pauses it); a section
+   section with its own clock. The clock runs only while the exam page is open and visible (hidden — it waits); a section
    ends by hand or when the time is up. Listening audio plays at most MK_PLAYS times (the characters' own voices,
    speakSeq). Writing is scored by the writing check (wrCheck: length, the task's points, connectors, spelling,
    punctuation); speaking by the browser's speech recognition (length, variety, connectors, the topic's words) — both are
    estimates and say so. Every section is scored 0–75; the whole test is their average, the level comes from MOCK.scale.
-   The run is kept in localStorage (MK_KEY): a reload goes on where it stopped; the scores in S.mk[id]
+   A run left half-way is not kept (2026-12-05): leaving the exam page asks first (mkLeaveGuard), a reload or a closed
+   app drops it — coming back starts the test anew. Only a finished run stays in localStorage (MK_KEY, its result page);
+   the scores in S.mk[id]
    ({b — best full test, l — last, n — full runs, s: {l, r, w, s} — best per section, d — day}). XP per section
    (key "mk|<id>|<section>"), every answer counts for its skill (skillLog).
    Strict mode (S.mkStrict, chosen before a run): the clock keeps running away from the page (deadline MK.dl), every
@@ -41,7 +43,18 @@ function loadMock() {
   if (mkReady()) return Promise.resolve();
   // The cohort's μ and σ (mock-calib.json, measured weekly) come with the tests; without them the scores use 0 and 1
   const cal = fetch(AUDIO_BASE + "mock-calib.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { MOCK_CAL = j; }, () => {});
-  return MK_P || (MK_P = Promise.all([loadScript("mock.js"), Promise.race([cal, new Promise(r => setTimeout(r, 2500))])]).then(() => {}).catch(e => { MK_P = null; throw e; }));
+  return MK_P || (MK_P = Promise.all([loadScript("mock.js"), Promise.race([cal, new Promise(r => setTimeout(r, 2500))])]).then(mkPrune).catch(e => { MK_P = null; throw e; }));
+}
+/* Tests taken off the site (2026-12-05: the old sample "1" and "10", which became ticket "b1") leave no scores, history or
+   mistakes behind: before mock.js is here the known ones are left out (MK_GONE), once it is — anything it does not have */
+const MK_GONE = ["1", "10"];
+const mkGone = id => mkReady() ? !MOCK.tests.some(t => t.id === id) : MK_GONE.includes(id);
+function mkPrune() {
+  let n = 0;
+  Object.keys(S.mk || {}).forEach(id => { if (mkGone(id)) { delete S.mk[id]; n++; } });
+  Object.keys(S.mkh || {}).forEach(k => { if (!S.mkh[k] || mkGone(S.mkh[k].t)) { delete S.mkh[k]; n++; } });
+  Object.keys(S.mkm || {}).forEach(k => { if (mkGone(k.split("|")[0])) { delete S.mkm[k]; n++; } });
+  if (n) save();
 }
 let MOCK_CAL = null;
 const mkTest = id => mkReady() ? MOCK.tests.find(t => t.id === id) : null;
@@ -92,11 +105,13 @@ const mkSecCount = (t, sec) => sec === "w" ? t.w.tasks.length : sec === "s" ? mk
 const mkSecUnit = sec => sec === "w" ? "topshiriq" : sec === "s" ? "savol" : "savol";
 
 /* ---------- The run ---------- */
-function mkSave() { try { localStorage.setItem(MK_KEY, JSON.stringify(MK)); } catch (e) {} }
+function mkSave() { try { if (MK && MK.phase === "done") localStorage.setItem(MK_KEY, JSON.stringify(MK)); else localStorage.removeItem(MK_KEY); } catch (e) {} }
 function mkSaveSoon() { clearTimeout(MK_SAVE_T); MK_SAVE_T = setTimeout(mkSave, 700); }
 function mkLoad() {
   if (MK) return MK;
   try { MK = JSON.parse(localStorage.getItem(MK_KEY) || "null"); } catch (e) { MK = null; }
+  // A run not finished does not come back (kept by an older version): the test starts anew
+  if (MK && MK.phase !== "done") { MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} }
   if (MK && mkReady() && !mkTest(MK.id)) MK = null;
   // A reload in the middle of speaking starts that turn again (its question is read again)
   if (MK && MK.sp && MK.sp.st !== "fin") MK.sp.st = "ready";
@@ -142,8 +157,32 @@ function mkAway() {
   else if (MK.sp && (MK.sp.st === "read" || MK.sp.st === "prep" || MK.sp.st === "talk")) { MK_SP_N++; ttsCancel(); mkMicStop(); mkRecStop(); MK.sp.st = "ready"; }
   MK.t = 0; mkSave();
 }
+/* Leaving a run half-way (2026-12-05): the router asks first (mkLeaveGuard, before the page changes) — staying keeps
+   everything as it was, leaving drops the run; coming back starts the test anew. A run not begun yet goes quietly */
+const mkInRun = () => !!(MK && MK.phase !== "done" && MK.started);
+let MK_LEAVE = null;
+function mkQuit() {
+  mkAway(); MK = null; MK_LEAVE = null; MK_AIP = {};
+  try { localStorage.removeItem(MK_KEY); } catch (e) {}
+  Object.values(MK_RECS).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); MK_RECS = {};
+  document.documentElement.classList.remove("mk-run");
+}
+function mkLeaveGuard(h) {
+  if (!mkInRun() || h === "mock-" + MK.id) return false;
+  MK_LEAVE = h;
+  history.replaceState(null, "", "#mock-" + MK.id);
+  openSheet(`<div class="mk-leave">
+    <span class="mk-intro-ico orange-t">${ICON.clock}</span>
+    <h2>Sinovdan chiqasizmi?</h2>
+    <p class="muted">Javoblaringiz saqlanmaydi. Keyingi safar sinov boshidan boshlanadi.</p>
+    <div class="fr-actions"><button class="btn btn-ghost" data-act="mk-leave-go">Chiqish</button><button class="btn btn-grad" data-act="mk-leave-stay">Sinovda qolish</button></div>
+  </div>`);
+  return true;
+}
+// A reload or a closed tab ends the run too: the browser asks once (the app has no such dialog)
+window.addEventListener("beforeunload", e => { if (mkInRun() && !IS_NATIVE) { e.preventDefault(); e.returnValue = ""; } });
 window.addEventListener("hashchange", () => {
-  if (MK && location.hash !== "#mock-" + MK.id) mkAway();
+  if (MK && location.hash !== "#mock-" + MK.id) { if (MK.phase === "done") mkAway(); else mkQuit(); }
   // A finished drill starts afresh next time; an unfinished one waits where it stopped
   if (MKF && location.hash !== "#mock-fix") { ttsCancel(); if (MKF.done) MKF = null; }
 });
@@ -227,13 +266,6 @@ function mkPrev() {
   const runs = mkHistList(MK.id).filter(h => MK.full ? h.f : !h.f && h.s[MK.secs[0]] != null);
   return runs.length > 1 ? runs[runs.length - 2] : null;
 }
-function mkResumeCard() {
-  if (!mkLoad() || !mkBusy() || !MK.started) return "";
-  const t = mkTest(MK.id), sec = mkSk(MK.secs[MK.si]);
-  return `<div class="glass pad mk-resume"><b>${ICON.clock}Boshlangan sinov: <span lang="tr">${esc(t.tr)}</span></b>
-    <p class="muted">Hozirgi boʻlim: ${sec.uz}${MK.phase === "run" && MK.secs[MK.si] !== "s" ? ` · ${mkClock(MK.left)} qoldi` : ""}. ${MK.strict ? "Qatʼiy rejim: vaqt toʻxtamaydi." : "Vaqt faqat sinov oynasi ochiq turganda yuradi."}</p>
-    <div class="fr-actions"><button class="btn btn-ghost" data-act="mk-cancel">Bekor qilish</button><a class="btn btn-grad" href="#mock-${MK.id}">Davom ettirish</a></div></div>`;
-}
 // The test a button on the home page starts: the one tried least (for the full test — fewest full runs)
 function mkPick(which) {
   const r = id => (S.mk || {})[id] || {}, n = t => which === "all" ? r(t.id).n || 0 : mkHistList(t.id).filter(h => !h.f && h.s[which] != null).length;
@@ -245,10 +277,10 @@ function mkPick(which) {
    the four skill tiles left the home page — the Deneme card lists the same sections). Works before mock.js is loaded:
    counts and times come from MOCK_INFO, the scores from S.mk */
 const MOCK_INFO = { l: [35, 55, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
-function mkBest(sec) { let b = null; Object.values(S.mk || {}).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
+function mkBest(sec) { let b = null; Object.entries(S.mk || {}).filter(([id]) => !mkGone(id)).map(e => e[1]).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
 function mkHomeHub() {
   // Compact (2026-12-04): the sections on one line, the button and the results link in one row — the plan fits the first screen too
-  const busy = mkLoad() && mkBusy() && MK.started, best = mkBest(), max = 75, nfix = Object.values(S.mkm || {}).filter(mkmSt).length;
+  const best = mkBest(), max = 75, nfix = Object.entries(S.mkm || {}).filter(([k, v]) => mkmSt(v) && !mkGone(k.split("|")[0])).length;
   const secs = MK_SECS.map(sec => MOCK_INFO[sec][2]).join(" · "), hours = Math.round(MK_SECS.reduce((a, sec) => a + MOCK_INFO[sec][1], 0) / 60);
   return `<section class="mk-hub" aria-labelledby="mk-hub-h">
     <div class="mk-deneme">
@@ -258,8 +290,7 @@ function mkHomeHub() {
       <p class="mk-dn-secs" lang="tr">${secs}</p>
       <p>Rasmiy vaqt, qatʼiy tartib, 0–${max} ball va daraja.</p>
       <div class="mk-dn-row">
-        ${busy ? `<a class="btn btn-white mk-dn-go" href="#mock-${MK.id}">${ICON.play}Boshlangan sinovni davom ettirish</a>`
-          : `<button class="btn btn-white mk-dn-go go" data-act="mk-start" data-id="auto" data-s="all">Sinovni boshlash<span class="mk-dn-arrow">${ICON.chev}</span></button>`}
+        <button class="btn btn-white mk-dn-go go" data-act="mk-start" data-id="auto" data-s="all">Sinovni boshlash<span class="mk-dn-arrow">${ICON.chev}</span></button>
         <a class="link" href="#mock">Natijalar</a>
       </div>
     </div>
@@ -283,7 +314,6 @@ function viewMockList() {
   return `${topbar()}
   <div><a class="back" href="#home">${ICON.back}Asosiy</a></div>
   <div class="lesson-head"><h1 lang="tr">Deneme sınavı</h1><p class="sub">CEFR multilevel formatidagi toʻliq sinov: toʻrt bosqich ketma-ket, har biri tugamaguncha keyingisi ochilmaydi.</p></div>
-  ${mkResumeCard()}
   <div class="glass pad mk-start">
     <ol class="mk-steps">${MK_STEPS()}</ol>
     <p class="muted">Jami ~${String(hours).replace(".", ",")} soat · audio har biri 2 marta · natija 0–${sc.max} ball, daraja va sertifikat</p>
@@ -395,6 +425,7 @@ function mkRunHTML(t) {
       <p><b>${parts.length} qism · ${n} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daqiqa</b></p>
       <ul class="mk-parts-list">${parts.map(p => `<li>${esc(p.t)}</li>`).join("")}</ul>
       <p class="muted">${rules}</p>
+      ${MK.si === 0 ? `<p class="muted mk-once">Sinovni yarmida tark etsangiz, javoblar saqlanmaydi — keyingi safar sinov boshidan boshlanadi.</p>` : ""}
       ${MK.strict ? `<span class="tag pink-t">Qatʼiy rejim</span>` : ""}
       ${sec === "l" ? mkSoundCheck() : sec === "s" && (canListen() || mkRecAble()) ? mkMicCheck() : ""}
       ${S.aiOk === undefined && mkAiUser() && mkAiURL() && (sec === "w" || sec === "s") ? "" : mkAiIntro(sec)}
@@ -1595,10 +1626,9 @@ function mkAct(act, b) {
     if (MK && (MK.secs[MK.si] !== "s" || S.aiOk || canListen())) mkBegin(); else mkRender();
     return;
   }
-  if (act === "mk-cancel") {
-    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Javoblar oʻchadi. Bekor qilinsinmi?"; return; }
-    mkAway(); MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} route(); return;
-  }
+  if (act === "mk-leave-stay") { MK_LEAVE = null; closeSheet(); return; }
+  if (act === "mk-leave-go") { const to = MK_LEAVE || "mock"; mkQuit(); closeSheet(); go(to); return; }
+
   if (!MK) return;
   const t = mkTest(MK.id), sec = MK.secs[MK.si];
   if (act === "mk-go") mkBegin();

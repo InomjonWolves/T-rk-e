@@ -1,5 +1,5 @@
 // Imtihon sinovi (mock.js + js/exam.js): the tests' data, the whole run section by section (clock, listening limit,
-// answers kept over a reload), scoring 0–75 with a level, the review, XP and S.mk, single-section runs
+// a run left half-way starts anew), scoring 0–75 with a level, the review, XP and S.mk, single-section runs
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
@@ -12,6 +12,9 @@ before(async () => { browser = await launch(); });
 after(async () => { await browser.close(); });
 
 const MOCK = vm.runInNewContext(fs.readFileSync(path.join(ROOT, "mock.js"), "utf8") + ";MOCK", {});
+// The old sample test lives on for the tests only (tests/helpers.js adds it to the page); it is checked like the site's
+const SAMPLE = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "mock-sample.json"), "utf8"));
+MOCK.tests.unshift(SAMPLE);
 const VOICES = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "audio-voice.json"), "utf8"));
 
 test("mock: four sections, valid answers, explanations, speakers with voices, task patterns", () => {
@@ -120,14 +123,11 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.click(".mk-qmap summary");
   await page.click('.mk-qp[data-n="1"]');
   assert.equal(await page.evaluate(() => MK.pi), 0);
-  // One answer by tap, then a reload: the run goes on where it stopped
+  // One answer by tap (a reload would start the test anew — the next test)
   const first = await page.evaluate(() => { const x = mkQs(mkTest(MK.id), "l")[0]; return MK.ord["l" + x.k].indexOf(x.q.a); });
   await page.click(`.mk-q >> nth=0 >> .opt >> nth=${first}`);
   assert.equal(await page.locator(".mk-q >> nth=0 >> .opt.picked").count(), 1);
   assert.equal(await page.locator('.mk-qp.ok[data-n="1"]').count(), 1);
-  await page.reload();
-  await page.waitForSelector(".mk-bar");
-  assert.equal(await page.locator(".mk-q >> nth=0 >> .opt.picked").count(), 1);
   assert.equal(await page.evaluate(() => MK.plays["l0.0"]), 2);
   assert.match(await page.textContent(".mk-where small"), /^1\/4-boʻlim · 1\/35 javob$/);
   assert.equal(await page.locator(".mk-cond.done").count(), 1, "a finished stream stays finished");
@@ -224,22 +224,44 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.close();
 });
 
-test("mock: one section only, leaving pauses the clock, cancelling a started run", async () => {
+test("mock: one section only; leaving half-way asks first, then drops the run — a reload too: the test starts anew", async () => {
   const { page, errors } = await openApp(browser, "#mock-1");
   await page.waitForSelector(".mk-test");
   await page.click('[data-act="mk-start"][data-s="r"]');
+  assert.match(await page.textContent(".mk-intro"), /yarmida tark etsangiz, javoblar saqlanmaydi/);
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-bar");
-  const left = await page.evaluate(() => MK.left);
+  assert.equal(await page.evaluate(() => localStorage.getItem("ty-mock-run")), null, "a run under way is not kept");
+  await page.evaluate(() => { MK.ans.r["0.0"] = 1; });
+  // The exit asks; staying keeps the run and its answers on the same page
   await page.click(".mk-exit");
-  await page.waitForSelector(".mk-resume");
-  await page.waitForTimeout(2300);
-  const paused = await page.evaluate(() => MK.left);
-  assert.ok(left - paused < 1.5, `clock ran while away: ${left} → ${paused}`);
-  // A second test cannot start over a started one
-  await page.click('.mk-card [data-act="mk-start"]');
+  await page.waitForSelector("#sheet:not([hidden]) .mk-leave");
+  assert.equal(await page.evaluate(() => location.hash), "#mock-1");
+  await page.click('[data-act="mk-leave-stay"]');
+  assert.equal(await page.evaluate(() => [document.getElementById("sheet").hidden, MK.ans.r["0.0"], !!document.querySelector(".mk-bar")].join()), "true,1,true");
+  // Leaving: the run is gone; back on the test its start page, not the run
+  await page.click(".mk-exit");
+  await page.click('[data-act="mk-leave-go"]');
+  await page.waitForSelector(".mk-cards");
+  assert.equal(await page.evaluate(() => [MK, localStorage.getItem("ty-mock-run"), document.documentElement.classList.contains("mk-run")].join()), ",,false");
+  await page.evaluate(() => { location.hash = "#mock-1"; });
+  await page.waitForSelector(".mk-test");
+  // The browser's back button asks too
+  await page.click('[data-act="mk-start"][data-s="r"]');
+  await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-bar");
-  assert.equal(await page.evaluate(() => MK.secs.join()), "r");
+  await page.evaluate(() => history.back());
+  await page.waitForSelector("#sheet:not([hidden]) .mk-leave");
+  assert.ok(await page.evaluate(() => location.hash === "#mock-1" && MK && MK.phase === "run"));
+  await page.click('[data-act="mk-leave-stay"]');
+  // A reload (or the app closed) drops it: the test starts anew
+  await page.reload();
+  await page.waitForSelector(".mk-test");
+  assert.equal(await page.evaluate(() => MK), null);
+  await page.click('[data-act="mk-start"][data-s="r"]');
+  await page.click('[data-act="mk-go"]');
+  await page.waitForSelector(".mk-bar");
+  assert.deepEqual(await page.evaluate(() => [MK.secs.join(), Object.keys(MK.ans.r).length]), ["r", 0]);
   await page.evaluate(allRight("r"));
   await page.click('[data-act="mk-part"][data-p="4"]');
   await page.click('[data-act="mk-end"]');
@@ -250,15 +272,13 @@ test("mock: one section only, leaving pauses the clock, cancelling a started run
   const mk = await page.evaluate(() => S.mk["1"]);
   assert.equal(mk.s.r, 75);
   assert.equal(mk.b, undefined, "one section is not a full test");
-  // Cancel: a new run, started and then thrown away
-  await page.click('[data-act="mk-again"]');
-  await page.click('[data-act="mk-go"]');
-  await page.click(".mk-exit");
-  await page.waitForSelector('[data-act="mk-cancel"]');
-  await page.click('[data-act="mk-cancel"]');
-  await page.click('[data-act="mk-cancel"]');
-  await page.waitForFunction(() => !document.querySelector(".mk-resume"));
-  assert.equal(await page.evaluate(() => localStorage.getItem("ty-mock-run")), null);
+  // A finished run stays: its result is there after a reload, and leaving it asks nothing
+  assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem("ty-mock-run")).phase === "done"));
+  await page.reload();
+  await page.waitForSelector(".mk-res");
+  await page.click('a.btn[href="#mock"]');
+  await page.waitForSelector(".mk-cards");
+  assert.equal(await page.evaluate(() => document.getElementById("sheet").hidden), true);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -276,18 +296,14 @@ test("mock: strict listening — the stream stops when leaving and goes on from 
   await page.click('[data-act="mk-go"]');
   await page.waitForFunction(() => MK_PLAYING);
   assert.match(await page.textContent(".mk-cond"), /Eshittirilmoqda: 1-qism · 1-yozuv[^]*1\/2-marta/);
-  // Leaving stops the stream; back on the page one tap goes on from the recording it stopped at
+  // The exit asks; staying does not stop the stream
   await page.click(".mk-exit");
-  await page.waitForSelector(".mk-resume");
-  await page.waitForTimeout(500);
-  assert.equal(await page.evaluate(() => [MK_PLAYING, MK.plays["l0.0"]].join()), ",1");
-  await page.evaluate(() => { location.hash = "#mock-1"; });
-  await page.waitForSelector('[data-act="mk-cond-go"]');
-  assert.match(await page.textContent(".mk-cond"), /toʻxtab qoldi/);
+  await page.waitForSelector("#sheet:not([hidden]) .mk-leave");
+  await page.click('[data-act="mk-leave-stay"]');
+  assert.ok(await page.evaluate(() => !!MK_PLAYING));
   await page.evaluate(() => { speakSeq = (lines, done) => setTimeout(done, 20); });
-  await page.click('[data-act="mk-cond-go"]');
   await page.waitForFunction(() => MK.cond && MK.cond.done, null, { timeout: 20000 });
-  assert.equal(await page.evaluate(() => MK.plays["l0.0"]), 2, "the stopped play counts, the second one follows");
+  assert.equal(await page.evaluate(() => MK.plays["l0.0"]), 2);
   // Any part, back and forth; the map opens the question's part
   assert.equal(await page.locator(".mk-ptab:disabled").count(), 0);
   await page.click('.mk-ptab[data-p="0"]');
@@ -311,14 +327,9 @@ test("mock: strict listening — the stream stops when leaving and goes on from 
   await page.click(".mk-fs");
   assert.equal(await page.evaluate(() => document.documentElement.dataset.mkfs), "1");
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".mk-qt")).fontSize), "18px");
-  // Away from the page the deadline still counts; back on the page the section ends
+  // The deadline counts: when it passes, the section ends
   await page.evaluate(() => { MK.dl = Date.now() + 1500; });
-  await page.click(".mk-exit");
-  await page.waitForSelector(".mk-resume");
-  assert.match(await page.textContent(".mk-resume"), /vaqt toʻxtamaydi/);
-  await page.waitForFunction(() => MK.left === 0, null, { timeout: 5000 });
-  await page.evaluate(() => { location.hash = "#mock-1"; });
-  await page.waitForSelector(".mk-res", { timeout: 5000 });
+  await page.waitForSelector(".mk-res", { timeout: 6000 });
   assert.match(await page.textContent(".mk-res"), /Qatʼiy rejim/);
   assert.deepEqual(errors, []);
   await page.close();
@@ -472,11 +483,14 @@ test("mock: the home page shows the exam first — the Deneme card only; one sec
   assert.deepEqual(await page.evaluate(() => [MK.secs.join(), MK.full, MK.strict]), ["w", false, false]);
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-situ");
-  // Back home: the started run is offered instead of a new one
+  // Home asks first; leaving drops the run and the card offers a new test
   await page.evaluate(() => { location.hash = "#home"; });
-  await page.waitForSelector('.mk-dn-go[href="#mock-1"]');
+  await page.waitForSelector("#sheet:not([hidden]) .mk-leave");
+  await page.click('[data-act="mk-leave-go"]');
+  await page.waitForSelector('.mk-dn-go[data-act="mk-start"]');
+  assert.equal(await page.evaluate(() => MK), null);
   // The speaking section draws its pictures, the listening map its letters
-  await page.evaluate(() => { MK = null; localStorage.removeItem(MK_KEY); mkStart("1", "s"); });
+  await page.evaluate(() => { mkStart("1", "s"); });
   await page.waitForSelector('[data-act="mk-go"]');
   await page.click('[data-act="mk-go"]');
   await page.evaluate(() => { MK.sp = { i: 3, st: "ready" }; mkRender(true); });
@@ -487,7 +501,7 @@ test("mock: the home page shows the exam first — the Deneme card only; one sec
   await page.evaluate(() => { MK.pi = mkTest("1").l.parts.findIndex(p => p.map); mkRender(true); });
   assert.equal(await page.locator(".mk-map .mk-mb").count(), 7);
   assert.equal(await page.locator(".mk-q >> nth=0 >> .mk-opts.letters .opt").count(), 7);
-  await page.evaluate(() => { location.hash = "#practice"; });
+  await page.evaluate(() => { mkQuit(); location.hash = "#practice"; });
   await page.waitForSelector(".sk-tile");
   assert.equal(await page.locator(".mk-entry").count(), 0);
   assert.deepEqual(errors, []);
@@ -705,31 +719,31 @@ test("mock: a test that comes section by section — test 10's listening (one re
   await page.waitForSelector(".mk-cards");
   // Every speaking picture named in the data is drawn
   assert.deepEqual(await page.evaluate(() => MOCK.tests.flatMap(t => t.s ? t.s.parts.flatMap(p => p.pics || []) : []).filter(k => !MK_PICS[k])), []);
-  assert.deepEqual(await page.evaluate(() => [mkWhole(mkTest("10")), mkTest("10").s.parts.map(p => p.qs.length)]), [true, [3, 3, 1, 1]]);
+  assert.deepEqual(await page.evaluate(() => [mkWhole(mkTest("b1")), mkTest("b1").s.parts.map(p => p.qs.length)]), [true, [3, 3, 1, 1]]);
   // The author's photos are in the repository (the drawing stays as their fallback)
   const photos = await page.evaluate(() => Object.values(MK_PICS).filter(p => p[2]).map(p => [p[2], typeof p[5]]));
   assert.ok(photos.length >= 3);
   // Test 10's map is the author's drawing; offline its SVG takes its place
-  const mi = await page.evaluate(() => mkTest("10").l.parts[3].map.img.src);
+  const mi = await page.evaluate(() => mkTest("b1").l.parts[3].map.img.src);
   assert.ok(fs.statSync(path.join(__dirname, "..", mi)).size < 150000);
-  await page.evaluate(() => { const f = document.createElement("div"); f.id = "maptest"; f.innerHTML = mkMap(Object.assign({}, mkTest("10").l.parts[3].map, { img: { src: "img/mock/yoq.png", w: 10, h: 10, alt: "x" } })); document.body.append(f); });
+  await page.evaluate(() => { const f = document.createElement("div"); f.id = "maptest"; f.innerHTML = mkMap(Object.assign({}, mkTest("b1").l.parts[3].map, { img: { src: "img/mock/yoq.png", w: 10, h: 10, alt: "x" } })); document.body.append(f); });
   await page.waitForSelector("#maptest svg");
   assert.equal(await page.locator("#maptest img, #maptest template").count(), 0);
   photos.forEach(([f, svg]) => { assert.ok(require("fs").statSync(path.join(__dirname, "..", f)).size < 150000, f); assert.equal(svg, "function", f); });
   // Test 10 is whole since 2026-12-05: its speaking part is taken away here to see a test that is not
-  await page.evaluate(() => { delete mkTest("10").s; route(); });
+  await page.evaluate(() => { delete mkTest("b1").s; route(); });
   await page.waitForSelector(".mk-cards");
   // Listed; the full test is only picked among whole tests. A draft is not listed and never picked
-  assert.equal(await page.locator('.mk-card-top[href="#mock-10"]').count(), 1);
+  assert.equal(await page.locator('.mk-card-top[href="#mock-b1"]').count(), 1);
   assert.equal(await page.evaluate(() => mkPick("all")), "1");
-  await page.evaluate(() => { mkTest("10").draft = true; S.mk = { 1: { n: 3 } }; route(); });
+  await page.evaluate(() => { mkTest("b1").draft = true; S.mk = { 1: { n: 3 } }; route(); });
   await page.waitForSelector(".mk-cards");
-  assert.equal(await page.locator('.mk-card-top[href="#mock-10"]').count(), 0);
+  assert.equal(await page.locator('.mk-card-top[href="#mock-b1"]').count(), 0);
   assert.deepEqual(await page.evaluate(() => [mkPick("all"), mkPick("r")]), ["1", "1"]);
-  await page.evaluate(() => { delete mkTest("10").draft; S.mk = {}; });
-  const t = await page.evaluate(() => { const t = mkTest("10"); return { secs: mkSecsOf(t), whole: mkWhole(t), n: mkQs(t, "l").length, lv: t.l.parts.map(p => p.lv), once: t.l.parts.every(p => p.audio.media === "mock-10-dinleme" && p.audio.once) }; });
+  await page.evaluate(() => { delete mkTest("b1").draft; S.mk = {}; });
+  const t = await page.evaluate(() => { const t = mkTest("b1"); return { secs: mkSecsOf(t), whole: mkWhole(t), n: mkQs(t, "l").length, lv: t.l.parts.map(p => p.lv), once: t.l.parts.every(p => p.audio.media === "mock-10-dinleme" && p.audio.once) }; });
   assert.deepEqual(t, { secs: ["l", "r", "w"], whole: false, n: 35, lv: ["B1", "B1", "B2", "B1", "B2", "C1"], once: true });
-  await page.evaluate(() => { location.hash = "#mock-10"; });
+  await page.evaluate(() => { location.hash = "#mock-b1"; });
   await page.waitForSelector(".mk-test");
   assert.equal(await page.locator('.mk-test [data-s="all"]').count(), 0, "no full test until all four sections are here");
   assert.match(await page.textContent(".mk-part-only"), /tinglash, oʻqish, yozish boʻlimi tayyor/);
@@ -743,12 +757,27 @@ test("mock: a test that comes section by section — test 10's listening (one re
   assert.equal(await page.evaluate(() => MK.full), false);
   await page.click('[data-act="mk-go"]');
   await page.waitForFunction(() => MK.cond && MK.cond.done, null, { timeout: 15000 });
-  assert.deepEqual(await page.evaluate(() => mkCondItems(mkTest("10")).map(it => MK.plays[it.key])), [1, 1, 1, 1, 1, 1]);
+  assert.deepEqual(await page.evaluate(() => mkCondItems(mkTest("b1")).map(it => MK.plays[it.key])), [1, 1, 1, 1, 1, 1]);
   // True / false: two options in a row; matching: the letter given twice is marked
   await page.evaluate(() => { MK.pi = 1; mkRender(); });
   assert.equal(await page.locator(".mk-q >> nth=0 >> .mk-opts.row .opt").count(), 2);
   // Practice: each part's piece may be heard twice
-  assert.equal(await page.evaluate(() => { MK.strict = false; const n = mkPlays(mkTest("10").l.parts[0].audio); MK.strict = true; return n; }), 2);
+  assert.equal(await page.evaluate(() => { MK.strict = false; const n = mkPlays(mkTest("b1").l.parts[0].audio); MK.strict = true; return n; }), 2);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("mock: tests taken off the site leave nothing behind — the old sample and test 10 (now ticket b1)", async () => {
+  const state = { mk: { 1: { b: 60, s: { l: 60 } }, 10: { s: { r: 50 } }, b1: { s: { w: 40 } } }, mkh: { a1: { t: "1", v: 60, s: { l: 60 }, f: 1 }, a2: { t: "b1", v: 40, s: { w: 40 }, f: 0 } }, mkm: { "10|l|0.0": 2, "b1|r|0.0": 2 } };
+  const { page, errors } = await openApp(browser, "#home", { noSample: true, state });
+  await page.waitForSelector(".mk-hub");
+  // Before mock.js: the known ones are left out of the home card
+  assert.equal(await page.locator(".mk-dn-best").count(), 0, "no best score from the old tests");
+  await page.evaluate(() => { location.hash = "#mock"; });
+  await page.waitForSelector(".mk-cards");
+  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1"], ["b1"], ["b1"], ["b1|r|0.0"]]);
+  assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
+  assert.equal(await page.textContent(".mk-card-n"), "1");
   assert.deepEqual(errors, []);
   await page.close();
 });
