@@ -433,7 +433,10 @@ test("mock: history and its chart, the change since last time, the mistakes dril
   assert.match(await page.textContent(".mk-fix"), /Afsus|Tinglash|Matn|\?/);
   await fixAll();
   await page.waitForSelector(".mk-fix-sum");
-  assert.match(await page.textContent(".mk-fix-sum"), /4\/4/);
+  // Every mistake, plus a similar question from another test where its part has one (test 10 is listed too)
+  const nf = await page.evaluate(() => MKF.items.length);
+  assert.ok(nf >= 4 && nf <= 8, String(nf));
+  assert.match(await page.textContent(".mk-fix-sum"), new RegExp(`${nf}/${nf}`));
   assert.match(await page.textContent(".mk-res"), /Yana 4 ta savol/);
   await page.click('[data-act="mk-fagain"]');
   await fixAll();
@@ -697,12 +700,17 @@ test("mock: the practice certificate — 38+ signed by the server, drawn with a 
   await page.close();
 });
 
-test("mock: a test that comes section by section — test 10's listening (one recording for the whole section: once in the exam, twice in practice), a draft only by its link", async () => {
+test("mock: a test that comes section by section — test 10's listening (one recording for the whole section: once in the exam, twice in practice), drafts", async () => {
   const { page, errors } = await openApp(browser, "#mock");
   await page.waitForSelector(".mk-cards");
-  // A draft is not listed and never picked; its own link opens it
+  // Listed; the full test is only picked among whole tests. A draft is not listed and never picked
+  assert.equal(await page.locator('.mk-card-top[href="#mock-10"]').count(), 1);
+  assert.equal(await page.evaluate(() => mkPick("all")), "1");
+  await page.evaluate(() => { mkTest("10").draft = true; S.mk = { 1: { n: 3 } }; route(); });
+  await page.waitForSelector(".mk-cards");
   assert.equal(await page.locator('.mk-card-top[href="#mock-10"]').count(), 0);
-  assert.deepEqual(await page.evaluate(() => [mkPick("all"), mkPick("l")]), ["1", "1"]);
+  assert.deepEqual(await page.evaluate(() => [mkPick("all"), mkPick("r")]), ["1", "1"]);
+  await page.evaluate(() => { delete mkTest("10").draft; S.mk = {}; });
   const t = await page.evaluate(() => { const t = mkTest("10"); return { secs: mkSecsOf(t), whole: mkWhole(t), n: mkQs(t, "l").length, lv: t.l.parts.map(p => p.lv), once: t.l.parts.every(p => p.audio.media === "mock-10-dinleme" && p.audio.once) }; });
   assert.deepEqual(t, { secs: ["l", "r", "w"], whole: false, n: 35, lv: ["B1", "B1", "B2", "B1", "B2", "C1"], once: true });
   await page.evaluate(() => { location.hash = "#mock-10"; });

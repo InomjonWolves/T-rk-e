@@ -1329,7 +1329,6 @@ var MOCK = {
    "tr": "Deneme Sınavı 10",
    "uz": "10-sinov",
    "free": false,
-   "draft": true,
    "l": {
     "min": 45,
     "extra": 10,
@@ -1341,7 +1340,7 @@ var MOCK = {
       "audio": {
        "media": "mock-10-dinleme",
        "from": 0,
-       "to": 153.1,
+       "to": 155,
        "once": true
       },
       "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C). Namuna: «Niye ona karşı özverili davranmıyorsun?» → B «Fedakâr olmayı artık bıraktım.»",
@@ -1434,8 +1433,8 @@ var MOCK = {
       "lv": "B1",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 153.1,
-       "to": 323.4,
+       "from": 155,
+       "to": 323,
        "once": true
       },
       "d": "Ona bolasiga ertak aytib beradi. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
@@ -1482,7 +1481,7 @@ var MOCK = {
       "lv": "B2",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 323.4,
+       "from": 323,
        "to": 655.1,
        "once": true
       },
@@ -1525,7 +1524,7 @@ var MOCK = {
       "audio": {
        "media": "mock-10-dinleme",
        "from": 655.1,
-       "to": 952,
+       "to": 952.1,
        "once": true
       },
       "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
@@ -1700,8 +1699,8 @@ var MOCK = {
       "lv": "B2",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 952,
-       "to": 1395.2,
+       "from": 952.1,
+       "to": 1407.6,
        "once": true
       },
       "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
@@ -1777,8 +1776,9 @@ var MOCK = {
       "lv": "C1",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 1395.2,
-       "once": true
+       "from": 1407.6,
+       "once": true,
+       "to": 1852.9
       },
       "d": "Endüstri mühendisliği (sanoat muhandisligi) haqidagi matnni tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [

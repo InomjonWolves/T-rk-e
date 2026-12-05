@@ -1,4 +1,19 @@
 {
- "items": {},
+ "items": {
+  "mock-10-dinleme": {
+   "type": "audio",
+   "file": "mock-10-dinleme.m4a",
+   "url": "https://github.com/InomjonWolves/T-rk-e/releases/download/mock-media/mock-10-dinleme.m4a",
+   "dur": 1852.9,
+   "size": 15355395,
+   "src": {
+    "name": "Mock.10.Dinleme.mp3",
+    "id": 834527123,
+    "size": 29646188
+   },
+   "cut": [],
+   "at": "2026-12-05"
+  }
+ },
  "base": "https://github.com/InomjonWolves/T-rk-e/releases/download/mock-media/"
 }

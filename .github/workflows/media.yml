@@ -82,8 +82,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # The identity is set for the whole step: a pull --rebase over newer commits on main writes commits too (2026-12-05)
+          git config user.name "github-actions"; git config user.email "actions@github.com"
           git add media/index.json
           if git diff --cached --quiet; then echo "Roʻyxat oʻzgarmadi"; exit 0; fi
-          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Media roʻyxati yangilandi"
+          git commit -qm "Media roʻyxati yangilandi"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
           gh workflow run firebase-hosting.yml --ref main
