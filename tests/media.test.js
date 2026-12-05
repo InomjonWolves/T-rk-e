@@ -199,3 +199,22 @@ test("media: the deploy pulls the audio recordings from the release — not vide
     made.forEach(f => { try { fs.unlinkSync(path.join(ROOT, "media", f)); } catch (e) {} });
   }
 });
+
+test("media: the exam's stream loads the list of recordings itself — it played nothing before (2026-12-05)", async () => {
+  const { page, errors } = await openApp(browser, "#mock-b1");
+  await page.route("https://media.test/**", r => r.fulfill({ status: 200, contentType: "audio/wav", body: wav(1.2) }));
+  await page.waitForSelector(".mk-test");
+  // The list is fetched only when asked (here a fake one): the strict stream must ask for it, not fail at once
+  await page.evaluate(() => {
+    MEDIA_IDX = null; MK_GAP = 20; let asked = 0;
+    loadMedia = () => { asked++; window.__asked = asked; return new Promise(r => setTimeout(() => { MEDIA_IDX = { "mock-10-dinleme": { type: "video", file: "x.mp4", url: "https://media.test/x.wav", dur: 1.2 } }; r(MEDIA_IDX); }, 150)); };
+    S.mkStrict = true;
+  });
+  await page.click('[data-act="mk-start"][data-s="l"]');
+  await page.click('[data-act="mk-go"]');
+  await page.waitForFunction(() => MK_MEDIA && MK_MEDIA.started, null, { timeout: 10000 });
+  assert.ok(await page.evaluate(() => window.__asked >= 1));
+  assert.equal(await page.evaluate(() => MK.plays.l0), 1);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

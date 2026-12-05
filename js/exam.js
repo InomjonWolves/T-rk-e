@@ -142,6 +142,8 @@ function mkBegin() {
   if (sec === "s") MK.sp = { i: 0, st: "ready" };
   else { MK.left = mkSecMin(t, sec) * 60; MK.dl = Date.now() + MK.left * 1000; }
   MK.cond = null; MK_MTEST = null;
+  // A section with recorded listening asks for their list at once (the stream starts a few seconds later)
+  if (sec === "l" && mkQs(t, "l").some(x => (mkAuOf(x) || {}).media)) loadMedia().then(() => mkRender());
   mkSave(); mkRender(true);
   // The exam's own order: the first question is read at once; the recordings start after a moment to look at part 1
   if (sec === "s") mkSpGo();
@@ -553,7 +555,7 @@ const mkMediaLen = (au, m) => Math.max(0, (+au.to || (m && m.dur) || 0) - (+au.f
 function mkMediaHTML(key, au, n, on, left) {
   if (!MEDIA_IDX) {
     if (MEDIA_ERR) return `<div class="mk-audio"><p class="mk-nosound">Yozuvlar roʻyxati yuklanmadi — internetni tekshiring.</p><button class="btn btn-soft" data-act="mk-media-retry">Qayta urinish</button></div>`;
-    if (!MEDIA_P) loadMedia().then(() => mkRender());
+    loadMedia().then(() => mkRender());
     return `<div class="mk-audio"><small>Yozuv tayyorlanmoqda…</small></div>`;
   }
   const m = mkMediaOf(au), vid = m && m.type === "video", len = mkMediaLen(au, m);
@@ -581,6 +583,9 @@ function mkMediaProg(st) {
 // done(ok): ok — the recording played (to its end or until stopped); false — it never started
 function mkMediaPlay(key, au, done) {
   mkMediaStop();
+  // The list of recordings first (2026-12-05: the exam's stream never asked for it — only the practice button did — and
+  // every recording "failed" at once)
+  if (!MEDIA_IDX && au && au.media) { loadMedia().then(() => { if (MK_PLAYING === key) { if (MEDIA_IDX) mkMediaPlay(key, au, done); else done(false); } }); return; }
   const m = mkMediaOf(au);
   if (!m) { done(false); return; }
   const vid = m.type === "video";
