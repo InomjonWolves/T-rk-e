@@ -18,3 +18,6 @@ native/android/upload-key.jks
 native/android/app/google-services.json
 /sample/
 __pycache__/
+# Tinglash yozuvlari joylashda relizdan olinadi (tools/media-pull.js), repoga tushmaydi
+media/*.m4a
+media/*.mp4

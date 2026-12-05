@@ -97,7 +97,15 @@ test("media: the workflow, the index and the hosting rules — recordings never 
     assert.ok(m.dur > 0 && m.size > 0);
   }
   const fb = JSON.parse(fs.readFileSync(path.join(ROOT, "firebase.json"), "utf8")).hosting;
-  for (const ext of ["mp3", "m4a", "mp4", "wav"]) assert.ok(fb.ignore.includes(`media/**/*.${ext}`), ext);
+  for (const ext of ["mp3", "mp4", "wav"]) assert.ok(fb.ignore.includes(`media/**/*.${ext}`), ext);
+  // 2026-12-05: the processed audio (.m4a) is served by the site too — fetched from the release at deploy time, never
+  // committed, never cached (no-store; the service worker leaves it alone)
+  assert.ok(!fb.ignore.includes("media/**/*.m4a"));
+  const hm = fb.headers.find(x => x.source === "media/**/*.m4a");
+  assert.ok(hm && hm.headers.some(x => x.key === "Cache-Control" && x.value === "no-store"));
+  assert.match(fs.readFileSync(path.join(ROOT, ".gitignore"), "utf8"), /^media\/\*\.m4a$/m);
+  assert.match(fs.readFileSync(path.join(ROOT, ".github", "workflows", "firebase-hosting.yml"), "utf8"), /node tools\/media-pull\.js/);
+  assert.match(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8"), /\\\/media\\\/\[\^\/\]\+\\\.\(m4a\|mp4\)\$/);
   const h = fb.headers.find(x => x.source === "media/index.json");
   assert.ok(h && h.headers.some(x => x.key === "Access-Control-Allow-Origin"), "the app reads the index from the site");
   const native = fs.readFileSync(path.join(ROOT, "tools", "native-www.js"), "utf8");
@@ -122,6 +130,8 @@ test("media: the exam streams a recording — own controls, the play count, noth
     "t-v1": { type: "video", file: "t-v1.mp4", url: "https://media.test/t-v1.mp4", dur: 1.2, size: 20000 } }; mkRender(); });
   await page.waitForSelector(".mk-media");
   assert.match(await page.textContent(".mk-media"), /0:02 · 2 marta tinglash mumkin/);
+  // The site's own copy first, the release after it; a video only from the release
+  assert.deepEqual(await page.evaluate(() => [mkMediaSrcs(MEDIA_IDX["t-l1"]), mkMediaSrcs(MEDIA_IDX["t-v1"])]), [["media/t-l1.m4a", "https://media.test/t-l1.m4a"], ["https://media.test/t-v1.mp4"]]);
   // Audio: plays to its end, the element is emptied, nothing in Cache Storage
   await page.click('.mk-media [data-act="mk-play"]');
   await page.waitForFunction(() => MK_PLAYING === null && MK.plays["l0.0"] === 1, null, { timeout: 15000 });
@@ -166,4 +176,26 @@ test("media: an original pushed on the branch media-in (from a session that cann
   assert.match(wf, /full:[^]*FULL: \$\{\{ inputs\.full/);
   assert.match(fs.readFileSync(path.join(ROOT, ".github", "workflows", "test.yml"), "utf8"), /branches-ignore: \[media-in\]/);
   assert.match(fs.readFileSync(path.join(ROOT, "tools", "media-clean.py"), "utf8"), /--full[^]*"segments"[^]*"mid"/);
+});
+
+test("media: the deploy pulls the audio recordings from the release — not videos, the size checked, a failure skipped", async () => {
+  const { pull } = require("../tools/media-pull.js");
+  const idx = path.join(ROOT, "media", "index.json"), keep = fs.readFileSync(idx, "utf8");
+  const made = [];
+  try {
+    fs.writeFileSync(idx, JSON.stringify({ items: {
+      "zz-a": { type: "audio", file: "zz-a.m4a", url: "https://x.test/zz-a.m4a", size: 5 },
+      "zz-b": { type: "audio", file: "zz-b.m4a", url: "https://x.test/zz-b.m4a", size: 9 },
+      "zz-v": { type: "video", file: "zz-v.mp4", url: "https://x.test/zz-v.mp4", size: 5 } } }));
+    const asked = [];
+    const done = await pull(async u => { asked.push(u); return { ok: true, status: 200, arrayBuffer: async () => new Uint8Array(5).buffer }; });
+    made.push("zz-a.m4a", "zz-b.m4a");
+    assert.deepEqual(done, ["zz-a"], "the wrong size is skipped");
+    assert.deepEqual(asked, ["https://x.test/zz-a.m4a", "https://x.test/zz-b.m4a"], "no video");
+    assert.equal(fs.statSync(path.join(ROOT, "media", "zz-a.m4a")).size, 5);
+    assert.ok(!fs.existsSync(path.join(ROOT, "media", "zz-b.m4a")));
+  } finally {
+    fs.writeFileSync(idx, keep);
+    made.forEach(f => { try { fs.unlinkSync(path.join(ROOT, "media", f)); } catch (e) {} });
+  }
 });

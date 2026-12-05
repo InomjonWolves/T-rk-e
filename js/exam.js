@@ -547,6 +547,7 @@ function loadMedia() {
     // Offline: the part says so and offers to try again (no endless retrying)
     .catch(() => { MEDIA_P = null; MEDIA_ERR = true; return null; }));
 }
+const mkMediaSrcs = m => (m.type === "audio" && /^[a-z0-9-]+\.m4a$/.test(m.file || "") ? [AUDIO_BASE + "media/" + m.file] : []).concat(m.url ? [m.url] : []);
 const mkMediaOf = au => au && au.media && MEDIA_IDX ? MEDIA_IDX[au.media] || null : null;
 const mkMediaLen = (au, m) => Math.max(0, (+au.to || (m && m.dur) || 0) - (+au.from || 0));
 function mkMediaHTML(key, au, n, on, left) {
@@ -601,12 +602,15 @@ function mkMediaPlay(key, au, done) {
     if (el.currentTime >= st.to - 0.05) mkMediaEnd(st, true);
   });
   el.onended = on(() => mkMediaEnd(st, true));
+  // Sources (2026-12-05): an audio file from the site itself first (a phone could not reach GitHub's file server), then the
+  // release; a lost connection tries each again from where it stopped. What failed is noted (the admin's error list)
+  const srcs = mkMediaSrcs(m);
   el.onerror = on(() => {
-    // A lost connection: try again from where it stopped
-    if (st.tries++ < 2) setTimeout(on(() => { el.src = m.url; el.load(); el.play().catch(() => {}); }), 1500);
-    else mkMediaEnd(st, false);
+    const e = el.error, why = `media ${m.file}: ${e ? e.code + " " + (e.message || "") : "?"} · ${srcs[st.tries % srcs.length].replace(/^https?:\/\/([^/]+).*$/, "$1") || "sayt"}`;
+    if (st.tries++ < srcs.length * 2 - 1) setTimeout(on(() => { el.src = srcs[st.tries % srcs.length]; el.load(); el.play().catch(() => {}); }), st.tries < srcs.length ? 300 : 1500);
+    else { errNote(why, "js/exam.js", ""); mkMediaEnd(st, false); }
   });
-  el.src = m.url + (from ? `#t=${from}` : "");
+  el.src = srcs[0] + (from ? `#t=${from}` : "");
   el.preload = "auto";
   try { el.volume = mkVol(); } catch (e) {}
   mkMediaMount();

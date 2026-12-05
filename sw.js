@@ -3,7 +3,7 @@
 // ASSETS in the background and waits; the page shows «Yangi versiya tayyor — Yangilash» (message "skip"), or the new
 // version starts the next time the app is opened. Other pages of the site (kurs/, qoida/…): network first.
 // The site's own font files and the Firebase SDK: cache first.
-const CACHE = "turkce-yol-v139";
+const CACHE = "turkce-yol-v140";
 const META = "ty-meta";
 const ASSETS = ["./", "./index.html", "./firebase-config.js", "./content.js", "./lugat.js", "./grammar.js", "./grammar-ex.js", "./course-core.js", "./course.js", "./js/state.js", "./js/kirill.js", "./js/social.js", "./js/words.js", "./js/stories.js", "./js/ui.js", "./js/pages.js", "./js/translate.js", "./js/units.js", "./js/achieve.js", "./js/session.js", "./js/skills.js", "./js/drills.js", "./js/lenta.js", "./js/exam.js", "./js/events.js", "./js/groups.js", "./js/account.js", "./cat.js", "./heroes.js", "./guide.js", "./oqish.js", "./placement.js", "./hikoya.js", "./mock.js", "./kirill-lex.js", "./morph.js", "./sync.js", "./cefr.js", "./styles.css", "./fonts/onest-v1.woff2", "./privacy.html", "./shartlar.html", "./biz-haqimizda.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
@@ -37,6 +37,8 @@ self.addEventListener("fetch", e => {
   // Recorded audio: the browser asks for byte ranges (Safari plays media only from 206 answers) — leave it to the
   // network and the HTTP cache (the files never change: the name is the text's key)
   if (url.origin === location.origin && /\/audio\/[^/]+\/[^/]+\.mp3$/.test(url.pathname)) return;
+  // The exam's listening recordings: streamed, never kept (no cache — the author's wish; byte ranges)
+  if (url.origin === location.origin && /\/media\/[^/]+\.(m4a|mp4)$/.test(url.pathname)) return;
   // Font files carry a version in their name and never change: cache first, like the Firebase SDK
   const font = url.origin === location.origin && /\/fonts\/[^/]+\.woff2$/.test(url.pathname);
   if (url.origin === location.origin && !font) { e.respondWith(ASSET_PATHS.has(url.pathname) ? cacheFirst(e.request) : networkFirst(e.request)); return; }

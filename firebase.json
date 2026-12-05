@@ -22,7 +22,6 @@
       "bot/**",
       "promo/**",
       "media/**/*.mp3",
-      "media/**/*.m4a",
       "media/**/*.mp4",
       "media/**/*.wav"
     ],
@@ -73,6 +72,19 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=2592000"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "media/**/*.m4a",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
           },
           {
             "key": "Access-Control-Allow-Origin",
