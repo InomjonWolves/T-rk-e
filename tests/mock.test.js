@@ -600,8 +600,9 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   await page.waitForSelector(".mk-res", { timeout: 15000 });
   await calm(page);
   const s = await page.evaluate(() => ({ v: MK.score.s.v, raw: MK.score.s.raw, ai: MK.score.s.ai, talks: mkTurns(mkTest("1")).map(x => x.talk) }));
-  // Bands 4 3 3 3 4 → 3,4 an answer; too little speech for a long question → every band at most 2 → 2; band × 6 = 0–36
-  const words = SAID.split(/\s+/).length, per = s.talks.map(tk => words < tk * 0.15 ? 2 : 3.4);
+  // Bands pr 4 fl 3 gr 3 lx 3 co 4 → 3,4; how much was said limits it (2026-12-05): under 0,2 words a second — A1 (1),
+  // under 0,45 — A2 (2), under 0,7 — task and coherence B1 (co 4 → 3: 3,2); band × 6 = 0–36
+  const words = SAID.split(/\s+/).length, per = s.talks.map(tk => words < tk * 0.2 ? 1 : words < tk * 0.45 ? 2 : words < tk * 0.7 ? 3.2 : 3.4);
   assert.equal(s.ai, n);
   assert.equal(s.raw, Math.round(6 * per.reduce((a, x, i) => a + x * s.talks[i], 0) / s.talks.reduce((a, x) => a + x, 0) * 100) / 100);
   assert.equal(s.v, await page.evaluate(raw => CEFR.speaking36to75(raw), s.raw));
@@ -714,7 +715,7 @@ test("mock: the practice certificate — 38+ signed by the server, drawn with a 
   await page.close();
 });
 
-test("mock: a test that comes section by section — test 10's listening (one recording for the whole section: once in the exam, twice in practice), drafts", async () => {
+test("mock: a test that comes section by section — test 10's listening (one recording for the whole section, played once start to end), drafts", async () => {
   const { page, errors } = await openApp(browser, "#mock");
   await page.waitForSelector(".mk-cards");
   // Every speaking picture named in the data is drawn
@@ -757,12 +758,13 @@ test("mock: a test that comes section by section — test 10's listening (one re
   assert.equal(await page.evaluate(() => MK.full), false);
   await page.click('[data-act="mk-go"]');
   await page.waitForFunction(() => MK.cond && MK.cond.done, null, { timeout: 15000 });
-  assert.deepEqual(await page.evaluate(() => mkCondItems(mkTest("b1")).map(it => MK.plays[it.key])), [1, 1, 1, 1, 1, 1]);
+  // One recording for the whole section: ONE play from its first second to its last, nothing heard twice (2026-12-05)
+  assert.deepEqual(await page.evaluate(() => mkCondItems(mkTest("b1")).map(it => [it.key, it.au.from, it.au.to, MK.plays[it.key]])), [["lall", 0, 1852.9, 1]]);
   // True / false: two options in a row; matching: the letter given twice is marked
   await page.evaluate(() => { MK.pi = 1; mkRender(); });
   assert.equal(await page.locator(".mk-q >> nth=0 >> .mk-opts.row .opt").count(), 2);
-  // Practice: each part's piece may be heard twice
-  assert.equal(await page.evaluate(() => { MK.strict = false; const n = mkPlays(mkTest("b1").l.parts[0].audio); MK.strict = true; return n; }), 2);
+  // In practice too: the same single stream, once, no play buttons
+  assert.deepEqual(await page.evaluate(() => { MK.strict = false; const r = [mkCondOn(), mkPlays(mkCondItems(mkTest("b1"))[0].au)]; MK.strict = true; return r; }), [true, 1]);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -778,6 +780,28 @@ test("mock: tests taken off the site leave nothing behind — the old sample and
   assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1"], ["b1"], ["b1"], ["b1|r|0.0"]]);
   assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
   assert.equal(await page.textContent(".mk-card-n"), "1");
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("mock: speaking is scored honestly — silence, a few words or a silent microphone give 0 (2026-12-05)", async () => {
+  const { page, errors } = await openApp(browser, "#mock-1");
+  await page.waitForSelector(".mk-test");
+  const r = await page.evaluate(() => {
+    mkStart("1", "s"); const t = mkTest("1"), x = mkTurns(t)[0], ai = { pr: 4, fl: 4, gr: 4, lx: 4, co: 4 };
+    const turn = (as, text) => { MK.as = as ? { 0: as } : {}; MK.ans.s = { 0: { text } }; return mkSpeakTurn(x, 0); };
+    const many = Array(40).fill("güzel").join(" ");
+    return {
+      nothing: turn(null, "").band, two: turn(null, "evet hayır").band,
+      aiEmpty: turn({ said: "", b: ai }, "").band, aiTwo: turn({ said: "evet tamam", b: ai }, "").band,
+      micSilent: turn({ silent: 1, err: "x" }, many).band,
+      aiFew: turn({ said: "Ben bir öğrenciyim", b: ai }, "").band, aiMany: turn({ said: many, b: ai }, "").band,
+      zeroSection: (() => { MK.as = {}; MK.ans.s = {}; return mkScoreSec(t, "s").v; })(), talk: x.talk
+    };
+  });
+  assert.deepEqual([r.nothing, r.two, r.aiEmpty, r.aiTwo, r.micSilent], [0, 0, 0, 0, 0]);
+  assert.equal(r.zeroSection, 0, "no answers — 0/75, not 30+");
+  assert.ok(r.aiFew <= 2 && r.aiMany === 4, JSON.stringify(r));
   assert.deepEqual(errors, []);
   await page.close();
 });

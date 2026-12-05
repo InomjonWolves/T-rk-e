@@ -214,7 +214,7 @@ test("media: the exam's stream loads the list of recordings itself — it played
   await page.click('[data-act="mk-go"]');
   await page.waitForFunction(() => MK_MEDIA && MK_MEDIA.started, null, { timeout: 10000 });
   assert.ok(await page.evaluate(() => window.__asked >= 1));
-  assert.equal(await page.evaluate(() => MK.plays.l0), 1);
+  assert.equal(await page.evaluate(() => MK.plays.lall), 1, "the whole section is one play");
   assert.deepEqual(errors, []);
   await page.close();
 });

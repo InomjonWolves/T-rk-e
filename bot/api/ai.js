@@ -228,6 +228,8 @@ function tidy(op, o, b) {
   // The exam's rules, whatever the model weighed: an answer off the task, many words of another language
   if (r.off) { if (op === "write") r.b.ta = Math.min(r.b.ta, 1); else r.b.co = Math.min(r.b.co, 1); }
   if (r.mix.length >= 3) r.b.lx = Math.min(r.b.lx, 2);
+  // Nothing (or next to nothing) was said: no band at all, whatever the model guessed (2026-12-05: silent answers scored)
+  if (op === "speak" && (r.said.replace(/\[\?\]/g, " ").match(/[a-zçğıöşüâîû]+/gi) || []).length < 3) { Object.keys(r.b).forEach(k => { r.b[k] = 0; }); r.level = ""; r.silent = true; }
   return r;
 }
 /* ---------- Practice certificates ----------

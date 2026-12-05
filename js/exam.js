@@ -27,7 +27,7 @@ let MK_RECS = {}, MK_REC = null, MK_RECOFF = false, MKF = null;
 // The real exam plays every recording twice — in the strict mode too. A whole-section recording (once: its parts are
 // pieces of one file that already says every text twice, with the pauses to read the questions) plays once in the
 // exam's order and may be heard twice in practice.
-const mkPlays = au => au && au.once && (!MK || MK.strict) ? 1 : MK_PLAYS;
+const mkPlays = au => au && au.once && (au.all || !MK || MK.strict) ? 1 : MK_PLAYS;
 // The sections a test has (a test may come section by section: the rest is added later) and whether it is whole
 const mkSecsOf = t => MK_SECS.filter(s => t && t[s]);
 const mkWhole = t => mkSecsOf(t).length === MK_SECS.length;
@@ -477,8 +477,18 @@ document.addEventListener("toggle", e => { if (e.target.classList && e.target.cl
    the part on screen follows the recording; the learner answers meanwhile and may look at any question. Leaving the page
    stops it; back on the page one tap goes on from the recording it stopped at (MK.cond.i — whole plays counted). */
 let MK_COND_N = 0, MK_GAP = 4000;
-const mkCondOn = () => !!(MK && MK.strict && MK.phase === "run" && MK.secs[MK.si] === "l");
+const mkCondOn = () => !!(MK && MK.phase === "run" && MK.secs[MK.si] === "l" && (MK.strict || mkOneRec(mkTest(MK.id))));
+/* 2026-12-05: a section that is one recording (every part a piece of the same file, «once») plays as ONE stream from its
+   first second to its last — no stop between parts, nothing heard again; the learner moves between the parts freely.
+   (Played piece by piece, a site that did not seek made every part start from the file's beginning.) */
+function mkOneRec(t) {
+  if (!t || !t.l) return null;
+  const aus = []; t.l.parts.forEach(p => { if (p.audio) aus.push(p.audio); else p.qs.forEach(q => { if (q.audio) aus.push(q.audio); }); });
+  return aus.length && aus.every(a => a.media && a.once && a.media === aus[0].media) ? aus : null;
+}
 function mkCondItems(t) {
+  const one = mkOneRec(t);
+  if (one) return [{ key: "lall", pi: 0, au: { media: one[0].media, once: true, all: true, from: Math.min(...one.map(a => +a.from || 0)), to: Math.max(...one.map(a => +a.to || 0)) || undefined } }];
   const out = [];
   t.l.parts.forEach((p, pi) => { if (p.audio) out.push({ key: "l" + pi, au: p.audio, pi }); else p.qs.forEach((q, qi) => { if (q.audio) out.push({ key: `l${pi}.${qi}`, au: q.audio, pi }); }); });
   return out;
@@ -493,10 +503,12 @@ function mkCondGo() {
     const it = items[MK.cond.i];
     if (!it) { MK.cond.done = 1; mkSave(); mkRender(); return; }
     if ((MK.plays[it.key] || 0) >= mkPlays(it.au)) { MK.cond.i++; mkSave(); step(); return; }
-    if (MK.pi !== it.pi) { MK.pi = it.pi; mkRender(true); }
-    mkPlayKey(it.key, it.au, ok => {
+    if (!it.au.all && MK.pi !== it.pi) { MK.pi = it.pi; mkRender(true); }
+    // The whole-section recording, if it was cut off (lost connection, blocked sound), goes on from where it stopped
+    const au = it.au.all && MK.cond.at ? Object.assign({}, it.au, { from: MK.cond.at }) : it.au;
+    mkPlayKey(it.key, au, (ok, last) => {
       if (run !== MK_COND_N) return;
-      if (!ok) { MK.cond.stop = 1; mkSave(); mkRender(); return; }
+      if (!ok) { if (it.au.all && last > (MK.cond.at || 0)) MK.cond.at = last; MK.cond.stop = 1; mkSave(); mkRender(); return; }
       // A whole-section recording goes on at once (its pauses are in the recording)
       setTimeout(step, it.au.once ? Math.min(MK_GAP, 400) : MK_GAP);
     });
@@ -506,9 +518,9 @@ function mkCondGo() {
 function mkCondPanel(t) {
   const items = mkCondItems(t), c = MK.cond || { i: 0 }, it = items[c.i], n = it ? (MK.plays[it.key] || 0) : 0;
   if (c.done) return `<div class="mk-cond done">${ICON.check}<span><b>Audio tugadi</b><small>Javoblaringizni tekshirib chiqing — vaqt tugaguncha oʻzgartirish mumkin.</small></span>${mkVolHTML()}</div>`;
-  const on = !!MK_PLAYING, where = it ? `${it.pi + 1}-qism · ${items.filter(x => x.pi === it.pi).indexOf(it) + 1}-yozuv` : "";
+  const on = !!MK_PLAYING, all = it && it.au.all, where = all ? `<span id="mk-cond-now">${mkPartAt(MK_MEDIA ? MK_MEDIA.last : MK.cond && MK.cond.at || 0) + 1}-qism</span>` : it ? `${it.pi + 1}-qism · ${items.filter(x => x.pi === it.pi).indexOf(it) + 1}-yozuv` : "";
   const pl = it ? mkPlays(it.au) : MK_PLAYS;
-  return `<div class="mk-cond${on ? " on" : ""}"><span class="mk-cond-ico">${ICON.ear}</span><span><b>${on ? `Eshittirilmoqda: ${where}` : c.i || n ? "Audio toʻxtab qoldi" : "Audio tayyor"}</b><small>${on ? `${pl > 1 ? `${n}/${pl}-marta · ` : ""}toʻxtatib boʻlmaydi` : "Bosing — audio toʻxtagan joyidan davom etadi"}</small></span>
+  return `<div class="mk-cond${on ? " on" : ""}"><span class="mk-cond-ico">${ICON.ear}</span><span><b>${on ? `Eshittirilmoqda: ${where}` : c.i || n ? "Audio toʻxtab qoldi" : "Audio tayyor"}</b><small>${on ? all ? "Butun boʻlim bitta yozuvda — oxirigacha uzluksiz. Qismlarga oʻzingiz oʻting" : `${pl > 1 ? `${n}/${pl}-marta · ` : ""}toʻxtatib boʻlmaydi` : "Bosing — audio toʻxtagan joyidan davom etadi"}</small></span>
     ${on ? "" : `<button class="btn btn-grad" data-act="mk-cond-go">${ICON.play}${c.i || n ? "Davom ettirish" : "Boshlash"}</button>`}${mkVolHTML()}</div>`;
 }
 // One play of a recording (a streamed file or the lines in their speakers' voices); done(ok) when it ends
@@ -517,12 +529,12 @@ function mkPlayKey(key, au, done) {
   MK.plays[key] = (MK.plays[key] || 0) + 1; MK_PLAYING = key; mkSave(); mkRender(); mkVolApply();
   const n = MK.plays[key];
   if (au.media) {
-    mkMediaPlay(key, au, ok => {
+    mkMediaPlay(key, au, (ok, last) => {
       if (MK_PLAYING !== key || !MK) return;
       MK_PLAYING = null;
       if (!ok) { MK.plays[key] = Math.max(0, (MK.plays[key] || 1) - 1); mkSave(); toast("Yozuv yuklanmadi — internetni tekshirib, qayta bosing"); }
       if (location.hash === "#mock-" + MK.id) mkRender();
-      if (done) done(ok);
+      if (done) done(ok, last);
     });
     return true;
   }
@@ -575,7 +587,9 @@ function mkMediaMount() {
   const slot = document.querySelector(`.mk-vslot[data-mkv="${st.key}"]`);
   if (slot && st.el.parentNode !== slot) slot.replaceChildren(st.el);
 }
+const mkPartAt = sec => { const one = MK && mkOneRec(mkTest(MK.id)); if (!one) return -1; let k = 0; one.forEach((a, i) => { if (sec >= (+a.from || 0)) k = i; }); return k; };
 function mkMediaProg(st) {
+  if (st.key === "lall") { const el = $("mk-cond-now"), k = mkPartAt(st.last); if (el && k >= 0) el.textContent = `${k + 1}-qism`; }
   const len = st.to - st.from, cur = Math.max(0, st.last - st.from), bar = $("mk-mp-" + st.key), t = $("mk-mt-" + st.key);
   if (bar) { bar.style.width = (len ? Math.min(100, cur / len * 100) : 0).toFixed(1) + "%"; bar.parentNode.setAttribute("aria-valuenow", Math.round(cur)); }
   if (t) t.textContent = `${mkClock(cur)} / ${mkClock(len)}`;
@@ -630,12 +644,14 @@ function mkMediaEnd(st, ok) {
   el.removeAttribute("src");
   try { el.load(); } catch (e) {}
   if (el.parentNode) el.remove();
-  st.done(!!(ok && st.started));
+  st.done(!!(ok && st.started), st.last);
 }
 function mkMediaStop() { if (MK_MEDIA) mkMediaEnd(MK_MEDIA, true); }
 
 function mkAudioHTML(key, au) {
   const n = MK.plays[key] || 0, on = MK_PLAYING === key, pl = mkPlays(au), left = pl - n;
+  if (mkCondOn() && au.once && au.media && mkOneRec(mkTest(MK.id))) { const c = MK.cond || {}, live = MK_PLAYING === "lall";
+    return `<div class="mk-audio mk-aust${live ? " on" : ""}">${ICON.ear}<small>${c.done ? "Eshittirildi ✓" : live ? "Umumiy yozuv eshittirilmoqda" : "Navbatda"}</small></div>`; }
   if (mkCondOn()) return au.media && mkMediaOf(au) && mkMediaOf(au).type === "video" ? mkMediaHTML(key, au, n, on, 0) : `<div class="mk-audio mk-aust${on ? " on" : ""}">${ICON.ear}<small>${on ? `Eshittirilmoqda${pl > 1 ? ` · ${n}/${pl}-marta` : ""}` : n >= pl ? "Eshittirildi ✓" : n ? `${n}/${pl}-marta eshittirildi` : "Navbatda"}</small></div>`;
   if (au.media) return mkMediaHTML(key, au, n, on, left);
   return `<div class="mk-audio${on ? " on" : ""}"><button class="btn ${on ? "btn-soft" : "btn-grad"}" data-act="mk-play" data-k="${key}" ${on || left <= 0 || MK_PLAYING ? "disabled" : ""}>${ICON.speak}${on ? "Eshitilmoqda…" : n ? "Yana tinglash" : "Tinglash"}</button>
@@ -790,7 +806,7 @@ function mkSpeakHTML(t) {
   else if (sp.st === "read") act = `<div class="mk-stage read"><span class="mk-rec" aria-hidden="true">${ICON.ear}</span><small>Savol oʻqilmoqda…</small><b class="mk-big">${x.prep} + ${x.talk} s</b></div>`;
   else if (sp.st === "prep") act = clock("", "", "Tayyorlaning") + (st ? `<p class="muted mk-auto">Gapirish vaqti oʻzi boshlanadi</p>` : `<button class="btn btn-soft btn-block" data-act="mk-sp-talk">${ICON.mic}Tayyorman — gapirishni boshlash</button>`);
   else if (sp.st === "talk") act = `${clock("talk", ICON.mic, "Gapiring")}
-    ${MK.ai ? `<div class="mk-lvl" id="mk-lvl" aria-hidden="true">${"<i></i>".repeat(9)}</div><p class="muted mk-lvl-note">Javobingiz yozilmoqda — uni AI imtihonchi tinglaydi.</p>` : ""}
+    ${MK.ai ? `<div class="mk-lvl" id="mk-lvl" aria-hidden="true">${"<i></i>".repeat(9)}</div><p class="muted mk-lvl-note">Javobingiz yozilmoqda — uni AI imtihonchi tinglaydi.</p><p class="mk-nosound" id="mk-mic-warn" hidden>Ovozingiz eshitilmayapti. Mikrofon yopilmaganini va ilovaga ruxsat berilganini tekshiring — jim javob 0 ball oladi.</p>` : ""}
     <p class="mk-heard${MK.ai && !MK_MIC ? " sr" : ""}" id="mk-heard" lang="tr" aria-live="polite">${esc((MK_MIC && (MK_MIC.text + " " + MK_MIC.part).trim()) || "") || '<span class="muted">Eshitilgan soʻzlar shu yerda chiqadi…</span>'}</p>
     ${st ? `<p class="muted mk-auto">Vaqt tugagach mikrofon oʻzi oʻchadi</p>` : `<button class="btn btn-grad btn-block" data-act="mk-sp-stop">${ICON.check}Tugatdim</button>`}`;
   else act = `<div class="mk-stage"><small>Javob saqlanmoqda…</small></div>`;
@@ -931,7 +947,9 @@ function mkRecStart(i, ai) {
       if (MK_RECS[i]) try { URL.revokeObjectURL(MK_RECS[i]); } catch (e) {}
       const blob = new Blob(parts, { type: parts[0].type || mr.mimeType || "audio/webm" });
       MK_RECS[i] = URL.createObjectURL(blob);
-      if (rec.ai) { MK_BLOBS[i] = blob; mkAiSpeak(i); }
+      // Silence the whole answer long: nothing to grade — it is not sent, and it scores 0 (not «A2 at most»)
+      if (rec.ai && rec.loud != null && rec.loud < MK_LOUD_MS && MK) { MK.as = MK.as || {}; MK.as[i] = { silent: 1, err: "Ovoz eshitilmadi — mikrofon ovozingizni yozib olmadi" }; mkSave(); }
+      else if (rec.ai) { MK_BLOBS[i] = blob; mkAiSpeak(i); }
       if (MK && MK.sp && MK.sp.st === "fin") mkRender();
     };
     mr.start();
@@ -1170,12 +1188,20 @@ function mkMeter(rec) {
   try {
     const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), an = ac.createAnalyser();
     ac.createMediaStreamSource(rec.stream).connect(an); an.fftSize = 512; rec.ac = ac;
-    const d = new Uint8Array(an.fftSize), tick = () => {
+    if (ac.state === "suspended") ac.resume().catch(() => {});
+    const d = new Uint8Array(an.fftSize), t0 = Date.now();
+    let last = t0;
+    rec.loud = 0;
+    const tick = () => {
       if (rec.stop || ac.state === "closed") return;
       an.getByteTimeDomainData(d);
       let m = 0; for (let j = 0; j < d.length; j++) m = Math.max(m, Math.abs(d[j] - 128));
+      const now = Date.now(); if (m > MK_LOUD) rec.loud += Math.min(250, now - last); last = now;
       const el = $("mk-lvl"); if (el) el.style.setProperty("--v", Math.min(1, m / 50).toFixed(2));
-      requestAnimationFrame(tick);
+      // Six seconds into the answer and not a sound: the microphone is not reaching us — say so while there is time
+      if (!rec.warned && now - t0 > 6000 && rec.loud < 300) { rec.warned = true; const n = $("mk-mic-warn"); if (n) n.hidden = false; toast("Ovozingiz eshitilmayapti — mikrofonni tekshiring"); }
+      if (rec.loud >= 300) { const n = $("mk-mic-warn"); if (n) n.hidden = true; }
+      setTimeout(tick, 50);
     };
     tick();
   } catch (e) {}
@@ -1183,18 +1209,31 @@ function mkMeter(rec) {
 // One spoken answer → { v (0–75), s (0–100), ai, b } — by the examiner, or by the site's rules from the words heard
 // One spoken answer → { band (0–6), s (0–100), ai, b } — the examiner's five criteria averaged, or the site's rules'
 const MK_SCRIT = MK_CRIT_AI.s.map(c => c[0]);
+// The level (0–128 from silence) a speaking voice passes; under ~0,8 s of it in a whole answer — nothing was said
+let MK_LOUD = 8, MK_LOUD_MS = 800;
+/* How much was said limits what it can show (2026-12-05: a silent answer got ~32/75 — «at most A2» instead of nothing):
+   under 3 words — 0; under 0,2 words a second of speaking time — A1 at most; under 0,45 — A2; under 0,7 — B1 for the task
+   and coherence. The examiner's bands and the site's own estimate go through the same rule */
+const MK_SAID_MIN = 3;
+function mkSaidCap(band, wc, talk) {
+  if (wc < MK_SAID_MIN) return 0;
+  if (wc < talk * 0.2) return Math.min(band, 1);
+  if (wc < talk * 0.45) return Math.min(band, 2);
+  return band;
+}
 function mkSpeakTurn(x, i) {
-  const r = (MK.as || {})[i], heard = (MK.ans.s[i] || {}).text || "";
+  const r = (MK.as || {})[i], a = MK.ans.s[i] || {}, heard = a.text || "";
+  // The microphone heard nothing (its level stayed at silence): no answer, whatever a model or a recognizer made of it
+  if (a.silent || (r && r.silent)) return { band: 0, s: 0, ai: false, silent: true, wc: 0, h: { wc: 0 } };
   if (r && r.b) {
     const wc = mkWords(r.said), b = Object.assign({}, r.b);
-    // Too little speech cannot show much, whatever was said
-    if (wc < x.talk * 0.15) Object.keys(b).forEach(k => { b[k] = Math.min(b[k], 2); });
-    else if (wc < x.talk * 0.35) ["co", "ta"].forEach(k => { if (typeof b[k] === "number") b[k] = Math.min(b[k], 3); });
-    const band = mkAvgOf(b, MK_SCRIT.concat(MK_SCRIT.some(k => typeof b[k] === "number") ? [] : ["ta"]));
-    return { band, s: Math.round(band / 6 * 100), ai: true, b, wc };
+    Object.keys(b).forEach(k => { if (typeof b[k] === "number") b[k] = mkSaidCap(b[k], wc, x.talk); });
+    if (wc >= x.talk * 0.45 && wc < x.talk * 0.7) ["co", "ta"].forEach(k => { if (typeof b[k] === "number") b[k] = Math.min(b[k], 3); });
+    const band = wc < MK_SAID_MIN ? 0 : mkAvgOf(b, MK_SCRIT.concat(MK_SCRIT.some(k => typeof b[k] === "number") ? [] : ["ta"]));
+    return { band, s: Math.round(band / 6 * 100), ai: true, b, wc, silent: wc < MK_SAID_MIN };
   }
-  const h = mkSpeakScore(r && r.said ? r.said : heard, x), band = h.s / 100 * 5;
-  return { band, s: Math.round(band / 6 * 100), ai: false, h };
+  const h = mkSpeakScore(r && r.said ? r.said : heard, x), band = mkSaidCap(h.s / 100 * 5, h.wc || 0, x.talk);
+  return { band, s: Math.round(band / 6 * 100), ai: false, h, silent: (h.wc || 0) < MK_SAID_MIN };
 }
 
 /* ---------- Scoring ---------- */
@@ -1372,8 +1411,8 @@ function mkReviewHTML(t, sec) {
     body = turns.map((x, i) => {
       const a = MK.ans.s[i], y = mkSpeakTurn(x, i), r = (MK.as || {})[i], said = y.ai ? r.said : a && a.text, br = mkTurnBrief(t, x);
       const lv = mkBandLv(y.band), head = `<b lang="tr">${esc(x.q.q)}</b><span class="mk-wrv-sc"><span class="tag ${LV_COLOR[lv] || "pink"}-t">${lv}</span>${mkN2(y.band)}/6</span>`;
-      const rep2 = y.ai ? mkAiReport(r, "s", y.b, br.points)
-        : `${r && r.err ? `<p class="mk-ocr-note err">${esc(r.err)} — oddiy tekshiruv bilan baholandi.</p>` : ""}<small class="muted">${y.h.wc || 0} soʻz${y.h.wc ? ` · bogʻlovchilar: ${y.h.conns} · mavzu soʻzlari: ${y.h.hits}` : ""}</small>`;
+      const rep2 = (y.silent ? `<p class="mk-ocr-note err">Ovoz eshitilmadi yoki juda kam gapirildi — bu javobga ball berilmadi. Mikrofonni tekshirib, qayta urinib koʻring.</p>` : "") + (y.ai ? mkAiReport(r, "s", y.b, br.points)
+        : `${r && r.err && !r.silent ? `<p class="mk-ocr-note err">${esc(r.err)} — oddiy tekshiruv bilan baholandi.</p>` : ""}<small class="muted">${y.h.wc || 0} soʻz${y.h.wc ? ` · bogʻlovchilar: ${y.h.conns} · mavzu soʻzlari: ${y.h.hits}` : ""}</small>`);
       return `<div class="mk-wrv">${head}<div class="mk-mine" lang="tr">${said ? esc(said) : '<span class="muted">Javob yozib olinmagan</span>'}</div>${mkRecAudio(i)}${rep2}${mkModel(x.q.m, true)}</div>`;
     }).join("") + `<p class="muted mk-note">${sc.ai ? "Nutqingizni AI imtihonchi tingladi va matnga aylantirdi." : "Nutqingizni brauzer matnga aylantirdi — baʼzi soʻzlar notoʻgʻri eshitilgan boʻlishi mumkin."}</p>`;
   }

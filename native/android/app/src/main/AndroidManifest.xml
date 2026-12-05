@@ -55,6 +55,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Gapirish mashqlari: telefonning nutqni tanish xizmati -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- The web view asks for both before the exam's recorder (getUserMedia) gets the microphone: without it every
+         request was denied (Capacitor's BridgeWebChromeClient grants audio only when RECORD_AUDIO and this are granted) -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- Kunlik eslatma: bildirishnomalar (Android 13+ ruxsat soʻraydi). Aniq vaqtli signal kerak emas: eslatma taxminan oʻsha soatda keladi, shuning uchun plagin qoʻshadigan ruxsat olib tashlanadi -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />

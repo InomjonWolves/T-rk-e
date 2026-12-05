@@ -193,8 +193,13 @@ test("ai: the exam's rules on top of the model — words of another language, an
   const w = tidy("write", { ta: 5, gr: 4, lx: 5, co: 4, sp: 4, off: true, mix: ["men", "kerak", "lekin", "okay"], model: "Sayın Yetkili,\n…", points: [] }, task);
   assert.deepEqual([w.b.ta, w.b.lx, w.b.gr, w.off, w.mix.length], [1, 2, 4, true, 4], "off the task → ta ≤ 1; three or more foreign words → lx ≤ 2");
   assert.match(w.model, /^Sayın Yetkili/);
-  const s = tidy("speak", { pr: 4, fl: 4, gr: 4, lx: 4, co: 5, off: true, mix: ["yahşi"], said: "…", points: [] }, { q: { points: [] } });
+  const s = tidy("speak", { pr: 4, fl: 4, gr: 4, lx: 4, co: 5, off: true, mix: ["yahşi"], said: "Ben her gün okula yürüyerek gidiyorum ve kitap okuyorum.", points: [] }, { q: { points: [] } });
   assert.deepEqual([s.b.co, s.b.lx, s.model], [1, 4, ""], "speaking: off the question → co ≤ 1; one foreign word only marked");
+  // Silence or two words: no band at all, whatever the model gave (2026-12-05)
+  for (const said of ["", "[?] [?]", "evet hayır"]) {
+    const z = tidy("speak", { pr: 4, fl: 3, gr: 4, lx: 4, co: 4, level: "B1", said, points: [] }, { q: { points: [] } });
+    assert.deepEqual([Object.values(z.b).every(v => v === 0), z.level, z.silent], [true, "", true], said);
+  }
   const ok = tidy("write", { ta: 5, gr: 5, lx: 5, co: 5, sp: 5, mix: "x", off: "yes", points: [] }, task);
   assert.deepEqual([ok.b.ta, ok.b.lx, ok.off, ok.mix], [5, 5, false, []], "only a real true and a real list count");
 });
