@@ -2164,6 +2164,110 @@ var MOCK = {
       ]
      }
     ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Mahalle muhtarından bir e-posta aldınız:\n\n«Sevgili Mahalle Sakinleri,\n\nMahallemizdeki parkın yenilenmesiyle ilgili bir proje başlatıyoruz. Amacımız, herkesin keyifle vakit geçirebileceği, daha yeşil, temiz ve güvenli bir alan oluşturmak. Sizce parkta neler bulunmalı? Hangi alanlara öncelik verilmeli? Fikirlerinizi bizimle paylaşırsanız çok seviniriz.\n\nSaygılarımla,\nMuhtar Deniz Işık»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Qoʻshniga doʻstona xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Qoʻshningiz Aren Aydınga park yangilanishi haqidagi hislaringizni va qanday park koʻrishni xohlashingizni yozing (taxminan 50 soʻz).",
+      "tr": "Komşunuz Aren Aydın’a parkın yenilenmesiyle ilgili duygularınızı ve nasıl bir park görmek istediğinizi anlatınız.",
+      "m": "Merhaba Aren! Muhtarın e-postasını okudun mu? Parkımız yenilenecekmiş, buna çok sevindim. Bence parkta daha çok ağaç ve çiçek olmalı. Çocuklar için güvenli bir oyun alanı, yaşlılar için de gölgeli banklar gerekli. Akşamları yürüyüş yapabileceğimiz aydınlık yollar olsa harika olur. Belki proje için birlikte bir öneri hazırlarız. Sen ne düşünüyorsun? Görüşürüz!",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|aren"
+       ],
+       [
+        "His-tuygʻu",
+        "sevin|mutlu|heyecan|harika|güzel|üzül|hoşuma"
+       ],
+       [
+        "Qanday park",
+        "ağaç|çiçek|oyun|bank|yeşil|temiz|güvenli|alan|yol"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Mahalla raisi (muxtor) ga rasmiy xat yozing: park loyihasi haqidagi hislaringiz va qanday park koʻrishni xohlashingizni batafsil tushuntiring (120–150 soʻz).",
+      "tr": "Mahalle muhtarına bir mektup yazınız. Park projesiyle ilgili duygularınızı ve nasıl bir park görmek istediğinizi ayrıntılı biçimde açıklayınız.",
+      "m": "Sayın Muhtar Deniz Işık,\n\nMahallemizdeki parkın yenilenmesiyle ilgili e-postanızı büyük bir memnuniyetle okudum. Uzun zamandır bu parkı kullanan bir mahalle sakini olarak böyle bir projenin başlatılmasından çok mutluyum ve fikirlerimi paylaşmak istiyorum.\n\nÖncelikle parkın daha yeşil olması için yeni ağaçlar dikilmesini ve çim alanların genişletilmesini öneriyorum. Şu anda parkta gölge çok az olduğu için yaz aylarında oturmak neredeyse imkânsız. Ayrıca çocuk oyun alanının yumuşak bir zeminle yenilenmesi gerektiğini düşünüyorum, çünkü mevcut oyuncaklar oldukça eski ve güvenli değil. Akşam saatlerinde parkın daha iyi aydınlatılması da güvenlik açısından önemli. Yaşlılar için banklar ve küçük bir spor alanı olursa her yaştan insan burada keyifle vakit geçirebilir. Bunların yanı sıra çöp kutularının sayısının artırılması ve köpek sahipleri için ayrı bir alan oluşturulması parkı daha temiz hâle getirebilir.\n\nÖnerilerimi dikkate alacağınızı umuyor, projede emeği geçen herkese teşekkür ediyorum.\n\nSaygılarımla,\nBir mahalle sakini",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|muhtar"
+       ],
+       [
+        "Loyihaga munosabat",
+        "memnun|mutlu|sevin|heyecan|destekl|teşekkür"
+       ],
+       [
+        "Batafsil takliflar",
+        "öner|olmalı|yapılmasını|olmasını|gerek"
+       ],
+       [
+        "Sabab va misol",
+        "çünkü|için|nedeniyle|örneğin|bu yüzden"
+       ],
+       [
+        "Rasmiy ohang",
+        "rica|umuyor|bekliyorum|dikkate|teşekkür ederim|teşekkür ediyorum"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|saygılarımızla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Sayohatchilar forumidagi muhokamaga post yozing: «Atrof-muhitni asrash shaxslarning vazifasimi yoki davlatlarningmi?» Fikringizni dalillar va misollar bilan asoslang (180–200 soʻz).",
+      "tr": "Gezginler için düzenlenen bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Çevreyi korumak bireylerin mi yoksa devletlerin mi sorumluluğundadır?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Gezgin arkadaşlar, merhaba! Bu soruyu okuyunca son yolculuğum aklıma geldi. Geçen yaz gittiğim bir sahil kasabasında plajlar plastik şişelerle doluydu. O gün kendime şunu sordum: Bu durumdan kim sorumlu?\n\nBence çevreyi korumak hem bireylerin hem de devletlerin görevidir; ancak en büyük sorumluluk devletlere düşer. Çünkü fabrikaların atıklarını denetlemek, toplu taşımayı geliştirmek ve geri dönüşüm sistemleri kurmak ancak devletin gücüyle mümkündür. Ormanları yangınlardan korumak ve temiz enerjiye yatırım yapmak da büyük bütçeler gerektirir; hiçbir birey tek başına bir nehri temizleyemez. Örneğin bazı ülkelerde plastik poşetler yasaklandıktan sonra denizlerdeki çöp miktarı kısa sürede azaldı.\n\nÖte yandan bireylerin rolünü küçümsememek gerekir. Biz gezginler her gün küçük kararlar veriyoruz: Tek kullanımlık şişe yerine matara taşıyabilir, kısa mesafeleri yürüyerek gidebilir, gittiğimiz yerlerde çöplerimizi geride bırakmayabiliriz. Milyonlarca insanın bu küçük alışkanlıkları bir araya gelince büyük bir fark yaratır. Geçen ay bir dağ köyünde gönüllülerle birlikte patikalardaki çöpleri topladık ve bir günde onlarca torba doldurduk. Üstelik devletler de genellikle halkın istediği değişiklikleri yapar.\n\nSonuç olarak devletler kuralları koymalı, bireyler ise bu kurallara uymakla kalmayıp başkalarına örnek olmalıdır. Siz ne düşünüyorsunuz? Yolculuklarınızda çevre için neler yapıyorsunuz? Yorumlarda paylaşırsanız sevinirim.",
+      "need": [
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|katılıyorum|katılmıyorum"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|sebebiyle|bu yüzden"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|yorum|paylaş|arkadaşlar|sizce"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
    }
   }
  ]

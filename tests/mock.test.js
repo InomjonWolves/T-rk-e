@@ -704,12 +704,12 @@ test("mock: a test that comes section by section — test 10's listening (one re
   assert.equal(await page.locator('.mk-card-top[href="#mock-10"]').count(), 0);
   assert.deepEqual(await page.evaluate(() => [mkPick("all"), mkPick("l")]), ["1", "1"]);
   const t = await page.evaluate(() => { const t = mkTest("10"); return { secs: mkSecsOf(t), whole: mkWhole(t), n: mkQs(t, "l").length, lv: t.l.parts.map(p => p.lv), once: t.l.parts.every(p => p.audio.media === "mock-10-dinleme" && p.audio.once) }; });
-  assert.deepEqual(t, { secs: ["l", "r"], whole: false, n: 35, lv: ["B1", "B1", "B2", "B1", "B2", "C1"], once: true });
+  assert.deepEqual(t, { secs: ["l", "r", "w"], whole: false, n: 35, lv: ["B1", "B1", "B2", "B1", "B2", "C1"], once: true });
   await page.evaluate(() => { location.hash = "#mock-10"; });
   await page.waitForSelector(".mk-test");
   assert.equal(await page.locator('.mk-test [data-s="all"]').count(), 0, "no full test until all four sections are here");
-  assert.match(await page.textContent(".mk-part-only"), /tinglash, oʻqish boʻlimi tayyor/);
-  assert.equal(await page.locator(".mk-grid .mk-cell").count(), 2);
+  assert.match(await page.textContent(".mk-part-only"), /tinglash, oʻqish, yozish boʻlimi tayyor/);
+  assert.equal(await page.locator(".mk-grid .mk-cell").count(), 3);
   // The exam's order: every part's piece of the one recording once, one after another
   await page.evaluate(() => { MK_GAP = 20; MEDIA_IDX = { "mock-10-dinleme": { type: "audio", url: "https://media.test/m.m4a", dur: 1850 } }; mkMediaPlay = (key, au, done) => setTimeout(() => done(true), 20); });
   await page.click('[data-act="mk-strict"]');
