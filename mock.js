@@ -1718,6 +1718,325 @@ var MOCK = {
       ]
      }
     ]
+   },
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "Gelenekler ve Modern Yaşam",
+      "text": "Gelenekler, toplumların kültürel kimliklerinin önemli bir parçasıdır. Geçmişten günümüze aktarılan bu uygulamalar, insanların günlük yaşamlarında hâlâ önemli bir yer tutar. Özellikle düğünler, bayramlar ve özel kutlamalar gibi (1) ___ etkinliklerde geleneklerin izlerini görmek mümkündür. Bu tür etkinlikler, toplumun birlik ve beraberliğini güçlendirirken, aynı zamanda nesiller arasında bir köprü görevi görür.\n\nGeleneklerin modern yaşamla uyumu bazen zor olabilir. Özellikle teknolojinin hızla gelişmesi, bazı geleneklerin (2) ___ olmasına neden olmuştur. Ancak, birçok insan bu gelenekleri yaşatmaya çalışarak, kültürel miraslarını korumaktadır. Örneğin, Türk kültüründe misafirperverlik, hâlâ çok önemli bir değerdir ve misafirlere ikramda bulunmak, toplumun (3) ___ bir parçasıdır.\n\nGeleneklerin yaşatılması, sadece aile içinde değil, toplumun genelinde de önemlidir. Özellikle gençlerin bu geleneklere ilgi göstermesi, kültürel devamlılık açısından (4) ___ bir rol oynar. Ancak, bazı gelenekler zamanla değişebilir veya yerini yeni uygulamalara bırakabilir. Bu durum, toplumların dinamik yapısının bir sonucudur.\n\nGünümüzde, geleneklerin korunması ve yaşatılması için çeşitli çalışmalar yapılmaktadır. Özellikle eğitim kurumları, gençlere bu değerleri aktarmak için (5) ___ programlar düzenlemektedir. Bu tür çalışmalar, geleneklerin gelecek nesillere aktarılmasında önemli bir adımdır.\n\nGelenekler, toplumların kimliklerini korumak ve geleceğe taşımak için (6) ___ bir araçtır. Bu nedenle, geleneklerin yaşatılması, sadece geçmişe saygı değil, aynı zamanda geleceğe yapılan bir yatırımdır.",
+      "o": [
+       "önemli",
+       "unutulmuş",
+       "özel",
+       "çaba",
+       "yanı sıra",
+       "etkili",
+       "temel",
+       "farklı"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 2,
+        "e": "«Özel kutlamalar gibi özel etkinlikler» — maxsus tadbirlar: toʻy, bayram kabi."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 1,
+        "e": "Texnologiya rivojlangani uchun baʼzi anʼanalar «unutulmuş» — unutilib ketgan."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 6,
+        "e": "Mehmonga siylov — jamiyatning «temel» (asosiy) qismi."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 0,
+        "e": "Yoshlarning qiziqishi madaniy davomiylikda «önemli bir rol» — muhim rol oʻynaydi."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 7,
+        "e": "Taʼlim muassasalari qadriyatlarni yetkazish uchun «farklı programlar» — turli dasturlar tuzadi."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 5,
+        "e": "Anʼanalar oʻzlikni saqlashning «etkili bir araç» — samarali vositasi."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Restoran va kafelarning eʼlonlarini (7–14) va maʼlumotlarni (A–J) oʻqing. Har bir eʼlonga mos maʼlumotni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Bu restoran, müşterilerine günün her saati hizmet verebilir.",
+       "Bu restoranda hafta sonları öğle yemeği yiyemezsiniz.",
+       "Akşam saatlerinde teslimat hizmeti kullanırsanız ek bir ücret ödemeniz gerekebilir.",
+       "Bu restoran, yemeklerin eve veya başka bir yere gönderilmesi hizmetini sağlamamaktadır.",
+       "Burada fast food yiyebilirsiniz ve nakit olmadan da ödeme yapabilirsiniz.",
+       "Bu restoranda akşamları canlı müziğin keyfini çıkarabilirsiniz.",
+       "Restoran, belirli müşterilerine tatlı ikramında bulunmaktadır.",
+       "Ücretsiz teslimat için asgari bir ödeme şartı vardır.",
+       "Bu restoranda hafta içi kahvaltı yapmak mümkün değildir.",
+       "Bu restoranda müşteriler için bir kıyafet kuralı vardır."
+      ],
+      "qs": [
+       {
+        "q": "Dragon Restoranı: Cevdet Paşa Cd. No:34, Beşiktaş/İstanbul. Çalışma saatleri: 11:00 - 22:00, haftada 7 gün açıktır. Muhteşem Çin mutfağı. Harika yemek servisi! Üzgünüz, teslimat hizmetimiz YOKTUR.",
+        "a": 3,
+        "e": "«Teslimat hizmetimiz yoktur» — yetkazib berish xizmati yoʻq."
+       },
+       {
+        "q": "Güzelevler Kafesi: Lezzetli kahve ve espresso. Bira, şarap ve alkolsüz içecekler. Her gece canlı müzik! 500 TL giriş ücreti. İzmir Meslek Lisesi'nin karşısında. Salı-Cumartesi 19:00 - 02:00. Üzgünüz, kredi kartı kabul edilmez.",
+        "a": 5,
+        "e": "«Her gece canlı müzik» — har kecha jonli musiqa."
+       },
+       {
+        "q": "Roma: Orijinal İtalyan restoranı. Bolca otopark mevcuttur. Öğle yemeği: 12:00 - 15:00. Akşam yemeği: 18:00 - 22:00, Salı - Pazar. Ana yemekler: 250 TL. Çocuklar için ücretsiz dondurma. Özel etkinlikler 120 kişiye kadar.",
+        "a": 6,
+        "e": "«Çocuklar için ücretsiz dondurma» — maʼlum mijozlarga (bolalarga) bepul shirinlik."
+       },
+       {
+        "q": "Bist Bahçe İstanbul: Su kenarında kahvaltı. Cumartesi ve Pazar 08:00 - 11:00. Serpme kahvaltı ve kahvaltı tabağı şeklinde menü seçimi. Sahil Yolu Caddesi / Maltepe.",
+        "a": 8,
+        "e": "Nonushta faqat shanba va yakshanba — hafta ichida nonushta yoʻq."
+       },
+       {
+        "q": "Ocakbaşı Restoranı: Kahvaltı, öğle yemeği, akşam yemeği 24 saat açıktır. Aile restoranı. Yemekler 100 TL'den başlayan fiyatlarla! VISA ve MasterCard kabul edilir.",
+        "a": 0,
+        "e": "«24 saat açıktır» — kun boʻyi istalgan soatda xizmat koʻrsatadi."
+       },
+       {
+        "q": "Kardeşler Kafesi: Milliyet Caddesi, Bursa. Öğle ve akşam yemeği hizmeti. Pazartesi-Cumartesi 11:30 - 23:30. Lazanya, spagetti, pizza. Şehirdeki en iyisi! Kredi kartı kabul edilir. Tüm yemekler sipariş üzerine pişirilir.",
+        "a": 4,
+        "e": "Pitsa, spagetti — tez tayyor ovqat; «kredi kartı kabul edilir» — naqd pulsiz toʻlash mumkin."
+       },
+       {
+        "q": "Mangal Restoranı: Haftanın yedi günü 07:00 - 23:00 arası açıktır. 400 TL üzeri siparişlerde ücretsiz eve teslimat! Perşembe günleri 7 yaş altındaki çocuklar ücretsiz yemek yiyebilir. Eve teslimat için bizi telefonla arayın. 2004'ten beri.",
+        "a": 7,
+        "e": "«400 TL üzeri siparişlerde ücretsiz teslimat» — bepul yetkazish uchun eng kam buyurtma sharti."
+       },
+       {
+        "q": "Lacivert Restoranı: Deniz ürünleri mutfağı. Öğle yemeği: Salı-Cuma 12:00 - 14:30. Akşam yemeği: haftada 7 gün 18:00 - 23:30.",
+        "a": 1,
+        "e": "Tushlik faqat seshanba–juma: dam olish kunlari tushlik yoʻq."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Bilinçaltının Gücü",
+      "o": [
+       "Zihnin İkiliği",
+       "Bilinçaltı Bilinç Gibi Akıl Yürütemez",
+       "Bilinçaltının Muhteşem Gücü",
+       "Bilinç ve Bilinçaltı Arasındaki Farklar",
+       "Zihnin Hayatımızdaki Önemi",
+       "Bilinçaltınız, Hayat Kitabınızdır",
+       "Bilinçaltı Stratejileri",
+       "Bilinçaltı Cildi İyileştirir"
+      ],
+      "qs": [
+       {
+        "h": "I. paragraf",
+        "q": "Sadece bir zihniniz var; ancak bu tek zihin birbirinden farklı ve karakteristik iki işlevsel bölüme sahiptir. İkisini birbirinden ayıran sınır, zihin bilimi öğrencileri tarafından iyi bilinir. Zihnin iki işlevi birbirinden tamamen farklıdır. İkisinin de ayrı katkı ve güçleri vardır. Zihnin iki işlevini birbirinden ayırt etmek için pek çok isim kullanılır. Bunlar arasında nesnel (objektif) ve öznel (sübjektif) zihin, bilinç ve bilinçaltı, uyanık ve uyuyan zihin, yüzeysel ve derin benlik, istemli ve istemsiz zihin, erkek ve dişi zihin sayılabilir. Bütün bunlar, içlerinde barındıkları anlam ne olursa olsun, bu ikiliğin kanıtıdır. Kitap boyunca ben zihnin ikili doğasını anlatmak için bilinç ve bilinçaltı sözcüklerini kullanıyorum. Eğer size başka terimler daha kolay geliyorsa, bunları kullanabilirsiniz. Önemli başlangıç noktası, zihnin ikili doğasını fark etmek ve tanımaktır.",
+        "a": 0,
+        "e": "Bitta ongning ikki xil vazifasi (ong va ongosti) — «Zihnin İkiliği» (ongning ikkiligi)."
+       },
+       {
+        "h": "II. paragraf",
+        "q": "Bilinçaltınızın gizli gücüyle bağlantıya geçmeyi ve bu gücü ortaya çıkarmayı öğrendiğinizde, hayatınıza daha fazla güç, zenginlik, sağlık, mutluluk ve keyif katabilirsiniz. Bu gücü kazanmaya çalışmanıza gerek yok. Ona zaten sahipsiniz. Ancak kullanmayı öğrenmeniz gerekecek. Bu gücü hayatınızın bütün alanlarında kullanmak için de onu çok iyi anlamalısınız. Bu kitapta açıklanan basit teknik ve süreçleri takip ederseniz, gerekli bilgi ve anlayışa sahip olabilirsiniz. Yeni bir ışık size ilham verebilir; umutlarınıza kavuşmanızı ve hayallerinizi gerçekleştirmenizi sağlayacak yeni bir güç kazanabilirsiniz. Hayatınızı hiç olmadığı kadar güzel, zengin ve değerli kılmaya karar verin, yeter. Bilinçaltınızın derinliklerinde sınırsız bilgelik, sınırsız güç ve ihtiyaçlarınıza karşılık verecek malzeme saklıdır. Bunlar kendilerini geliştirmenizi ve ifade etmenizi beklemektedir. Eğer zihninizin derinliklerinin bu potansiyellerini keşfetmeye başlarsanız, bunlar dış dünyada kendini göstermeye başlayacaktır.",
+        "a": 2,
+        "e": "Ongostining yashirin kuchi hayotga boylik, sogʻliq va baxt qoʻshadi — «Bilinçaltının Muhteşem Gücü»."
+       },
+       {
+        "h": "III. paragraf",
+        "q": "Bilinçaltınıza hangi düşünceleri, inançları, fikirleri, teorileri, dogmaları yazar, kazır ya da iletirseniz, bunları koşulların, durumların ve olayların nesnel göstergeleri olarak yaşarsınız. İçeriye ne yazarsanız, dışarıda onu yaşarsınız. Hayatın iki yönü vardır: nesnel ve öznel; görülen ve görülmeyen, düşünce ve gösterge. Düşünce, bilincin, yani akıl yürüten zihnin organı olan serebral kortekste sinirsel atış örneği olarak algılanır. Bilinç ya da nesnel zihin bir düşünceyi tamamen kabul ettiğinde, bu düşünce beynin diğer bölümlerine aktarılır ve deneyime dönüşür. Daha önce belirttiğimiz gibi, bilinçaltınız tartışamaz. Üzerine ne yazarsanız, ona göre davranır. Hükümlerinizi ya da bilincinizin vardığı sonuçları son kabul eder. Bu yüzden sürekli hayat kitabınıza bir şeyler yazmaktasınızdır; düşünceleriniz deneyimleriniz hâline gelir. Amerikalı düşünür Ralph Waldo Emerson şöyle demiştir: “İnsan bütün gün ne düşünüyorsa odur.”",
+        "a": 5,
+        "e": "Ongostiga nima yozsangiz, shuni yashaysiz: «hayat kitabınıza bir şeyler yazmaktasınız» — «Hayat Kitabınızdır»."
+       },
+       {
+        "h": "IV. paragraf",
+        "q": "Bilinçaltının iyileştirici gücüne dair en ikna edici kanıt, kişisel iyileşmedir. Kırk yıldan fazla bir süre önce, bir cilt hastalığına yakalanmıştım. En iyi doktorlara gittim; tıbbın elverdiği bütün olanakları kullandılar, en ileri tedavileri uyguladılar. Hiçbiri işe yaramadı. Hastalık giderek kötüleşti. Sonra bir gün, derin bir psikolojik bilgiye sahip olan bir dostumla karşılaştım. Bana bütün organlarımı tek bir hücreden oluşturup şekillendiren bilinçaltımın bir “kitap” gibi işlev gördüğünü açıkladı. Bilinçaltım bedenimi yaptığına göre, onu yeniden şekillendirip iyileştirebilirdi de. Sonra saatini işaret etti. “Bunu biri yaptı.” dedi. “Ancak saat nesnel bir gerçeklik hâline gelmeden önce, saatçinin zihninde buna dair net bir fikir olmalıydı. Saat bir nedenle gerektiği gibi çalışmazsa, saatçinin buna dair fikri, ona saati tamir etmek için ihtiyaç duyacağı bilgiyi de verecekti.” Bu benzetmeyle bana ne anlatmaya çalıştığını anlamıştım. Bedenimi yaratan bilinçaltı zekâ saatçi gibiydi. Bedenimin bütün hayati fonksiyon ve süreçlerini nasıl iyileştireceğini, yeniden yapılandıracağını ve yöneteceğini biliyordu. Ancak bunu gerektiği gibi yapabilmesi için ona sağlık konusunda mükemmel bir fikir vermeliydim. Bu neden, iyileşme de sonuç olacaktı.",
+        "a": 7,
+        "e": "Muallif teri kasalligidan ongosti yordamida tuzalgani haqida — «Bilinçaltı Cildi İyileştirir»."
+       },
+       {
+        "h": "V. paragraf",
+        "q": "Bilinç ve bilinçaltının iki zihin olmadığını unutmayın. Onlar bir zihindeki iki faaliyet alanıdır. Bilinciniz, akıl yürüten zihindir. Zihnin seçim yapan safhasıdır. Örneğin kitaplarınızı, evinizi, hayattaki eşinizi seçersiniz. Bütün kararlarınızı bilincinizle verirsiniz. Öte yandan, hiçbir bilinçli seçim yapmasanız da, kalbiniz otomatik olarak çalışmaya devam eder; sindirim, dolaşım ve solunum gibi hayati fonksiyonlarınız sürer. Bunları bilinçaltınız, bilinçli kontrolünüzden bağımsız süreçler aracılığıyla gerçekleştirir.",
+        "a": 3,
+        "e": "Ong tanlaydi va qaror qiladi, ongosti esa yurak urishi, hazm kabi jarayonlarni boshqaradi — «Bilinç ve Bilinçaltı Arasındaki Farklar»."
+       },
+       {
+        "h": "VI. paragraf",
+        "q": "Bilinçaltı, kendisine söyleneni muhakeme etme ya da tartışma yeteneğine sahip değildir; ona yanlış bilgi verirseniz, bunu doğru kabul eder. Sonra bu bilgiyi gerçek kılmaya çalışır. Telkinlerinizi, bunlar yanlış olsa bile, koşullara, deneyimlere ve olaylara dönüştürür. Yaşadığınız her şeyi, inançlarınız aracılığıyla bilinçaltınıza ilettiğiniz düşünceler nedeniyle yaşarsınız. Bilinçaltınıza yanlış ya da çarpıtılmış kavramlar iletmişseniz, bunları acilen düzeltmeniz çok önemlidir. Bunu yapmanın en kesin yolu, bilinçaltınıza sürekli yapıcı, uyumlu düşünceler aktarmaktır. Bu düşünceler sık sık tekrarlandıkça, bilinçaltınız onları kabul eder. Böylece, bilinçaltınız alışkanlıkların bulunduğu yer olduğu için, yeni ve sağlıklı düşünce ve yaşam alışkanlıkları geliştirebilirsiniz.",
+        "a": 1,
+        "e": "Ongosti eshitganini muhokama qila olmaydi, notoʻgʻrisini ham toʻgʻri deb qabul qiladi — «Bilinç Gibi Akıl Yürütemez»."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Müzik ve Yaratıcılık",
+      "text": "“Yaratıcılık nedir?” sorusu sorulduğunda aklımıza pek çok şey gelse de tanım olarak tanımını yapmak çoğu zaman zordur. Cevap ne olursa olsun aslında bütün ifadeler ortak bir paydada toplanır. Önemli olan yapılan tanımlar değil, yaratımlardır, ortaya konan üründür. Bu ürünler herkesin baktığı bakış açılarıyla değil, farklı bakış açılarıyla oluşmaktadır. Eleştirel bakabilmek, yeni önermelerde bulunabilmek, alışılagelen fikirleri kabullenememek, problemleri farklı yollardan çözmeye çalışmak yaratıcılık için oldukça önemlidir. Aslında ortada her zaman bir problem olması gerekmez, yaratıcılık her zaman bir ihtiyaca yönelik olarak ortaya çıkmaz. Bir anda bazen bir duygu sürükler sizi, bazen bir beyin fırtınası. Yaratıcılığın kimlere mahsus olduğu, kimlere yaratıcı denildiği, yaratılan ürünlerin ne kadar işe yaradığı, yaratılan ürünün hangi amaçla ortaya çıktığı, yaratıcılığın aklımıza gelen ilk örneklerle sınırlı olup olmadığı değildir aslında problemimiz. Varmak istediğimiz nokta yaratıcılığın ortak paydasının ne olduğudur.\n\nTüm dünyanın yaratıcılığıyla tanıyıp kabul ettiği, yaratıcı insanlar denildiğinde akla ilk gelen isimler vardır elbette. Örneğin Mozart, Beethoven, Edison, da Vinci, Picasso, Escher, Newton, Einstein... İster sanatçı olsun ister bilim insanı, bütün bu isimlerin kesiştiği tek bir ortak payda vardır: hâlâ yaşıyor olmaları. Çok fazla tanımı yapılsa da, farklı kavramlarla karıştırılsa da benim için yaratıcılığın tek bir tanımı vardır: ölümden sonra yaşamak. Diğer bir ifadeyle, yüzyıllar geçse de hâlâ konuşulmak, arkada bir iz bırakmak. Zaten insanlığın varoluşsal amacı da bu değil midir, iz bırakmak?\n\nTarih boyunca müziğin diğer bilim dallarıyla olan ilişkisine baktığımızda ünlü bilim insanlarının müzikle olan ilişkisini ve düşüncelerini ya da ünlü sanatçıların diğer bilim dallarıyla olan ilişkisini inceleyebiliyoruz.\n\nPisagor (MÖ 586), matematik, gökbilim ve müzik konularında çalışmıştır, sayı ve armoni bağıntısından söz etmektedir. Evrendeki cisimlerin hareket ederken belirli aralıklarla ses çıkardığını söyler. Ona göre, ruhun temizlenmesinde müzik bir araçtır. Pisagor okulunun (Quadrivium) programına göre müzik; geometri, aritmetik ve astronomi ile aynı düzeyde kabul görmüştür. Değişik uzunluklara sahip bir tel ile değişik sesler elde edildiğini ortaya çıkartan Pisagor, bugün kullanılmakta olan müzikal dizinin temelini oluşturması açısından oldukça önemli adımlar atmıştır.\n\nKonfüçyüs (MÖ 551-478), duyguların dışa vurumunun seslerle mümkün olduğunu savunarak, belirli modların insanlar üzerine etkisini incelemiş, insanların tedavi edilmesinde müziğin önemli bir yeri olduğunu vurgulamıştır. Büyük filozof “Bütün sesler dimağdan çıkar. Müzik de onların farkları ve uygunlukları arasında bir geçittir. Müzik içten gelmekle sükûneti sağlar.” demiştir.\n\nPlaton (MÖ 428-348) ise, müziği etiğin bir parçası olarak kabul etmektedir. Platon, karışıklıktan kaçınır ve basitliği savunur. Karışıklığın düzensizlik ve depresyona yol açacağını ifade eder. Platon müziğin eğlenceden ibaret olmadığını, ruhani bir boyutunun olduğunu söylemiştir. Platon'a göre müzik, insan ruhunu sakinleştiren, dinginleştiren bir sanattır. Ona göre melodi; söz, makam ve ritim karışımıdır. Sözleri müziğin efendisi olarak tanımlar. Müzik eğitiminin insanı yücelttiğini ve düzeni sağladığını savunur.\n\nKant (1724-1804), ilk kez estetik yargı sorununu ortaya atan kişilerdendir. Ona göre müzik, ton duyumlarının zaman içindeki oyunudur. Kant, sanatı duyumların güzel oyunu olarak görür. “Hoşa giden şey duyuları doğrudan etkileyendir.” demiştir.\n\nJohann Wolfgang von Goethe'nin (1749-1832) bilinen en ünlü eseri, operaya da konu olan “Faust”tur. Müziği dinî (kutsal) ve din dışı (dünyevi) olmak üzere ikiye ayırır. Dünyevi müzik kutsal olanla karıştırılmamalı ve tamamen güler yüzlü olmalıdır. Goethe'ye göre müzik, insanları her zaman kilise müziği olarak ritüele, halk müziği olarak dansa yönlendirir.\n\nA. Schopenhauer'a (1788-1860) göre en genel anlamıyla müzik özden söz eder. Schopenhauer müziği sanat kategorisinde en üste koyar ve duygu sanatı olarak ele alır.\n\nBu tarihsel süreç incelendiğinde müziğin hem sanat hem de bir bilim dalı olduğu yadsınamaz bir gerçek olarak karşımıza çıkmaktadır. Müziğin diğer disiplinlerle olan bu yakın ilişkisi müziği sadece bir eğlence aracı olarak görenlere de güzel bir yanıt olsa gerek. Bu açıklamalardan sonra, kendimize, hem bir sanat dalı hem de bilim dalı olan müziğin, hayatımızın ne kadar içinde olduğunu sormamız gerekiyor. Tabii ki bir müzisyenin salt bir yeteneğe ihtiyacı vardır, fakat sizce yukarıda bahsetmiş olduğum bilim insanlarının müzikle ilgilenmeleri ve varoluşsal anlamda müziği çözümlemeleri için üstün yeteneklere ihtiyaçları var mıydı? Hepsi için üstün yetenekli müzisyenler mi demeliyiz? Tabii ki hayır. Onlar sadece fark ettiler. Müzikle ilgilenmek, müziği hayatlarına almak için yeteneğin zorunlu olmadığını fark ettiler. Bu sebeple müziği ya felsefelerine dâhil ettiler ya da matematiklerine. İhtiyacımız olan tek şey farkındalık. İşte bu farkındalıktan sonra eleştirel bir düşünme içerisine girmemiz gerektiğini düşünüyorum. Bu aşamada “sanat – yaratıcılık – yetenek” kalıbının yerini “sanat – yaratıcılık – bilim” kalıbı alabilir. Uğraştığımız bilim dalı ne olursa olsun yaratıcı düşünmelerle sanata ulaşabilir, en azından sanatın içine bir nebze dahi olsa adım atabiliriz. İster bilim insanı olsun, ister sanat insanı, onları yaşadığımız yüzyılda tanıyor olmamızın tek sebebi adım atmış olmalarıdır. Onların eserleri, besteleri, buluşları hâlâ güncel ve değerlidir.",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "qs": [
+       {
+        "q": "Aşağıdakilerden hangisi yaratıcılık için önemli olan şeylerden biri değildir?",
+        "o": [
+         "eleştirel bakabilmek",
+         "yeni önermelerde bulunabilmek",
+         "sıradan fikirleri kabullenmek",
+         "problemleri farklı yollardan çözmeye çalışmak"
+        ],
+        "a": 2,
+        "e": "1-xatbosh: yaratuvchanlik uchun odatiy fikrlarni «kabullenememek» — qabul qilmaslik muhim; ularni qabul qilish emas."
+       },
+       {
+        "q": "Yaratıcılık ile ilgili olarak akla gelen isimler arasında aşağıdakilerden hangisi yoktur?",
+        "o": [
+         "Mozart",
+         "Beethoven",
+         "Picasso",
+         "Sokrates"
+        ],
+        "a": 3,
+        "e": "2-xatboshdagi roʻyxat: Mozart, Beethoven, Edison, da Vinci, Picasso, Escher, Newton, Einstein — Sokrates yoʻq."
+       },
+       {
+        "q": "Aşağıdakilerden hangisi Pisagor'un yaptıklarından biri değildir?",
+        "o": [
+         "matematik ve gökbilim üzerine çalışmak",
+         "müzikal dizinin temelini oluşturmak",
+         "psikoloji ile ilgilenmek",
+         "sayı ve armoni bağıntısından söz etmek"
+        ],
+        "a": 2,
+        "e": "Pisagor matematika, astronomiya va musiqa bilan shugʻullangan; psixologiya haqida matnda gap yoʻq."
+       },
+       {
+        "q": "Aşağıdakilerden hangisi metinden çıkarılabilir?",
+        "o": [
+         "İnsanlar, yaratıcılıklarını ne kadar beslerlerse o kadar sanata yaklaşırlar.",
+         "Sanat yeteneği doğuştan gelir.",
+         "Sonradan yetenek kazanılmaz.",
+         "Sanatçı olmak için önce yetişkin olmak gerekir."
+        ],
+        "a": 0,
+        "e": "Oxirgi xatbosh: ijodiy fikrlash bilan har kim sanʼatga yaqinlashadi, buning uchun alohida isteʼdod shart emas."
+       },
+       {
+        "q": "Yaratıcılık, yalnızca sanatçılar ve bilim insanları için değil, herkes için önemli bir beceridir.",
+        "a": 2,
+        "e": "Matnda yaratuvchanlik «hamma uchun muhim koʻnikma» deb aytilmagan — Verilmemiş."
+       },
+       {
+        "q": "Konfüçyüs, duyguların dışavurumunun seslerle mümkün olduğunu savunmuştur.",
+        "a": 0,
+        "e": "«Konfüçyüs, duyguların dışa vurumunun seslerle mümkün olduğunu savunarak…» — Doğru."
+       },
+       {
+        "q": "Estetik yargı sorununu ortaya atan ilk kişi Aristo'dur.",
+        "a": 1,
+        "e": "Matnda estetik hukm masalasini birinchilardan boʻlib Kant koʻtargani aytiladi — Yanlış."
+       },
+       {
+        "q": "Sözleri, müziğin efendisi olarak tanımlayan Platon'dur.",
+        "a": 0,
+        "e": "Platon haqida: «Sözleri müziğin efendisi olarak tanımlar» — Doğru."
+       },
+       {
+        "q": "Goethe'ye göre dünyevi müzik kutsal olanla karıştırılmamalı ve tamamen güler yüzlü olmalıdır.",
+        "a": 0,
+        "e": "Goethe haqida: «Dünyevi müzik kutsal olanla karıştırılmamalı ve tamamen güler yüzlü olmalıdır» — Doğru."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshida (A–E) aytilganini toping.",
+      "title": "Bitcoin Hakkında Her Şey",
+      "text": "A) İnternet dünyasında son yıllarda popüler bir hâle gelen ve yeni para birimi olarak görülen Bitcoin, birçok tartışmayı ve hukuki olayı beraberinde getiriyor olsa da son zamanlarda oldukça büyük firmalar tarafından destekleniyor. Peki, Bitcoin nedir? Biz de değeri son dönemde inanılmaz bir şekilde artarak yatırımcıların odak noktası hâline gelen bu para birimi hakkında, merak edilenleri sizler için bir araya getirdik. 2008 yılında ortaya çıkan Bitcoin, ilk etapta deneysel bir proje olarak görülüyordu. Dünyanın bir ucundan diğer ucuna internet üzerinden kolayca ödeme yapmayı sağlayan Bitcoin, yıllar içerisinde gelişti ve internet kullanıcılarının vazgeçilmez ödeme birimi hâline gelmeye başladı. Buna karşın, Bitcoin'in bağlı olduğu bir ödeme sistemi veya herhangi bir merkezi bulunmamaktadır. Bitcoin'in kurucusu hakkında bugüne kadar bilinen tek şey takma isminin “Satoshi Nakamoto” olduğuydu. Yakın zamanda Bitcoin kurucusu BBC, Economist ve GQ'ya açıklama yaparak kendini deşifre etti. Açıklamaya göre Bitcoin'i Avustralyalı Craig Wright kurmuş. 1970 doğumlu Craig Wright'ın bilgisayar mühendisi olduğu da açıklamalardaki yerini aldı. Dünya üzerinde 15 milyondan fazla Bitcoin'in döndüğünü belirten Craig Wright, kimliğini bu zamana kadar ünlü olmamak için gizlediğini dile getiriyor.\n\nB) Bu sanal para biriminin bağlı olduğu bir güç veya merkez bulunmadığı için fiyatını tamamen arz ve talep koşulları belirliyor. Normal ekonomi şartlarında olduğu gibi talep artınca fiyat yükselirken, talep azalınca fiyat düşüyor. Ancak, bu sanal para biriminin değeri son yıllarda ciddi bir düşüş yaşamış olsa da Bitcoin'in değerinin tekrar yükselişe geçtiğini rahatlıkla söyleyebiliriz. Bundan yaklaşık 1 yıl önce, 1 BTC yaklaşık 1.361,68 TL seviyesindeydi. 12 Ekim itibarıyla yeni bir rekora imza atan Bitcoin, 18.300 TL seviyesini gördü. Üstelik uzmanlar, Bitcoin'in hâlen hak ettiği seviyede olmadığını ve yükselmeye devam edeceğini savunuyorlar. Yine günümüz ekonomisinden bir örnek vermek gerekirse, dolar veya avro düşünce yüksek oranlarda alım yaparak, yükseldiğinde satan kişiler, sanal para için de aynı yatırımı gerçekleştiriyorlar. Gün içerisinde değerinde ciddi değişimler olabildiği için düşük kurdan alım yapmış olan kişiler 1 günde ciddi kâr elde edebiliyorlar. Bitcoin satın almak veya göndermek için sanal cüzdanlar oluşturmak gerekiyor. BTCTurk tarzı siteler üzerinden oluşturabileceğiniz bu sanal cüzdanlar için herhangi bir sınır bulunmuyor. Yani bir kişi istediği kadar sanal cüzdan oluşturabiliyor. Transfer işlemleri doğrudan sanal cüzdanınızın numarasına yapılıyor. Bunu banka para transferlerinde kullanılan IBAN numarasına benzetebiliriz. Satın aldığınız veya madencilik ile elde ettiğiniz Bitcoin'i, internet üzerinden harcayabilir veya başkalarına gönderebilirsiniz. Ülkemizde yaygın olmasa da Steam gibi popüler internet mağazaları Bitcoin'e geçiş için çalışmalarına devam ediyor.\n\nC) Bu para birimi ile birlikte birçok insanın aklına, mining yani madencilik gelmektedir. Geçtiğimiz yıllarda bu sanal para birimini üretmek isteyen kullanıcılar, bilgisayar donanımlarına yüksek yatırımlar yaparak özellikle ekran kartları sayesinde üretim yapıyordu. Ancak günümüzde bu iş için özel üretilen cihazların satışa sunulması ve bazı ülkelerde çiftlik diye tabir edilen devasa üretim alanlarının kurulması, kişisel olarak madencilik yapmanın artık daha zor bir hâle gelmesine neden oldu. Bilgisayarların harcayacağı elektrik ile oluşacak olan ek maliyet göz önüne alındığında madencilik avantajlı bir yatırım olmaktan da çıktı.\n\nD) Bir diğer alternatif olan Cloud Mining ise belirli firmalarla yapacağınız dönemsel anlaşmalar sonucunda üretim için kullanılan özel donanımlara bir nevi ortak olarak, hiçbir işleme gerek kalmadan kazanç sağlamanızdır. Cloud Mining firmalarına ödeyeceğiniz tutarlar, genellikle 3 veya 6 ay arasında kâr etmenizi sağlıyor. Ancak, son yıllarda çok güvenilir olduğu belirtilen bazı firmaların kapanması insanların bu yatırımları yaparken tereddüt etmesine sebep olmaktadır. Bitcoin'in tamamen sanal bir para birimi olması, herhangi bir banka tarafından basılmaması, Bitcoin hesaplarınıza el konulamaması ve özellikle bir güç tarafından kontrol edilememesi, Bitcoin'in ekonomi uzmanlarınca övgüyle bahsedilen yönleridir. Ancak dijital ve internet kavramları ile bağlantılı olan en büyük tehlike, siber saldırılar, dijital para birimleri için de büyük bir risk oluşturuyor.\n\nE) 6,5 milyar doları geçen pazar değeriyle finansal çevrelerin geleceğinden umutlu olduğu para birimi, maalesef dijital yapıda olması nedeniyle büyük hırsızlıklara konu olabiliyor. Örneğin, geçtiğimiz yıl ocak ayında Slovenya merkezli Bitstamp saldırıya uğramış ve yaklaşık olarak 5 milyon dolar değerinde BTC çalınmıştı. Yine şubat ayında yapılan bir diğer saldırıda, Çin merkezli Bter ele geçirildi ve 1,75 milyon dolar değerinde BTC çalındı. Peki, insanlar Bitcoin alım satım işlemlerine nasıl güveniyorlar? Aslında bu sorunun cevabı hem çok basit hem çok zor. İnternet ortamında her zaman yapılan uyarı sanal para birimi için de geçerli. Virüslere ve bilinmeyen e-postalara karşı dikkatli olmanız gerekiyor. Zira bilgisayarınıza bulaşan bir virüs ile cüzdanınıza ulaşan kötü niyetli bir kişi, tüm paranızı boşaltarak ortadan kaybolabilir. Bu konuda sizlere önerimiz, kullandığınız cüzdanı mutlaka şifrelemeniz, bilgisayarınızı sürekli güvenli tutmanız ve yapacağınız transfer işlemlerinin geri alınamaz olduğunu hiçbir zaman unutmayarak bilinen ve güvenilir platformları tercih etmeniz olacaktır.",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "qs": [
+       {
+        "q": "Metinde asıl anlatılmak istenen fikir aşağıdakilerden hangisidir?",
+        "o": [
+         "Bitcoin üretimi oldukça zahmetli ve masraflı bir iştir.",
+         "Tartışmalara rağmen Bitcoin talep gören sanal bir paradır.",
+         "Bitcoin, deneysel bir projenin ürünü olarak ortaya çıkmıştır.",
+         "Bitcoin'in değeri seneden seneye ciddi değişiklik göstermektedir."
+        ],
+        "a": 1,
+        "e": "Butun matn: bahslarga qaramay Bitcoin talab qilinadigan virtual pul — qolgan variantlar faqat bitta xatboshining fikri."
+       },
+       {
+        "q": "Metinden aşağıdakilerden hangisine ulaşılamaz?",
+        "o": [
+         "Çeşitli firmalar tarafından Bitcoin üretimi yapılmaktadır.",
+         "Bazı ekonomistler Bitcoin'e olan talebin artacağını savunmaktadır.",
+         "Bitcoin sadece para karşılığında satın alınabilen sanal bir para birimidir.",
+         "Bitcoin işlemlerini güvenilir şekilde yapmak için sanal cüzdan oluşturulmalıdır."
+        ],
+        "a": 2,
+        "e": "Bitcoin faqat pulga sotib olinmaydi — uni «madencilik» (mayning) bilan ham olish mumkin (B va C xatboshilar)."
+       },
+       {
+        "q": "Aşağıdakilerden hangisi metinden çıkarılabilir?",
+        "o": [
+         "Çin merkezli Bitcoin hesaplarında güvenlik açıkları vardır.",
+         "Virüsler ve casus yazılımlar Bitcoin hesaplarını etkileyemez.",
+         "Devletler hukuki bir sorunda Bitcoin hesaplarına el koyabilir.",
+         "Bitcoin hesapları için %100 güvenilir demek mümkün değildir."
+        ],
+        "a": 3,
+        "e": "E xatboshi: oʻgʻirliklar va viruslar xavfi bor — Bitcoin hisoblarini toʻliq xavfsiz deb boʻlmaydi."
+       },
+       {
+        "q": "Bitcoin ile ilgili yatırımlar ve güvenlik önlemleri hakkında yapılan uyarılar hangi paragrafta bulunmaktadır?",
+        "a": 4,
+        "e": "E xatboshi: viruslar va notanish xatlardan ehtiyot boʻlish, hamyonni shifrlash, ishonchli platformalar — ogohlantirishlar."
+       },
+       {
+        "q": "Bitcoin'in küresel ölçekte internet üzerinden hızlı ve kolay ödeme imkânı sunması hangi paragrafta öne çıkarılmaktadır?",
+        "a": 0,
+        "e": "A xatboshi: «Dünyanın bir ucundan diğer ucuna internet üzerinden kolayca ödeme yapmayı sağlayan Bitcoin»."
+       },
+       {
+        "q": "Okunabilir durumdaki bir verinin içerdiği bilginin istenmeyen taraflarca anlaşılamayacak bir hâle dönüştürülmesinde kullanılan yöntem hakkında hangi paragrafta kısaca bilgi vardır?",
+        "a": 4,
+        "e": "Bu usul — shifrlash: E xatboshida «kullandığınız cüzdanı mutlaka şifrelemeniz» deyilgan."
+       }
+      ]
+     }
+    ]
    }
   }
  ]
