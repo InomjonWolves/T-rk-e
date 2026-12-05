@@ -709,6 +709,12 @@ test("mock: a test that comes section by section — test 10's listening (one re
   // The author's photos are in the repository (the drawing stays as their fallback)
   const photos = await page.evaluate(() => Object.values(MK_PICS).filter(p => p[2]).map(p => [p[2], typeof p[5]]));
   assert.ok(photos.length >= 3);
+  // Test 10's map is the author's drawing; offline its SVG takes its place
+  const mi = await page.evaluate(() => mkTest("10").l.parts[3].map.img.src);
+  assert.ok(fs.statSync(path.join(__dirname, "..", mi)).size < 150000);
+  await page.evaluate(() => { const f = document.createElement("div"); f.id = "maptest"; f.innerHTML = mkMap(Object.assign({}, mkTest("10").l.parts[3].map, { img: { src: "img/mock/yoq.png", w: 10, h: 10, alt: "x" } })); document.body.append(f); });
+  await page.waitForSelector("#maptest svg");
+  assert.equal(await page.locator("#maptest img, #maptest template").count(), 0);
   photos.forEach(([f, svg]) => { assert.ok(require("fs").statSync(path.join(__dirname, "..", f)).size < 150000, f); assert.equal(svg, "function", f); });
   // Test 10 is whole since 2026-12-05: its speaking part is taken away here to see a test that is not
   await page.evaluate(() => { delete mkTest("10").s; route(); });

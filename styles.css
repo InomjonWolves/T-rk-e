@@ -2572,6 +2572,7 @@ details.glass.mk-rvbox > summary { display: grid; grid-template-columns: 36px mi
 /* ---------- Sinov ichida: xarita, rasmlar, xulosa, vaziyat, bir parcha ichidagi savollar ---------- */
 .mk-map, .mk-pic { margin: 0; }
 .mk-map svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.mk-map img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 12px; }
 .mk-mbg { fill: var(--green-soft); }
 .mk-mp { stroke: var(--surface-solid); stroke-width: 14; stroke-linecap: round; }
 .mk-mb { fill: var(--surface-solid); stroke: var(--line-2); stroke-width: 1.5; }

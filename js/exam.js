@@ -640,7 +640,8 @@ function mkPartHTML(t, sec, p, pi) {
 function mkMap(m) {
   const g = m.gate, marks = m.marks || [], txt = (x, y, cls, t, v, fs) => `<text class="${cls}" x="${x}" y="${y}" text-anchor="middle"${fs ? ` style="font-size:${fs}px"` : ""}${v ? ` transform="rotate(-90 ${x} ${y})" dominant-baseline="middle"` : ""}>${esc(t)}</text>`;
   const ar = m.arrow;
-  return `<figure class="mk-map"><svg viewBox="0 0 ${m.w} ${m.h}" role="img" lang="tr" aria-label="Xarita: ${m.boxes.map(b => b.l).join(", ")} harfli binolar${(m.roads || []).map(r => ", " + r.t).join("")}${(m.named || []).map(r => ", " + r.t).join("")}${marks.map(k => ", " + k.t).join("")}${g ? ", " + g.t : ""}">
+  // The author's own drawing of the map (m.img, 2026-12-05) when there is one; the SVG is kept as its fallback (offline)
+  const svg = `<svg viewBox="0 0 ${m.w} ${m.h}" role="img" lang="tr" aria-label="Xarita: ${m.boxes.map(b => b.l).join(", ")} harfli binolar${(m.roads || []).map(r => ", " + r.t).join("")}${(m.named || []).map(r => ", " + r.t).join("")}${marks.map(k => ", " + k.t).join("")}${g ? ", " + g.t : ""}">
     <rect class="mk-mbg" width="${m.w}" height="${m.h}" rx="12"/>
     ${(m.paths || []).map(([a, b, c, d]) => `<line class="mk-mp" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join("")}
     ${(m.roads || []).map(r => `<rect class="mk-mroad" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>`).join("")}
@@ -650,7 +651,8 @@ function mkMap(m) {
     ${m.boxes.map(b => `<rect class="mk-mb" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="7"/>${txt(b.x + b.w / 2, b.y + b.h / 2 + 7, "mk-ml", b.l)}`).join("")}
     ${marks.map(k => `<circle class="mk-mk" cx="${k.x}" cy="${k.y}" r="${k.r}"/>${txt(k.x, k.y + 4, "mk-mt", k.t)}`).join("")}
     ${g ? `<rect class="mk-mg" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="7"/>${txt(g.x + g.w / 2, g.y + g.h / 2 + 4, "mk-mgt", g.t)}` : ""}
-  </svg></figure>`;
+  </svg>`;
+  return `<figure class="mk-map">${m.img ? `<img src="${m.img.src}" width="${m.img.w}" height="${m.img.h}" alt="${esc(m.img.alt)}" lang="tr" decoding="async" data-map="1"><template>${svg}</template>` : svg}</figure>`;
 }
 /* The speaking tasks' pictures: simple scenes of our own, drawn with the design's colours (they follow the dark theme) */
 const pcCar = (x, y, c) => `<rect class="pc-${c}" x="${x}" y="${y - 8}" width="28" height="9" rx="3"/><rect class="pc-${c}" x="${x + 6}" y="${y - 14}" width="15" height="7" rx="2"/><circle class="pc-wheel" cx="${x + 7}" cy="${y + 1}" r="3"/><circle class="pc-wheel" cx="${x + 21}" cy="${y + 1}" r="3"/>`;
@@ -710,7 +712,11 @@ const MK_PICS = {
 // loaded (offline, not cached yet) the drawing takes its place
 const mkPicSvg = k => { const p = MK_PICS[k]; return `<svg viewBox="0 0 200 130" role="img" lang="tr" aria-label="${esc(p[0])}">${p[1]()}</svg>`; };
 const mkPic = (k, i, n) => { const p = MK_PICS[k]; return p ? `<figure class="mk-pic">${p[2] ? `<img src="${p[2]}" width="${p[3]}" height="${p[4]}" alt="${esc(p[0])}" lang="tr" decoding="async" data-pic="${k}">` : mkPicSvg(k)}${n > 1 ? `<figcaption>${i + 1}-rasm</figcaption>` : ""}</figure>` : ""; };
-document.addEventListener("error", e => { const im = e.target; if (im && im.tagName === "IMG" && im.dataset && im.dataset.pic && MK_PICS[im.dataset.pic]) im.outerHTML = mkPicSvg(im.dataset.pic); }, true);
+document.addEventListener("error", e => {
+  const im = e.target; if (!im || im.tagName !== "IMG" || !im.dataset) return;
+  if (im.dataset.pic && MK_PICS[im.dataset.pic]) im.outerHTML = mkPicSvg(im.dataset.pic);
+  else if (im.dataset.map && im.nextElementSibling && im.nextElementSibling.tagName === "TEMPLATE") { const t = im.nextElementSibling; im.replaceWith(t.content.cloneNode(true)); t.remove(); }
+}, true);
 // Turkish letters a phone keyboard may not have at hand: they go into the field typed in last
 const mkChars = () => `<div class="mk-chars" lang="tr" aria-label="Turkcha harflar">${["ç", "ğ", "ı", "İ", "ö", "ş", "ü"].map(c => `<button data-act="mk-ch" data-c="${c}">${c}</button>`).join("")}</div>`;
 function mkTaskHTML(tk, t) {

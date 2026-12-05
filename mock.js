@@ -1542,27 +1542,27 @@ var MOCK = {
        {
         "q": "Özlem Eczanesi",
         "a": 7,
-        "e": "Özlem Eczanesi — H. Ortiqcha uchta harf: D, E, G."
+        "e": "Özlem Eczanesi — H: Hürriyet Caddesi boʻyida, muzeydan ichkariroqda, Millet Caddesi'da emas («ana cadde üzerinde değildir»). Ortiqcha uchta harf: D, E, G."
        },
        {
         "q": "Can Kitabevi",
         "a": 5,
-        "e": "Can Kitabevi — F. Ortiqcha uchta harf: D, E, G."
+        "e": "Can Kitabevi — F: Millet Caddesi'ning janubi-gʻarbiy burchagida, Birinci Sokak'ka eng yaqin; yonida yegulik joyi bor (Köşe Büfe). Ortiqcha uchta harf: D, E, G."
        },
        {
         "q": "Arkeoloji Müzesi",
         "a": 0,
-        "e": "Arkeoloji Müzesi — A. Ortiqcha uchta harf: D, E, G."
+        "e": "Arkeoloji Müzesi — A: shaharga qarab yurganda oʻngda, Hürriyet Caddesi'ga yetmasdan («Hürriyet Caddesi'ne ulaşmadan önce»). Ortiqcha uchta harf: D, E, G."
        },
        {
         "q": "Otopark",
         "a": 2,
-        "e": "Otopark — C. Ortiqcha uchta harf: D, E, G."
+        "e": "Otopark — C: Hürriyet va Millet koʻchalari kesishgan joyga yaqin; sharqqa yurganda Hürriyet Caddesi'dan oʻtgach chap tomonda («geçtikten sonra sol tarafınızda»). Ortiqcha uchta harf: D, E, G."
        },
        {
         "q": "Demlik Kafe",
         "a": 1,
-        "e": "Demlik Kafe — B. Ortiqcha uchta harf: D, E, G."
+        "e": "Demlik Kafe — B: Alpaslan Caddesi'ga yaqin, sharqida «tatlıseverlerin uğrak noktası» — qandolatxona (Pastane). Ortiqcha uchta harf: D, E, G."
        }
       ],
       "map": {
@@ -1625,10 +1625,10 @@ var MOCK = {
         },
         {
          "l": "C",
-         "x": 156,
-         "y": 54,
-         "w": 25,
-         "h": 26
+         "x": 243,
+         "y": 66,
+         "w": 30,
+         "h": 25
         },
         {
          "l": "D",
@@ -1690,7 +1690,13 @@ var MOCK = {
          "w": 78,
          "h": 26
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/10-kroki.jpg",
+        "w": 1000,
+        "h": 622,
+        "alt": "Kroki: Millet Caddesi (chapga — «Şehre doğru»); shimolida Birinci Sokak, Et Lokantası, Hürriyet Caddesi; janubida Köşe Büfe, Alpaslan Caddesi, Pastane; A–H harfli binolar"
+       }
       }
      },
      {
