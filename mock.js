@@ -1528,7 +1528,7 @@ var MOCK = {
        "to": 952,
        "once": true
       },
-      "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joyning harfini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
       "o": [
        "A",
        "B",
@@ -1565,7 +1565,134 @@ var MOCK = {
         "a": 1,
         "e": "Demlik Kafe — B. Ortiqcha uchta harf: D, E, G."
        }
-      ]
+      ],
+      "map": {
+       "w": 370,
+       "h": 218,
+       "roads": [
+        {
+         "t": "Millet Caddesi",
+         "x": 0,
+         "y": 93,
+         "w": 370,
+         "h": 48,
+         "tx": 205
+        },
+        {
+         "t": "Birinci Sokak",
+         "x": 58,
+         "y": 0,
+         "w": 21,
+         "h": 93,
+         "v": 1
+        },
+        {
+         "t": "Hürriyet Caddesi",
+         "x": 183,
+         "y": 0,
+         "w": 58,
+         "h": 93,
+         "v": 1
+        },
+        {
+         "t": "Alpaslan Caddesi",
+         "x": 188,
+         "y": 141,
+         "w": 59,
+         "h": 77,
+         "v": 1,
+         "fs": 8
+        }
+       ],
+       "arrow": {
+        "x": 10,
+        "y": 113,
+        "t": "Şehre doğru"
+       },
+       "boxes": [
+        {
+         "l": "A",
+         "x": 301,
+         "y": 66,
+         "w": 33,
+         "h": 25
+        },
+        {
+         "l": "B",
+         "x": 248,
+         "y": 143,
+         "w": 30,
+         "h": 26
+        },
+        {
+         "l": "C",
+         "x": 156,
+         "y": 54,
+         "w": 25,
+         "h": 26
+        },
+        {
+         "l": "D",
+         "x": 150,
+         "y": 143,
+         "w": 36,
+         "h": 41
+        },
+        {
+         "l": "E",
+         "x": 96,
+         "y": 143,
+         "w": 31,
+         "h": 35
+        },
+        {
+         "l": "F",
+         "x": 3,
+         "y": 143,
+         "w": 36,
+         "h": 36
+        },
+        {
+         "l": "G",
+         "x": 19,
+         "y": 66,
+         "w": 37,
+         "h": 25
+        },
+        {
+         "l": "H",
+         "x": 243,
+         "y": 17,
+         "w": 22,
+         "h": 35
+        }
+       ],
+       "named": [
+        {
+         "t": "Et Lokantası",
+         "x": 149,
+         "y": 2,
+         "w": 32,
+         "h": 49,
+         "v": 1,
+         "fs": 7
+        },
+        {
+         "t": "Köşe Büfe",
+         "x": 48,
+         "y": 143,
+         "w": 41,
+         "h": 35
+        },
+        {
+         "t": "Pastane",
+         "x": 289,
+         "y": 143,
+         "w": 78,
+         "h": 26
+        }
+       ]
+      }
      },
      {
       "t": "5-qism · Suhbatlar",

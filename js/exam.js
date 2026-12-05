@@ -635,13 +635,20 @@ function mkPartHTML(t, sec, p, pi) {
   </section>`;
 }
 // A plan for the map task: lettered buildings, paths, named landmarks (our own drawing from the test's data)
+/* A map: paths (lines) or roads (bands with their names, v — written upwards), lettered buildings, named buildings
+   (named — a place the text mentions that is not an answer; v — the name upwards), marks, a gate, an arrow ({x, y, t}) */
 function mkMap(m) {
-  const g = m.gate, txt = (x, y, cls, t) => `<text class="${cls}" x="${x}" y="${y}" text-anchor="middle">${esc(t)}</text>`;
-  return `<figure class="mk-map"><svg viewBox="0 0 ${m.w} ${m.h}" role="img" lang="tr" aria-label="Xarita: ${m.boxes.map(b => b.l).join(", ")} harfli binolar${m.marks.map(k => ", " + k.t).join("")}${g ? ", " + g.t : ""}">
+  const g = m.gate, marks = m.marks || [], txt = (x, y, cls, t, v, fs) => `<text class="${cls}" x="${x}" y="${y}" text-anchor="middle"${fs ? ` style="font-size:${fs}px"` : ""}${v ? ` transform="rotate(-90 ${x} ${y})" dominant-baseline="middle"` : ""}>${esc(t)}</text>`;
+  const ar = m.arrow;
+  return `<figure class="mk-map"><svg viewBox="0 0 ${m.w} ${m.h}" role="img" lang="tr" aria-label="Xarita: ${m.boxes.map(b => b.l).join(", ")} harfli binolar${(m.roads || []).map(r => ", " + r.t).join("")}${(m.named || []).map(r => ", " + r.t).join("")}${marks.map(k => ", " + k.t).join("")}${g ? ", " + g.t : ""}">
     <rect class="mk-mbg" width="${m.w}" height="${m.h}" rx="12"/>
-    ${m.paths.map(([a, b, c, d]) => `<line class="mk-mp" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join("")}
+    ${(m.paths || []).map(([a, b, c, d]) => `<line class="mk-mp" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join("")}
+    ${(m.roads || []).map(r => `<rect class="mk-mroad" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>`).join("")}
+    ${(m.roads || []).map(r => txt(r.tx != null ? r.tx : r.x + r.w / 2, r.ty != null ? r.ty : r.y + r.h / 2 + (r.v ? 0 : 3), "mk-mrt", r.t, r.v, r.fs)).join("")}
+    ${ar ? `<path class="mk-mar" d="M${ar.x} ${ar.y}l10-7v4h14v6h-14v4z"/>${txt(ar.x + 62, ar.y + 3.5, "mk-mrt", ar.t)}` : ""}
+    ${(m.named || []).map(b => `<rect class="mk-mn" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5"/>${txt(b.x + b.w / 2, b.y + b.h / 2 + (b.v ? 0 : 3), "mk-mnt", b.t, b.v, b.fs)}`).join("")}
     ${m.boxes.map(b => `<rect class="mk-mb" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="7"/>${txt(b.x + b.w / 2, b.y + b.h / 2 + 7, "mk-ml", b.l)}`).join("")}
-    ${m.marks.map(k => `<circle class="mk-mk" cx="${k.x}" cy="${k.y}" r="${k.r}"/>${txt(k.x, k.y + 4, "mk-mt", k.t)}`).join("")}
+    ${marks.map(k => `<circle class="mk-mk" cx="${k.x}" cy="${k.y}" r="${k.r}"/>${txt(k.x, k.y + 4, "mk-mt", k.t)}`).join("")}
     ${g ? `<rect class="mk-mg" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="7"/>${txt(g.x + g.w / 2, g.y + g.h / 2 + 4, "mk-mgt", g.t)}` : ""}
   </svg></figure>`;
 }

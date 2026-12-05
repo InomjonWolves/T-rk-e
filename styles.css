@@ -2573,6 +2573,11 @@ details.glass.mk-rvbox > summary { display: grid; grid-template-columns: 36px mi
 .mk-mp { stroke: var(--surface-solid); stroke-width: 14; stroke-linecap: round; }
 .mk-mb { fill: var(--surface-solid); stroke: var(--line-2); stroke-width: 1.5; }
 .mk-ml { fill: var(--accent-ink); font-family: inherit; font-size: 20px; font-weight: 800; }
+.mk-mroad { fill: var(--surface-solid); }
+.mk-mrt { fill: var(--ink-2); font-family: inherit; font-size: 10px; font-weight: 800; }
+.mk-mar { fill: var(--ink-2); }
+.mk-mn { fill: var(--surface-2); stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 3 2; }
+.mk-mnt { fill: var(--ink-2); font-family: inherit; font-size: 8.5px; font-weight: 700; }
 .mk-mk { fill: var(--sky-soft); stroke: var(--sky); stroke-width: 2; }
 .mk-mt { fill: var(--sky-ink); font-family: inherit; font-size: 10px; font-weight: 800; }
 .mk-mg { fill: var(--gold); }
