@@ -2169,6 +2169,521 @@ var MOCK = {
    "tr": "3. Bilet",
    "uz": "3-bilet",
    "free": true,
+   "l": {
+    "min": 45,
+    "extra": 10,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Sözleşme koşulları çok karmaşık, anlamak zor oldu.",
+         "Henüz imzalamadım, önce avukatıma göstermek istiyorum.",
+         "Evet, imzaladım; iki nüsha olduğu için bende bir kopya kaldı."
+        ],
+        "a": 1,
+        "e": "Savol: «Sözleşmeyi imzaladın mı?» (shartnomani imzaladingmi?) — «Hali imzolamadim, avval advokatimga koʻrsatmoqchiman». A savolga javob emas."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Bu şehir son yıllarda çok hızlı gelişti.",
+         "Ailemiz burada, köklü bir hayatımız var, ayrılmak kolay değil.",
+         "Büyük şehirlerde yaşamanın hem avantajı hem dezavantajı var."
+        ],
+        "a": 1,
+        "e": "Savol: «Bu şehirde neden yaşamaya devam ediyorsunuz?» — sababini aytadi: oilamiz shu yerda, ildizimiz bor."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "İşten sonra zihnimi boşaltıyor, benim için çok değerli.",
+         "Bu hobi çok popüler, pek çok insan ilgileniyor.",
+         "Bu hobiye başlamak için çok para ve zaman harcadım."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu hobiye neden bu kadar zaman ayırıyorsun?» — «Ishdan keyin fikrimni boʻshatadi, men uchun juda qadrli»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Başta zor göründü ama şimdi çok daha iyi hissediyoruz.",
+         "Değişiklikler hep tartışmalı olur, bu normal bir şey.",
+         "Değişiklik kararı çok hızlı alındı, daha iyi düşünülmeliydi."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu değişiklik doğru bir karar mıydı sence?» — fikrini aytadi: boshida qiyin tuyuldi, endi ancha yaxshi."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Stres bazen kendiliğinden geçiyor, çok endişelenme.",
+         "İşte çok önemli bir sunum vardı, yoğun bir şekilde hazırlandım.",
+         "Stresli olmak sağlık için zararlı, daha dikkatli olmalısın."
+        ],
+        "a": 1,
+        "e": "Savol: «Geçen hafta neden bu kadar stresliydin?» — sababi: ishda muhim taqdimot bor edi."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Eve geç gelmek bazen kaçınılmaz oluyor.",
+         "Akşam yemeklerini dışarıda yemek çok pahalıya çıkıyor.",
+         "Yolda eski bir arkadaşıma rastladım, kısa bir sohbet ettik."
+        ],
+        "a": 2,
+        "e": "Savol: «Bu akşam neden eve geç geldin?» — sababi: yoʻlda eski doʻstimni uchratib, biroz suhbatlashdik."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Evet, aldım; eskisi çok yavaşlamıştı, artık çok memnunum.",
+         "Yeni telefon modelleri her yıl çıkıyor, takip etmek zor.",
+         "Telefon almadan önce fiyatları iyice karşılaştırmak lazım."
+        ],
+        "a": 0,
+        "e": "Savol: «Yeni telefon aldın mı sonunda?» — «Ha, oldim; eskisi juda sekinlashgan edi»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Konserler genellikle çok geç bitiyor, yorucu oluyor.",
+         "Bilet almayı unuttum, fark ettiğimde hepsi dolmuştu.",
+         "O sanatçının konseri geçen yıl da çok güzeldi, kaçırmıştım."
+        ],
+        "a": 1,
+        "e": "Savol: «Neden o konsere gitmedin, çok güzelmiş» — sababi: chipta olishni unutibman, hammasi sotilib ketgan."
+       }
+      ],
+      "audio": {
+       "media": "3-mock",
+       "from": 0,
+       "to": 99,
+       "once": true
+      }
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Göç (migratsiya) haqidagi matnni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "qs": [
+       {
+        "q": "Göç kavramı yalnızca uluslararası sınırları aşan nüfus hareketlerini kapsamaktadır.",
+        "a": 1,
+        "e": "Yanlış: koʻchish «bir ülke içinde olabileceği gibi uluslararası bir sınırı geçerek de» boʻladi — faqat xalqaro emas."
+       },
+       {
+        "q": "İnsani hareketliliği tanımlamada temel ölçüt gönüllülük ya da zorunluluk olmaktadır.",
+        "a": 0,
+        "e": "Doğru: «en temel unsur, bu hareketlerin gönüllü mü yoksa zorunlu şekilde mi gerçekleştiğidir»."
+       },
+       {
+        "q": "Göç kavramı hem toplumsal bir neden hem de sonuç olarak değerlendirilebilmektedir.",
+        "a": 0,
+        "e": "Doğru: ijtimoiy va iqtisodiy oʻzgarishlar natijasida paydo boʻlsa — natija, ularga hissa qoʻshsa — sabab deb qaraladi."
+       },
+       {
+        "q": "Yurt dışında öğrenim gören öğrenciler göç tanımının kapsamı dışında tutulmaktadır.",
+        "a": 1,
+        "e": "Yanlış: 4–5 yilini boshqa joyda oʻqishga sarflaydigan talabalar ham koʻchish tushunchasiga kiradi."
+       },
+       {
+        "q": "Göçün farklı disiplinleri kapsaması, kavrama ortak bir tanım getirilmesini güçleştirmektedir.",
+        "a": 0,
+        "e": "Doğru: koʻp fan va sohalarni qamrab olgani uchun taʼriflash qiyinlashadi, har soha oʻz taʼrifini ishlatadi."
+       },
+       {
+        "q": "Toplumbilimciler göç olgusunu hukuki sınırlar temelinde ele almaktadır.",
+        "a": 1,
+        "e": "Yanlış: jamiyatshunoslar koʻchishni ijtimoiy tartibga taʼsiri orqali oʻrganadi; huquqiy maqomlar — huquqshunoslarning mavzusi."
+       }
+      ],
+      "audio": {
+       "media": "3-mock",
+       "from": 99,
+       "to": 425.1,
+       "once": true
+      }
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Farkındalığın Değişim İçin Yetmediği Durumlar",
+       "Tehlike Olmasa da Devreye Giren Korku",
+       "Kırılmaların Kimliği Derinleştirmesi",
+       "Zihnin Kendi Kendini Haklı Çıkarma Eğilimi",
+       "Öz Farkındalığın Yanlış Uygulanmasının Sonuçları",
+       "Kriz Anlarında Verilen Kararların Önemi"
+      ],
+      "qs": [
+       {
+        "q": "1. konuşmacı",
+        "a": 3,
+        "e": "1-notiq — inson ongi oʻzini aslidagidan izchil va mantiqiy koʻradi, oʻtgan qarorlar keyin oqlanadi: D."
+       },
+       {
+        "q": "2. konuşmacı",
+        "a": 1,
+        "e": "2-notiq — haqiqiy xavf boʻlmasa ham qoʻrquv ishga tushadi (rad etilish, muvaffaqiyatsizlik qoʻrquvi): B."
+       },
+       {
+        "q": "3. konuşmacı",
+        "a": 2,
+        "e": "3-notiq — inqiroz va yoʻqotishlar kimlikni yetuklashtiradi, «sarsılmadan geçirilen bir hayat, sınanmamış bir kimlik»: C."
+       },
+       {
+        "q": "4. konuşmacı",
+        "a": 0,
+        "e": "4-notiq — «Anlamak değişmek için yeterli değildir», farkındalık — boshlanish, oxirgi nuqta emas: A. Ortiqcha: E va F."
+       }
+      ],
+      "audio": {
+       "media": "3-mock",
+       "from": 425.1,
+       "to": 665,
+       "once": true
+      }
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "map": {
+       "w": 370,
+       "h": 196,
+       "gate": {
+        "t": "Giriş Kapısı",
+        "x": 66,
+        "y": 178,
+        "w": 64,
+        "h": 16
+       },
+       "boxes": [
+        {
+         "l": "A",
+         "x": 326,
+         "y": 142,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "B",
+         "x": 326,
+         "y": 56,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "C",
+         "x": 202,
+         "y": 142,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "D",
+         "x": 115,
+         "y": 142,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "E",
+         "x": 99,
+         "y": 65,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "F",
+         "x": 65,
+         "y": 10,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "G",
+         "x": 13,
+         "y": 96,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "H",
+         "x": 323,
+         "y": 10,
+         "w": 22,
+         "h": 22
+        }
+       ],
+       "named": [
+        {
+         "t": "Hemşire Masası",
+         "x": 139,
+         "y": 4,
+         "w": 120,
+         "h": 34,
+         "fs": 7
+        },
+        {
+         "t": "Laboratuvar",
+         "x": 176,
+         "y": 58,
+         "w": 110,
+         "h": 36,
+         "fs": 7
+        },
+        {
+         "t": "Terapi Odası",
+         "x": 309,
+         "y": 80,
+         "w": 56,
+         "h": 40,
+         "fs": 6
+        },
+        {
+         "t": "Vestiyer",
+         "x": 5,
+         "y": 134,
+         "w": 80,
+         "h": 38,
+         "fs": 7
+        },
+        {
+         "t": "Giysi Dolabı",
+         "x": 140,
+         "y": 136,
+         "w": 58,
+         "h": 34,
+         "fs": 5.5
+        },
+        {
+         "t": "Giysi Dolabı",
+         "x": 227,
+         "y": 136,
+         "w": 52,
+         "h": 34,
+         "fs": 5.5
+        }
+       ],
+       "img": {
+        "src": "img/mock/b3-kroki.jpg",
+        "w": 1000,
+        "h": 715,
+        "alt": "Kroki: Giriş Kapısı, Vestiyer, Giysi Dolabı, Laboratuvar, Hemşire Masası, Terapi Odası; A–H harfli xonalar"
+       }
+      },
+      "qs": [
+       {
+        "q": "Hasta Odası",
+        "a": 0,
+        "e": "Hasta odası — kirish koridorining sharqiy uchi, janubi-sharqiy burchak: A."
+       },
+       {
+        "q": "Dinlenme Odası",
+        "a": 4,
+        "e": "Dinlenme odası — gʻarbiy qanotning oʻrta qismi, xodimlar dam oladigan koʻp vazifali xona: E."
+       },
+       {
+        "q": "Acil Müdahale Odası",
+        "a": 6,
+        "e": "Acil müdahale — binaning janubi-gʻarbiy chiqiq qismi, ataylab alohida joylashgan: G."
+       },
+       {
+        "q": "Muayene Odası",
+        "a": 1,
+        "e": "Muayene odası — sharqiy devor boʻylab shimolga, oʻrta-sharqda; uning janubiy qoʻshnisi — Terapi Odası: B."
+       },
+       {
+        "q": "İdari Ofis",
+        "a": 7,
+        "e": "İdari ofis — shimoli-sharqiy burchak: H. Ortiqcha harflar: C, D (tibbiy chiqindi xonasi — kiyim shkaflarining gʻarbida) va F (shimoli-gʻarbiy burchak — shifokor xonasi)."
+       }
+      ],
+      "audio": {
+       "media": "3-mock",
+       "from": 665,
+       "to": 1045.9,
+       "once": true
+      }
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "h": "1-suhbat · Diksiyon",
+        "q": "Aşağıdaki ifadelerden hangisi yanlıştır?",
+        "o": [
+         "L’den sonra gelen A harfi Türkçede her zaman ince okunmalıdır.",
+         "Lamba ve laf kelimeleri doğru telaffuzda kalın A ile söylenmelidir.",
+         "Bu hata özellikle genç nesil arasında yaygın bir diksiyon sorunu olarak öne çıkmaktadır."
+        ],
+        "a": 1,
+        "e": "Notiq: L dan keyingi A ingichka aytiladi, «asla kalın söylenmez»; «laf, lazım, lamba» ni yoʻgʻon aytish — eng koʻp uchraydigan xato. Demak B notoʻgʻri."
+       },
+       {
+        "q": "Aşağıdaki ifadelerden hangisi doğrudur?",
+        "o": [
+         "Konuşmacı diksiyon hatalarının yalnızca eğitimsiz kişilerde görüldüğünü düşünmektedir.",
+         "L’den sonra gelen A kuralı Türkçede yalnızca bazı kelimelere uygulanmaktadır.",
+         "Konuşmacıya göre bu hata gençler arasında giderek yaygınlaşan bir telaffuz sorunudur."
+        ],
+        "a": 2,
+        "e": "«En yaygın hatalardan biri şu anda gençler arasında» — C toʻgʻri; A va B notiq aytganiga zid."
+       },
+       {
+        "h": "2-suhbat · Titan",
+        "q": "Titan’da hidrojenin yüzeye yakın azalması neden yaşam kanıtı olarak değerlendirilmektedir?",
+        "o": [
+         "Hidrojenin Titan’ın atmosferinde normalde hiç bulunmaması gerektiği için",
+         "McKay’in hipotezine göre oradaki canlıların hidrojen tükettiği ve bu tüketimin ölçülebilir bir azalmaya yol açacağı öngörüldüğü için",
+         "Hidrojenin sıvı metanla birleşerek organik bileşikler oluşturduğunun bilinmesi nedeniyle"
+        ],
+        "a": 1,
+        "e": "Olim taxmini: u yerdagi tirik mavjudotlar vodorod isteʼmol qiladi, shuning uchun yuzaga yaqin vodorod kamayishi kerak: B."
+       },
+       {
+        "q": "Aşağıdaki ifadelerden hangisi yanlıştır?",
+        "o": [
+         "Titan’daki göller, dünyadakilerin aksine metan içermektedir.",
+         "McKay, sonda verilerini beklemeden önce hipotezini yayımlamıştır.",
+         "Sonda verileri McKay’in öngörülerini yalnızca kısmen doğrulamıştır."
+        ],
+        "a": 2,
+        "e": "Zond maʼlumoti olimning aytganini toʻliq tasdiqladi («tam adamın dediği çıkıyor») — «qisman» degan C notoʻgʻri."
+       },
+       {
+        "h": "3-suhbat · Mimar Sinan",
+        "q": "Konuşmacı, Mimar Sinan’ın iyi bir matematikçi olması gerektiğini nasıl gerekçelendirmektedir?",
+        "o": [
+         "Dönemin kaynaklarında Sinan’ın matematik eğitimi aldığına dair bilgiler bulunduğunu söyleyerek",
+         "O çağda yapılar inşa edebilmenin ancak güçlü bir matematiksel altyapıyla mümkün olabileceğini ima ederek",
+         "Sinan’ın eserlerinin geometrik oranları incelendiğinde matematiksel mükemmelliğini ortaya koyduğunu belirterek"
+        ],
+        "a": 1,
+        "e": "«Onu bilmiyorum ama olması lazım… yoksa o binaları yapamaz» — xulosa orqali asoslaydi: B."
+       },
+       {
+        "q": "Aşağıdaki ifadelerden hangisi doğrudur?",
+        "o": [
+         "Konuşmacı, Mimar Sinan’ın matematik dehası olduğunu kesin bir bilgi olarak sunmaktadır.",
+         "Konuşmacı, Sinan’ın matematiksel yetkinliğini çıkarımsal bir mantıkla savunmakta ancak bunu kesin bir bilgi olarak sunmaktan kaçınmaktadır.",
+         "Konuşmacı, Sinan’ın eserlerinin niteliğinden çok sayısına odaklanarak büyüklüğünü ön plana çıkarmaktadır."
+        ],
+        "a": 1,
+        "e": "Notiq «bilmiyorum ama olması lazım» deydi — aniq maʼlumot sifatida emas, mantiqiy xulosa sifatida: B."
+       }
+      ],
+      "audio": {
+       "media": "3-mock",
+       "from": 1045.9,
+       "to": 1337.7,
+       "once": true
+      }
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Postmodern taʼlim haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Postmodern eğitim anlayışına göre bilginin temel işlevi aşağıdakilerden hangisiyle en iyi açıklanabilir?",
+        "o": [
+         "Bilginin kalıcı ve evrensel doğrulara dayanan bir birikim olarak kuşaktan kuşağa aktarılması",
+         "Bilginin öğrenilmesinden çok tüketilmesi ve ona erişim yollarının kazandırılması",
+         "Bilginin standart müfredat çerçevesinde sistematik biçimde öğrenciye aktarılması"
+        ],
+        "a": 1,
+        "e": "«Bilginin öğrenilmesinden çok tüketilmesi önem kazanmaktadır… eğitimin görevi bilgiyi elde etmenin yollarını öğretmek»: B."
+       },
+       {
+        "q": "Postmodern eğitimde öğretmen-öğrenci ilişkisine dair aşağıdaki çıkarımlardan hangisi metinle en tutarlıdır?",
+        "o": [
+         "Öğretmen, bilginin tek ve otoriter kaynağı olmaya devam etmeli, ancak daha demokratik bir dil benimsemelidir.",
+         "Öğretmenin otoritesi tamamen ortadan kaldırılmalı, onun yerine öğrenci kendi kendini yönetmelidir.",
+         "Öğretmen ile öğrenci arasındaki hiyerarşik mesafe, güven temelli bir ilişkiyle ikame edilmelidir."
+        ],
+        "a": 2,
+        "e": "Postmodern taʼlim oʻqituvchi va oʻquvchi orasidagi jarlikni olib tashlab, ishonchga asoslangan munosabatni oldinga chiqaradi: C."
+       },
+       {
+        "q": "Aşağıdaki ifadelerden hangisi postmodern eğitim anlayışıyla doğrudan çelişir?",
+        "o": [
+         "Her mekân ve ortam, eğitimin gerçekleşebileceği bir alan olarak kabul edilmelidir.",
+         "Evrensel ve nesnel doğrulara dayanan tek bir ulusal müfredat tüm öğrencilere uygulanmalıdır.",
+         "Öğretim programları çok kültürlü ve çok yönlü bir içerik anlayışına sahip olmalıdır."
+        ],
+        "a": 1,
+        "e": "Postmodern yondashuv «kati bir program anlayışına karşı çıkar», universal haqiqatlar oʻrnini yoʻqotgan — yagona qatʼiy dastur unga zid: B."
+       },
+       {
+        "q": "Metne göre sanayi sonrası toplumda bireyden beklenen temel niteliklerin ortak paydası nedir?",
+        "o": [
+         "Uzmanlaşmış teknik beceri ve iş verimliliğine odaklanma",
+         "Esneklik, özerklik, iletişim ve iş birliği gibi dinamik yetkinlikler",
+         "Standart sınav başarısı ve akademik bilgi birikimi"
+        ],
+        "a": 1,
+        "e": "Ijodkorlik, tanqidiy fikrlash, moslashuvchanlik, mustaqillik, muloqot, hamkorlik: B."
+       },
+       {
+        "q": "Postmodernizmin eğitim felsefesi olarak eleştirilmesinin temel gerekçesi nedir?",
+        "o": [
+         "Öğrenci merkezli yaklaşımı ön plana çıkararak öğretmenin rolünü sınırlaması",
+         "Eğitimsel çıkarımlarının yetersiz kalması, ağırlıklı olarak siyasal, sosyal ve ekonomik alanlara yönelmesi",
+         "Evrensel bilgi anlayışını tamamen reddederek kültürel göreceliği mutlaklaştırması"
+        ],
+        "a": 1,
+        "e": "«Eğitim felsefesi olmaktan çok siyasal, sosyal ve ekonomik alanlara yönelmesi nedeniyle çok eleştirilmiştir»: B."
+       },
+       {
+        "q": "Postmodern eğitim anlayışında “görecelik” kavramının program tasarımına yansıması nasıl yorumlanabilir?",
+        "o": [
+         "Programın sabit ve herkese eşit biçimde uygulanan bir çerçeve içinde tutulması gerektiği",
+         "Farklı kültürel değerlerin ve bireysel gerçekliklerin programa yansıtılmasını zorunlu kılan esnek bir yaklaşım",
+         "Bilimsel bilginin programdaki ağırlığının artırılarak göreceliğin sınırlandırılması"
+        ],
+        "a": 1,
+        "e": "Dasturlarda koʻp qirralilik va koʻp madaniyatlilik, nisbiylik va individuallik — moslashuvchan yondashuv: B."
+       }
+      ],
+      "audio": {
+       "media": "3-mock",
+       "from": 1337.7,
+       "to": 1732.7,
+       "once": true
+      }
+     }
+    ]
+   },
    "r": {
     "min": 60,
     "parts": [
@@ -2695,6 +3210,543 @@ var MOCK = {
         ],
         "kw": "lisansüstü|yüksek lisans|doktora|yabancı dil|şart|akademik|kaynak|kariyer|bilim|eşitlik|yetenek|yurt dışı|uzmanlık",
         "m": "Lisansüstü eğitimde yabancı dil şartı, akademik kalite ile fırsat eşitliği arasındaki dengeyi ilgilendiren önemli bir konudur.\n\nŞartı savunanların güçlü gerekçeleri var. Bugün bilimsel makalelerin ve kaynakların büyük bölümü yabancı dillerde, özellikle İngilizce yayımlanıyor. Yabancı dil bilmeyen bir araştırmacı, alanındaki en güncel çalışmaları takip etmekte zorlanır. Ayrıca yabancı dil, uluslararası konferanslara katılmayı, ortak projeler yürütmeyi ve araştırma sonuçlarını dünyaya duyurmayı mümkün kılar.\n\nÖte yandan şarta karşı çıkanların argümanları da göz ardı edilemez. Herkes kaliteli dil eğitimine aynı ölçüde erişemiyor; özellikle küçük şehirlerde ya da maddi imkânı sınırlı ailelerde büyüyen yetenekli öğrenciler bu şart yüzünden elenebiliyor. Dil sınavına hazırlanmak, öğrencinin asıl uzmanlık alanına ayırması gereken zamanı da azaltıyor. Üstelik iyi yabancı dil bilen başarılı öğrencilerin yurt dışına gidip geri dönmemesi riski de var.\n\nBana göre yabancı dil şartı kaldırılmamalı, ancak daha adil bir hâle getirilmelidir. Üniversiteler lisansüstü öğrencilere ücretsiz dil kursları sunmalı, şart girişte değil eğitim süresince aşamalı olarak aranmalıdır. Kısacası amaç öğrenciyi elemek değil, onu uluslararası bilim dünyasına hazırlamak olmalıdır."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "tr": "4. Bilet",
+   "uz": "4-bilet",
+   "free": true,
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "Dünyanın Dört Bir Yanından Danslar",
+      "text": "Vals, 16. yüzyılın ortalarında Fransa’nın Provence bölgesinde ortaya çıkmış olsa da asıl ününü Johann Strauss’un müziğinin etkisiyle (1) ___ kazanmıştır. Aristokratların gözdesi olan bu dans türü, baloların vazgeçilmez eğlencelerinden biridir. 3/4’lük adımlarla yapılan bu dans türü romantik ve duygusaldır; erkekle kadını zarif bir şekilde bir araya getirir.\n\nCumbia’nın kökeni (2) ___ dayanıyor olsa da Arjantin bu dansı kendilerine mal etmeyi başarmıştır. Klasik cumbia dansı salsaya oldukça benzer hareketlerden oluşsa bile temelde oldukça farklıdır. Arjantin’de cumbia villera ve cumbia santafesina gibi farklı türleri de bulunmaktadır.\n\nZeybek, Türkiye’nin daha çok batı bölgelerinde yapılan bir danstır. Dansın içindeki diz vurma, sekme ve yürüyüşler; zeybek dansı yapan kişinin kendine güvenini ve (3) ___ gösterir. En ağır ve gösterişli zeybek oyunlarına Muğla ve Aydın’da rastlanır.\n\nAdumu dansı, Kenya ve Tanzanya’da Maasai kabilesinin erkeklerinin yaptığı ilginç bir dans türüdür. “Zıplama dansı” olarak bilinen bu dans, kabilenin erkeklerinin (4) ___ geçişini simgeler. Erkekler geleneksel törenlerde yarım çember oluşturur ve ellerinden geldiğince yükseğe (5) ___ çalışır.\n\nKathakali; oyunculuk, dans ve makyajın muhteşem bir birleşimidir. El, kol, ayak hareketleri ve özellikle mimik hareketleri ön plandadır. Toplam 9 çeşit yüz ifadesi kullanılmaktadır. Yeşile boyanmış sanatçı iyi karakteri temsil ederken (6) ___ boyanmış sanatçı kötü karakteri temsil eder.",
+      "o": [
+       "Viyana’da",
+       "kırmızıya",
+       "Kolombiya’ya",
+       "zıplamaya",
+       "meydan okuyuşunu",
+       "yetişkinliğe",
+       "sarıya",
+       "ormana"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 0,
+        "e": "Vals mashhurlikni Strauss musiqasi taʼsirida «Viyana’da» — Venada qozongan. Joy kelishigi (-da) «kazanmıştır» bilan mos."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 2,
+        "e": "«Kökeni Kolombiya’ya dayanıyor» — ildizi Kolumbiyaga borib taqaladi. «Dayanmak» joʻnalish kelishigini (-ya) talab qiladi."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 4,
+        "e": "«Kendine güvenini ve meydan okuyuşunu gösterir» — oʻziga ishonchini va dadil chaqiriqini koʻrsatadi: ikkalasi tushum kelishigida."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 5,
+        "e": "«Yetişkinliğe geçişini simgeler» — yigitlikdan katta yoshga oʻtishini ramziy ifodalaydi."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 3,
+        "e": "«Yükseğe zıplamaya çalışır» — iloji boricha baland sakrashga harakat qiladi («Zıplama dansı»)."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 1,
+        "e": "Yashilga boʻyalgan — yaxshi qahramon, «kırmızıya boyanmış» — yomon qahramon. Ortiqcha soʻzlar: «sarıya», «ormana»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Geçen yıl boyunca hiç hastaneye gitmek zorunda kalmadım, sağlıklı olmak gerçekten güzel.",
+       "Haftalarca ilaç kullandım ama asıl farkı ellerin dokunuşu yarattı.",
+       "Deftere not almaktan sıkılmıştım, artık her şey kayıt altında, bir sonraki randevuyu da hatırlatıyorlar.",
+       "Uzman biri yapıyor diye ikna oldum, yoksa böyle şeyleri kendim denesem hiç aklım rahat etmezdi.",
+       "Ne ilaç ne tahlil — sadece karşımda oturan biri ve kelimeler, ama bazen bu ikisi yeter.",
+       "Biraz yorgunluk diye geçiştiriyordum, meğer kalp sessiz sedasız bir şeyler yapıyormuş.",
+       "Artık fotoğraflarda ağzımı kapatmıyorum, hatta bazen özellikle gülümsüyorum.",
+       "Tabağıma bakarken ‘bu yemek mi?’ diye sorduğum zamanlar geride kaldı, hem lezzetli hem işe yarıyor.",
+       "Artık gözlüğümü arayarak güne başlamıyorum, bu kadar basit bir şeyin hayatımı bu kadar değiştireceğini tahmin etmezdim.",
+       "İlaçlarımı düzenli almak için telefona hatırlatıcı kurdum, artık hiç atlamıyorum."
+      ],
+      "qs": [
+       {
+        "q": "DİŞ KLİNİĞİ — BEYAZ GÜLÜŞ: İmplant, zirkonyum kaplama, diş beyazlatma ve ortodonti hizmetleri. Dijital röntgen, steril ekipman, deneyimli uzman kadro. İlk muayene ücretsizdir!",
+        "a": 6,
+        "e": "Tish klinikasi — endi suratlarda ogʻzini yopmaydi, tabassum qiladi: G."
+       },
+       {
+        "q": "FİZYOTERAPİ VE REHABİLİTASYON MERKEZİ: Bel fıtığı, boyun düzleşmesi, spor yaralanmaları ve felç sonrası rehabilitasyon. Uzman fizyoterapist eşliğinde kişiye özel tedavi programı. Evde tedavi hizmeti de mevcuttur.",
+        "a": 1,
+        "e": "Fizioterapiya — dori emas, qoʻl bilan davolash («ellerin dokunuşu»): B."
+       },
+       {
+        "q": "PSİKOLOJİ KLİNİĞİ — ONLINE VE YÜZ YÜZE: Kaygı bozukluğu, depresyon, ilişki sorunları ve kişisel gelişim için uzman psikolog desteği. Gizlilik esastır. Online seans seçeneği mevcuttur. İlk görüşme tanışma amaçlıdır.",
+        "a": 4,
+        "e": "Psixolog — na dori, na tahlil, faqat qarshida oʻtirgan odam va soʻzlar: E."
+       },
+       {
+        "q": "GÖZ KLİNİĞİ — LAZER VE MUAYENE: Miyopi, hipermetropi ve astigmat tedavisi için lazer göz ameliyatı. Gözlük ve lens kullanmaktan kurtulun. Ücretsiz ön muayene ile uygunluk testi yapılmaktadır. Taksit imkânı mevcuttur.",
+        "a": 8,
+        "e": "Lazer operatsiya — endi koʻzoynakni qidirib kun boshlamaydi: I."
+       },
+       {
+        "q": "CİLT VE GÜZELLİK KLİNİĞİ: Botoks, dolgu, lazer epilasyon, leke tedavisi ve cilt bakımı. Uzman dermatolog gözetiminde tüm işlemler gerçekleştirilmektedir. Sonbahar kampanyası: Lazer epilasyonda %30 indirim!",
+        "a": 3,
+        "e": "Hamma muolajalar mutaxassis dermatolog nazoratida — «uzman biri yapıyor diye ikna oldum»: D."
+       },
+       {
+        "q": "ÇOCUK SAĞLIĞI VE HASTALIKLARI POLİKLİNİĞİ: 0–16 yaş arası çocukların sağlık takibi, aşı programı, büyüme-gelişme kontrolü ve hastalık tedavisi. Deneyimli pediatrist, oyun odası, çocuk dostu ortam. Ebeveynlere danışmanlık hizmeti.",
+        "a": 2,
+        "e": "Bolaning sogʻligʻi va emlash jadvali kuzatib boriladi — daftar kerak emas, keyingi qabul ham eslatiladi: C."
+       },
+       {
+        "q": "KARDİYOLOJİ POLİKLİNİĞİ — KALP SAĞLIĞI: Tansiyon, kalp ritim bozukluğu, damar tıkanıklığı ve koroner hastalıklar için uzman kardiyolog. EKG, efor testi, ekokardiyografi hizmetleri mevcuttur. Erken teşhis hayat kurtarır!",
+        "a": 5,
+        "e": "Kardiologiya — «charchoq» deb oʻylagan, aslida yurak muammosi ekan: F."
+       },
+       {
+        "q": "BESLENME VE DİYET POLİKLİNİĞİ: Kilo yönetimi, sporcu beslenmesi, çocuk beslenmesi ve kronik hastalık diyetleri için uzman diyetisyen. Online randevu imkânı. Kişiye özel beslenme programı ve haftalık takip dâhildir.",
+        "a": 7,
+        "e": "Parhez — ovqat ham mazali, ham foydali: H. Ortiqcha vaziyatlar: A va J."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Sanatın Toplumsal İşlevi",
+      "o": [
+       "Antika Mobilya Restorasyonu",
+       "Dijital Çağda Sanat: Demokratikleşme ve Yeni Sorular",
+       "Kamusal Sanat ve Kentsel Kimlik",
+       "Müzayedelerde Sanat Eserlerinin Fiyatlandırılması",
+       "Sanat Eğitiminin Önemi ve Tehdit Altındaki Yeri",
+       "Sanatın Köklü ve Çok Katmanlı Toplumsal Rolü",
+       "Sanatın Siyasi ve Aktivist Boyutu",
+       "Sanatın Terapötik ve İyileştirici Gücü"
+      ],
+      "qs": [
+       {
+        "h": "I. paragraf",
+        "q": "Sanat, insanlık tarihi boyunca salt estetik bir etkinlik olmanın çok ötesinde köklü ve çok katmanlı bir anlam taşımıştır. Mağara duvarlarına kazınan ilk görsel işaretlerden günümüz kent müdahalelerine kadar uzanan bu köklü yolculuk, sanatın toplumsal iletişim, ortak kimlik inşası ve kolektif bellek için vazgeçilmez bir işlev gördüğünü açıkça ortaya koymaktadır. Her çağın sanatsal ifade biçimleri, o dönemin kaygılarını, değerlerini ve çelişkilerini yansıtan canlı bir ayna işlevi üstlenmiştir. Sanat, iktidar ilişkilerini görünür kılar, dışlananların sesini duyurur ve yüzyıllar ötesine taşınan kolektif deneyimleri anlam katmanlarıyla örülü biçimde kalıcılaştırır. Bu açıdan değerlendirildiğinde sanat, insan medeniyetinin hem belgesi hem de şekillendiricisi olarak okunmaktadır.",
+        "a": 5,
+        "e": "Gʻor rasmlaridan bugungi kungacha sanʼatning jamiyatdagi koʻp qatlamli roli — F."
+       },
+       {
+        "h": "II. paragraf",
+        "q": "Siyasi sanat, adaletsizliği ifşa etme, toplumsal bilinci uyandırma ve dönüşüm süreçlerine zemin hazırlama konusundaki derin ve kalıcı gücünü tarih boyunca defalarca kanıtlamıştır. Yıkıcı siyasi hicivden sivil haklar hareketinin müziğine, sokak sanatından kavramsal enstalasyonlara kadar sanatçılar, sesi kısılan grupların sözcüsü ve aynası olmuştur. Bu eserler, salt bir siyasi mesaj taşıyan broşürlerden çok daha fazlasıdır; çünkü duygusal derinlikleri ve biçimsel özgünlükleri sayesinde soyut argümanların bir türlü ulaşamadığı yüreklere ve zihinlere dokunabilmektedir. Picasso’nun Guernica’sı, toplumsal acıyı soyut istatistiklerden çok daha güçlü biçimde aktaran zamansız bir örnek olarak bu ilişkiyi simgelemektedir.",
+        "a": 6,
+        "e": "Adolatsizlikni fosh qilish, fuqarolik huquqlari, Guernica — siyosiy sanʼat: G."
+       },
+       {
+        "h": "III. paragraf",
+        "q": "Kamusal sanat, şehirlerin görsel kimliğini şekillendirirken aynı zamanda gündelik yaşama anlam katmakta ve topluluk bağlarını pekiştirmektedir. Sıradan bir duvarı, köprü kemerini ya da terk edilmiş bir meydanı dönüştüren heykeller, mozaikler, anıtsal duvar resimleri ve ışık enstalasyonları, o mekânla kurulan ilişkiyi ve deneyimi köklü biçimde değiştirmektedir. En başarılı ve kalıcı örnekler, yerel sakinlerin yaratım sürecine dâhil edilerek tasarlandığı, dolayısıyla kolektif bellek ile ortak değerleri gerçekten somutlaştıran eserler olmaktadır. Kamusal sanat aynı zamanda dışlayıcı ve erişimi kısıtlı müze mekânlarının ötesinde sanatla karşılaşmayı demokratikleştirmekte; sanatı yalnızca belirli bir kitleye değil, tüm kentlilere açık bir deneyim hâline getirmektedir.",
+        "a": 2,
+        "e": "Haykallar, mozaikalar, devoriy rasmlar shahar qiyofasini shakllantiradi — C."
+       },
+       {
+        "h": "IV. paragraf",
+        "q": "Sanat eğitiminin değeri ve gerekliliği, giderek artan bütçe baskıları altında kurumlarda ciddi tehditlerle karşı karşıyadır. Geniş örneklemlerle yürütülen araştırmalar, sanat derslerinin yalnızca yaratıcılığı değil eleştirel düşünme, duygusal zekâ, kültürlerarası empati ve ekip çalışması gibi temel yetkinlikleri de anlamlı biçimde geliştirdiğini tutarlı biçimde ortaya koymaktadır. Buna karşın pek çok okul sistemi, bu dersleri ölçülebilir akademik performansla doğrudan ilişkilendirmenin güçlüğü gerekçesiyle müfredatın çeperlerine iterek tercihli etkinlikler düzeyine indirgemektedir. Bu yaklaşım son derece kısa görüşlüdür; zira yaratıcı ve sanatsal düşünme becerilerinden yoksun bireyler, teknoloji ve sosyal dönüşümün birlikte hızlandığı çağımızda giderek daha büyük bir dezavantajla karşılaşmaktadır.",
+        "a": 4,
+        "e": "Byudjet bosimi ostida sanʼat darslari — E."
+       },
+       {
+        "h": "V. paragraf",
+        "q": "Dijital teknoloji, sanatsal üretim, dağıtım ve tüketim biçimlerini kökten ve geri dönülmez biçimde dönüştürmektedir. Dijital çizim araçları, yapay zekâ destekli yaratım yazılımları ve erişilebilir video prodüksiyon platformları, daha önce pahalı ekipmana bağımlı olan sanatsal üretimi pek çok bireye açmıştır. Çevrim içi platformlar ve sosyal medya kanalları, sanatçıların galeri ve ajans gibi geleneksel kapı bekçilerini devre dışı bırakarak kitlelerle doğrudan ilişki kurmasını mümkün kılmaktadır. Ancak bu demokratikleşme süreci aynı zamanda ciddi soruları da gündeme taşımaktadır. Algoritmaların hangi içerikleri görünür kıldığı, dijital platformlarda sanatçı emeğinin nasıl karşılık bulacağı ve yapay zekâ tarafından üretilen içeriklerin telif hukuku bakımından nasıl konumlandırılacağı bunların en acil olanlarıdır.",
+        "a": 1,
+        "e": "Raqamli vositalar, algoritmlar, mualliflik huquqi savollari — B."
+       },
+       {
+        "h": "VI. paragraf",
+        "q": "Sanatın iyileştirici ve terapötik gücü üzerine yürütülen araştırmalar, son yıllarda hem nitelik hem de nicelik açısından kayda değer bir ivme kazanmıştır. Müzik terapisi, dans-hareket terapisi ve görsel sanatlar temelli müdahaleler, çeşitli klinik ortamlara giderek artan bir hızla entegre edilmektedir. Travma tedavisinde müzik ve hikâye anlatıcılığının, depresyonda görsel sanat atölyelerinin ve demans hastalarında sanat etkinliklerinin bilişsel gerilemeyi yavaşlattığına dair bulgular giderek güçlenmektedir. Bu veriler, sanatı yalnızca keyfî bir lüks ya da entelektüel bir zevk olarak değil, insanın temel refahı için derin ve işlevsel bir gereksinim olarak yeniden konumlandırmaktadır. Söz konusu bulgular sağlık politikası tartışmalarında giderek daha fazla yer bulmaktadır.",
+        "a": 7,
+        "e": "Musiqa terapiyasi, travma, demans — davolovchi kuch: H. Ortiqcha: A va D."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Bağırsak Mikrobiyomu",
+      "text": "İnsan vücudu, yaklaşık otuz yedi trilyon insan hücresinden oluşmaktadır. Ancak son araştırmalar, vücudumuzda insan hücrelerine eşit ya da daha fazla sayıda mikroorganizmanın yaşadığını ortaya koymaktadır. Bu mikroorganizmaların büyük çoğunluğu bağırsaklarda yerleşik olup birlikte bağırsak mikrobiyomu adıyla anılan devasa ve son derece karmaşık bir ekosistemi oluştururlar. Son on beş yılda bu alandaki araştırmalar inanılmaz bir ivme kazanmış; bağırsak mikrobiyomunun yalnızca sindirimle değil, bağışıklık sistemi, ruh hâli, beyin işlevi ve hatta kronik hastalıkların gelişimi ile de yakından ilişkili olduğu anlaşılmıştır. Bu çarpıcı bulgular, mikrobiyomu günümüz tıbbının en heyecan verici ve umut vadeden yeni sınır alanlarından biri hâline getirmiştir. Mikrobiyomun yaşlanma süreciyle olan ilişkisi de sağlıklı yaşamın biyolojik sırlarını çözmeye yönelik araştırmalarda giderek daha merkezî bir yer edinmektedir.\n\nBağırsak mikrobiyomunun en kritik işlevlerinden biri, bağışıklık sisteminin sürekli ve hassas biçimde düzenlenmesidir. Bağırsak, vücudun dış çevreyle temas ettiği en büyük ve en önemli yüzeylerden birini oluşturmaktadır; bağışıklık hücrelerinin önemli bir kısmı bu kritik bölgede yoğunlaşmıştır. Mikrobiyomdaki bakteriler, bağışıklık hücrelerini sürekli uyararak hem yabancı patojenlere karşı duyarlı hem de gereksiz inflamatuvar tepkilere karşı dengeli kalmalarını sağlar. Bu hassas dengenin bozulması — disbiyozis olarak adlandırılan durum — alerjik hastalıklar, otoimmün bozukluklar ve kronik inflamasyon gibi ciddi patolojilerin gelişimiyle yakından ilişkilendirilmektedir. Probiyotik ve prebiyotik takviyelerin mikrobiyom üzerindeki etkisi ise piyasadaki tüm iddiaların bilimsel kanıtlarla desteklenmediği hatırlanarak dikkatli biçimde değerlendirilmelidir.\n\nBağırsak-beyin ekseni adı verilen çift yönlü iletişim ağı, araştırmacıların son yıllarda en yoğun ve heyecan verici biçimde ilgi gösterdiği konulardan biridir. Bağırsak, yaklaşık beş yüz milyon nöron içermekte ve bu etkileyici durum ona zaman zaman ‘ikinci beyin’ unvanını kazandırmaktadır. Vagus siniri, bağırsak ile beyin arasındaki ana iletişim hattını oluşturmakta ve her iki yönde de kesintisiz sinyal iletimini sağlamaktadır. Mikrobiyom bu ağ üzerinden serotonin, dopamin ve gama-aminobütirik asit gibi önemli nörotransmitterlerin üretimini etkileyebilmektedir. İlginç biçimde, vücuttaki serotoninin yaklaşık yüzde doksanı bağırsakta üretilmektedir. Mikrobiyomun kanser riski ve tedavisiyle ilişkisi de araştırmacıların gündemine hızla girmekte ve kişiselleştirilmiş onkoloji uygulamaları için yeni ufuklar açmaktadır.\n\nBu bulguların ruh sağlığı açısından sonuçları son derece dikkat çekici ve umut vericidir. Hayvan deneyleri, mikrop içermeyen steril ortamda yetiştirilmiş farelerin anksiyete benzeri davranışlar sergilediğini ve bu hayvanlara bağırsak bakterileri nakledildiğinde belirgin ve ölçülebilir davranışsal değişiklikler yaşandığını ortaya koymuştur. İnsanlar üzerinde yürütülen gözlemsel çalışmalar, depresyon ve anksiyete tanısı almış bireylerde mikrobiyom çeşitliliğinin daha düşük olduğunu tutarlı biçimde göstermektedir. Nedensellik ilişkisi henüz tam olarak kurulmamış olsa da bu bulgular, psikiyatrik bozukluklara yönelik yeni tedavi yaklaşımlarına kapı aralayan önemli araştırma sorularını gündeme taşımaktadır. Dünya genelinde farklı kültürlerin geleneksel fermente gıdalarına olan yeniden ilgi, mikrobiyom sağlığını destekleme konusundaki bilimsel bulguları toplumsal bir farkındalığa dönüştürmektedir.\n\nMikrobiyomun şekillenmesinde beslenme alışkanlıkları, doğum biçimi, antibiyotik kullanımı ve çevresel faktörler belirleyici rol oynamaktadır. Lif açısından zengin, işlenmemiş ve çeşitli gıdalardan oluşan bir diyet, mikrobiyom çeşitliliğini olumlu ve kalıcı biçimde etkilemektedir. Buna karşılık aşırı işlenmiş gıdalar ve tekrarlayan antibiyotik kullanımı mikrobiyom dengesini ciddi ve uzun süreli biçimde bozabilmektedir. Sezaryen doğumla dünyaya gelen bebeklerin, vajinal doğumla dünyaya gelen bebeklere kıyasla farklı bir ilk mikrobiyom yapısı oluşturduğu gözlemlenmektedir. Otizm spektrum bozukluğu ile bağırsak mikrobiyomu arasındaki olası ilişkiye dair araştırmalar da nörogelişimsel hastalıklar alanında umut vadeden kapılar aralamaktadır.\n\nBağırsak mikrobiyomu araştırmaları, sağlık ve hastalık anlayışımızı kökten ve kalıcı biçimde değiştirme potansiyeline sahiptir. Her bireyin kendine özgü mikrobiyom profilinin, kişiselleştirilmiş tıp uygulamalarında temel bir kılavuz olarak kullanılabileceği öngörülmektedir. Mikrobiyota nakli gibi yenilikçi tedavi yaklaşımları, bu alanın yalnızca teorik değil klinik açıdan da son derece umut verici olduğunu somut biçimde kanıtlamaktadır. Bağırsak sağlığını korumak, artık tüm beden ve zihin sağlığı için vazgeçilmez bir öncelik hâline gelmektedir. Bağırsak mikrobiyomunu anlama yolculuğu, insanın doğayla ne ölçüde iç içe olduğunu ve sağlığın bireysel sınırları aştığını bize güçlü biçimde hatırlatmaktadır.",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "qs": [
+       {
+        "q": "Metne göre disbiyozis kavramı ne anlama gelmektedir?",
+        "o": [
+         "Bağırsak mikrobiyomunun aşırı çeşitlenmesi ve bağışıklık sistemini aşırı uyarması",
+         "Mikrobiyom dengesinin bozulması ve bunun çeşitli patolojilerle ilişkilendirilmesi",
+         "Bağırsak bakterilerinin beyin ile iletişim kuramaması durumu",
+         "Antibiyotik kullanımından sonra bağırsakta oluşan kalıcı steril ortam"
+        ],
+        "a": 1,
+        "e": "«Bu hassas dengenin bozulması — disbiyozis…» — allergiya, autoimmun kasalliklar bilan bogʻlanadi: B."
+       },
+       {
+        "q": "Bağırsağın ‘ikinci beyin’ olarak adlandırılmasının temel nedeni metinde nasıl açıklanmaktadır?",
+        "o": [
+         "Bağırsak, beyin gibi bilinçli düşünce ve karar alma süreçlerini yönetmektedir.",
+         "Bağırsak-beyin ekseninde sinyaller yalnızca bağırsaktan beyne doğru iletilmektedir.",
+         "Bağırsak yaklaşık beş yüz milyon nöron içermekte ve çift yönlü sinyal iletimini sağlamaktadır.",
+         "Bağırsak, beyinden daha fazla nörotransmitter üretmektedir."
+        ],
+        "a": 2,
+        "e": "«Yaklaşık beş yüz milyon nöron içermekte… ‘ikinci beyin’ unvanını kazandırmaktadır», signal ikki tomonga: C."
+       },
+       {
+        "q": "Germ-free (mikropsuz) fareler üzerinde gerçekleştirilen deneyin ruh sağlığı araştırmaları açısından önemi nedir?",
+        "o": [
+         "Mikrobiyomun tamamen yok edilmesinin farelerde kalıcı beyin hasarına yol açtığını kanıtlamıştır.",
+         "Bağırsak bakterilerinin davranışsal süreçleri etkileyebileceğine işaret eden deneysel kanıt sunmaktadır.",
+         "Depresyonun yalnızca mikrobiyom kökenli bir hastalık olduğunu ortaya koymuştur.",
+         "İnsan mikrobiyomunun fareler aracılığıyla tam olarak modellenebileceğini göstermiştir."
+        ],
+        "a": 1,
+        "e": "Bakteriyalar koʻchirilganda sichqonlar xulqi oʻlchanadigan darajada oʻzgargan — xulqqa taʼsir haqida tajriba dalili: B."
+       },
+       {
+        "q": "Yazara göre aşağıdakilerden hangisi mikrobiyom çeşitliliğini olumsuz etkileyen etkenler arasındadır?",
+        "o": [
+         "Lif açısından zengin ve işlenmemiş bir diyet",
+         "Vajinal doğum yoluyla gerçekleşen ilk mikrobiyom oluşumu",
+         "Aşırı işlenmiş gıda tüketimi ve tekrarlayan antibiyotik kullanımı",
+         "Kişiselleştirilmiş tıp uygulamalarında mikrobiyom profilinin kullanılması"
+        ],
+        "a": 2,
+        "e": "«Aşırı işlenmiş gıdalar ve tekrarlayan antibiyotik kullanımı mikrobiyom dengesini … bozabilmektedir»: C."
+       },
+       {
+        "q": "Vücuttaki serotoninin yaklaşık yüzde doksanı bağırsakta üretilmektedir.",
+        "a": 0,
+        "e": "Doğru: matnda aynan shunday aytilgan."
+       },
+       {
+        "q": "Araştırmacılar, bağırsak mikrobiyomu ile depresyon arasındaki nedensellik ilişkisini insanlar üzerinde yürütülen çalışmalarla kesin olarak kanıtlamıştır.",
+        "a": 1,
+        "e": "Yanlış: «Nedensellik ilişkisi henüz tam olarak kurulmamış…»"
+       },
+       {
+        "q": "Sezaryen doğumla dünyaya gelen bebekler, vajinal doğumla dünyaya gelen bebeklerden farklı bir ilk mikrobiyom yapısı oluşturabilir.",
+        "a": 0,
+        "e": "Doğru: 5-xatboshida shunday kuzatilgani aytilgan."
+       },
+       {
+        "q": "Vagus siniri, beyin ile bağırsak arasındaki iletişimi yalnızca beyinden bağırsağa doğru tek yönlü olarak sağlamaktadır.",
+        "a": 1,
+        "e": "Yanlış: «her iki yönde de kesintisiz sinyal iletimini sağlamaktadır»."
+       },
+       {
+        "q": "Yazar, mikrobiyota naklini umut verici bir tedavi yaklaşımı olarak değerlendirmektedir.",
+        "a": 0,
+        "e": "Doğru: «Mikrobiyota nakli gibi yenilikçi tedavi yaklaşımları … son derece umut verici…»"
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Ekonomik Eşitsizlik",
+      "text": "A) Küresel ekonomik eşitsizlik, 21. yüzyılın belirleyici siyasi gerilimlerinden biri olmayı sürdürmektedir. Oxfam’ın 2024 raporuna göre dünyanın en varlıklı yüzde biri, küresel servetin yüzde kırk üçüne sahiptir. Neoliberal iktisatçılar bu yoğunlaşmanın bir bölümünü üretkenlik farklılıklarıyla açıklasa da bu yaklaşım, eşitsizliğin kalıtsal ayrıcalık, vergi arbitrajı ve küresel güç yapıları tarafından biçimlendirildiğini gösteren kapsamlı bir açıklamadan uzak kalmaktadır. Servet yoğunlaşması yalnızca etik açıdan değil, toplumsal güvenin erimesine ve siyasi kutuplaşmaya katkısı nedeniyle demokratik yönetim kapasitesi açısından da ciddi bir sorun teşkil etmektedir. Siyasi etkinin servetle birlikte yoğunlaşma eğilimi gösterdiği toplumlarda çoğunluğun tercihlerini yansıtan politikaların hayata geçirilmesi giderek güçleşmektedir; bu durum karar alma süreçlerini meritokratik olmaktan çok servet tarafından belirlenen yapılara dönüştürmektedir. Ekonomik eşitsizliği yalnızca bir dağıtım sorunu olarak görmek, onun demokratik yönetişim ve toplumsal uyum üzerindeki derin etkilerini göz ardı etmek anlamına gelir.\n\nB) Ekonomik eşitsizlik yalnızca servet dağılımıyla sınırlı olmayıp fırsatlara erişimde de ciddi farklılıklara yol açmaktadır. Araştırmalar, sosyoekonomik altyapının bireylerin eğitim başarısı, sağlık çıktıları ve mesleki hareketliliği üzerindeki belirleyici etkisini ortaya koymaktadır. Zengin ülkelerde bile kuşaklar arası gelir hareketliliğinin son derece sınırlı olduğu görülmektedir. Bu bulgular, mevcut sistemin liyakat temelli olmaktan çok yapısal ayrıcalıkları yeniden ürettiğini güçlü biçimde ileri sürmektedir. Kuşaklar arası hareketlilik eğilimlerinin kıyaslanması, İskandinav modellerinin hem yeniden dağıtım politikası hem de evrensel kamu hizmeti sunumu aracılığıyla çok daha yüksek hareketlilik düzeyleri sağladığını göstermektedir. Bu kıyaslama, ekonomik hareketliliğin kader değil, politika tercihleriyle biçimlenen bir sonuç olduğuna dair önemli ampirik kanıt sunmaktadır. Fırsat eşitsizliği, yoksul hanelerde doğmanın birey için ortalama sonucu nasıl belirlediğini göstermesi bakımından, liyakat retoriğinin en dolaysız biçimde çürütülmesi olarak değerlendirilmelidir.\n\nC) Vergi politikası, ekonomik eşitsizliğin güncel tartışmalarında merkezî bir yer tutmaktadır. Çok uluslu şirketler ve varlıklı bireyler tarafından gerçekleştirilen vergi kaçakçılığının küresel boyutunun yıllık birkaç trilyon dolar olduğu tahmin edilmektedir. Bu durum gelir eşitsizliğini derinleştirirken kamu hizmetlerini finanse etmesi beklenen devlet gelirlerini ciddi ölçüde aşındırmaktadır. Küresel asgari kurumlar vergisi fikri önem kazanmakta; ancak egemenlik hakları ve rekabetçilik kaygıları yoğun müzakereyi zorunlu kılmaktadır. Bu müzakereler çoğu kez teknik bakımdan küçümsenemez görünmektedir; ancak siyasi aktörlerin, vergi yapılarında yakınsama sağlanamaması için teknik karmaşıklığı bir kılıf olarak kullandığı da görülmektedir. Servetin vergilendirilmesiyle ilgili üretilen akademik literatür, mali düzenlemenin teknik çözümleri bulunmadığı için değil, bu çözümlerin hayata geçirilmesi için gereken siyasi irade mevcut olmadığı için yetersiz kaldığına işaret etmektedir. Vergi politikası, bu nedenle teknik bir kalibrasyonun ötesinde temelden bir güç müzakeresidir.\n\nD) Teknoloji, ekonomik eşitsizliği hem azaltma hem de derinleştirme kapasitesine sahiptir. Dijital araçlar, küresel pazarlara erişimi kolaylaştırarak fırsatları demokratikleştirmiştir. Öte yandan otomasyon orta gelir segmentini aşındırmakta, yapay zekânın artan ekonomik değeri ise büyük ölçüde bu teknolojilere sahip olan şirketlerde ve bireysel sermaye sahiplerinde yoğunlaşmaktadır. Dijitalleşmenin fırsatları demokratikleştirdiği anlatısı, varlıklı ülkelerde bile dijital erişim, dijital okuryazarlık ve dijital altyapıda derin yapısal eşitsizlikler bulunduğunu görmezden gelme riski taşımaktadır. Dijital ekonomiden elde edilen kazancın kime akacağı sorusu, teknolojik yapılara değil, ona eşlik eden mülkiyet yapılarına, fikrî mülkiyet rejimine ve vergi düzenleme ortamına göre belirlenmektedir. Dolayısıyla ‘teknoloji eşitsizliği çözer’ anlatısı, yapısal dönüşümün önündeki engelleri görmezden gelen bir iyimserliği yansıtmaktadır.\n\nE) Ekonomik eşitsizliği gidermek, yeniden dağıtım politikalarını aşan daha kapsamlı yapısal değişiklikleri gerektirmektedir. Evrensel temel gelir, servet vergisi ve toprak değer vergisi gibi öneriler farklı siyasi çevrelerden artan ilgiyle karşılanmaktadır. Ancak bu önerilerin her biri kendine özgü uygulama güçlükleri barındırmaktadır. Ekonomik eşitsizliği salt teknik bir mesele olarak ele almak hatalıdır; bu sorun özünde refahın nasıl paylaşılacağına ilişkin derin bir güç sorusuyla yüzleşmeyi gerektirmektedir. Eşitsizlik azaltımına ilişkin ampirik kanıtlar tutarsız bir tablo ortaya koymaktadır: Bazı toplumlarda ekonomik büyüme kuşaklar arası hareketliliği artırırken bazılarında aynı büyüme servet yoğunlaşmasını derinleştirmiştir. Bu farklılığı açıklayan değişken, ekonomik büyümenin miktarı değil, büyümenin gerçekleştiği kurumsal çerçeve ve yapısal güç dengesidir. Ekonomik eşitsizliği azaltmak isteyenlerin, piyasa çıktıları üzerinde mücadele etmek yerine sistemin bünyesindeki güç asimetrilerini doğrudan ele alması gerekmektedir.",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "qs": [
+       {
+        "q": "Bu metnin genel ana fikrini en doğru biçimde ifade eden seçenek hangisidir?",
+        "o": [
+         "Küresel ekonomik eşitsizlik yalnızca bir dağıtım sorunudur; yeniden dağıtım politikaları hayata geçirildiğinde diğer tüm sorunlar kendiliğinden çözülecektir.",
+         "Ekonomik eşitsizlik; servet yoğunlaşması, fırsat uçurumu, vergi arbitrajı ve teknolojinin çifte etkisiyle demokratik yönetişimi de tehdit eden çok katmanlı bir yapısal sorundur ve güç dengelerinin doğrudan ele alınmasını gerektirmektedir.",
+         "İskandinav modelleri evrensel olarak uygulanabilir olduğundan tüm ülkeler bu modeli benimsediğinde eşitsizlik sorunu çözüme kavuşacaktır.",
+         "Teknolojik ilerleme ekonomik fırsatları demokratikleştirdiğinden eşitsizlik sorunu uzun vadede kendiliğinden azalacaktır."
+        ],
+        "a": 1,
+        "e": "Matn har xatboshida boshqa jihatni koʻrsatadi va xulosa — kuch muvozanatini bevosita hal qilish: B."
+       },
+       {
+        "q": "Yazar, ekonomik eşitsizlikle mücadele konusunda metnin tamamında aşağıdakilerden hangisini savunmaktadır?",
+        "o": [
+         "Ekonomik büyüme sağlandığında eşitsizlik kendiliğinden azalacağından yapısal müdahalelere gerek yoktur.",
+         "Vergi politikası teknik bir kalibrasyon meselesi olduğundan siyasi müzakere olmadan uzmanlar tarafından belirlenmelidir.",
+         "Eşitsizliği azaltmak için piyasa çıktıları üzerinde değil, sistemin bünyesindeki güç asimetrileri, kurumsal çerçeve ve yapısal engeller üzerinde doğrudan çalışılması gerekmektedir.",
+         "Dijital araçların fırsatları demokratikleştirmesi eşitsizlik sorununu büyük ölçüde çözdüğünden yapısal dönüşüm öncelikleri yeniden değerlendirilmelidir."
+        ],
+        "a": 2,
+        "e": "E xatboshining oxirgi gapi: bozor natijalari emas, tizimdagi kuch nosimmetrikligi bilan ishlash kerak — C."
+       },
+       {
+        "q": "Metnin tamamından hareketle aşağıdaki çıkarımların hangisi en güçlü biçimde desteklenmektedir?",
+        "o": [
+         "Ekonomik eşitsizlik; servetin yapısal birikimi, fırsat engellerinin kuşaklar boyu aktarımı, vergi arbitrajı ve teknolojinin çifte etkisiyle birbirine bağlı bir sorun ağı oluşturmakta ve tek bir politika aracının kapasitesini aşmaktadır.",
+         "Liyakat sistemi gerçek anlamda işlediğinden kuşaklar arası hareketlilikteki sınırlılıklar bireysel çabadaki farklılıklarla açıklanabilir.",
+         "Küresel asgari kurumlar vergisi hayata geçirildiğinde ekonomik eşitsizliğin temel dinamikleri büyük ölçüde giderilecektir.",
+         "Teknolojinin hem eşitsizliği azaltma hem de derinleştirme kapasitesine sahip olması, dijitalleşmenin eşitsizlik üzerindeki etkisinin öngörülemez olduğu anlamına gelmektedir."
+        ],
+        "a": 0,
+        "e": "Barcha xatboshilar bir-biriga bogʻliq muammolar tarmogʻini koʻrsatadi, bitta vosita yetmaydi — A. D: matn taʼsirni «oldindan aytib boʻlmaydi» demaydi, u mulkchilik tuzilmalariga bogʻliq deydi."
+       },
+       {
+        "q": "Yoksul hanelerde doğmanın bireyin ortalama eğitim, sağlık ve mesleki sonuçlarını bu denli güçlü biçimde belirlemesi, sistemin liyakat temelli değil, yapısal ayrıcalıkları yeniden üreten bir işleyişe sahip olduğunu göstermektedir.",
+        "a": 1,
+        "e": "B xatbosh — imkoniyatlar tengsizligi, avlodlararo harakatchanlik."
+       },
+       {
+        "q": "Vergi kaçakçılığının küresel boyutunun yıllık birkaç trilyon dolar olduğuna dair tahminler, mali düzenlemenin teknik çözümleri bulunmadığı için değil, gerekli siyasi irade mevcut olmadığı için yetersiz kaldığını ve vergi politikasının özünde bir güç müzakeresi olduğunu ortaya koymaktadır.",
+        "a": 2,
+        "e": "C xatbosh — soliq siyosati."
+       },
+       {
+        "q": "Dijital ekonomiden elde edilen kazancın kime akacağını teknolojinin kendisi değil, onu çevreleyen mülkiyet yapıları, fikrî mülkiyet rejimi ve vergi düzenleme ortamı belirlemektedir.",
+        "a": 3,
+        "e": "D xatbosh — texnologiya. Ortiqcha: A va E."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Geçen ay kullandığınız HızlıYol şehirlerarası otobüs firmasının müşteri ilişkileri ekibinden bir e-posta aldınız:\n\n«Değerli Yolcumuz Bilge Günay,\n\nFirmamızı tercih ettiğiniz için teşekkür ederiz. Yolculuğunuzdan memnun kalmış olmanızı içtenlikle dileriz.\n\nYolculuğunuz sırasında bazı hizmetlerimizin yetersiz kaldığının farkındayız. Sizi en çok rahatsız eden durumları bizimle paylaşır mısınız?\n\nAyrıca yolcularımıza daha iyi hizmet sunmak için önerilerinizi bekliyoruz. Geri bildiriminiz hizmet kalitemizi artırmamıza yardımcı olacaktır.\n\nSaygılarımızla,\nHızlıYol Taşımacılık Müşteri İlişkileri Ekibi»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Qarindoshga doʻstona xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Amakivachchangiz (kuzeningiz) Aren Aydınga avtobusdagi safaringiz haqida xat yozing: nimalar yoqmadi va firma nimani yaxshilashi kerak (taxminan 50 soʻz).",
+      "tr": "Kuzeniniz Aren Aydın’a otobüs yolculuğunuz hakkında bir mektup yazınız. Beğenmediğiniz şeyleri ve firmanın neyi geliştirmesi gerektiğini belirtiniz.",
+      "m": "Selam Aren! Geçen ay HızlıYol otobüsüyle Ankara’ya gittim ama yolculuk çok yorucuydu. Otobüs bir saat geç kalktı, klima çalışmıyordu ve koltuklar çok dardı. Mola yerinde de yemekler pahalıydı. Bence firma saatlere uymalı ve otobüslerin bakımını düzenli yapmalı. Sen yolculuk yapacaksan başka bir firma seç. Görüşmek üzere!\nBilge",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|aren"
+       ],
+       [
+        "Yoqmagan narsalar",
+        "memnun kalmadım|beğenmedim|geç|bozuk|çalışmıyor|dar|kirli|gürültü|yorucu|pahalı|sorun"
+       ],
+       [
+        "Taklif",
+        "bence|olmalı|gerek|düzelt|geliştir|uymalı|yenile"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Firmaning mijozlar bilan ishlash jamoasiga rasmiy xat yozing: hafsalangiz pir boʻlganini bildiring va xizmatni qanday yaxshilash mumkinligi haqida takliflar bering (120–150 soʻz).",
+      "tr": "Müşteri ilişkileri ekibine bir mektup yazınız. Hayal kırıklığınızı ifade ediniz ve hizmetin nasıl iyileştirilebileceğine dair önerilerde bulununuz.",
+      "m": "Sayın HızlıYol Taşımacılık Müşteri İlişkileri Ekibi,\n\nE-postanız ve görüşlerimi sorduğunuz için teşekkür ederim. Geçen ay İstanbul’dan Ankara’ya yaptığım yolculuk maalesef beklentilerimi karşılamadı. Otobüs terminalden bir saat geç hareket etti ve bu gecikme hakkında yolculara hiçbir açıklama yapılmadı. Yolculuk boyunca klima çalışmadığı için araç çok sıcaktı. Ayrıca koltuk ekranlarının çoğu bozuktu ve internet bağlantısı yoktu. Mola yerindeki yemeklerin fiyatı da oldukça yüksekti. Bu kadar uzun bir yolculukta yolcuların böyle sorunlar yaşaması beni gerçekten hayal kırıklığına uğrattı.\n\nHizmet kalitenizi artırmak için birkaç önerim var. Öncelikle sefer saatlerine daha dikkatli uyulmasını, gecikme olduğunda yolculara mesajla bilgi verilmesini rica ediyorum. Araçların bakımlarının yolculuktan önce düzenli olarak kontrol edilmesi de bu tür sorunları önleyecektir. Koltuk ekranlarının onarılması ve araçlara ücretsiz internet bağlantısı eklenmesi de yolculuğu çok daha keyifli hâle getirir. Son olarak daha uygun fiyatlı mola yerleri seçilebilir.\n\nÖnerilerimi dikkate alacağınızı umuyorum.\n\nSaygılarımla,\nBilge Günay",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|müşteri ilişkileri"
+       ],
+       [
+        "Hafsala pir boʻlgani",
+        "hayal kırıklığı|beklenti|memnun kalmadım|maalesef|ne yazık ki|üzüldüm"
+       ],
+       [
+        "Muammolar",
+        "geç|gecik|bozuk|çalışmadı|sıcak|kirli|dar|pahalı|sorun"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|kontrol|bilgi veril|uyul"
+       ],
+       [
+        "Rasmiy ohang",
+        "rica|umuyor|dikkate|teşekkür ederim|teşekkür ediyorum"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Transport tanlovi haqidagi onlayn muhokamada qatnashyapsiz: «Shaharlararo safarda avtobusni afzal koʻrasizmi yoki poyezdni?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Ulaşım tercihlerini ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Şehirlerarası seyahat ederken otobüsü mü yoksa treni mi tercih edersiniz?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Otobüs mü, tren mi?\n\nMerhaba arkadaşlar! Ben de sık sık şehirlerarası yolculuk yapıyorum ve bu soruyu çok düşündüm. Bence mümkün olan her durumda tren daha iyi bir tercih.\n\nHer şeyden önce tren çok daha konforlu. Koltuklar geniş, vagonun içinde rahatça yürüyebiliyorsunuz ve yolda kitap okumak ya da çalışmak mümkün. Örneğin geçen ay Taşkent’ten Semerkant’a hızlı trenle gittim; iki saatlik yolculuk boyunca bilgisayarımda rahatça çalıştım. Ayrıca trenler trafiğe takılmadığı için genellikle tam zamanında varıyor. Çevreye verdiği zarar da otobüse göre daha az. Üstelik trende kendinizi daha güvende hissediyorsunuz, çünkü karayolundaki kaza riski çok daha yüksek.\n\nÖte yandan otobüsün de bazı avantajları olduğunu kabul etmeliyim. Otobüsler neredeyse her şehre ve küçük kasabalara gidiyor, sefer sayısı da çok daha fazla. Bileti de genellikle daha ucuz oluyor. Tren hattı olmayan bir yere gidiyorsanız otobüs zaten tek seçenek. Ancak uzun yolculuklarda dar koltuklar, virajlı yollar ve mola yerlerinde kaybedilen zaman insanı çok yoruyor. Ben otobüste kitap okumaya çalıştığımda başım ağrıyor.\n\nSonuç olarak bütçem kısıtlı değilse ve gideceğim yerde istasyon varsa her zaman treni seçiyorum. Siz hangisini tercih ediyorsunuz, neden? Yorumlarda kendi deneyimlerinizi paylaşırsanız çok sevinirim!",
+      "need": [
+       [
+        "Mavzu",
+        "otobüs|tren"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|tercih ediyorum|tercih ederim"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|sebebiyle|bu yüzden|için"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|siz hangisini|yorum|paylaş|arkadaşlar|sizce"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Boş zamanlarınızda neler yaparsınız?",
+        "kw": "boş zaman|oku|kitap|yürü|spor|arkadaş|aile|film|müzik|park|hafta sonu|sev",
+        "m": "Boş zamanlarımda genellikle kitap okurum ya da parkta yürüyüş yaparım. Hafta sonları arkadaşlarımla buluşup çay içiyor, sohbet ediyoruz. Bazen de ailemle birlikte film izliyoruz. Son zamanlarda yemek yapmayı da öğrenmeye başladım; yeni tarifler denemek bana çok iyi geliyor."
+       },
+       {
+        "q": "Spor yapmayı sever misiniz?",
+        "kw": "spor|sev|koş|yüz|futbol|voleybol|salon|sağlık|hafta|düzenli|enerji",
+        "m": "Evet, spor yapmayı çok severim. Haftada üç kez sabahları parkta koşuyorum. Spor yaptıktan sonra kendimi daha enerjik ve mutlu hissediyorum. Yazın ayrıca yüzmeye gidiyorum. Bence düzenli spor yapmak hem bedenimiz hem de ruh sağlığımız için çok önemli."
+       },
+       {
+        "q": "Hiç müzik aleti çaldınız mı?",
+        "kw": "müzik|alet|çal|gitar|piyano|dutar|kurs|öğren|ders|nota",
+        "m": "Evet, çocukken iki yıl piyano kursuna gittim. Basit şarkıları çalabiliyordum ama sonra derslerim yoğunlaşınca bıraktım. Şimdi buna biraz pişmanım, çünkü müzik insanı rahatlatıyor. Bir gün tekrar başlamak, hatta gitar çalmayı da öğrenmek istiyorum."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "kitap",
+       "tablet"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|kitap|tablet|dijital|basılı|kütüphane|raf|oku|genç|erkek|kadın|ekran|karşılaştır|farklı",
+        "m": "Birinci resimde kütüphanede, kitap raflarının önünde duran genç bir adam görüyorum. Elinde kalın, basılı bir kitap var ve dikkatle okuyor. İkinci resimde ise yine bir kütüphanede genç bir kadın tabletten okuyor. İki kişi de okumaya odaklanmış, ikisi de sakin bir ortamda. Aralarındaki fark, birinin geleneksel kâğıt kitap, diğerinin ise dijital ekran kullanması."
+       },
+       {
+        "q": "Sizce basılı kitap mı, dijital kitap mı daha kullanışlıdır?",
+        "kw": "basılı|dijital|kitap|tablet|kullanışlı|taşı|göz|sayfa|koku|ucuz|bence|çünkü",
+        "m": "Bence dijital kitap daha kullanışlı, çünkü tek bir tabletin içine yüzlerce kitap sığıyor ve onu her yere kolayca taşıyabiliyorum. Ayrıca bilmediğim kelimeleri hemen sözlükte bakabiliyorum. Ama yine de basılı kitabın sayfalarını çevirmeyi ve kokusunu daha çok seviyorum; ekran gözlerimi de yoruyor."
+       },
+       {
+        "q": "Kitap okuma alışkanlığı insanlar üzerinde nasıl bir etki yapar?",
+        "kw": "kitap|oku|alışkanlık|etki|kelime|bilgi|hayal|düşün|empati|dil|kültür|insan",
+        "m": "Kitap okuma alışkanlığı insanı birçok yönden geliştirir. Kelime hazinemiz zenginleşir ve kendimizi daha iyi ifade ederiz. Kitaplar sayesinde farklı hayatları ve kültürleri tanırız, bu da empati kurmamızı kolaylaştırır. Ayrıca okumak hayal gücümüzü geliştirir ve stresi azaltır."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "zirve"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Hayatınızda başardığınız en büyük şey neydi?",
+         "Bu başarı sizin için neden bu kadar anlamlıydı?",
+         "Bu başarıdan sonra kendinizde nasıl bir değişim fark ettiniz?"
+        ],
+        "kw": "başar|başarı|zirve|hedef|çalış|emek|gurur|zor|sınav|üniversite|değiş|özgüven|aile|anlam",
+        "m": "Resimde bir dağın zirvesine çıkmış, sırt çantalı dört genç görüyorum. Gün batımını ve uzaktaki vadileri izliyorlar. Uzun ve zor bir yürüyüşten sonra hedeflerine ulaşmışlar; bu resim bana başarı duygusunu hatırlatıyor.\n\nHayatımda başardığım en büyük şey, üniversite sınavını kazanıp istediğim bölüme girmekti. Bir yıl boyunca her gün sabahtan akşama kadar çalıştım. Bazen çok yoruldum, vazgeçmek istediğim anlar da oldu.\n\nBu başarı benim için çok anlamlıydı, çünkü ailemde üniversiteye giden ilk kişi bendim. Annemle babam benim için büyük fedakârlıklar yapmıştı. Sonucu öğrendiğim gün annemin mutluluk gözyaşlarını hiç unutmayacağım.\n\nBu başarıdan sonra kendimde büyük bir değişim fark ettim. Özgüvenim arttı; düzenli ve sabırlı çalışırsam zor hedeflere de ulaşabileceğimi anladım. Artık yeni bir işe başlarken korkmuyorum, adım adım ilerlemeyi biliyorum. Tıpkı resimdeki gençler gibi, zirveye tek adımda değil, küçük adımlarla çıkılıyor."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Yapay zekâ, sanatın doğasını değiştirir mi?»",
+        "pro": [
+         "Sanatı daha erişilebilir kılar.",
+         "Yeni ifade biçimleri geliştirir.",
+         "Engellilerin sanata katılımını artırır."
+        ],
+        "con": [
+         "İnsan yaratıcılığını değersizleştirebilir.",
+         "Orijinallik ve duygu eksik kalabilir.",
+         "Sanatçının emeği görünmez olabilir."
+        ],
+        "kw": "yapay zekâ|yapay zeka|sanat|sanatçı|yaratıcılık|erişilebilir|orijinal|duygu|emek|engelli|ifade|teknoloji|telif",
+        "m": "Yapay zekânın sanatın doğasını değiştirip değiştirmeyeceği, günümüzün en çok tartışılan konularından biridir.\n\nBir yandan yapay zekâ sanatı çok daha erişilebilir kılıyor. Eskiden resim yapmak ya da müzik bestelemek yıllarca eğitim ve pahalı araçlar gerektiriyordu; bugün herkes basit komutlarla fikirlerini görsele dönüştürebiliyor. Ayrıca yapay zekâ tamamen yeni ifade biçimlerinin doğmasına imkân tanıyor. Özellikle engelli bireyler için büyük bir fırsat; örneğin elini kullanamayan biri sesli komutlarla resim üretebiliyor.\n\nÖte yandan bu gelişmenin ciddi riskleri de var. Yapay zekâ milyonlarca eseri taklit ederek üretim yapıyor; bu da orijinallik sorusunu gündeme getiriyor. Bir eserin değeri yalnızca görüntüsünde değil, arkasındaki insan deneyiminde ve duygusunda yatıyor. Üstelik sanatçıların yıllarca verdiği emek görünmez hâle gelebilir ve eserleri izinsiz kullanılabilir.\n\nBana göre yapay zekâ sanatın doğasını tamamen değiştirmeyecek ama sanatçının rolünü dönüştürecek. Fotoğraf makinesi icat edildiğinde de resmin öleceği söylenmişti, ama ressamlar yeni yollar buldu. Kısacası yapay zekâ bir araç olarak kullanıldığında sanatı zenginleştirebilir; yeter ki telif hakları ve sanatçı emeği yasal olarak korunsun."
        }
       ]
      }

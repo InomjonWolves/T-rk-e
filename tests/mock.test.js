@@ -614,7 +614,9 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   assert.equal(wav.readUInt32LE(24), 16000, "resampled to 16 kHz");
   assert.ok(sp[n - 1].b.q.points.some(p => /^Lehte:/.test(p)) && sp[n - 1].b.q.points.some(p => /^Aleyhte:/.test(p)));
   assert.equal(sp[n - 1].b.q.lv, "C1");
-  await page.click(".mk-rvbox summary");
+  // a celebration may still come after the result (an achievement) — it would cover the summary
+  await calm(page);
+  await page.evaluate(() => document.querySelector(".mk-rvbox summary").click());
   assert.equal(await page.locator(".mk-rvbox .mk-rub .mk-rrow").count(), 5 * n);
   assert.match(await page.textContent(".mk-rvbox"), /Talaffuz[^]*Ravonlik[^]*Mantiqiy bogʻliqlik/);
   assert.match(await page.textContent(".mk-rvbox"), /Umumiy baho: \d+(,\d+)?\/36 →/);
@@ -738,7 +740,7 @@ test("mock: a test that comes section by section — test 10's listening (one re
   // Listed; the full test is only picked among whole tests. A draft is not listed and never picked
   assert.equal(await page.locator('.mk-card-top[href="#mock-b1"]').count(), 1);
   assert.equal(await page.evaluate(() => mkPick("all")), "1");
-  await page.evaluate(() => { mkTest("b1").draft = true; S.mk = { 1: { n: 3 }, b2: { n: 5 } }; route(); });
+  await page.evaluate(() => { mkTest("b1").draft = true; S.mk = { 1: { n: 3 }, b2: { n: 5 }, b3: { n: 5 } }; route(); });
   await page.waitForSelector(".mk-cards");
   assert.equal(await page.locator('.mk-card-top[href="#mock-b1"]').count(), 0);
   assert.deepEqual(await page.evaluate(() => [mkPick("all"), mkPick("r")]), ["1", "1"]);
@@ -778,9 +780,9 @@ test("mock: tests taken off the site leave nothing behind — the old sample and
   assert.equal(await page.locator(".mk-dn-best").count(), 0, "no best score from the old tests");
   await page.evaluate(() => { location.hash = "#mock"; });
   await page.waitForSelector(".mk-cards");
-  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3"], ["b1"], ["b1"], ["b1|r|0.0"]]);
+  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4"], ["b1"], ["b1"], ["b1|r|0.0"]]);
   assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
-  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3"]);
+  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4"]);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -839,17 +841,18 @@ test("mock: the examiner's recorded voice reads the questions (a picture task's 
 test("mock: ticket b2 — reading, writing and speaking come first, its photos exist, a ticket without listening opens; the full test stays on whole tickets (2026-12-06)", async () => {
   const { page, errors } = await openApp(browser, "#mock", { noSample: true });
   await page.evaluate(() => loadMock());
-  for (const id of ["b2", "b3"]) {
+  for (const id of ["b2", "b3", "b4"]) {
   const r = await page.evaluate(id => {
     const t = mkTest(id), pics = t.s.parts.flatMap(p => p.pics || []);
     return { secs: mkSecsOf(t), whole: mkWhole(t), pick: mkPick("all"), pics, src: pics.map(k => MK_PICS[k] && MK_PICS[k][2]), svg: pics.every(k => /<rect/.test(mkPicSvg(k))),
       turns: mkTurns(t).length, models: mkTurns(t).every(x => x.q.m), tasks: t.w.tasks.map(k => [k.min, k.max, k.m.split(/\s+/).filter(w => /[a-zçğıöşü]/i.test(w)).length]), rq: mkQs(t, "r").length };
   }, id);
-  // b2 is whole since its recording came (2026-12-06); b3 waits for its listening
-  assert.deepEqual(r.secs, id === "b2" ? ["l", "r", "w", "s"] : ["r", "w", "s"]);
-  assert.equal(r.whole, id === "b2");
-  assert.ok(["b1", "b2"].includes(r.pick), "the full test picks only a whole ticket");
-  if (id === "b2") assert.ok(await page.evaluate(() => { const t = mkTest("b2"); return mkOneRec(t) && mkQs(t, "l").length === 35 && mkQs(t, "l").every(x => Number.isInteger(x.q.a) && x.q.e); }), "one recording, every key and explanation");
+  // b2 and b3 are whole since their recordings came (2026-12-06); b4 waits for its listening
+  const whole = id !== "b4";
+  assert.deepEqual(r.secs, whole ? ["l", "r", "w", "s"] : ["r", "w", "s"]);
+  assert.equal(r.whole, whole);
+  assert.ok(["b1", "b2", "b3"].includes(r.pick), "the full test picks only a whole ticket");
+  if (whole) assert.ok(await page.evaluate(id => { const t = mkTest(id); return mkOneRec(t) && mkQs(t, "l").length === 35 && mkQs(t, "l").every(x => Number.isInteger(x.q.a) && x.q.e); }, id), "one recording, every key and explanation");
   assert.equal(r.turns, 8);
   assert.ok(r.models && r.svg);
   r.src.forEach(f => assert.ok(f && fs.existsSync(path.join(ROOT, f)), f));
