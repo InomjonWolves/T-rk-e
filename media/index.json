@@ -13,6 +13,20 @@
    },
    "cut": [],
    "at": "2026-12-05"
+  },
+  "2-mock": {
+   "type": "audio",
+   "file": "2-mock.m4a",
+   "url": "https://github.com/InomjonWolves/T-rk-e/releases/download/mock-media/2-mock.m4a",
+   "dur": 2142.7,
+   "size": 17745521,
+   "src": {
+    "name": "2.mock.mp3",
+    "id": 841632727,
+    "size": 34283136
+   },
+   "cut": [],
+   "at": "2026-12-06"
   }
  },
  "base": "https://github.com/InomjonWolves/T-rk-e/releases/download/mock-media/"
