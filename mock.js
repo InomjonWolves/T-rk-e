@@ -1193,8 +1193,8 @@ var MOCK = {
          "Evet, sebebini bilmem ama gördüğün gibi kaygılanıyorum.",
          "Şüphelendiğim falan yok."
         ],
-        "a": 1,
-        "e": "Savol: «Sen sabah sabah niye bu kadar kuşkulanıyorsun?» — sababini bilmayman, lekin koʻrib turganingdek xavotirdaman."
+        "a": 2,
+        "e": "Savol: «Sen sabah sabah niye bu kadar kuşkulanıyorsun?» (ertalabdan nega bunchalik shubhalanyapsan?) — «Şüphelendiğim falan yok» (hech narsadan shubhalanayotganim yoʻq). B dagi «Evet» «niye» savoliga javob boʻlmaydi."
        }
       ],
       "audio": {
@@ -1924,18 +1924,18 @@ var MOCK = {
        {
         "q": "Metinden aşağıdakilerden hangisi çıkarılamaz?",
         "o": [
-         "Yunus Emre, erenlik mertebesine ulaşmak için ilk Hacı Bektaş-ı Veli’nin yanına gitmiştir.",
+         "Yunus Emre, kıtlık yüzünden Hacı Bektaş-ı Veli’nin yanına gitmiştir.",
          "Yunus Emre, Tapduk Emre’nin yanına kendini affettirmek için geri dönmüştür.",
          "Yunus Emre, cennete gitmek değil, Allah’ın sevgisine erişebilmek için uğraşmıştır.",
-         "Yunus Emre’nin eserlerine başlangıçta başka âşıkların eserleri karışmıştır."
+         "Yunus Emre’nin eserlerine hiçbir zaman başka âşıkların eserleri karışmamıştır."
         ],
-        "a": 0,
-        "e": "Yunus Hacı Bektaş-ı Veli huzuriga erenlik uchun emas, ocharchilik sabab bugʻdoy olish uchun borgan (B xatbosh)."
+        "a": 3,
+        "e": "D xatboshida: «Başlangıçta eserlerine başka âşıkların eserleri karıştırıldıysa da sonradan bunlar ayıklanmıştır» — demak aralashgan, keyin ajratilgan. A, B, C matndan chiqadi."
        },
        {
         "q": "Yunus Emre’nin tasavvufi olgunluğa ulaşması hakkındaki menkıbeler hangi paragrafta vardır?",
-        "a": 1,
-        "e": "B: «halk arasında şöyle anlatılmaktadır» — bugʻdoy va himmat, qirq yil oʻtin tashish rivoyatlari."
+        "a": 2,
+        "e": "C: Tapduk Emreʼdan ayrilgan paytdagi voqealardan keyin Yunus istagan darajaga yetganini anglaydi, qaytib keladi — ostona rivoyati. Ortiqcha: B va E."
        },
        {
         "q": "Yunus Emre’nin dil ve üslup tercihleri aracılığıyla geniş halk kitlelerine ulaşabilmesini sağlayan edebî özellikleri hangi paragrafta vurgulanmaktadır?",
@@ -1945,7 +1945,7 @@ var MOCK = {
        {
         "q": "Biyografik verilerin sınırlılığına rağmen, dolaylı kanıtlar ve akademik yorumlar aracılığıyla Yunus Emre’nin yaşam kronolojisinin inşa edilmeye çalışıldığı bölüm hangisidir?",
         "a": 0,
-        "e": "A: hayoti haqida kam maʼlumot, tadqiqotchilar fikri, 1238–1320 yillar asarlardagi gaplardan chiqarilgan. Ortiqcha: C va E."
+        "e": "A: hayoti haqida kam maʼlumot, tadqiqotchilar fikri, 1238–1320 yillar asarlardagi gaplardan chiqarilgan."
        }
       ]
      }
@@ -2698,7 +2698,7 @@ var MOCK = {
        "çevre kirliliğine",
        "yabancılaşmış",
        "nüfus yoğunluğunun",
-       "yenilenebilir",
+       "tükenmiş",
        "sürdürülebilir",
        "tasarrufu",
        "sanayileşmenin",
@@ -2732,8 +2732,8 @@ var MOCK = {
        },
        {
         "q": "6. boşluk",
-        "a": 3,
-        "e": "«Yenilenebilir ve dönüştürülebilir enerji kaynakları» — qayta tiklanadigan energiya manbalari. Ortiqcha soʻzlar: «sürdürülebilir», «sanayileşmenin»."
+        "a": 4,
+        "e": "«Sürdürülebilir ve dönüştürülebilir enerji kaynakları» — barqaror va qayta ishlanadigan energiya manbalari. Ortiqcha soʻzlar: «tükenmiş», «sanayileşmenin»."
        }
       ]
      },
@@ -2777,8 +2777,8 @@ var MOCK = {
        },
        {
         "q": "SATILIK — Yeni Nesil Akıllı Koşu Bandı: NordicTrack Commercial 1750, ekranlı, eğimli, Bluetooth bağlantılı. Hiç kullanılmamış, hâlâ ambalajında. Hediye geldi, evde yeri yok. Fiyat: 32.000 TL (piyasa: 48.000 TL).",
-        "a": 4,
-        "e": "Bluetooth ulanishi — quloqchin bilan musiqa tinglab yugurish: E."
+        "a": 3,
+        "e": "Hech ishlatilmagan, hali qadogʻida turgan, sovgʻa qilingan yugurish yoʻlakchasi — «İki yıldır köşede duruyordu, sonunda açtım»: D."
        },
        {
         "q": "SATILIK — Yoga ve Pilates Seti: Manduka PRO yoga matı, 3’lü blok seti, 2 adet direnç bandı, denge topu ve askı (TRX tipi) dâhil. Hepsi birlikte satılmaktadır, ayrı ayrı satılmaz. Fiyat: 2.800 TL.",
