@@ -740,7 +740,7 @@ test("mock: a test that comes section by section — test 10's listening (one re
   // Listed; the full test is only picked among whole tests. A draft is not listed and never picked
   assert.equal(await page.locator('.mk-card-top[href="#mock-b1"]').count(), 1);
   assert.equal(await page.evaluate(() => mkPick("all")), "1");
-  await page.evaluate(() => { mkTest("b1").draft = true; S.mk = { 1: { n: 3 }, b2: { n: 5 }, b3: { n: 5 } }; route(); });
+  await page.evaluate(() => { mkTest("b1").draft = true; S.mk = { 1: { n: 3 }, b2: { n: 5 }, b3: { n: 5 }, b4: { n: 5 } }; route(); });
   await page.waitForSelector(".mk-cards");
   assert.equal(await page.locator('.mk-card-top[href="#mock-b1"]').count(), 0);
   assert.deepEqual(await page.evaluate(() => [mkPick("all"), mkPick("r")]), ["1", "1"]);
@@ -847,11 +847,11 @@ test("mock: ticket b2 — reading, writing and speaking come first, its photos e
     return { secs: mkSecsOf(t), whole: mkWhole(t), pick: mkPick("all"), pics, src: pics.map(k => MK_PICS[k] && MK_PICS[k][2]), svg: pics.every(k => /<rect/.test(mkPicSvg(k))),
       turns: mkTurns(t).length, models: mkTurns(t).every(x => x.q.m), tasks: t.w.tasks.map(k => [k.min, k.max, k.m.split(/\s+/).filter(w => /[a-zçğıöşü]/i.test(w)).length]), rq: mkQs(t, "r").length };
   }, id);
-  // b2 and b3 are whole since their recordings came (2026-12-06); b4 waits for its listening
-  const whole = id !== "b4";
+  // all three are whole since their recordings came (2026-12-06)
+  const whole = true;
   assert.deepEqual(r.secs, whole ? ["l", "r", "w", "s"] : ["r", "w", "s"]);
   assert.equal(r.whole, whole);
-  assert.ok(["b1", "b2", "b3"].includes(r.pick), "the full test picks only a whole ticket");
+  assert.ok(["b1", "b2", "b3", "b4"].includes(r.pick), "the full test picks only a whole ticket");
   if (whole) assert.ok(await page.evaluate(id => { const t = mkTest(id); return mkOneRec(t) && mkQs(t, "l").length === 35 && mkQs(t, "l").every(x => Number.isInteger(x.q.a) && x.q.e); }, id), "one recording, every key and explanation");
   assert.equal(r.turns, 8);
   assert.ok(r.models && r.svg);

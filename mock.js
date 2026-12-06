@@ -3221,6 +3221,505 @@ var MOCK = {
    "tr": "4. Bilet",
    "uz": "4-bilet",
    "free": true,
+   "l": {
+    "min": 45,
+    "extra": 10,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Bu haberi duymak beni çok şaşırttı, inanamadım.",
+         "Bir iş arkadaşım bugün sabah söyledi.",
+         "Bu haber çok önemli, herkes konuşuyor."
+        ],
+        "a": 1,
+        "e": "Savol: «Bu haberi nereden öğrendin?» (bu xabarni qayerdan bilding?) — «Bugun ertalab bir hamkasbim aytdi»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Teklif ilk başta çok cazip görünüyordu doğrusu.",
+         "Koşullar bize uymuyordu, daha fazla görüşmek istedik.",
+         "Teklifi değerlendiriyoruz, birkaç gün içinde cevap vereceğiz."
+        ],
+        "a": 1,
+        "e": "Savol: «Neden o teklifi reddettiniz?» — sababi: shartlar bizga toʻgʻri kelmadi."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Bu konu çok önemli, herkesin bilmesi lazım.",
+         "Bu konuşmayı yarın da yapabiliriz, acele etme.",
+         "Çok uzun süredir içimde tutuyordum, artık söylemeliyim."
+        ],
+        "a": 2,
+        "e": "Savol: «Bu konuşmayı neden şimdi yapıyorsun?» — «Juda uzoq vaqt ichimda saqlab yurdim, endi aytishim kerak»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Ücretsiz ve kullanımı çok kolay, bu yüzden herkes tercih ediyor.",
+         "Uygulama mağazasında binlerce uygulama var, seçmek zor.",
+         "Yeni uygulamalar her gün çıkıyor, takip etmek güçleşti."
+        ],
+        "a": 0,
+        "e": "Savol: «Neden bu kadar çok insan o uygulamayı kullanıyor sence?» — sababi: bepul va ishlatish oson."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Proje çok büyük ve kapsamlı, tamamlanması uzun sürecek.",
+         "Bütçe onaylandıktan sonra, muhtemelen önümüzdeki hafta.",
+         "Projeyi bitirmek için çok çalışmamız ve hazırlanmamız gerekecek."
+        ],
+        "a": 1,
+        "e": "Savol: «Yeni projeye ne zaman başlayacaksınız?» — vaqtini aytadi: byudjet tasdiqlangach, ehtimol keyingi hafta."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Mesajlaşmak zaman zaman dikkatimi çok dağıtabiliyor.",
+         "Mesajını biraz geç gördüm ama hemen cevap yazdım.",
+         "Telefonumun şarjı bitmişti, açamadım, özür dilerim."
+        ],
+        "a": 2,
+        "e": "Savol: «Neden bu kadar geç cevap verdin mesajıma?» — «Telefonim quvvati tugagan edi, kechirasan»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Bu şarkı çok hızlı, dans etmeye çok uygun.",
+         "Çok zor bir dönemde çok dinledim, güzel hatıralarım var.",
+         "Bu şarkıyı söyleyen sanatçı çok ünlü, herkes seviyor."
+        ],
+        "a": 1,
+        "e": "Savol: «Bu şarkıyı neden bu kadar çok seviyorsun?» — «Juda qiyin davrda koʻp tinglaganman, yaxshi xotiralarim bor»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Size sürpriz yapmak istedim ama sonradan düşüncesizce davrandığımı anladım.",
+         "Ziyaretleri önceden planlamak her zaman daha iyi olur.",
+         "O gün sizi görmek çok güzel oldu, hep böyle gelelim."
+        ],
+        "a": 0,
+        "e": "Savol: «Neden haber vermeden geldin o gün?» — «Sizni xursand qilmoqchi edim, keyin oʻylamay ish qilganimni tushundim»."
+       }
+      ],
+      "audio": {
+       "media": "4-mock",
+       "from": 0,
+       "to": 98.9,
+       "once": true
+      }
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Din va jamiyat haqidagi matnni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "qs": [
+       {
+        "q": "Tarihin hiçbir döneminde tamamen dinden uzak, dini olmayan bir topluma rastlanmamıştır.",
+        "a": 0,
+        "e": "Doğru: «Tarih boyunca … dini olmayan bir toplum hiç görülmemiştir»."
+       },
+       {
+        "q": "M. Eliade’ye göre ilk insanın dindar bir yapıya sahip olduğu ve anlamlı bir dünyanın ancak kutsalın keşfiyle var olabileceği ileri sürülmektedir.",
+        "a": 0,
+        "e": "Doğru: Eliade «ilk insanın dindar adam olduğunu ve anlamlı bir dünyanın ancak kutsalın keşfiyle mümkün olabileceğini» aytgan."
+       },
+       {
+        "q": "Din ile toplum arasındaki ilişki tek yönlüdür; din toplumu etkiler ancak toplum dini etkilemez.",
+        "a": 1,
+        "e": "Yanlış: umumiy qoida — din va jamiyat «birbirlerini karşılıklı olarak etkiler»."
+       },
+       {
+        "q": "Dinin toplum üzerindeki etkisi, örgütsel yapıdan çok zihniyetler üzerinde daha belirgin biçimde hissedilmektedir.",
+        "a": 0,
+        "e": "Doğru: «Ama özellikle bu etki, zihniyetler üzerinde kendini daha çok gösterir»."
+       },
+       {
+        "q": "Metne göre ilkel toplumlarda dinî inanç ve ayinler, içinde bulundukları toplumun özelliklerinden bağımsız olarak şekillenmiştir.",
+        "a": 1,
+        "e": "Yanlış: ibtidoiy jamiyatlarda eʼtiqod va marosimlarga «toplumun etkisi çoktur»."
+       },
+       {
+        "q": "Kur’an-ı Kerim’in Arapça indirilmesi, dinin içinde doğduğu toplumun koşullarından etkilendiğine somut bir örnek olarak gösterilmektedir.",
+        "a": 0,
+        "e": "Doğru: Qurʼonning arab tilida nozil boʻlishi — din oʻzi tugʻilgan jamiyat sharoitidan taʼsirlanganiga misol."
+       }
+      ],
+      "audio": {
+       "media": "4-mock",
+       "from": 98.9,
+       "to": 562.7,
+       "once": true
+      }
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Sahip Olmanın Doyumsuzluğu",
+       "Fiyatın Gizli Bedelleri",
+       "Seçim Özgürlüğünün Görünmez Sınırları",
+       "Büyümenin Sürdürülemezliği",
+       "Tüketim Alışkanlıklarının Çevreye Etkisi",
+       "Küresel Ekonomide Gelir Eşitsizliği"
+      ],
+      "qs": [
+       {
+        "q": "1. konuşmacı",
+        "a": 0,
+        "e": "1-notiq — biror narsaga ega boʻlish quvonchi tez oʻtadi, oʻrniga yangi xarid istagi keladi: A."
+       },
+       {
+        "q": "2. konuşmacı",
+        "a": 1,
+        "e": "2-notiq — arzonlik tabiatga zarar va ishchilar mehnati evaziga, «gerçek bedel … başkasının hesabına geçer»: B."
+       },
+       {
+        "q": "3. konuşmacı",
+        "a": 2,
+        "e": "3-notiq — isteʼmolchi tanlayapman deb oʻylaydi, aslida reklama, doʻkon tartibi, algoritmlar yoʻnaltiradi: C."
+       },
+       {
+        "q": "4. konuşmacı",
+        "a": 3,
+        "e": "4-notiq — cheklangan resurslarda cheksiz oʻsish davom etolmaydi: D. Ortiqcha: E va F."
+       }
+      ],
+      "audio": {
+       "media": "4-mock",
+       "from": 562.7,
+       "to": 819.3,
+       "once": true
+      }
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Sport majmuasidagi yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "map": {
+       "w": 370,
+       "h": 200,
+       "gate": {
+        "t": "Giriş Bölümü",
+        "x": 150,
+        "y": 182,
+        "w": 76,
+        "h": 16
+       },
+       "boxes": [
+        {
+         "l": "A",
+         "x": 8,
+         "y": 46,
+         "w": 90,
+         "h": 62
+        },
+        {
+         "l": "B",
+         "x": 240,
+         "y": 128,
+         "w": 122,
+         "h": 40
+        },
+        {
+         "l": "C",
+         "x": 228,
+         "y": 62,
+         "w": 30,
+         "h": 22
+        },
+        {
+         "l": "D",
+         "x": 274,
+         "y": 92,
+         "w": 88,
+         "h": 16
+        },
+        {
+         "l": "E",
+         "x": 140,
+         "y": 42,
+         "w": 88,
+         "h": 36
+        },
+        {
+         "l": "F",
+         "x": 228,
+         "y": 92,
+         "w": 40,
+         "h": 30
+        },
+        {
+         "l": "G",
+         "x": 8,
+         "y": 6,
+         "w": 90,
+         "h": 38
+        },
+        {
+         "l": "H",
+         "x": 8,
+         "y": 112,
+         "w": 90,
+         "h": 52
+        }
+       ],
+       "named": [
+        {
+         "t": "Ağırlık Kaldırma Odası",
+         "x": 140,
+         "y": 6,
+         "w": 88,
+         "h": 32,
+         "fs": 6
+        },
+        {
+         "t": "Resepsiyon",
+         "x": 146,
+         "y": 82,
+         "w": 76,
+         "h": 28,
+         "fs": 7
+        },
+        {
+         "t": "Yüzme Havuzu",
+         "x": 262,
+         "y": 6,
+         "w": 66,
+         "h": 78,
+         "fs": 7
+        },
+        {
+         "t": "İzleme Alanı",
+         "x": 116,
+         "y": 132,
+         "w": 50,
+         "h": 34,
+         "fs": 6
+        }
+       ],
+       "img": {
+        "src": "img/mock/b4-kroki.jpg",
+        "w": 1000,
+        "h": 528,
+        "alt": "Kroki: sport majmuasi — Giriş Bölümü, İzleme Alanı, Resepsiyon, Ağırlık Kaldırma Odası, Yüzme Havuzu; A–H harfli xonalar"
+       }
+      },
+      "qs": [
+       {
+        "q": "Masaj & Rehabilitasyon",
+        "a": 7,
+        "e": "Masaj va reabilitatsiya — janubi-gʻarbiy burchak: H."
+       },
+       {
+        "q": "Aerobik Stüdyosu",
+        "a": 4,
+        "e": "Aerobika studiyasi — resepsiyondan shimolga, binoning qoq oʻrtasida (zumba, pilates darslari): E."
+       },
+       {
+        "q": "Dinlenme Odası",
+        "a": 3,
+        "e": "Dam olish xonasi — sharqiy devor boʻylab, hovuzning janubida, uzun va ingichka xona: D."
+       },
+       {
+        "q": "Kondisyon Salonu",
+        "a": 0,
+        "e": "Kondisyon (kardio) zali — gʻarbiy qanotning oʻrta qismi, yugurish yoʻlakchalari va eshkak mashinalari: A."
+       },
+       {
+        "q": "Soyunma Odaları",
+        "a": 1,
+        "e": "Kiyinish xonalari — janubi-sharqiy burchak: B. Ortiqcha harflar: C (hovuz oldidagi dush), F (resepsiyonning sharqi — yozuvda tilga olinmaydi), G (gʻarbiy qanot shimolidagi jihozlar ombori)."
+       }
+      ],
+      "audio": {
+       "media": "4-mock",
+       "from": 819.3,
+       "to": 1174.4,
+       "once": true
+      }
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "h": "1-suhbat · Işık hızı",
+        "q": "Konuşmacı ışık hızını aşmanın fiziksel olarak neden imkânsız olduğunu açıklarken hangi argümanı kullanmaktadır?",
+        "o": [
+         "Işık hızına ulaşıldığında zamanın tamamen durduğunu ve ilerlemenin olanaksız hâle geldiğini",
+         "Hız arttıkça kütlenin de artmasının ve ışık hızında kütlenin sonsuza ulaşmasının böyle bir hareketi imkânsız kıldığını",
+         "Işık hızında hareket eden bir cismin enerjisinin tükeneceğini ve durma noktasına geleceğini"
+        ],
+        "a": 1,
+        "e": "«Kütlemiz sonsuza çıkardı… ağırlık sonsuza gider, dolayısıyla o mümkün değil»: B."
+       },
+       {
+        "q": "Aşağıdaki ifadelerden hangisi yanlıştır?",
+        "o": [
+         "Konuşmacıya göre ışık hızı sabiti yalnızca bu evren için geçerli bir sınır olabilir.",
+         "Big Bang’den sonraki genişleme sürecinde uzay henüz var olmadığı için ışık hızı sınırı da geçerliydi.",
+         "Konuşmacı, ışık hızını aşmanın kütlesel açıdan yarattığı sorunu mizahi bir şekilde kendi bedeniyle örneklendirmektedir."
+        ],
+        "a": 1,
+        "e": "Notiq aksincha aytadi: Big Bang dan keyingi kengayishda yorugʻlik tezligidan oshgan, chunki «o zaman uzay yok» — chegara kuchda emas edi. B notoʻgʻri."
+       },
+       {
+        "h": "2-suhbat · Yıldız Abla",
+        "q": "Yıldız Abla ile tanışma biçimi bu dostluk hakkında ne söylemektedir?",
+        "o": [
+         "İki isim arasındaki ilişkinin başından itibaren profesyonel bir temele oturduğunu",
+         "Yıldız Abla’nın samimiyetini alışılmışın dışında ve doğrudan bir şekilde kurduğunu",
+         "Yıldız Abla’nın sektördeki herkese aynı şekilde yaklaştığını"
+        ],
+        "a": 1,
+        "e": "Yıldız opa u bilan tanishmasdan turib orqasiga sakrab, boshini tishlab hazillashgan — samimiyatni gʻayrioddiy va toʻgʻridan-toʻgʻri koʻrsatgan: B."
+       },
+       {
+        "q": "Şarkının başkasına verilmesi bu hikâyede nasıl bir işlev üstlenmektedir?",
+        "o": [
+         "Yıldız Abla’nın İrem’e gerçekten önem vermediğini gösteren bir kanıt olarak öne çıkmaktadır.",
+         "İki isim arasındaki ilişkinin profesyonel sınırlarını belirleyen bir dönüm noktasıdır.",
+         "Dostluğun samimiyetini zedelemeden mizahi bir boyut katarak ilişkinin doğallığını pekiştirmektedir."
+        ],
+        "a": 2,
+        "e": "Qoʻshiqning boshqaga berilishi doʻstlikka zarar bermaydi, hazil qoʻshib, munosabatning tabiiyligini kuchaytiradi: C."
+       },
+       {
+        "h": "3-suhbat · Hesap",
+        "q": "Konuşmacı hesabı arkadaşlarına söylemek yerine garsondan yardım istemeyi tercih etmiştir. Bu tercih onun hakkında ne söylemektedir?",
+        "o": [
+         "Arkadaşlarına güvenmediği için sorunu kendi başına çözmeye çalıştığını",
+         "Geleneği bozmamak ve misafirperver görünümünü korumak adına kişisel zorluğunu gizlemeyi seçtiğini",
+         "Garsonun daha önce de benzer durumlarda yardım ettiğini bildiği için ona başvurduğunu"
+        ],
+        "a": 1,
+        "e": "Doʻstlariga aytsa «kıyamet kopar» edi, lekin «adeti bozmak istemiyoruz» — anʼanani buzmaslik uchun qiyinchiligini yashiradi: B."
+       },
+       {
+        "q": "Garsonun adisyonun altına para koymasının asıl amacı nedir?",
+        "o": [
+         "Konuşmacının hesabı görmeden rahat etmesini sağlamak",
+         "Konuşmacının eve dönebilmesi için elinde nakit kalmasını sağlamak",
+         "Masadaki misafirlerin hesabın miktarını görmemesini sağlamak"
+        ],
+        "a": 1,
+        "e": "Ofitsiant hisob ostiga pul qoʻygan — «ben eve gidebileyim diye», taksiga pulim boʻlmasa ham uyga yetib olishim uchun: B."
+       }
+      ],
+      "audio": {
+       "media": "4-mock",
+       "from": 1174.4,
+       "to": 1664.6,
+       "once": true
+      }
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Viruslardan biologik kurashda foydalanish haqidagi matnni tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Avustralya’da tavşan popülasyonunu kontrol etmek amacıyla kullanılan iki virüs uygulamasından çıkarılabilecek en isabetli yargı hangisidir?",
+        "o": [
+         "Biyolojik mücadelede tek bir virüsün kalıcı çözüm sağlaması güçtür.",
+         "Myxoma virüsünün başarısızlığı biyolojik mücadele yöntemini geçersiz kılmıştır.",
+         "İkinci virüsün seçimi yalnızca ekonomik kaygılarla belirlenmiştir."
+        ],
+        "a": 0,
+        "e": "Miksoma virusi boshida muvaffaqiyatli boʻlgan, lekin davom ettirilmagan, oʻrniga boshqa virus ishlatilgan — bitta virus doimiy yechim emas: A."
+       },
+       {
+        "q": "Sivrisinek popülasyonunun virüslerle kontrol altına alınmasının hedeflenmesi, metne göre hangi temel soruna yanıt aramaktadır?",
+        "o": [
+         "Kimyasal ilaçların üretim maliyetinin giderek artmasına",
+         "Geniş çaplı ilaçlamanın hem çevreye hem de doğal hayata verdiği zarara",
+         "Subtropik bölgelerde virüslerin doğal ortamda zaten var olmasına"
+        ],
+        "a": 1,
+        "e": "«Geniş çaplı ilaçlamalar hem çevreyi tehdit etmekte hem de doğal hayatı olumsuz yönde etkilemektedir»: B."
+       },
+       {
+        "q": "“Sineklerin tamamen ortadan kaldırılması mümkün olmasa bile hastalıkların yayılım hızı azaltılabilir.” ifadesinden hareketle aşağıdakilerden hangisi çıkarılabilir?",
+        "o": [
+         "Biyolojik mücadelenin başarı ölçütü tam yok etme değil, kontrol altına almadır.",
+         "Virüsler sivrisinekleri yok edemediğinden bu yöntem yetersiz kalmaktadır.",
+         "Hastalık kontrolü için sinek popülasyonunun sıfıra indirilmesi zorunludur."
+        ],
+        "a": 0,
+        "e": "Pashshalarni butunlay yoʻq qilish shart emas — kasallik tarqalishini kamaytirish yetarli: maqsad nazorat: A."
+       },
+       {
+        "q": "Böceklerle mücadelede virüslerin pestisit olarak kullanılması fikrinin henüz uygulama aşamasına geçememiş olması, metne göre bu yaklaşım hakkında ne söylememize imkân tanır?",
+        "o": [
+         "Fikrin bilimsel temeli yetersiz olduğundan kısa vadede uygulanması mümkün değildir.",
+         "Potansiyeli kabul gören ancak pratiğe geçiş süreci tamamlanmamış bir yöntemdir.",
+         "Kimyasal ilaçlara olan bağımlılık bu fikrin gelişimini kalıcı olarak engellemiştir."
+        ],
+        "a": 1,
+        "e": "«Bu fikir henüz pratikte kullanım aşamasına gelmemiştir» — imkoniyati tan olingan, lekin amaliyotga hali oʻtmagan: B."
+       },
+       {
+        "q": "Metnin genelinde virüslerin biyolojik mücadele aracı olarak öne çıkarılmasının ardındaki ortak gerekçe aşağıdakilerden hangisidir?",
+        "o": [
+         "Virüslerin kimyasal yöntemlere kıyasla daha hızlı ve kesin sonuç vermesi",
+         "Kimyasal müdahalelerin çevre ve ekosistem üzerindeki olumsuz etkilerinden kaçınma isteği",
+         "Virüslerin hedef türler dışındaki canlılara hiçbir zarar vermemesi"
+        ],
+        "a": 1,
+        "e": "Hamma misollarda maqsad — kimyoviy dorilarning atrof-muhit va tabiatga zararidan qochish: B."
+       },
+       {
+        "q": "Metnin bütünü değerlendirildiğinde virüslerin insan hayatındaki rolüne ilişkin en kapsamlı yargı hangisidir?",
+        "o": [
+         "Virüsler yalnızca hastalık etkeni olduklarından kontrolsüz kullanımları ciddi riskler doğurur.",
+         "Virüsler doğru koşullarda yönetildiğinde ekolojik sorunlara çözüm üretebilecek biyolojik araçlara dönüşebilir.",
+         "Virüslerin yararlı amaçlarla kullanımı kimyasal yöntemlerin önüne geçecek düzeye ulaşmıştır."
+        ],
+        "a": 1,
+        "e": "Viruslar toʻgʻri boshqarilsa, ekologik muammolarga yechim boʻladigan biologik vositaga aylanadi: B."
+       }
+      ],
+      "audio": {
+       "media": "4-mock",
+       "from": 1664.6,
+       "to": 2025.7,
+       "once": true
+      }
+     }
+    ]
+   },
    "r": {
     "min": 60,
     "parts": [
