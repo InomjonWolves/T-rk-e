@@ -1106,6 +1106,325 @@ var MOCK = {
    "tr": "2. Bilet",
    "uz": "2-bilet",
    "free": true,
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "Münir Özkul",
+      "text": "Münir Özkul, Türk sinemasının en büyük oyuncularından birisidir. Bizler onu daha çok “Kel Mahmut” (1) ___ tanırız. Çünkü Münir Özkul, Hababam Sınıfı filminde müdür yardımcısı rolündedir ve kafası biraz keldir. Öğrenciler de (2) ___ ona “Kel Mahmut” lakabını vermişlerdir. Münir Özkul 15 Ağustos 1925 tarihinde İstanbul’un Bakırköy semtinde dünyaya gelmiştir. Babası paşa, annesi de paşa kızıdır. İkisi de Münir Özkul’un paşa olmasını istemiş ama o hep oyuncu olmak istediğini dile getirmiştir. Bir gün katıldığı bir televizyon programında “15 yaşıma kadar paşa olarak büyüdüm ama paşa olamayacağımı anladım.” demiştir.\n\nMünir Özkul her zaman okuldan kaçan, üç yıllık lise dönemini sekiz farklı lisede ve sekiz yılda bitiren bir öğrenciydi. Okulda çok (3) ___ olan Özkul, bu zamanlarda tiyatroya merak salmıştı. Kariyer hayatına 1940 yılında Bakırköy Halkevinde başladı. Mahcuplar isimli oyun onun oynadığı ilk oyundu. Bu oyunda hizmetçi rolündeydi. Münir Özkul tiyatrodaki rolünü utanmadan oynamış ve herkesi kendine hayran bırakmıştı.\n\nTiyatroda onlarca oyunda rol alan Münir Özkul, sinemada 200’den fazla filmde oynamıştır. Bu filmlerden en bilineni ise Hababam Sınıfı’dır. Hababam Sınıfı, Özel Çamlıca Lisesinin en (4) ___ sınıfıydı. Münir Özkul da bu lisede müdür yardımcısıydı. Öğrenciler ona “Kel Mahmut” derlerdi. Kel Mahmut, o çalışma gücü varken çalışmayan sınıfa doğruyu öğretebilmek için çok zorlandı. (5) ___ bazen hasta oldu bazen de işinden istifa etti. Öğrencileri onu, o da öğrencilerini her zaman çok sevdi.\n\nMünir Özkul 2003 yılında demans hastası oldu. Bu tarihten sonra evinden çıkmak ve kimseyle görüşmek istemedi. (6) ___ geçmişini unuttu. 5 Ocak 2018’de Beyoğlu’nun Cihangir semtindeki evinde 92 yaşında hayatını kaybetti. O her şeyi unuttu ama biz onu çok iyi hatırlıyoruz ve Kel Mahmut’u çok seviyoruz.",
+      "o": [
+       "utangaç",
+       "göreviyle",
+       "bu uğurda",
+       "olarak",
+       "onun sayesinde",
+       "bu bakımdan",
+       "haylaz",
+       "giderek"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 3,
+        "e": "«“Kel Mahmut” olarak tanırız» — uni «Kel Mahmut» sifatida (nomi bilan) bilamiz: «olarak» — sifatida."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 5,
+        "e": "Boshi biroz kal boʻlgani uchun oʻquvchilar «bu bakımdan» — shu jihatdan unga «Kel Mahmut» laqabini qoʻyishgan."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 0,
+        "e": "«Okulda çok utangaç olan Özkul» — maktabda juda uyatchan boʻlgan Özkul; keyingi gap bunga qarshi qoʻyilgan: teatrda rolini «utanmadan» — uyalmasdan oʻynagan."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 6,
+        "e": "Hababam Sınıfı — litseyning eng «haylaz» (shoʻx, intizomsiz) sinfi: keyin sinf oʻqimasligi aytiladi («çalışmayan sınıf»)."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 2,
+        "e": "«Bu uğurda» — shu yoʻlda (sinfga toʻgʻrisini oʻrgataman deb) baʼzan kasal boʻldi, baʼzan ishdan ketdi."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 7,
+        "e": "Demans kasalligi bilan u «giderek» — asta-sekin, borgan sari oʻtmishini unutdi. Ortiqcha soʻzlar: «göreviyle», «onun sayesinde»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Eʼlonlarni (7–14) va vaziyatlarni (A–J) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "İş ortağınız sadece internet üzerinden bilet almak isteyenlere daha ucuz uçuşlar sunan bir hava yolu servisi arıyor.",
+       "Bir iş arkadaşınız, kendisi ve partneri için mart ayında fiyat indirimleri olan bir otel arıyor.",
+       "Patronunuz oldukça uzun boylu ve genellikle uçakta oturmayı rahatsız buluyor.",
+       "Telefonla araç kiralama bilgisi almak için beklemekten nefret ediyorsunuz ve arama yapmadan bu işlemi yapabileceğiniz bir şirket tercih ediyorsunuz.",
+       "Çevrim içi rezervasyonlarda fiyat indirimi sunan bir otel şirketi arıyorsunuz.",
+       "İlkbaharın başlarında hafta sonu için Avrupa’ya seyahat etmeyi planlıyorsunuz.",
+       "Asistanınız hafta sonu için düşük fiyatlar sunan bir otel arıyor.",
+       "İş arkadaşınız ilkbaharda 100 dolardan düşük ücretli biletle Florida’ya seyahat etmek istiyor.",
+       "Bir iş arkadaşınız, yolcuların rahatlamasına yardımcı olan hizmetler sunan bazı hava yolu şirketleri olduğunu duymuş.",
+       "Yöneticiniz önemli bir iş toplantısına katılmak için tek yön uçuş bileti arıyor."
+      ],
+      "qs": [
+       {
+        "q": "Türk Hava Yolları: Türkiye’deki müşterilerine seçili destinasyonlarda %5’e varan indirim sunuyor. Biletler yalnızca şirketin internet sitesinden satın alınabilir. 30 Eylül’e kadar olan seyahatler için hemen çevrim içi rezervasyon yapın.",
+        "a": 0,
+        "e": "Chegirma faqat internet orqali sotilgan chiptalarga — A: faqat onlayn chipta oluvchilarga arzon parvoz."
+       },
+       {
+        "q": "Yakamoz: Hafta sonları hariç olmak üzere 1 Nisan’a kadar oda fiyatlarında %20 ile %40 arasında indirim yaptı. Bu indirim, 37 şehirdeki otellerinde geçerlidir.",
+        "a": 1,
+        "e": "Mehmonxona, 1-aprelgacha (yaʼni mart oyida) xonalarga chegirma — B. Dam olish kunlari chegirma yoʻq, shuning uchun G emas."
+       },
+       {
+        "q": "JetEast Airways: Mayıs ayında New York ile hem Denver hem de Seattle arasında günlük direkt uçuşlara başlayacak. Gidiş-dönüş ücretleri 198 dolardan başlayan fiyatlarla 30 Mart’a kadar satışta olup 14 Haziran’a kadar geçerlidir. Tek yön normal bilet fiyatları ise bazı kısıtlamalarla birlikte 129 ila 249 dolar arasındadır.",
+        "a": 9,
+        "e": "Bir tomonlama (tek yön) chiptalar narxi aytilgan — J: rahbar muhim uchrashuvga bir tomonlama chipta izlayapti."
+       },
+       {
+        "q": "Zulano Airlines: ABD filosundaki 450 uçakta “Economy Plus” koltuk düzenine geçiş yaptı. Bu kapsamda bir koltuk sırası kaldırılarak bazı sıralarda daha fazla diz mesafesi sağlanacak. Haziran başına kadar 609 uçaklık ABD filosunun yarısının bu şekilde güncellenmesi planlanıyor.",
+        "a": 2,
+        "e": "Oʻrindiqlar orasida tizza uchun koʻproq joy — C: boʻyi baland, samolyotda oʻtirish noqulay boʻlgan boshliq."
+       },
+       {
+        "q": "Güneşli Bahçe: Yaz dönemi için oda fiyatlarında %10 indirim sunuyor. Bu indirim, 30 Nisan’dan önce internet üzerinden yapılan işlemler için geçerlidir. Daha fazla bilgi için otelin internet sitesini ziyaret edebilirsiniz.",
+        "a": 4,
+        "e": "Internet orqali bron qilinganda chegirma beradigan mehmonxona — E."
+       },
+       {
+        "q": "Sabiha Gökçen Havalimanı: Terminal A’daki müşterilere, hafta içi günlerde 15 Mart’a kadar ücretsiz omuz masajı yapılacaktır. Hizmet saatleri: 07.00–10.30 ve 15.30–18.00.",
+        "a": 8,
+        "e": "Yoʻlovchilarga bepul yelka massaji — dam oldiruvchi xizmat: I."
+       },
+       {
+        "q": "Bravo American: Florida çıkışlı uluslararası uçuşlarını şirketin internet sitesi üzerinden ya da büyük şehirlerdeki birçok acentesi aracılığıyla satışa sunmuştur. Bu kampanya yalnızca 12 Mart’a kadar devam edecektir. Uçuşlar cuma, cumartesi ve pazar günleri için geçerlidir.",
+        "a": 5,
+        "e": "Xalqaro reyslar, kampaniya 12-martgacha (bahor boshi), parvozlar juma–yakshanba (dam olish kunlari) — F: bahor boshida dam olish kunlari Yevropaga safar."
+       },
+       {
+        "q": "Victor Airlines: Phoenix, Arizona gidiş ve dönüş uçuşlarda ABD’deki tüm büyük havalimanlarına tek yön 99 dolardan başlayan kampanyalı fiyatlar sunuyor. Biletlerin, 23 Mayıs’a kadar yapılacak seyahatler için en az 7 gün önceden ve 15 Mart’a kadar satın alınması gerekmektedir. Biletleri çevrim içi satın alabilir veya şirketin müşteri hattını arayabilirsiniz.",
+        "a": 7,
+        "e": "AQShning barcha yirik aeroportlariga (Florida ham) 99 dollardan, safarlar 23-maygacha (bahor) — H. Ortiqcha vaziyatlar: D va G."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Nükleer Santraller Yararlı mı, Zararlı mı?",
+      "o": [
+       "Enerji Gereksinimi Karşısında Nükleer Çözüm",
+       "Araştırmalardaki Saptanan Yeni Kuram",
+       "Nükleer Teknolojinin Tarihsel Gelişimi",
+       "Nükleer Reaktörlerde Enerji Üretim Sürecinin İşleyişi",
+       "Nükleer Enerjinin Yıkıcı Etkileri",
+       "Nükleer Enerjinin Verimliliği",
+       "Enerji Kaynakları Üzerindeki Küresel Rekabet",
+       "Nükleer Enerjinin İstikbaline Yönelik Tartışmalar"
+      ],
+      "qs": [
+       {
+        "h": "I. paragraf",
+        "q": "İnsanoğlunun, gelişen teknoloji ile enerji ihtiyacı artmıştır. Bu ihtiyaç ülkeleri; madenlere, petrol paylaşımına dayalı çatışmalara, doğal kaynakları yok etmeye yönlendirmiştir. Ülkelerin nüfuslarının artması, tüm cihazların elektrik ile çalışması, elektrik enerjisine olan ihtiyaç, gelişmiş teknolojiye sahip ülkeleri nükleer enerjiye sevk etmiştir. Nükleer enerji, günümüz dünya elektrik ihtiyacının yaklaşık %17’sini karşılamaktadır. Bazı ülkeler enerjilerinin büyük bir kısmını nükleer santrallerden üretmektedir. Uluslararası Atom Enerjisi Ajansı verilerine göre Fransa, elektrik enerjisinin %75’ini nükleer enerjiden sağlamaktadır. Dünya çapında 400’den fazla nükleer santral bulunurken bunların 100’den fazlası sadece Amerika’dadır.",
+        "a": 0,
+        "e": "Energiyaga ehtiyoj ortgani va davlatlar yadro energiyasiga oʻtgani — A."
+       },
+       {
+        "h": "II. paragraf",
+        "q": "Nükleer enerji ile ilgili ilk çalışmalar, 1934’te İtalyan bilim insanı Enrico Fermi tarafından yapılmıştır. Fermi, Roma’da yaptığı deneyler sonucunda nötronların, çoğu atom türünü bölebileceğini bulmuştur. İtalya’dan sonra 1938’de Almanya’da Otto Hahn ve Fritz Strassmann, radyum ve berilyum içeren Baryum-56 elementini keşfetmiştir. Bu çalışmalarını, Nazi Almanyası’ndan kaçmak zorunda kalan Avusturyalı bilim insanı Lise Meitner’e göstermişler; Meitner de Einstein’ın E = mc² formülünü kullanıp enerji çıkışını bularak hem fisyonu hem de kütlenin enerjiye dönüşümü teorisini ispatlamıştır. Hahn, Strassmann ve Meitner, kontrollü bir ortamda kendini uzun bir süre canlı tutabilecek zincirleme reaksiyon olasılığını araştırmış ve bu reaksiyon sonucu atomun büyük bir enerji ortaya çıkararak bölündüğünü ispat etmiştir.",
+        "a": 1,
+        "e": "Fermi, Hahn, Strassmann va Meitnerning tajribalari, boʻlinish (fisyon) nazariyasi isbotlangani — B: tadqiqotlarda aniqlangan yangi nazariya."
+       },
+       {
+        "h": "III. paragraf",
+        "q": "Enrico Fermi ve Leo Szilard 1941’de zincirleme uranyum reaksiyonuna uygun bir reaktör tasarlamış; 1942’de Fermi ve ekibi Chicago Üniversitesinde bir araya gelerek dünyanın ilk reaktörünü, Chicago-1’i açmışlardır. 20 Aralık 1942’de Chicago’da tanıtımı yapılan ilk nükleer reaktör kendini besleyebilir duruma gelmiş ve dünya nükleer çağa girmiştir. Amerika Birleşik Devletleri’nde ilk büyük nükleer çalışmalar Manhattan Projesi adı altında yürütülmüştür. 1946’da ise sivil amaçlı nükleer araştırmalar için ABD’de AEC (Atomik Enerji Komisyonu) kurulmuştur. 1951’de Arco’da ilk elektrik üreten reaktör açılmıştır. 1957’de ise ticari olarak elektrik üreten ilk santral Shippingport, Pensilvanya’da tam üretime geçmiştir. Nükleer çalışmalar sadece Amerika’da yapılmamış; Rusya da 1954’te Obninsk’te küçük bir nükleer santral çalıştırmaya başlamıştır.",
+        "a": 2,
+        "e": "1941–1957 yillar: birinchi reaktor, AEC, birinchi stansiyalar — C: tarixiy rivojlanish."
+       },
+       {
+        "h": "IV. paragraf",
+        "q": "Nükleer santralde enerji, istasyonun merkezindeki reaktörün içinde üretilen ısıyla sağlanır. Bu ısı, uranyum atomunun zincirleme reaksiyonu sonucu elde edilir. Bu reaksiyon kontrollü bir şekilde yapılır. Nötronların sürati önce moderatörden geçirilerek yavaşlatılır ve böylece diğer çekirdekleri parçalamaları kolaylaştırılmış olur. Reaktörde, açığa çıkan nötronları emme yeteneği olan kontrol çubukları vardır; bu çubuklar nötronları bırakarak veya çekerek reaksiyonu denetler. Isı, reaktörün çevresini saran gaz tabakası tarafından emilir. Isınan gaz, ısı değiştiricisi de denilen eşanjöre alınır. Bunlara ısı değiştirici denmesinin nedeni, gazda bulunan ısıyı ufak boruların içindeki suya vermeleridir. Eşanjördeki su, aşırı ısınma sonucu buharlaşır. Bu şekilde oluşan buhar sadece yüksek bir ısıya değil, aynı zamanda yüksek bir basınca da sahiptir. Bu yüksek basınçlı ve sıcak buhar kalın borular aracılığıyla türbinlere yollanır. Türbinin içinde bulunan pervane basınçlı buharla döner; türbin jeneratöre bağlıdır ve süratle dönünce enerji üretir. Kullanılan buhar yeniden soğutularak su hâline gelir ve döngü yeniden başlar.",
+        "a": 3,
+        "e": "Reaktorda issiqlik, bugʻ, turbina va generator qanday ishlashi — D: energiya ishlab chiqarish jarayoni."
+       },
+       {
+        "h": "V. paragraf",
+        "q": "Nükleer santrallerden çıkan radyoaktif atıklar, rüzgârın ve yağmurun yardımıyla atmosfere, denizlere, göllere ve toprağa karışır. Böylece doğa olaylarıyla bitki örtüsüne ve sulara karışan radyoaktif maddeler insan vücuduna kolayca ulaşır. Nükleer reaktörlerin çalışması sırasında atık olarak ortaya çıkan plütonyum çok zehirli ve kanser yapıcıdır; doğada on binlerce yıl yok olmadan kalabilir. Açığa çıkan bir diğer radyoaktif madde olan stronsiyum, yağış yoluyla bitkilere, oradan da hayvanların sütüne geçerek insanlara bulaşır ve kan kanserine (lösemi) yol açar. Stronsiyumun 280 yıl ömrü vardır. Radyoaktif madde olan sezyum da besin yoluyla insan vücuduna girer ve tiroit bezi kanserine, çocuklarda büyüme aksaklıklarına ve genetik bozukluklara neden olur. 1986 yılında Çernobil’de meydana gelen nükleer kazada, radyasyonun zararlarına uzun yıllar rastlanmıştır. Nükleer santraller kurulumu uzun süren ve yüksek maliyetli olan tesislerdir. Ömrünü tamamlayan tesislerin sökülmesi işlemi de uzun süreli ve oldukça risklidir. Ayrıca dünyada şu ana kadar radyoaktif atıkların güvenle saklanabilmesine yönelik bir formül bulunabilmiş değildir. Doğa olaylarının (deprem, tsunami vb.) çokça yaşandığı dünyamızda nükleer santraller sürekli kaza tehlikesi taşımaktadırlar.",
+        "a": 4,
+        "e": "Radioaktiv chiqindilar, saraton, Chernobil — E: vayron qiluvchi taʼsirlar."
+       },
+       {
+        "h": "VI. paragraf",
+        "q": "Nükleer enerji santralleri insanlığın enerji ihtiyacını karşılamaktadır. 1 kg uranyumun vereceği enerji, 25 ton kömürün yanmasıyla elde edilir. Uranyum çok daha fazla enerji üretebilir ve işlem sırasında uranyumun sadece %1’i kullanılır. Günümüzde birçok ülkede nükleer santral yapımı ve kullanımı, çevre örgütlerince engellenmeye çalışılmaktadır. Bunun nedeni, Çernobil Nükleer Santralinde meydana gelen kazanın doğayı ve insan hayatını olumsuz etkilemesidir. Oysa son derece gelişmiş teknolojiyle yapılan bir nükleer santralin birçok yararı vardır. Fransa, Almanya, İtalya, İngiltere, ABD, bazı İskandinav ülkeleri, Bulgaristan, Rusya, Ermenistan ve daha birçok ülkenin vazgeçilmez enerji kaynağı nükleer enerjidir. Nükleer reaktörler 3 türe ayrılırlar: araştırma reaktörleri, elektrik üreten güç reaktörleri ve plütonyum üreten reaktörler. Araştırma reaktörlerinden tıpta ve kimya sanayisinde, izotop, gama ışınları ve nötron üretiminde yararlanılır. Bu reaktörlerin güçleri düşürülmüştür ve zararları yok denecek kadar azdır. Güç reaktörlerinin en önemli özelliklerinden biri verimliliktir. Nükleer santraller diğer termik santraller kadar çevreye zarar vermezler. Örnek vermek gerekirse İsveç’teki nükleer santrallerin karbondioksit salınımı saatte 29 kg iken bu rakam termik santrallerde 890 kg’ı bulmaktadır. Ayrıca 3 termik santralin ürettiği enerjiyi 1 nükleer santral tek başına üretmektedir.",
+        "a": 5,
+        "e": "1 kg uran = 25 tonna koʻmir, bitta yadro stansiyasi 3 ta issiqlik stansiyasi oʻrnini bosadi — F: samaradorlik. Ortiqcha: G va H."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Şamanizm",
+      "text": "Şamanizm, özellikle Asya toplumlarında sıklıkla görülen, ruhlarla insanlar arasında aracılık yaptığı ve hastaları iyileştirme gücüne sahip olduğu kabul edilen Şamanlar çevresinde yoğunlaşan bir inanç sistemidir. Şamanizm ata ruhlarına ve doğa varlıklarına tapınmaya dayanan eski bir Asya dinidir. On üçüncü yüzyılda Avrupalı gezginlerin Mançu-Tunguz halklarından duydukları Şaman kelimesi, daha sonra Sibirya sihirbazlarına verilen bir isim olarak yaygınlaşmıştır. Şamanizm ise genellikle Sibirya kavimlerinin dinî inançlarını ve bu inançlara bağlı olarak dinî merasimlerini ifade eden bir terim olmuştur. Çok geniş bir alana yayılan Şamanizm, Türk-Moğol kültür tarihinde önemli bir yer tutmaktadır.\n\nÇin kaynaklarından anlaşıldığına göre eski Orta Asya Şamanizminin temelleri, Gök Tanrı, güneş, yer, su, atalar ve ocak, yani ateş kültlerine dayanmaktaydı. Bu anlamda, Asya halklarının inandığı Şamanlığın temelinde, insanın ve doğanın birlik-beraberlik içerisinde olması ve bunların birbirleriyle uyumlu olması düşüncelerinin yattığını söylemek yanlış olmayacaktır. Şamanizm’de, evren, dünya; insanlar, hayvanlar ve bitkiler âlemi bir bütün olarak düşünülürdü. Dünya ve Gök, yaratma eylemini birlikte ve iş birliği hâlinde gerçekleştirmekteydi. Bunlar bütün varlıkların yaratıcısı olmalarından dolayı kutsaldı. İşte, bu yüzden, Asya’nın göçebe halklarında Gök ile Yer’i, Su’yu kutsal sayma ve bunlara saygı gösterme, inanışın özünü oluşturuyordu. Bu sebeple de dağın eteğinde ya da zirvesinde; nehrin ya da gölün kıyısında; yolun ya da atın bağlandığı direğin yanında bir göçebenin dinî eylemleri, tüm yaşamın ortak bir bilinci paylaştığı doğaya dönüktü.\n\nŞamanizm’deki bir diğer inanış da insan neslinin sonsuz bir şekilde devamlılığı düşüncesiydi. Şamanist olan birisi kendini, babasına, dedelerine veya atalarına ait bir hayatın devamını yaşayan bir kişi olarak görürdü. Atalara saygı her şeyden kutsaldı. Yani, Şamanizm’de atalar kültü de hâkimdi. Bununla birlikte, söz konusu insan, aynı zamanda kendi geleceğini de sonraki nesillerde görmekteydi ki bu durum, var oluşun ana anlamı olarak açıklanmaktaydı. Yani, bir insanın görevi, çocuklarına ve torunlarına toplumun en iyi yanlarını aşılayarak onları en iyi şekilde yetiştirmek ve onları hayata hazırlamaktı.\n\nŞamanizm en eski inanç sistemidir. Türklerin, Moğolların ve Asya göçebelerinin eski dinidir. Şamanlar, bir yanda gökyüzünü mesken tutmuş iyilik tanrılarına, bir yanda yer altının karanlığına gömülmüş kötülük tanrılarına ve ağaçta, taşta, dağda, suda, ateşte, ayda, güneşte uyuyan ruhların varlığına inanmışlardır. Şamanlar, bu tanrılarla ve ruhlarla insanlar arasında aracılık yapan kişilerdir. Eski Türklerde iyi ruh “Ülgen”, kötü ruh “Erlik” diye adlandırılmıştır. “Ülgen” aynı zamanda iyi ruhların başında bulunan, onlara emir veren bir tanrıdır. “Ülgen”, en büyük semavi ruh olarak kabul edilmiş ve semanın en üst tabakasında bulunan insan şeklindeki bir varlık olarak tasavvur edilmiştir. Gökte yaşadığına inanılan bu en büyük ruhun, insanları, ovaları, ateşi, yeri, güneşi, ayı, yıldızları yarattığına ve kâinatın düzenini sağladığına inanılmıştır. Yine Şamanist kavimlere göre gökte ve yerde meydana gelen çeşitli tabiat olayları, birtakım ruhların ve tanrıların eseriydi. Onlara göre tıpkı hastalık gibi ölüm de kötü ruhların bir eseri sayılıyordu.\n\nAğaçlara, taşlara, su kaynaklarının etrafına bez bağlamak Şamanizm’de önemli bir ritüeldir. Gökteki tanrılara ulaşmak için beyaz, yer-su ruhlarına ulaşmak için kırmızı, yeraltı tanrılarına ve ruhlarına ulaşmak için ise siyah bez parçaları kullanılıyordu. İnsanlar bu yolla tanrılara dileklerini ve isteklerini ilettiklerine inanıyorlardı. Günümüzde hâlen Moğolistan’ın dört bir yanında, yol kenarlarında bulunan taş yığınları kutsal sayılır. Bu taş yığınlarına “Ovo” denir. Bu yığına, taş, para ve kumaş gibi şeyler bırakmanın şans getireceğine inanılır. Ovo’nun etrafında dönüp dua etmek aynı zamanda güvenli bir yolculuğun da garantisi olarak kabul edilir.\n\nUygarlaşmış dünyada yaşayan bizlerin “büyücü doktor” olarak adlandırdığımız Şamanlar, kendilerinin ve topluluklarının esenliği için geliştirdikleri ve kuşaktan kuşağa devamını sağladıkları son derece olağanüstü kadim tekniklerin koruyucularıydı. Bazı Şamanist törenler hem hasta hem de Şamanlar için zorlu bir yolculuk anlamı taşırdı. Şamanlar, destansı yolculukları ve çabaları aracılığıyla hastalarının iyileşmesine yardımcı olurlardı. Şamanlar, hastalarına, hastalıklara ya da ölüme karşı giriştikleri mücadelede duygusal ve ruhsal olarak yalnız olmadıklarını gösterirlerdi. Onlar, derin bir düzeyde kendi özel güçlerini hastalarıyla paylaşırlar ve onları, başka bir insanın onlara yardımcı olmak için kendisini feda etmeye hazır olduğuna ikna ederlerdi. Şamanlar, yaptıkları törenlerde insanlarla ruhlar arasında aracılık yaparlardı. Şamanlar bu törenlerle iyi ruhların yararlı etkilerini sürdürmeye çalışırken kötü ruhların zararlı etkilerini de önlemeye çalışırlardı. Şamanlar, kötü ruhlarla mücadele içerisine girerlerdi. Bu şekilde Şamanlar, hastalarını kötülüklerden, kötü ruhların tesirinden kurtarmaya çalışırlardı.\n\nArkeolojik ve etnolojik kanıtlar Şamanik yöntemlerin en azından yirmi ya da otuz bin yaşında olduğunu bildirmektedir. Şamanik varsayımlar ve yöntemlerle ilgili dikkate değer şeylerden birisi de bunların dünyanın pek çok bölgesinde farklı isimlerle, adlandırmalarla görülmüş olmasıdır. Öyle ki Avustralya’dan Kuzey ve Güney Amerika’ya, Sibirya ve Orta Asya’dan Doğu ve Kuzey Avrupa’ya ve hatta Güney Afrika’ya kadar çok geniş coğrafyalarda Şamanizm’e ait izlere rastlanmıştır.",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "qs": [
+       {
+        "q": "Aşağıdaki cümle seçeneklerinden hangisi ile “Şamanizm’de …” cümlesi tamamlanamaz?",
+        "o": [
+         "atalara saygı göstermek esastır.",
+         "bir insan atalarının devamı niteliğindedir.",
+         "iyilik ve kötülük tanrılarının varlığına inanılır.",
+         "hastaları tedavi etmek için ovo isimli taşlar kullanılır."
+        ],
+        "a": 3,
+        "e": "«Ovo» — yoʻl boʻyidagi muqaddas tosh uyumlari: ular omad va xavfsiz safar uchun, davolash uchun emas. A, B, C matnda bor."
+       },
+       {
+        "q": "Metnin konusu aşağıdakilerden hangisidir?",
+        "o": [
+         "Şamanların görevleri",
+         "Şamanizm ve Şamanlar",
+         "Şamanizm’in öğretileri",
+         "Şamanizm’in özellikleri"
+        ],
+        "a": 1,
+        "e": "Matnda ham eʼtiqodning oʻzi (Şamanizm), ham shomonlarning vazifalari bayon qilingan — B. Qolganlari faqat bir qismi."
+       },
+       {
+        "q": "Metinde aşağıdakilerden hangisine değinilmemiştir?",
+        "o": [
+         "Şamanizm’deki yasaklara",
+         "Şamanizm’in öğretilerine",
+         "Şamanların toplumdaki görevlerine",
+         "Şamanizm’de kutsal sayılan unsurlara"
+        ],
+        "a": 0,
+        "e": "Matnda taqiqlar (yasaklar) haqida hech narsa aytilmagan — A. Taʼlimot, shomonlarning vazifalari va muqaddas narsalar (osmon, yer, suv, ovo) bor."
+       },
+       {
+        "q": "Metinden aşağıdakilerden hangisine ulaşılamaz?",
+        "o": [
+         "Şamanlar, ruhlarla insanlar arasında iletişim kurarlar.",
+         "Şamanlar iyi ruhları kullanarak hastaları tedavi ederlerdi.",
+         "Çin kaynaklarında Şamanizm hakkında bilgiler mevcuttur.",
+         "Günümüzde Şamanizm etkilerini görmek mümkün değildir."
+        ],
+        "a": 3,
+        "e": "Matnga koʻra bugun ham Moʻgʻulistonda ovo toshlari muqaddas sanaladi — demak taʼsiri hozir ham bor: D notoʻgʻri xulosa."
+       },
+       {
+        "q": "Şamanizm sadece Asya toplumlarında görülen bir inanç sistemidir.",
+        "a": 1,
+        "e": "Yanlış: izlari Avstraliya, Amerika, Yevropa va hatto Janubiy Afrikada ham topilgan."
+       },
+       {
+        "q": "Doğaya saygı göstermek Şamanizm gereklerindendir.",
+        "a": 0,
+        "e": "Doğru: «Gök ile Yer’i, Su’yu kutsal sayma ve bunlara saygı gösterme, inanışın özünü oluşturuyordu»."
+       },
+       {
+        "q": "Şamanizm’e göre insanın görevi doğadaki canlılara hizmet etmektir.",
+        "a": 1,
+        "e": "Yanlış: matnga koʻra insonning vazifasi — farzand va nevaralariga jamiyatning eng yaxshi tomonlarini singdirib, ularni hayotga tayyorlash."
+       },
+       {
+        "q": "Şamanizm’in izlerine sadece Moğol toplumunda rastlamak mümkündür.",
+        "a": 1,
+        "e": "Yanlış: turkiy, moʻgʻul va Osiyo koʻchmanchilaridan tortib dunyoning koʻp mintaqalarida uchraydi."
+       },
+       {
+        "q": "Şamanizm inancı oldukça dar bir alanda etkili olmuştur.",
+        "a": 1,
+        "e": "Yanlış: «Çok geniş bir alana yayılan Şamanizm…» — juda keng hududga tarqalgan."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Yunus Emre",
+      "text": "A) Yunus Emre, tasavvuf şiirinin en önemli temsilcisidir. Hayatı hakkında çok az şey bilinen Yunus Emre’nin, on üçüncü yüzyılın ikinci çeyreği ile on dördüncü yüzyılın ilk çeyreğinde yaşadığı düşünülmektedir. Bazı araştırmacılar Sarıköy’de yaşadığını, bazılarıysa Karamanlı olduğunu düşünür. Hacı Bektaş-ı Veli’nin bir eserine dayanarak Sarıköy’de yaşadığı ihtimali daha güçlü görünmektedir. Ölümü 1320 olarak kabul edilen Yunus Emre’nin seksen iki yaşında öldüğü söylenir. Buna göre, doğum tarihi de 1238 yılına denk gelmektedir. Yunus Emre’nin eserleri yaşamı hakkında bazı bilgiler içermektedir. Bütün bir Anadolu’yu dolaştığı, Mevlana’yı gördüğü eserlerinde geçen cümlelerden anlaşılmaktadır.\n\nB) Yunus Emre’nin yaşamı halk arasında şöyle anlatılmaktadır: “Yunus Emre küçükken okula gitmiş ama alfabeyi bir türlü öğrenememiştir. Bunun üzerine okulu bırakıp köyünde çiftçilik yapmaya başlamıştır. İlerleyen yıllarda kıtlık olur. Yunus da kıtlıktan etkilenir. Kırşehir’e yakın Sulucakarahöyük’te Hacı Bektaş-ı Veli’nin yanına gitmeye karar verir. Yolda giderken eli boş gitmemek için alıç toplar. Hacı Bektaş-ı Veli’nin dergâhına varır. Hacı Bektaş-ı Veli, Yunus’un samimi ve saygılı davranışlarından çok memnun kalır. Yunus’un buğday için geldiğini öğrenince “Sorun bakalım buğday mı ister, himmet mi?” der. Bu sözleri duyan Yunus “Ben himmeti ne yapayım, karın doyurmaz ki, bana buğday gerek.” der. Buğdayını alan Yunus yola çıkar. Yolda giderken buğdayı aldığına pişman olan Yunus, geri döner. Hacı Bektaş-ı Veli’nin huzuruna çıkar ve buğdayı istemediğini, himmet istediğini söyler. Hacı Bektaş-ı Veli “O söylediğin artık geçti, biz o anahtarı Tapduk Emre’ye verdik.” der. Yunus, bunun üzerine Tapduk Emre’yi bulmak için yola çıkar. Tapduk Emre’yi bulur ve ona durumu anlatır. Tapduk Emre’nin dervişi olur ve dergâha odun taşımakla görevlendirilir. Kırk yıl odun taşıdığı dergâha bir tek eğri odun getirmez. Sebebini soranlara ise “Bu kapıdan içeriye odunun eğrisi bile giremez.” der. Tapduk Emre kızını Yunus ile evlendirir ama Yunus, şeyhinin kızına kendisini layık görmediği için kıza elini sürmez. Onun tek amacı erenler mertebesine ulaşmaktır. Yunus bir türlü erenler mertebesine ulaşamadığını düşünüp üzülür ve Tapduk Emre’nin yanından ayrılır.\n\nC) Tapduk Emre’den ayrı geçirdiği zaman içinde başından geçen bazı olaylar sonucunda Yunus istediği mertebeye ulaştığını anlar. Tekrar Tapduk Emre’nin yanına döner ama Tapduk Emre’ye mahcup olduğu için önce karısı ile görüşür. Şeyhinin kendini affetmesini ister. Kadın “Bilirsin gözleri görmez, sen kapının eşiğine yat. O, sabah namazına kalktığında ayağı sana dokunur. “Bu kim?” diye bana sorar. Ben de “Yunus” derim. Eğer “Hangi Yunus?” derse ses çıkarmadan çek git. Yok, eğer “Bizim Yunus mu?” derse, kalk şeyhinin eline sarıl.” der. Kadının dediğini yapan Yunus, “Bizim Yunus mu?” sorusu üzerine kalkar şeyhinin ellerine sarılır. Bu olaydan sonra da Yunus’un hayatını kaybettiği söylenir.\n\nD) Yunus Emre sanat yaşamında halka, halkın dili ile hitap etmiştir. Yani Türkçeyi çok güzel kullanmıştır. Öz Türkçe ile eserler vermiştir. Bu da Yunus’un her zaman okunup anlaşılmasında önemli bir rol oynamıştır. Yunus’un şiirleri tasavvuf ağırlıklıdır. Tasavvuf, ruhunu temiz tutmak, Allah sevgisini kalbinde yaşamak, Allah’ı öylesine sevmektir ki cennet için değil, onun sevgisine erişebilmek için uğraş vermek, ömrünü bu yola adamak demektir. İşte Yunus, bu bağlamda şiirler yazmıştır. Onun hoşgörüsü de çok önemlidir. “Yaratılmışı hoş gördük, yaratandan ötürü.” diyebilecek olgunluktadır. Yunus Emre bir halk şairi değil, halkın şairidir. Öylesine çok sevilmiştir ki Anadolu’nun çeşitli yerlerinde adına anıt mezarlar yaptırılmıştır. Aruz ölçüsü ile de şiirler yazmıştır ama onun en güzel şiirleri hece ölçüsü ile yazdıklarıdır. Yunus Emre’nin “Risaletü’n-Nushiyye” ve “Divan” olmak üzere iki eseri vardır. Başlangıçta eserlerine başka âşıkların eserleri karıştırıldıysa da sonradan bunlar ayıklanmıştır.\n\nE) Yunus Emre’nin şiir dünyası, yalnızca yaşadığı dönemin değil, sonraki yüzyılların da düşünce iklimini derinden etkilemiş; dil, inanç ve insan anlayışı bakımından evrensel bir değer kazanmıştır. Onun şiirlerinde görülen yalınlık, aslında derin bir tasavvufi birikimin dışa vurumudur; bu yönüyle Yunus, karmaşık metafizik meseleleri dahi herkesin anlayabileceği bir sadelikle ifade etmeyi başarmıştır. Şiirlerinde sıkça rastlanan “aşk” kavramı, dünyevi bir duygunun ötesinde, ilahi hakikate ulaşmanın en temel yolu olarak ele alınır. Bu nedenle Yunus’un dizeleri, yalnızca edebî bir zevk sunmakla kalmaz, aynı zamanda okuyucusunu içsel bir yolculuğa davet eder. Onun insanı merkeze alan yaklaşımı, dil, din ve ırk ayrımı gözetmeksizin bütün insanlığa hitap eden kapsayıcı bir anlayışı yansıtır. Böylece Yunus Emre, hem Türk edebiyatının hem de tasavvuf düşüncesinin en özgün ve kalıcı isimlerinden biri olarak varlığını günümüze kadar sürdürmüştür.",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "qs": [
+       {
+        "q": "Yunus Emre ile ilgili aşağıda verilen bilgilerden hangisi yanlıştır?",
+        "o": [
+         "Tasavvuf şiiri ile ilgilenmiştir.",
+         "Tapduk Emre’nin yanında yaşamıştır.",
+         "Yabancı dilde eserler vermiştir.",
+         "Erenlik mertebesine ulaşmayı istemiştir."
+        ],
+        "a": 2,
+        "e": "U xalq tilida, «Öz Türkçe» bilan yozgan — chet tilida asar yozmagan (D xatbosh)."
+       },
+       {
+        "q": "Yunus Emre, Tapduk Emre’nin yanında ne amaçla yaşamıştır?",
+        "o": [
+         "karnını doyurmak",
+         "işsiz kalmamak",
+         "ermiş olmak",
+         "kızıyla evlenmek"
+        ],
+        "a": 2,
+        "e": "«Onun tek amacı erenler mertebesine ulaşmaktır» — yagona maqsadi ermiş (avliyo) darajasiga yetish."
+       },
+       {
+        "q": "Metinden aşağıdakilerden hangisi çıkarılamaz?",
+        "o": [
+         "Yunus Emre, erenlik mertebesine ulaşmak için ilk Hacı Bektaş-ı Veli’nin yanına gitmiştir.",
+         "Yunus Emre, Tapduk Emre’nin yanına kendini affettirmek için geri dönmüştür.",
+         "Yunus Emre, cennete gitmek değil, Allah’ın sevgisine erişebilmek için uğraşmıştır.",
+         "Yunus Emre’nin eserlerine başlangıçta başka âşıkların eserleri karışmıştır."
+        ],
+        "a": 0,
+        "e": "Yunus Hacı Bektaş-ı Veli huzuriga erenlik uchun emas, ocharchilik sabab bugʻdoy olish uchun borgan (B xatbosh)."
+       },
+       {
+        "q": "Yunus Emre’nin tasavvufi olgunluğa ulaşması hakkındaki menkıbeler hangi paragrafta vardır?",
+        "a": 1,
+        "e": "B: «halk arasında şöyle anlatılmaktadır» — bugʻdoy va himmat, qirq yil oʻtin tashish rivoyatlari."
+       },
+       {
+        "q": "Yunus Emre’nin dil ve üslup tercihleri aracılığıyla geniş halk kitlelerine ulaşabilmesini sağlayan edebî özellikleri hangi paragrafta vurgulanmaktadır?",
+        "a": 3,
+        "e": "D: xalqqa xalq tilida murojaat qilgan, Öz Türkçe, «halkın şairi»."
+       },
+       {
+        "q": "Biyografik verilerin sınırlılığına rağmen, dolaylı kanıtlar ve akademik yorumlar aracılığıyla Yunus Emre’nin yaşam kronolojisinin inşa edilmeye çalışıldığı bölüm hangisidir?",
+        "a": 0,
+        "e": "A: hayoti haqida kam maʼlumot, tadqiqotchilar fikri, 1238–1320 yillar asarlardagi gaplardan chiqarilgan. Ortiqcha: C va E."
+       }
+      ]
+     }
+    ]
+   },
    "w": {
     "min": 60,
     "ctx": "En son konakladığınız Sahid Zarafshon otelinin müşteri ilişkileri ekibinden bir e-posta aldınız:\n\n«Değerli Misafirimiz Bilge Günay,\n\nOtelimizde gerçekleştirdiğiniz konaklamadan memnun kalmış olmanızı içtenlikle dileriz. Ziyaretiniz sırasında bazı hizmetlerimizin kullanılamamış olmasından dolayı üzüntü duyduğumuzu belirtmek isteriz. Yaşadığınız deneyimde sizi en çok hayal kırıklığına uğratan şeyleri bizimle paylaşabilir misiniz? Ayrıca gelecekteki misafirlerimize daha iyi bir deneyim sunabilmemiz için önerilerinizi duymaktan memnuniyet duyarız. Geri bildiriminiz hizmet kalitemizi geliştirmemize yardımcı olacaktır.\n\nSaygılarımızla,\nSahid Zarafshon Müşteri İlişkileri Ekibi»",

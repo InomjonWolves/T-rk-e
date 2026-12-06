@@ -17,7 +17,7 @@
    {"t": "2-qism · Doğru / Yanlış", "k": "mc", "lv": "B1", "d": "Kelajak kasblari haqidagi matnni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?", "o": ["Doğru", "Yanlış"],
     "qs": [
      {"q": "Gelecekte kişisel becerilerin ön plana çıkacağı işler gözde olacak.", "a": null},
-     {"q": "Ortalama ücretin yıllık büyüme hızı 2,9 olarak hesaplandı.", "a": null},
+     {"q": "Ortalama ücretin küresel yıllık büyüme hızı %2,9 olarak hesaplandı.", "a": null},
      {"q": "Yaşlanan nüfus nedeniyle her iş kolunda çalışan ihtiyacı devam edecek.", "a": null},
      {"q": "Bilgisayarla ilgili tüm iş alanlarında gelecek 6 yılda gerileme olacak.", "a": null},
      {"q": "En fazla düşüş sağlık alanında yaşanacak.", "a": null},
