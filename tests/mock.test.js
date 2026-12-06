@@ -777,9 +777,9 @@ test("mock: tests taken off the site leave nothing behind — the old sample and
   assert.equal(await page.locator(".mk-dn-best").count(), 0, "no best score from the old tests");
   await page.evaluate(() => { location.hash = "#mock"; });
   await page.waitForSelector(".mk-cards");
-  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1"], ["b1"], ["b1"], ["b1|r|0.0"]]);
+  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2"], ["b1"], ["b1"], ["b1|r|0.0"]]);
   assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
-  assert.equal(await page.textContent(".mk-card-n"), "1");
+  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2"]);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -831,6 +831,29 @@ test("mock: the examiner's recorded voice reads the questions (a picture task's 
   await page.click('[data-act="mk-test-sound"]');
   assert.equal(await page.evaluate(() => window.__said[0][0][0]), "Sınav");
   assert.match(await page.evaluate(() => mkModel("Merhaba.", true)), /data-w="Aday"/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("mock: ticket b2 — writing and speaking come first, its photos exist, a ticket without listening opens; the full test stays on whole tickets (2026-12-06)", async () => {
+  const { page, errors } = await openApp(browser, "#mock", { noSample: true });
+  await page.evaluate(() => loadMock());
+  const r = await page.evaluate(() => {
+    const t = mkTest("b2"), pics = t.s.parts.flatMap(p => p.pics || []);
+    return { secs: mkSecsOf(t), whole: mkWhole(t), pick: mkPick("all"), pics, src: pics.map(k => MK_PICS[k] && MK_PICS[k][2]), svg: pics.every(k => /<rect/.test(mkPicSvg(k))),
+      turns: mkTurns(t).length, models: mkTurns(t).every(x => x.q.m), tasks: t.w.tasks.map(k => [k.min, k.max, k.m.split(/\s+/).filter(w => /[a-zçğıöşü]/i.test(w)).length]) };
+  });
+  assert.deepEqual(r.secs, ["w", "s"]);
+  assert.equal(r.whole, false);
+  assert.equal(r.pick, "b1", "the full test picks only a whole ticket");
+  assert.equal(r.turns, 8);
+  assert.ok(r.models && r.svg);
+  r.src.forEach(f => assert.ok(f && fs.existsSync(path.join(ROOT, f)), f));
+  r.tasks.forEach(([a, b, n]) => assert.ok(n >= a && n <= b, `model ${n} words, ${a}–${b}`));
+  for (const s of ["s", "w"]) {
+    await page.evaluate(s => { MK = null; localStorage.removeItem(MK_KEY); mkStart("b2", s); }, s);
+    await page.waitForSelector(".mk-intro");
+  }
   assert.deepEqual(errors, []);
   await page.close();
 });

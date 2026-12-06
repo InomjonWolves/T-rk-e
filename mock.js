@@ -1100,6 +1100,224 @@ var MOCK = {
      }
     ]
    }
+  },
+  {
+   "id": "b2",
+   "tr": "2. Bilet",
+   "uz": "2-bilet",
+   "free": true,
+   "w": {
+    "min": 60,
+    "ctx": "En son konakladığınız Sahid Zarafshon otelinin müşteri ilişkileri ekibinden bir e-posta aldınız:\n\n«Değerli Misafirimiz Bilge Günay,\n\nOtelimizde gerçekleştirdiğiniz konaklamadan memnun kalmış olmanızı içtenlikle dileriz. Ziyaretiniz sırasında bazı hizmetlerimizin kullanılamamış olmasından dolayı üzüntü duyduğumuzu belirtmek isteriz. Yaşadığınız deneyimde sizi en çok hayal kırıklığına uğratan şeyleri bizimle paylaşabilir misiniz? Ayrıca gelecekteki misafirlerimize daha iyi bir deneyim sunabilmemiz için önerilerinizi duymaktan memnuniyet duyarız. Geri bildiriminiz hizmet kalitemizi geliştirmemize yardımcı olacaktır.\n\nSaygılarımızla,\nSahid Zarafshon Müşteri İlişkileri Ekibi»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Qarindoshga doʻstona xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Amakivachchangiz (kuzeningiz) Aren Aydınga mehmonxonada qolganingiz haqida xat yozing: nimalar yoqmadi va mehmonxona nimani yaxshilashi kerak (taxminan 50 soʻz).",
+      "tr": "Kuzeniniz Aren Aydın’a oteldeki konaklamanız hakkında bir mektup yazınız. Beğenmediğiniz şeyleri ve otelin neyi geliştirmesi gerektiğini belirtiniz.",
+      "m": "Merhaba Aren! Geçen hafta Sahid Zarafshon otelinde kaldım ama pek memnun kalmadım. Havuz kapalıydı, Wi-Fi sürekli kesiliyordu ve kahvaltı çok sadeydi. Odadaki klima da gürültülüydü. Personel kibar ama işlerini çok yavaş yapıyordu. Bence otel önce internetini düzeltmeli, kahvaltıyı da zenginleştirmeli. Sen oraya gidersen bu sorunları önceden sor. Görüşmek üzere, sevgiler!\nBilge",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|aren"
+       ],
+       [
+        "Yoqmagan narsalar",
+        "memnun kalmadım|beğenmedim|kötü|kapalı|kesil|kirli|gürültü|yavaş|hayal kırıklığı|sorun"
+       ],
+       [
+        "Taklif",
+        "bence|olmalı|gerek|düzelt|geliştir|iyileştir|yenile"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Mehmonxonaning mijozlar bilan ishlash jamoasiga rasmiy xat yozing: hafsalangiz pir boʻlganini bildiring va mehmonxonani qanday yaxshilash mumkinligi haqida takliflar bering (120–150 soʻz).",
+      "tr": "Müşteri ilişkileri ekibine bir mektup yazınız. Hayal kırıklığınızı ifade ediniz ve otelin kendini nasıl geliştirebileceğine dair önerilerde bulununuz.",
+      "m": "Sayın Sahid Zarafshon Müşteri İlişkileri Ekibi,\n\nE-postanız ve görüşlerime değer verdiğiniz için teşekkür ederim. Otelinizde geçirdiğim üç gün maalesef beklentilerimi karşılamadı. Rezervasyon yaparken havuz ve spa hizmetlerinin açık olacağı belirtilmişti, ancak ikisi de kapalıydı ve bu konuda önceden bilgilendirilmedim. Ayrıca odadaki internet bağlantısı sık sık kesildiği için işimi yapmakta zorlandım. Kahvaltının çeşidi az, resepsiyondaki bekleme süresi ise oldukça uzundu. Odamın penceresinden gelen trafik gürültüsü yüzünden geceleri de iyi uyuyamadım.\n\nGelecekteki misafirlerinizin daha iyi bir deneyim yaşaması için birkaç önerim var. Öncelikle kullanılamayan hizmetler hakkında misafirlere rezervasyon sırasında bilgi verilmesini rica ediyorum. İnternet altyapısının yenilenmesi ve kahvaltıya yerel lezzetlerin eklenmesi de memnuniyeti artıracaktır. Odalara ses yalıtımı yapılması da iyi olur. Son olarak yoğun saatlerde resepsiyonda daha fazla personel çalışabilir.\n\nÖnerilerimi dikkate alacağınızı umuyorum.\n\nSaygılarımla,\nBilge Günay",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|müşteri ilişkileri"
+       ],
+       [
+        "Hafsala pir boʻlgani",
+        "hayal kırıklığı|beklenti|memnun kalmadım|maalesef|ne yazık ki|üzüldüm"
+       ],
+       [
+        "Muammolar",
+        "kapalı|kesil|bekle|kirli|gürültü|eksik|sorun|yavaş"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|yenilen|eklen|artır"
+       ],
+       [
+        "Rasmiy ohang",
+        "rica|umuyor|dikkate|teşekkür ederim|teşekkür ediyorum"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Sayohatchilar uchun onlayn muhokamada qatnashyapsiz: «Sayohatda mehmonxonada qolishni afzal koʻrasizmi yoki uy ijaraga olishnimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Gezginler için düzenlenen bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Seyahat ederken otellerde kalmayı mı yoksa ev kiralamayı mı tercih edersiniz?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Otel mi, kiralık ev mi?\n\nMerhaba gezgin arkadaşlar! Bu soruyu ben de uzun süre düşündüm. Bence doğru cevap, yolculuğun amacına ve kiminle seyahat ettiğimize bağlı. Yine de çoğu zaman ev kiralamayı tercih ediyorum.\n\nHer şeyden önce kiralık ev daha ekonomik olabiliyor. Örneğin geçen yaz ailemle İstanbul’da bir hafta kaldık. Mutfağı olan bir daire kiraladığımız için yemeğimizi kendimiz pişirdik ve otele göre neredeyse yarı yarıya tasarruf ettik. Çocuklarımız için ayrı bir oda olması da tatili çok daha rahat geçirmemizi sağladı. Ayrıca evde kalınca mahallenin pazarına, fırınına gidiyor, şehri bir turist gibi değil, oralı biri gibi yaşıyorsunuz.\n\nÖte yandan otellerin de önemli avantajları var. İş için kısa bir yolculuk yapıyorsanız resepsiyonun her saat açık olması, odanızın her gün temizlenmesi ve hazır kahvaltı büyük kolaylık sağlıyor. Ayrıca otellerde güvenlik daha sıkı olduğu için yalnız seyahat edenler kendini daha güvende hissediyor. Bir sorun çıktığında muhatap bulmak da otelde çok daha kolay. Kiralık evlerde ise ilandaki fotoğraflarla gerçek durum bazen birbirini tutmuyor.\n\nSonuç olarak uzun ve kalabalık tatillerde ev, kısa ve yoğun iş gezilerinde ise otel daha mantıklı. Bu yüzden karar vermeden önce yolculuğunuzun amacını mutlaka düşünün. Siz hangisini tercih ediyorsunuz? Deneyimlerinizi yorumlarda paylaşırsanız çok sevinirim!",
+      "need": [
+       [
+        "Mavzu",
+        "otel|ev kirala|kiralık|daire|konakla"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|tercih ediyorum|tercih ederim"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|sebebiyle|bu yüzden|için"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|siz hangisini|yorum|paylaş|arkadaşlar|sizce"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Nerede oturuyorsunuz?",
+        "kw": "otur|yaşa|şehir|mahalle|ev|daire|merkez|semt|köy|sakin",
+        "m": "Taşkent’te, şehir merkezine yakın bir mahallede oturuyorum. Ailemle birlikte beşinci kattaki bir dairede yaşıyoruz. Evimizin yakınında metro durağı, bir park ve büyük bir pazar var. Mahallemiz biraz kalabalık ama ulaşımı çok kolay olduğu için burada yaşamayı seviyorum."
+       },
+       {
+        "q": "Hangi müzik aletini seviyorsunuz?",
+        "kw": "müzik|alet|çal|piyano|gitar|dutar|keman|ses|dinle|sev|öğren",
+        "m": "En çok dutarı seviyorum. Dutar, iki telli geleneksel bir Özbek müzik aleti. Sesi hem sakin hem de biraz hüzünlü. Dedem çok güzel dutar çalardı; onu dinleyerek büyüdüm. Bir gün ben de bu aleti çalmayı öğrenmek istiyorum."
+       },
+       {
+        "q": "Hangi mevsimi seviyorsunuz?",
+        "kw": "mevsim|ilkbahar|bahar|yaz|sonbahar|kış|hava|sıcak|soğuk|sev|çiçek|kar",
+        "m": "En sevdiğim mevsim ilkbahar. Bu mevsimde hava ne çok sıcak ne de çok soğuk oluyor. Ağaçlar çiçek açıyor, her yer yemyeşil görünüyor. Ayrıca Nevruz Bayramı da ilkbaharda kutlanıyor; ailece sümelek pişiriyor, akrabalarımızı ziyaret ediyoruz."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "takim",
+       "okcu"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|takım|futbol|forma|sarı|kız|sarıl|okçu|ok|yay|hedef|nişan|bireysel|karşılaştır|farklı",
+        "m": "Birinci resimde sarı formalı genç kızlardan oluşan bir futbol takımı görüyorum. Sahada birbirlerine sarılmışlar; aralarında güçlü bir takım ruhu olduğu belli. İkinci resimde ise beyaz şapkalı bir kadın okçu, yayını gerip uzaktaki renkli hedefe nişan alıyor. Birinci resimdeki spor bir takım sporu, başarı birlikte kazanılıyor. İkincisinde ise sporcu yalnız; başarı tamamen kendi dikkatine ve sabrına bağlı."
+       },
+       {
+        "q": "Siz hangi sporu tercih edersiniz: bireysel mi, takım sporu mu?",
+        "kw": "tercih|bireysel|takım|spor|futbol|voleybol|yüzme|koşu|çünkü|bence|arkadaş|yalnız",
+        "m": "Ben takım sporlarını tercih ederim. Haftada iki kez arkadaşlarımla voleybol oynuyorum. Takımda oynamak beni daha sosyal yapıyor, çünkü birlikte plan yapıyor, birbirimizi destekliyoruz. Yine de bazen kafamı dinlemek için yalnız koşuya çıkıyorum; bireysel sporlar da insana disiplin kazandırıyor."
+       },
+       {
+        "q": "Takım sporlarının dezavantajları nelerdir?",
+        "kw": "dezavantaj|takım|sorun|anlaşmazlık|tartış|bağlı|oyuncu|sorumluluk|zaman|antrenman|hata|kıskan",
+        "m": "Takım sporlarının bazı dezavantajları var. Her şeyden önce başarı sadece size bağlı değil; bir oyuncunun hatası bütün takımı kaybettirebiliyor. Ayrıca oyuncular arasında tartışmalar ve kıskançlık çıkabiliyor. Antrenman saatlerini herkese uygun ayarlamak da zor. Bu yüzden takım sporu sabır ve iyi bir iletişim gerektiriyor."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "umutsuz"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Daha önce kendinizi umutsuz hissettiğiniz bir olayı anlatabilir misiniz?",
+         "Umutsuzluk, insanın hayatını nasıl etkileyebilir?",
+         "Umutsuzluk yaşadığınızda bu duyguyla nasıl başa çıkarsınız?"
+        ],
+        "kw": "umut|umutsuz|üzgün|çaresiz|yalnız|sorun|başa çık|destek|aile|arkadaş|zaman|güç|duygu|motivasyon",
+        "m": "Resimde gün batımında taş merdivenlerde tek başına oturan bir genç görüyorum. Başını kollarının arasına almış; çok üzgün ve çaresiz görünüyor. Ben de geçen yıl üniversite sınavında beklediğim puanı alamadığımda kendimi böyle umutsuz hissetmiştim. Aylarca çalışmıştım ve sonuç beni çok sarsmıştı. Birkaç gün kimseyle konuşmak istemedim.\n\nUmutsuzluk insanın hayatını derinden etkileyebilir. Umudunu kaybeden kişi yeni bir şey denemekten korkar, motivasyonunu kaybeder ve kendini yalnız hisseder. Bu durum uzun sürerse sağlığı, işi ve ilişkileri de zarar görebilir.\n\nBöyle bir duygu yaşadığımda önce kendime biraz zaman tanırım. Sonra güvendiğim biriyle, genellikle annemle ya da en yakın arkadaşımla konuşurum. Yürüyüş yapmak ve küçük hedefler koymak da bana iyi geliyor. O yıl ben de yeniden hazırlandım ve ertesi yıl sınavı kazandım. Bu yüzden her umutsuzluğun geçici olduğuna inanıyorum."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Sigara ve tütün ürünleri yasaklanmalı mı?»",
+        "pro": [
+         "Erken ölümleri önlemeye yardımcı olur.",
+         "Sağlık sistemi üzerindeki yükü azaltır.",
+         "Sağlıklı bir nesil yetişmesini destekler."
+        ],
+        "con": [
+         "Kişisel özgürlüğü kısıtlayabilir.",
+         "Yasa dışı ticareti artırabilir.",
+         "Devletin vergi gelirini azaltabilir."
+        ],
+        "kw": "sigara|tütün|yasak|sağlık|ölüm|özgürlük|vergi|kaçak|ticaret|nesil|bağımlı|zarar|hastalık|politika",
+        "m": "Sigara ve tütün ürünlerinin tamamen yasaklanıp yasaklanmaması, sağlık ile özgürlük arasındaki dengeyi ilgilendiren önemli bir konudur.\n\nYasağı savunanlar haklı olarak sağlık gerekçelerini öne sürüyor. Sigara her yıl milyonlarca insanın erken ölümüne yol açıyor. Akciğer ve kalp hastalıklarının tedavisi sağlık sistemine çok büyük bir yük getiriyor. Ayrıca yasak, gençlerin bu alışkanlığa hiç başlamamasını sağlayarak daha sağlıklı bir neslin yetişmesine katkıda bulunabilir.\n\nÖte yandan yasağa karşı çıkanların da dikkate alınması gereken argümanları var. Yetişkin bir insanın kendi sağlığıyla ilgili karar verme hakkı kısıtlanmış olur. Üstelik tarih bize yasakların talebi ortadan kaldırmadığını gösteriyor; kaçak ve denetimsiz ürünlerin ticareti artabilir. Devletin tütün ürünlerinden elde ettiği vergi geliri de azalır.\n\nBana göre tam bir yasak yerine kararlı ve aşamalı bir politika daha etkili olur. Kapalı alanlarda sigara içilmesinin yasaklanması, vergilerin artırılması, reklamların tamamen kaldırılması ve bırakmak isteyenlere ücretsiz destek verilmesi gerekir. Kısacası amaç insanları cezalandırmak değil, sigaraya ihtiyaç duymayacakları bir toplum oluşturmak olmalıdır."
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 };

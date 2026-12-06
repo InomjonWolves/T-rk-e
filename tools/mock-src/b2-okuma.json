@@ -1,0 +1,10 @@
+{
+ "note": "2-bilet o'qish bo'limi — FAQAT javob kalitlari keldi; matnlar, e'lonlar, savollar kitob sahifalaridan (137–144) kutilmoqda. Kalitlar foydalanuvchi JSON idan, harflar bilan.",
+ "keys": {
+  "1 (bo'sh joylar, 8 so'z: A utanmış, B göreviyle, C bu uğurda, D olarak, E onun sayesinde, F bu bakımdan, G haylaz, H giderek)": ["D", "F", "A", "G", "C", "H"],
+  "2 (e'lonlar 7–14: Türk Hava Yolları, Yakamoz, JetFast Airways, Zulano Airlines, Güneşli Bahçe, Sabiha Gökçen Havalimanı, Bravo American, Victor Airlines)": ["A", "B", "H", "C", "E", "G", "F", "D"],
+  "3 (sarlavhalar 15–20, I–VI paragraf; A Enerji Gereksinimi Karşısında Nükleer Çözüm, B Araştırmalardaki Saptanan Yeni Kuram, C Nükleer Teknolojinin Tarihsel Gelişimi, D Nükleer Reaktörlerde Enerji Üretim Sürecinin İşleyişi, E Nükleer Enerjinin Yıkıcı Etkileri, F Nükleer Enerjinin Verimliliği, G Enerji Kaynakları Üzerindeki Küresel Rekabet, H Nükleer Enerjinin İdealliğine Yönelik Tartışmalar)": ["A", "B", "C", "D", "E", "F"],
+  "4 (Şamanizm: 21–24 test, 25–29 Doğru/Yanlış/Verilmemiş A/B/C)": ["B", "B", "B", "B", "B", "A", "C", "B", "B"],
+  "5 (Yunus Emre: 30–32 test, 33–35 paragraf A–E)": ["C", "C", "A", "B", "D", "A"]
+ }
+}
