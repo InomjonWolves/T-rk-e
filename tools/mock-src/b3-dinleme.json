@@ -1,0 +1,330 @@
+{
+ "note": "3-bilet tinglash bo‘limi — kitob sahifalari 116–120 dan (qalam belgilari hisobga olinmagan). Javob kalitlari (a) audio matni bo‘yicha aniqlanadi; audio media-src ga yuklangach mock.js dagi b3 ga `l` sifatida qo‘shiladi.",
+ "l": {
+  "min": 45,
+  "extra": 10,
+  "parts": [
+   {
+    "t": "1-qism · Savol va javob",
+    "k": "mc",
+    "lv": "B1",
+    "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C). Namuna javob: B «Fedakâr olmayı artık bıraktım.»",
+    "qs": [
+     {
+      "q": "Duyduğunuz soruya uygun cevap:",
+      "o": [
+       "Sözleşme koşulları çok karmaşık, anlamak zor oldu.",
+       "Henüz imzalamadım, önce avukatıma göstermek istiyorum.",
+       "Evet, imzaladım; iki nüsha olduğu için bende bir kopya kaldı."
+      ],
+      "a": null
+     },
+     {
+      "q": "Duyduğunuz soruya uygun cevap:",
+      "o": [
+       "Bu şehir son yıllarda çok hızlı gelişti.",
+       "Ailemiz burada, köklü bir hayatımız var, ayrılmak kolay değil.",
+       "Büyük şehirlerde yaşamanın hem avantajı hem dezavantajı var."
+      ],
+      "a": null
+     },
+     {
+      "q": "Duyduğunuz soruya uygun cevap:",
+      "o": [
+       "İşten sonra zihnimi boşaltıyor, benim için çok değerli.",
+       "Bu hobi çok popüler, pek çok insan ilgileniyor.",
+       "Bu hobiye başlamak için çok para ve zaman harcadım."
+      ],
+      "a": null
+     },
+     {
+      "q": "Duyduğunuz soruya uygun cevap:",
+      "o": [
+       "Başta zor göründü ama şimdi çok daha iyi hissediyoruz.",
+       "Değişiklikler hep tartışmalı olur, bu normal bir şey.",
+       "Değişiklik kararı çok hızlı alındı, daha iyi düşünülmeliydi."
+      ],
+      "a": null
+     },
+     {
+      "q": "Duyduğunuz soruya uygun cevap:",
+      "o": [
+       "Stres bazen kendiliğinden geçiyor, çok endişelenme.",
+       "İşte çok önemli bir sunum vardı, yoğun bir şekilde hazırlandım.",
+       "Stresli olmak sağlık için zararlı, daha dikkatli olmalısın."
+      ],
+      "a": null
+     },
+     {
+      "q": "Duyduğunuz soruya uygun cevap:",
+      "o": [
+       "Eve geç gelmek bazen kaçınılmaz oluyor.",
+       "Akşam yemeklerini dışarıda yemek çok pahalıya çıkıyor.",
+       "Yolda eski bir arkadaşıma rastladım, kısa bir sohbet ettik."
+      ],
+      "a": null
+     },
+     {
+      "q": "Duyduğunuz soruya uygun cevap:",
+      "o": [
+       "Evet, aldım; eskisi çok yavaşlamıştı, artık çok memnunum.",
+       "Yeni telefon modelleri her yıl çıkıyor, takip etmek zor.",
+       "Telefon almadan önce fiyatları iyice karşılaştırmak lazım."
+      ],
+      "a": null
+     },
+     {
+      "q": "Duyduğunuz soruya uygun cevap:",
+      "o": [
+       "Konserler genellikle çok geç bitiyor, yorucu oluyor.",
+       "Bilet almayı unuttum, fark ettiğimde hepsi dolmuştu.",
+       "O sanatçının konseri geçen yıl da çok güzeldi, kaçırmıştım."
+      ],
+      "a": null
+     }
+    ]
+   },
+   {
+    "t": "2-qism · Doğru / Yanlış",
+    "k": "mc",
+    "lv": "B1",
+    "d": "Göç (migratsiya) haqidagi matnni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+    "o": [
+     "Doğru",
+     "Yanlış"
+    ],
+    "qs": [
+     {
+      "q": "Göç kavramı yalnızca uluslararası sınırları aşan nüfus hareketlerini kapsamaktadır.",
+      "a": null
+     },
+     {
+      "q": "İnsani hareketliliği tanımlamada temel ölçüt gönüllülük ya da zorunluluk olmaktadır.",
+      "a": null
+     },
+     {
+      "q": "Göç kavramı hem toplumsal bir neden hem de sonuç olarak değerlendirilebilmektedir.",
+      "a": null
+     },
+     {
+      "q": "Yurt dışında öğrenim gören öğrenciler göç tanımının kapsamı dışında tutulmaktadır.",
+      "a": null
+     },
+     {
+      "q": "Göçün farklı disiplinleri kapsaması, kavrama ortak bir tanım getirilmesini güçleştirmektedir.",
+      "a": null
+     },
+     {
+      "q": "Toplumbilimciler göç olgusunu hukuki sınırlar temelinde ele almaktadır.",
+      "a": null
+     }
+    ]
+   },
+   {
+    "t": "3-qism · Kim nima haqida?",
+    "k": "mc",
+    "lv": "B2",
+    "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+    "o": [
+     "Farkındalığın Değişim İçin Yetmediği Durumlar",
+     "Tehlike Olmasa da Devreye Giren Korku",
+     "Kırılmaların Kimliği Derinleştirmesi",
+     "Zihnin Kendi Kendini Haklı Çıkarma Eğilimi",
+     "Öz Farkındalığın Yanlış Uygulanmasının Sonuçları",
+     "Kriz Anlarında Verilen Kararların Önemi"
+    ],
+    "qs": [
+     {
+      "q": "1. konuşmacı",
+      "a": null
+     },
+     {
+      "q": "2. konuşmacı",
+      "a": null
+     },
+     {
+      "q": "3. konuşmacı",
+      "a": null
+     },
+     {
+      "q": "4. konuşmacı",
+      "a": null
+     }
+    ]
+   },
+   {
+    "t": "4-qism · Kroki",
+    "k": "mc",
+    "lv": "B1",
+    "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+    "o": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "map": {
+     "img": {
+      "src": "img/mock/b3-kroki.jpg",
+      "w": 1000,
+      "h": 715,
+      "alt": "Kroki: Giriş Kapısı, Vestiyer, Giysi Dolabı, Laboratuvar, Hemşire Masası, Terapi Odası; A–H harfli xonalar"
+     }
+    },
+    "qs": [
+     {
+      "q": "Hasta Odası",
+      "a": null
+     },
+     {
+      "q": "Dinlenme Odası",
+      "a": null
+     },
+     {
+      "q": "Acil Müdahale Odası",
+      "a": null
+     },
+     {
+      "q": "Muayene Odası",
+      "a": null
+     },
+     {
+      "q": "İdari Ofis",
+      "a": null
+     }
+    ]
+   },
+   {
+    "t": "5-qism · Suhbatlar",
+    "k": "mc",
+    "lv": "B2",
+    "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+    "qs": [
+     {
+      "h": "1-suhbat · Diksiyon",
+      "q": "Aşağıdaki ifadelerden hangisi yanlıştır?",
+      "o": [
+       "L’den sonra gelen A harfi Türkçede her zaman ince okunmalıdır.",
+       "Lamba ve laf kelimeleri doğru telaffuzda kalın A ile söylenmelidir.",
+       "Bu hata özellikle genç nesil arasında yaygın bir diksiyon sorunu olarak öne çıkmaktadır."
+      ],
+      "a": null
+     },
+     {
+      "q": "Aşağıdaki ifadelerden hangisi doğrudur?",
+      "o": [
+       "Konuşmacı diksiyon hatalarının yalnızca eğitimsiz kişilerde görüldüğünü düşünmektedir.",
+       "L’den sonra gelen A kuralı Türkçede yalnızca bazı kelimelere uygulanmaktadır.",
+       "Konuşmacıya göre bu hata gençler arasında giderek yaygınlaşan bir telaffuz sorunudur."
+      ],
+      "a": null
+     },
+     {
+      "h": "2-suhbat · Titan",
+      "q": "Titan’da hidrojenin yüzeye yakın azalması neden yaşam kanıtı olarak değerlendirilmektedir?",
+      "o": [
+       "Hidrojenin Titan’ın atmosferinde normalde hiç bulunmaması gerektiği için",
+       "McKay’in hipotezine göre oradaki canlıların hidrojen tükettiği ve bu tüketimin ölçülebilir bir azalmaya yol açacağı öngörüldüğü için",
+       "Hidrojenin sıvı metanla birleşerek organik bileşikler oluşturduğunun bilinmesi nedeniyle"
+      ],
+      "a": null
+     },
+     {
+      "q": "Aşağıdaki ifadelerden hangisi yanlıştır?",
+      "o": [
+       "Titan’daki göller, dünyadakilerin aksine metan içermektedir.",
+       "McKay, sonda verilerini beklemeden önce hipotezini yayımlamıştır.",
+       "Sonda verileri McKay’in öngörülerini yalnızca kısmen doğrulamıştır."
+      ],
+      "a": null
+     },
+     {
+      "h": "3-suhbat · Mimar Sinan",
+      "q": "Konuşmacı, Mimar Sinan’ın iyi bir matematikçi olması gerektiğini nasıl gerekçelendirmektedir?",
+      "o": [
+       "Dönemin kaynaklarında Sinan’ın matematik eğitimi aldığına dair bilgiler bulunduğunu söyleyerek",
+       "O çağda yapılar inşa edebilmenin ancak güçlü bir matematiksel altyapıyla mümkün olabileceğini ima ederek",
+       "Sinan’ın eserlerinin geometrik oranları incelendiğinde matematiksel mükemmelliğini ortaya koyduğunu belirterek"
+      ],
+      "a": null
+     },
+     {
+      "q": "Aşağıdaki ifadelerden hangisi doğrudur?",
+      "o": [
+       "Konuşmacı, Mimar Sinan’ın matematik dehası olduğunu kesin bir bilgi olarak sunmaktadır.",
+       "Konuşmacı, Sinan’ın matematiksel yetkinliğini çıkarımsal bir mantıkla savunmakta ancak bunu kesin bir bilgi olarak sunmaktan kaçınmaktadır.",
+       "Konuşmacı, Sinan’ın eserlerinin niteliğinden çok sayısına odaklanarak büyüklüğünü ön plana çıkarmaktadır."
+      ],
+      "a": null
+     }
+    ]
+   },
+   {
+    "t": "6-qism · Maʼruza",
+    "k": "mc",
+    "lv": "C1",
+    "d": "Postmodern taʼlim haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+    "qs": [
+     {
+      "q": "Postmodern eğitim anlayışına göre bilginin temel işlevi aşağıdakilerden hangisiyle en iyi açıklanabilir?",
+      "o": [
+       "Bilginin kalıcı ve evrensel doğrulara dayanan bir birikim olarak kuşaktan kuşağa aktarılması",
+       "Bilginin öğrenilmesinden çok tüketilmesi ve ona erişim yollarının kazandırılması",
+       "Bilginin standart müfredat çerçevesinde sistematik biçimde öğrenciye aktarılması"
+      ],
+      "a": null
+     },
+     {
+      "q": "Postmodern eğitimde öğretmen-öğrenci ilişkisine dair aşağıdaki çıkarımlardan hangisi metinle en tutarlıdır?",
+      "o": [
+       "Öğretmen, bilginin tek ve otoriter kaynağı olmaya devam etmeli, ancak daha demokratik bir dil benimsemelidir.",
+       "Öğretmenin otoritesi tamamen ortadan kaldırılmalı, onun yerine öğrenci kendi kendini yönetmelidir.",
+       "Öğretmen ile öğrenci arasındaki hiyerarşik mesafe, güven temelli bir ilişkiyle ikame edilmelidir."
+      ],
+      "a": null
+     },
+     {
+      "q": "Aşağıdaki ifadelerden hangisi postmodern eğitim anlayışıyla doğrudan çelişir?",
+      "o": [
+       "Her mekân ve ortam, eğitimin gerçekleşebileceği bir alan olarak kabul edilmelidir.",
+       "Evrensel ve nesnel doğrulara dayanan tek bir ulusal müfredat tüm öğrencilere uygulanmalıdır.",
+       "Öğretim programları çok kültürlü ve çok yönlü bir içerik anlayışına sahip olmalıdır."
+      ],
+      "a": null
+     },
+     {
+      "q": "Metne göre sanayi sonrası toplumda bireyden beklenen temel niteliklerin ortak paydası nedir?",
+      "o": [
+       "Uzmanlaşmış teknik beceri ve iş verimliliğine odaklanma",
+       "Esneklik, özerklik, iletişim ve iş birliği gibi dinamik yetkinlikler",
+       "Standart sınav başarısı ve akademik bilgi birikimi"
+      ],
+      "a": null
+     },
+     {
+      "q": "Postmodernizmin eğitim felsefesi olarak eleştirilmesinin temel gerekçesi nedir?",
+      "o": [
+       "Öğrenci merkezli yaklaşımı ön plana çıkararak öğretmenin rolünü sınırlaması",
+       "Eğitimsel çıkarımlarının yetersiz kalması, ağırlıklı olarak siyasal, sosyal ve ekonomik alanlara yönelmesi",
+       "Evrensel bilgi anlayışını tamamen reddederek kültürel göreceliği mutlaklaştırması"
+      ],
+      "a": null
+     },
+     {
+      "q": "Postmodern eğitim anlayışında “görecelik” kavramının program tasarımına yansıması nasıl yorumlanabilir?",
+      "o": [
+       "Programın sabit ve herkese eşit biçimde uygulanan bir çerçeve içinde tutulması gerektiği",
+       "Farklı kültürel değerlerin ve bireysel gerçekliklerin programa yansıtılmasını zorunlu kılan esnek bir yaklaşım",
+       "Bilimsel bilginin programdaki ağırlığının artırılarak göreceliğin sınırlandırılması"
+      ],
+      "a": null
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1637,6 +1637,543 @@ var MOCK = {
      }
     ]
    }
+  },
+  {
+   "id": "b3",
+   "tr": "3. Bilet",
+   "uz": "3-bilet",
+   "free": true,
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "İnsan ve Doğa",
+      "text": "Doğa ile uyumlu yaşam, çevre duyarlılığı özellikle genç kuşakları etkisi altına alıyor. Doğayla uyumlu yaşama isteğine ilginin artmasındaki en büyük etken, endüstrinin ve aşırı (1) ___ beraberinde getirdiği olumsuzluklardır. İnsanların eleştirileri öncelikle artan (2) ___ karşı olmuştur. Çünkü doğal kaynakların azalması; toprak, hava ve su kirliliğinin artmasıyla kuraklığa ve çölleşmeye neden olmaktadır.\n\nHâlbuki günümüzde modern yapıların inşasında kullanılan teknoloji, özellikle sanayileşmenin neden olduğu doğaya (3) ___ mimariden insanlığı kurtarabilir. Gelecek nesillere bunun olabilirliğini göstermek amacıyla Eskişehir’de yeni açılan teknoloji parkının içerisinde “Eskişehir Enerji Evi”nin yapımına başlandı. Bu evin işlevini en yalın hâliyle “toprağın yükselerek (4) ___ içine alması” olarak tanımlayabiliriz.\n\nYapısı ve konumuyla ısı ve ışıktan enerji (5) ___ sağlayan, ayrıca geleneksel Anadolu mimarisini örnek alan bu ev, insanların gelecekte doğayla uyumlu bir şekilde yaşayabileceğinin en somut örneğidir. Doğayı yıpratmayan, (6) ___ ve dönüştürülebilir enerji kaynaklarını kullanan binaların çoğalması, yaşam alanlarımızın genişlemesine ve çevreyle olan ilişkilerimizin normalleşmesine büyük ölçüde katkı sağlayacaktır.",
+      "o": [
+       "çevre kirliliğine",
+       "yabancılaşmış",
+       "nüfus yoğunluğunun",
+       "yenilenebilir",
+       "sürdürülebilir",
+       "tasarrufu",
+       "sanayileşmenin",
+       "ışığı"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 2,
+        "e": "«Aşırı nüfus yoğunluğunun beraberinde getirdiği olumsuzluklar» — aholining haddan tashqari zichligi olib kelgan salbiy holatlar. «-nın» qaratqich qoʻshimchasi «getirdiği» bilan bogʻlanadi."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 0,
+        "e": "«Artan çevre kirliliğine karşı» — «karşı» koʻmakchisi joʻnalish kelishigini (-e) talab qiladi; keyingi gap ham ifloslanish haqida."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 1,
+        "e": "«Doğaya yabancılaşmış mimari» — tabiatdan begonalashgan meʼmorchilik: sanoatlashuv sabab boʻlgan."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 7,
+        "e": "«Toprağın yükselerek ışığı içine alması» — tuproq koʻtarilib yorugʻlikni ichiga oladi: keyingi xatboshidagi «ısı ve ışıktan enerji» ga mos."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 5,
+        "e": "«Enerji tasarrufu sağlayan» — energiya tejaydigan."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 3,
+        "e": "«Yenilenebilir ve dönüştürülebilir enerji kaynakları» — qayta tiklanadigan energiya manbalari. Ortiqcha soʻzlar: «sürdürülebilir», «sanayileşmenin»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Antrenman bitmişti ama telefona baktım — vücudum hâlâ çalışıyor, sayılar durmadan değişiyordu.",
+       "Düzenli spor yapan insanların daha mutlu olduğunu okuyunca harekete geçmeye karar verdim.",
+       "Babam ‘eve spor salonu kuruyoruz’ dedi, ben de ‘barı kim tutacak?’ dedim; şimdi korkmadan çalışıyorum.",
+       "İki yıldır köşede duruyordu, sonunda açtım — içinden çıkan şeyi görünce pişman olmadım.",
+       "Spor yaparken müzik dinlemek konsantrasyonumu artırıyor, kulaklıksız antrenman yapamıyorum.",
+       "Şehirden uzaklaştıkça pedal daha hafif basılıyor gibi geliyor, belki de sadece öyle hissediyorum.",
+       "Sabahın sessizliğinde yere uzanıp sadece nefes almak — bu kadar basit şeyin bu kadar iyi geleceğini bilmiyordum.",
+       "Günün en zor kısmını bitirince garajıma geçiyorum, on beş dakika sonra her şey daha hafif görünüyor.",
+       "Kollarım, sırtım, bacaklarım — hangisi daha çok yanıyor diye sayamıyorum ama durmak istemiyorum.",
+       "Bir yanlış adım, bir kaymak — o an ellerimin neye tutunduğunu hissedebilmek her şeyden önemli."
+      ],
+      "qs": [
+       {
+        "q": "SATILIK — Kürek Makinesi (Rowing): Evde kullanıldı, az kullanılmış. Marka: Concept2 Model D. Tüm dirençler çalışıyor, monitör sağlam. Taşıma için sökülebilir. Fiyat: 18.000 TL (orijinal fiyatının yarısı).",
+        "a": 8,
+        "e": "Eshkak eshish trenajyorida qoʻl, bel va oyoqlar birga ishlaydi — I."
+       },
+       {
+        "q": "SATILIK — Takip Saati ve Akıllı Bant Seti: Garmin Forerunner 955 + Whoop 4.0 bant birlikte satılmaktadır. GPS, kalp ritmi, uyku ve stres takibi mevcut. Koşucu ve triatletler için ideal. Kutularıyla birlikte. Fiyat: 12.500 TL.",
+        "a": 0,
+        "e": "Yurak urishini kuzatuvchi soat — mashgʻulotdan keyin telefonda raqamlar oʻzgarib turadi: A."
+       },
+       {
+        "q": "SATILIK — Dağcılık Ekipmanı Seti: Kask, ip, karabina seti, tırmanma ayakkabısı (42 numara) ve sırt çantası dâhil. Güvenli koşullarda kullanıldı. Dağcılığı bırakmak zorunda kaldım, ekipmanlar bakımlı. Fiyat: 9.500 TL.",
+        "a": 9,
+        "e": "Togʻga chiqishda bir notoʻgʻri qadam — qoʻl nimani ushlab turgani muhim: J."
+       },
+       {
+        "q": "SATILIK — Profesyonel Boks Torba Seti: Duvara monte boks torbası, eldiven (L beden), kafa bandı ve atlama ipi seti. Garajda kurulu, taşınma nedeniyle satılıyor. Taşıma alıcıya ait. Fiyat: 4.200 TL.",
+        "a": 7,
+        "e": "Boks qopi garajda oʻrnatilgan — kun oxirida garajga oʻtib, 15 daqiqada yengil tortish: H."
+       },
+       {
+        "q": "SATILIK — Yeni Nesil Akıllı Koşu Bandı: NordicTrack Commercial 1750, ekranlı, eğimli, Bluetooth bağlantılı. Hiç kullanılmamış, hâlâ ambalajında. Hediye geldi, evde yeri yok. Fiyat: 32.000 TL (piyasa: 48.000 TL).",
+        "a": 4,
+        "e": "Bluetooth ulanishi — quloqchin bilan musiqa tinglab yugurish: E."
+       },
+       {
+        "q": "SATILIK — Yoga ve Pilates Seti: Manduka PRO yoga matı, 3’lü blok seti, 2 adet direnç bandı, denge topu ve askı (TRX tipi) dâhil. Hepsi birlikte satılmaktadır, ayrı ayrı satılmaz. Fiyat: 2.800 TL.",
+        "a": 6,
+        "e": "Yoga gilamchasi — tong sukunatida yerga choʻzilib nafas olish: G."
+       },
+       {
+        "q": "SATILIK — Karbon Yolculuk Bisikleti: Trek Domane AL5, 2022 model, 54 cm kadro, 105 grupset. 3.200 km’de, bakımı yapıldı. Şehir içi ve uzun yol turizmi için ideal. Kask ve aksesuar pakete dâhil. Fiyat: 45.000 TL.",
+        "a": 5,
+        "e": "Uzoq yoʻl velosipedi — shahardan uzoqlashgan sari pedal yengillashadi: F."
+       },
+       {
+        "q": "SATILIK — Halter ve Ağırlık Seti: 100 kg döküm ağırlık seti, olimpik bar, squat rack ve bench press sehpası dâhil. Ev spor salonu kurmak isteyenler için eksiksiz set. Kurulum alıcıya ait. Fiyat: 15.000 TL.",
+        "a": 2,
+        "e": "Uyda sport zali va shtanga (bar) — C. Ortiqcha vaziyatlar: B va D."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Okyanuslar: Gezegenimizin Bilinmeyeni",
+      "o": [
+       "Atlantik Okyanusu’nun Keşif Tarihi",
+       "Deniz Koruma Alanları ve Restorasyon",
+       "Derin Deniz Balıkçılığının Ekonomisi",
+       "Derin Deniz Ekosistemleri ve Yaşamın Sınırları",
+       "Mercan Resiflerinin Yıkımı",
+       "Okyanus Kaynaklı Bilimsel ve Tıbbi Yenilikler",
+       "Okyanusların Hayati Önemi ve Keşfedilmemişliği",
+       "Plastik Kirliliğinin Boyutu ve Kalıcılığı"
+      ],
+      "qs": [
+       {
+        "h": "I. paragraf",
+        "q": "Okyanuslar Dünya yüzeyinin yüzde yetmişinden fazlasını kaplamakta, gezegenimizin ürettiği oksijenin yaklaşık yarısını sağlamakta ve sanayi devrimi sonrasında atmosfere salınan fazla ısının büyük bölümünü emmektedir. İklim sisteminin bu temel düzenleyicisi olmaksızın gezegenimiz çok daha hızlı ve şiddetli biçimde ısınıyor olacaktı. Tüm bu hayati işlevlere karşın okyanus tabanının yalnızca yüzde yirmisi ayrıntılı biçimde haritalandırılabilmiştir; bu oran, Ay yüzeyinin haritalanma düzeyinin oldukça gerisinde kalmaktadır. En derinlerdeki hendekler, geniş orta okyanus sırtları ve abisal ovalar büyük ölçüde keşfedilmemiş olarak kalmakta; insan medeniyetinin varlığına zemin hazırlayan bu dev mavi alanı anlamak giderek daha acil bir gereklilik hâline gelmektedir.",
+        "a": 6,
+        "e": "Okeanlar kislorod beradi, iqlimni boshqaradi, lekin tubining atigi 20% i xaritaga tushirilgan — G: hayotiy ahamiyati va oʻrganilmaganligi."
+       },
+       {
+        "h": "II. paragraf",
+        "q": "Okyanus derinlikleri, olağanüstü direnç ve uyum yetenekleri sayesinde hayatta kalmayı başaran benzersiz ekosistemler barındırmaktadır. Güneş ışığının hiçbir zaman ulaşamadığı hidrotermal bacalar, volkanik ısı ve kükürt bileşiklerinden enerji üreten kemosentez sürecine dayalı, tamamen kendine özgü besin zincirlerine ev sahipliği yapmaktadır. Titiz ve kapsamlı her araştırma seferi, bilim insanlarına ahtapot, balık, solucan ve mikroorganizma gibi kategorilerde yüzlerce yeni tür kaydettirmektedir. Bu keşifler, yaşamın yalnızca güneş enerjisine bağımlı olmadığını ve gerekli kimyasal koşulların bulunduğu her yerde var olabileceğini açıkça ortaya koymakta; bu bulgu aynı zamanda Jüpiter’in uydusu Europa gibi buzla kaplı gök cisimlerinde yaşam arayışını da anlamlı kılmaktadır.",
+        "a": 3,
+        "e": "Gidrotermal manbalar, xemosintez, yangi turlar, hayot faqat Quyoshga bogʻliq emas — D."
+       },
+       {
+        "h": "III. paragraf",
+        "q": "Plastik kirliliği, okyanuslar için bugün var olan en görünür, en yaygın ve en kalıcı tehditlerden biri konumuna gelmiştir. Her yıl sekiz ila on iki milyon ton arasında plastik atık çeşitli yollarla denizlere karışmakta; bu malzeme ekosistem içinde yüzyıllar, hatta binlerce yıl boyunca çözünmeksizin varlığını sürdürmektedir. Balina midelerinde bulunan plastik torbalar, Büyük Pasifik Çöp Adası gibi dev yüzen atık birikintileri, balıkçı ağlarına dolanan kaplumbağalar ve balıklar ile tüm besin zincirine sızan mikroplastikler bu sorunun boyutlarını gözler önüne sermektedir. Özellikle mikroplastikler artık en derin okyanus hendeklerinden kutup buzullarına, şehirlerin içme suyundan insan kanına kadar ulaşmaktadır; bu gerçek, insanlığın okyanuslarla kurduğu ilişkiyi yeniden sorgulamayı zorunlu kılmaktadır.",
+        "a": 7,
+        "e": "Har yili 8–12 mln tonna plastik, mikroplastik inson qonigacha — H."
+       },
+       {
+        "h": "IV. paragraf",
+        "q": "Okyanus ısınması ve giderek artan asitlenme, mercan resiflerinin uzun vadeli varlığını tehdit eden varoluşsal bir tehlike oluşturmaktadır. Deniz suyu ısındığında mercanlar, yaşamsal fotosentezi gerçekleştiren simbiyotik alglerini dışarı atmakta; bu süreç mercanların ikonik renklerini yitirerek beyazlaşmasına, yani ağartma olgusuna yol açmaktadır. Bu durumun haftalar ya da aylar boyunca kesintisiz devam etmesi, mercanların ölümü anlamına gelmektedir. Büyük Bariyer Resifi ve Hint Okyanusu’ndaki resifler dâhil olmak üzere dünya genelindeki mercan ekosistemlerinin önemli bir bölümü, son on yılda tarihin kaydettiği en geniş çaplı ağartma olaylarına sahne olmuştur. Mercan resiflerini kaybetmek, biyolojik çeşitlilik açısından olduğu kadar milyarlarca insanın geçimini sağlayan balıkçılık ve turizm ekonomileri bakımından da felaket anlamına gelmektedir.",
+        "a": 4,
+        "e": "Marjonlarning oqarishi va nobud boʻlishi — E."
+       },
+       {
+        "h": "V. paragraf",
+        "q": "Deniz koruma alanları, ciddi baskı altındaki okyanus ekosistemlerini restore etmek ve onların direncini artırmak için bilimsel olarak en güçlü desteklenen araçlardan biri olarak öne çıkmaktadır. Uzun süreli izleme çalışmaları, iyi yönetilen ve gerçek anlamda koruma altına alınan bölgelerdeki balık popülasyonlarının, biyolojik çeşitliliğin ve habitat sağlığının belirgin biçimde iyileştiğini tutarlı biçimde ortaya koymaktadır. Bugün itibarıyla okyanusların yalnızca yüzde yedi ila sekizi resmî koruma statüsüne sahipken bunun çok daha küçük bir kısmı güçlü bir uygulama mekanizmasına kavuşturulabilmektedir. Bilim insanları okyanus yüzeyinin en az yüzde otuzunun yüksek koruma statüsüne kavuşturulmasını önermekte; bu hedefe ancak kapsamlı uluslararası iş birliği ve siyasi irade ile ulaşılabileceği vurgulanmaktadır.",
+        "a": 1,
+        "e": "Dengiz qoʻriqxonalari ekotizimni tiklaydi, 30% maqsad — B."
+       },
+       {
+        "h": "VI. paragraf",
+        "q": "Okyanus araştırmaları, tıp bilimleri ve mühendislik başta olmak üzere pek çok farklı alana yayılan beklenmedik ve değerli keşiflerin kapısını aralamıştır. Derin deniz süngerleri, bakterileri ve diğer deniz organizmaları; antikoagülan ilaçlar, antikanser bileşikler, güçlü antibiyotikler ve ağrı kesiciler dâhil pek çok tedavi edici bileşiğin kaynağı olmuştur. Mühendislik açısından bakıldığında köpek balığı derisinin mikro ölçekli yapısından esinlenen yüzeyler, hava taşımacılığı ve deniz araçlarında sürtünmeyi azaltmak amacıyla uygulanmaktadır. Derin deniz organizmalarının aşırı basınç ve soğuğa uyum sağlayan enzimleri ise biyoteknoloji alanında devrim niteliğinde uygulamalara zemin hazırlamaktadır. Tüm bu gelişmeler, okyanusların yalnızca korunması gereken bir doğal miras değil, aynı zamanda insanlığın geleceği için son derece değerli bir kaynak deposu olduğunu açıkça ortaya koymaktadır.",
+        "a": 5,
+        "e": "Dengiz organizmlaridan dorilar, akula terisidan ilhomlangan sirtlar, fermentlar — F. Ortiqcha: A va C."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Karar Vermenin Nörobilimine Dair",
+      "text": "Yüzyıllar boyunca filozoflar ve ekonomistler, insanların temelde rasyonel varlıklar olduğunu varsaydı. Bu görüşe göre insanlar seçeneklerini soğukkanlılıkla değerlendirir, olası sonuçları dikkatle hesaplar ve kendileri için en iyi kararı alır. Homo economicus olarak bilinen bu model, yirminci yüzyılın büyük bölümüne kadar sosyal bilimlere egemen oldu. Ancak modern nörobilim ve davranışsal ekonomi alanlarındaki araştırmalar, bu anlayışın gerçeklikten ne kadar uzak olduğunu açıkça ortaya koydu. İnsan beynindeki karar alma süreci, bilim insanlarının uzun süre öngördüğünden çok daha karmaşık, duygusal ve evrimsel kısıtlamalarla şekillenmiş bir yapıya sahiptir. Bu durum, bireylerin kendi düşünce süreçleri hakkındaki köklü varsayımlarını yeniden ve derinlemesine sorgulamalarını zorunlu kılmaktadır.\n\nNörolojik açıdan bakıldığında kararlar, birbiriyle sürekli etkileşen iki farklı sistem aracılığıyla şekillenir. Birinci sistem prefrontal korteksle bağlantılıdır ve bilinçli, analitik düşünceyi yönetir. Bu sistem yavaş çalışır; seçenekleri karşılaştırmamıza ve uzun vadeli sonuçları ayrıntılı biçimde değerlendirmemize olanak tanır. İkinci sistem ise amigdala gibi daha eski beyin bölgelerinde yer alır ve çok daha hızlı işlev görür; bilinçli düşünme devreye girmeden önce güçlü duygusal tepkiler üretir. Nobel ödüllü psikolog Daniel Kahneman bu ayrımı ‘Sistem 1’ ve ‘Sistem 2’ olarak tanımlamış ve karar almada her iki sistemin de belirleyici rol oynadığını savunmuştur. Ancak günümüz nörobilimcileri, bu ayrımın pratikte çok daha girift bir gerçekliği yansıttığını ve iki sistemin çoğu zaman iç içe geçerek işlev gördüğünü hatırlatmaktadır.\n\nNörobilimdeki en ilgi çekici bulgulardan biri, duyguların karar alma sürecinde sandığımızdan çok daha önemli bir işlev üstlendiğini göstermektedir. Nörolog Antonio Damasio, beynin ventromedyal prefrontal korteks adı verilen bölgesinde hasar oluşan hastalar üzerinde kapsamlı araştırmalar yürüttü. Bu hastalar zekâ testlerinde normal puanlar alıyor ve mantıksal akıl yürütme becerilerini koruyordu. Buna karşın günlük hayattaki en basit kararları bile vermekte ciddi güçlük çektiler; önemsiz konularda saatlerce düşünüp taşınarak bir sonuca ulaşamadılar. Damasio’nun ‘somatik işaretleyici hipotezi’ne göre duygusal sinyaller, rasyonel analiz başlamadan önce belirli seçenekleri kabul edilebilir ya da olumsuz olarak işaretler; böylece hem karar sürecini hızlandırır hem de değerlendirme gerektiren seçenek sayısını yönetilebilir bir düzeye indirger. Bu çarpıcı bulgular, duyguların iyi karar almanın önünde bir engel değil, vazgeçilmez ve işlevsel bir bileşeni olduğunu açıkça kanıtlamaktadır.\n\nKarar almayı etkileyen bir diğer önemli etken ise zamansal indirim olarak adlandırılan eğilimdir. İnsanlar, ilerideki kazanımlar nesnel olarak daha değerli olsa bile anlık ödülleri genellikle çok daha cazip bulur. Beyin görüntüleme çalışmaları, anlık ödüllerin beyindeki ödül merkezlerini ertelenmiş ödüllere kıyasla çok daha güçlü biçimde harekete geçirdiğini ortaya koymaktadır. Atalarımız için hayatta kalmak adına mevcut kaynakları hemen ele geçirmek son derece işlevseldi; ancak aynı mekanizma, uzun vadeli tasarrufu, sağlıklı beslenmek için anlık isteklere direnmeyi ya da düzenli ders çalışmayı ciddi ölçüde zorlaştırmaktadır. Evrimsel açıdan avantajlı olan bu eğilim, modern yaşamın gerektirdiği uzun vadeli planlama anlayışıyla açıkça ve kaçınılmaz biçimde çelişmektedir.\n\nAraştırmacıları en çok şaşırtan bulgulardan biri ise sonradan gerekçe uydurma olgusudur. Çalışmalar, insanların bilinçdışı süreçler tarafından zaten alınmış olan kararlar için sonradan tutarlı ve inandırıcı açıklamalar ürettiğini ortaya koymaktadır. Yani kasıtlı bir tercih yaptığımızı zannettiğimizde, aslında yalnızca önceden verilmiş bir kararı sonradan anlamlandırıyor ve meşrulaştırıyor olabiliriz. Bu çarpıcı bulgu, irademizin ve özgür seçim yapma kapasitemizin gerçek sınırlarına ilişkin derin sorular doğurmakta; hem felsefe hem de psikoloji alanında canlı tartışmalara zemin hazırlamaktadır.\n\nTüm bu bulgular, insan iradesinin tamamen bir yanılsama olduğu anlamına gelmez. Aksine, beynin nasıl çalıştığını anlamak, daha bilinçli ve özgür seçimler yapabilmemize güçlü bir zemin hazırlar. Bilişsel davranışçı teknikler, farkındalık egzersizleri ve seçim ortamlarının akıllıca düzenlenmesi — uzmanların ‘dürtükleme’ adını verdiği yöntem — bu nörobiyolojik önyargıların üstesinden gelmek için bilim insanları tarafından geliştirilmiş etkili ve pratik araçlardır. Kendi beynimizin kısıtlarını, eğilimlerini ve önyargılarını tanımak; daha düşünceli, daha sorumlu ve nihayetinde daha özgür bireyler olabilmenin ilk ve en önemli adımını oluşturmaktadır.",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "qs": [
+       {
+        "q": "Damasio’nun araştırması, aşağıdakilerden hangisini en doğrudan sorgulamaktadır?",
+        "o": [
+         "Duyguların karar almayı her zaman olumsuz etkilediği düşüncesini",
+         "Entelektüel kapasitenin tek başına iyi karar almak için yeterli olduğu varsayımını",
+         "Amigdalanın uzun vadeli planlamada belirleyici rol oynadığı görüşünü",
+         "Farkındalık egzersizlerinin beyin hasarını telafi edebildiği iddiasını"
+        ],
+        "a": 1,
+        "e": "Bemorlarning zakovati joyida (testlarda normal ball), lekin oddiy qaror ham qabul qila olmagan — demak, aql oʻzi yetarli emas: B. A ham yaqin, lekin «en doğrudan» — B."
+       },
+       {
+        "q": "Metne göre ‘zamansal indirim’ eğilimi modern insanda neden sorun yaratmaktadır?",
+        "o": [
+         "Bu eğilim, beynin ödül merkezlerinin tamamen işlevsiz kalmasına yol açar.",
+         "Atalarımızdan miras kalan bu mekanizma, uzun vadeli hedefler gerektiren günümüz yaşamıyla çelişir.",
+         "Anlık ödüller prefrontal korteksi kalıcı olarak hasar görmeye zorlar.",
+         "Bu eğilim yalnızca finansal kararlarda etkili olup diğer alanlarda gözlemlenmez."
+        ],
+        "a": 1,
+        "e": "«Evrimsel açıdan avantajlı olan bu eğilim, modern yaşamın … uzun vadeli planlama anlayışıyla … çelişmektedir» — B."
+       },
+       {
+        "q": "Kahneman’ın Sistem 1 ve Sistem 2 ayrımı hakkında metinden çıkarılabilecek en doğru yargı hangisidir?",
+        "o": [
+         "Her iki sistem de tamamen bağımsız çalışır ve birbirini hiç etkilemez.",
+         "Sistem 2, insanı her zaman Sistem 1’den daha iyi kararlara ulaştırır.",
+         "Bu çerçeve karar almayı anlamada yararlı olmakla birlikte gerçekliği tam olarak yansıtmaz.",
+         "Kahneman’ın modeli nörobilimciler tarafından tamamen geçersiz kabul edilmektedir."
+        ],
+        "a": 2,
+        "e": "Bugungi neyrobiologlar bu ajratish amalda ancha murakkab ekanini va ikki tizim koʻpincha birga ishlashini eslatadi — C."
+       },
+       {
+        "q": "Metnin son paragrafında yazar ne vurgulamak istemektedir?",
+        "o": [
+         "Beynin biyolojik yapısı gereği insanlar kötü kararlar almaktan kaçınamaz.",
+         "Bilinçdışı süreçlerin farkına varılması, daha iyi kararlar almanın önünü açar.",
+         "Nörobilimsel bulgular yalnızca akademik alanda değer taşır, günlük hayata uygulanamaz.",
+         "İrade tamamen bir yanılsamadır ve özgür seçim mümkün değildir."
+        ],
+        "a": 1,
+        "e": "Oʻz miyamizning cheklovlarini bilish — yaxshiroq, erkinroq qarorlarning birinchi qadami — B."
+       },
+       {
+        "q": "Damasio’nun araştırmasındaki hastalar, beyin hasarından sonra zekâ testlerinde belirgin düşüş yaşadı.",
+        "a": 1,
+        "e": "Yanlış: «Bu hastalar zekâ testlerinde normal puanlar alıyor…»"
+       },
+       {
+        "q": "Somatik işaretleyici hipotezine göre duygusal sinyaller, kişinin değerlendirmesi gereken seçenek sayısını azaltmaya yardımcı olur.",
+        "a": 0,
+        "e": "Doğru: «seçenek sayısını yönetilebilir bir düzeye indirger»."
+       },
+       {
+        "q": "Kahneman, Nobel ödülünü prefrontal korteks üzerine yaptığı deneysel çalışmalar sayesinde kazanmıştır.",
+        "a": 2,
+        "e": "Verilmemiş: matnda Kahneman Nobel mukofoti sohibi ekani aytilgan, lekin mukofotni nima uchun olgani aytilmagan."
+       },
+       {
+        "q": "Metne göre insanlar, aslında bilinçdışı süreçlerle alınmış kararlar için sonradan açıklamalar üretebilir.",
+        "a": 0,
+        "e": "Doğru: «sonradan gerekçe uydurma olgusu»."
+       },
+       {
+        "q": "Yazar, nörobiyolojik önyargıların farkında olmanın insanın daha iyi kararlar almasına katkı sağlayabileceğini savunmaktadır.",
+        "a": 0,
+        "e": "Doğru: oxirgi xatbosh — oʻz moyilliklarimizni bilish yaxshiroq tanlovlarga zamin yaratadi."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Eğitimde Dijital Dönüşüm",
+      "text": "A) Dijital teknolojinin eğitime entegrasyonu, 21. yüzyılın en tartışmalı pedagojik gündemlerinden birini oluşturmaktadır. Teknoloji yanlıları, dijital araçların kişiselleştirilmiş öğrenme yollarını mümkün kıldığını ve geleneksel eğitimin üretemediği katılım düzeylerini yakaladığını öne sürmektedir. Eleştirmenler ise hem pedagojik etkinliğin gerçek kanıtlarını hem de ticari bağımlılıklar ve veri güvenliği risklerini gündemin merkezine taşımaktadır. Eğitimde teknolojiyi tartışmak; öğrenmenin ne anlama geldiğini ve toplumun eğitimden ne beklediğini sorgulayan daha derin sorularla kaçınılmaz biçimde yüzleşmeyi gerektirmektedir. Eğitim teknolojisinin iyi tasarlanmış çalışmaları çoğunlukla oldukça sınırlı, bağlama özgü sonuçlar sunmaktadır: Belirli bir ortamda işe yarayan bir şey, farklı bir demografik, kurumsal ya da altyapısal bağlamda aynı etkiyi göstermeyebilir. Dolayısıyla sektörden bağımsız, küçük gruplar yerine geniş popülasyonlara odaklanan ve uzun vadeli öğrenme sonuçlarını izleyen kanıt temelli eğitim politikası için zorunludur.\n\nB) Kovid-19 salgını, uzaktan öğrenme altyapısına küresel ölçekte büyük baskı uyguladı ve mevcut dijital uçurumu çarpıcı biçimde görünür kıldı. Yeterli kaynaklara sahip öğrenciler için uzaktan öğrenme belirli ölçüde işlev gördü; ancak bu koşullardan yoksun milyonlarca çocuk için etkin öğrenme neredeyse imkânsız hâle geldi. Araştırmalar, okul kapanmalarının mevcut başarı uçurumlarını daha da derinleştirdiğini ortaya koymaktadır. Bu bulgu, eğitimdeki eşitlik sorununun çözüme kavuşturulmamış, süregelen bir zorluk olduğunu göstermektedir. Salgın süreci; ev ortamındaki güven, uyarıcı zenginliği, ebeveyn kapasitesi ve teknoloji erişiminin öğrencinin başarısını ne kadar belirleyici biçimde etkilediğini açıkça ortaya koymuştur. Bu durum, okul kurumunun yalnızca bilgi aktarımında değil, eşitsiz ev koşullarını telafi eden eşitleştirici bir mekanizma olarak da işlev gördüğünü kanıtlamakta; dijital alternatifin bu işlevi ne ölçüde üstlenebileceğini sorgulatmaktadır.\n\nC) Yapay zekâ destekli öğrenme platformları hem gerçek pedagojik potansiyel hem de ciddi riskler barındırmaktadır. Uyarlanabilir öğrenme sistemleri, bireysel güçlükleri tespit ederek öğrenim boşluklarını kapatabilir. Bununla birlikte bu sistemler, öğretmenleri bilgi aktarımına indirgeme ya da ezberlemeyi derinlemesine anlayışın önüne geçirme gibi riskler barındırmaktadır. Daha da kaygı verici olan ise öğrenci performansı üzerinden toplanan verilerin, gelecekteki fırsatları etkileyebilecek kalıcı dijital izler bırakmasıdır. Bu veri birikimi sorusu, uyarlanabilir sistemlerin geçmiş hatalar hakkında “profilden kaçış olmayan” bir kayıt oluşturma riskini barındırdığı bakımından özellikle rahatsız edicidir. Bu veriye kimin erişebildiği, ne kadar süre saklandığı ve kimin denetimine tabi olduğu soruları teknik sorular değil, siyasi tercihler ve hukuki çerçeveler aracılığıyla yanıtlanması gereken normatif sorulardır. Eğitimde teknoloji tartışması bu nedenle pedagoji ile veri yönetişiminin kesiştiği bir noktada sürdürülmelidir.\n\nD) Öğretmenlik mesleği, dijital dönüşümün getirdiği en tartışmalı güç dinamikleriyle yüzleşmek durumundadır. Teknoloji, rutin görevleri otomatikleştirerek öğretmenleri anlamlı pedagojik etkinliklere yönlendirebilir. Öte yandan standartlaştırılmış verilerle ölçülen öğretmen etkinliği, pedagojik özerkliği tehdit etmektedir. Eğitim teknolojisi endüstrisinin sınırlı bağımsız kanıta dayanan araştırmaları belirli platformların benimsenmesini yönlendirmekte; bu durum öğretmenleri mesleki yargıları ile kurumsal baskılar arasında sıkıştırmaktadır. Edtech çözümlerini test eden bağımsız meta-analitik çalışmalar, etkinin çoğu iddianın çok altında kaldığını ve orta büyüklük ile geniş bağlam heterojenliği içeren bir tabloyu ön plana çıkarmaktadır. Bu sonuçlar, öğretmenlerin hem araştırmayı eleştirel okumak için gerekli kapasiteye sahip olmalarını hem de mesleki karar alırken ticari çıkarlardan korunmalarını gerektirmektedir. Bu çift talep, öğretmenleri uygulayıcı olarak değil, öğretim profesyoneli olarak konumlandıran bir sistem tasarımını zorunlu kılmaktadır.\n\nE) Eğitimde dijital dönüşümün etkin yönetimi; pedagojik yetkinliğe, kanıta dayalı politikaya ve eşitliği merkeze alan bir vizyona ihtiyaç duymaktadır. Dijital araçlar amaç hâline geldiğinde en büyük zararı verme kapasitesini kazanmaktadır. Yapay zekânın tam potansiyelini gerçekleştirebilmesi için bu araçların eşitsizlikleri azaltan bir işlev üstlenmesi zorunludur. Eğitimde dijital geleceği belirleyecek olan araçlar ya da teknolojik kapasite değil; hangi değerlerin eğitim sisteminin kalbine yerleştirileceğini belirleyen toplumsal tercihlerdir. Bu tercihler; öğretmen özerkliğinin ne anlam taşıdığını, öğrenme başarısının nasıl tanımlanacağını, verinin kime ait olduğunu ve toplumun eğitim için ne kadar kaynak ayırmak istediğini belirleyecektir. Teknoloji, tüm bu değer tercihlerini uygulamaya koyan bir araç olarak görülmelidir: İyi kullanıldığında eşitliği ve öğrenmeyi güçlendiren, kötü kullanıldığında mevcut eşitsizlikleri pekiştiren bir çoğaltıcı. Bu analitik netlik olmaksızın eğitim teknolojisi tartışmaları, teknik iyimserlik ile teknoloji karamsarlığı arasında kısır bir döngüde sıkışıp kalmaya devam edecektir.",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "qs": [
+       {
+        "q": "Bu metnin ana fikrini en doğru ifade eden seçenek hangisidir?",
+        "o": [
+         "Dijital teknoloji eğitimdeki fırsat eşitsizliğini ortadan kaldırabilir; asıl mesele araçların yaygınlaştırılmasıdır.",
+         "Eğitimde dijital dönüşüm; pedagojik kanıt, veri yönetişimi, öğretmen özerkliği ve eşitlik boyutlarını kapsayan çok katmanlı bir zorluktur.",
+         "Kovid-19 salgını, teknolojinin eğitime entegrasyonunun başarılı olamayacağını kanıtlamıştır.",
+         "Yapay zekâ destekli platformlar öğretmenin rolünü gereksiz kılacak düzeyde etkilidir."
+        ],
+        "a": 1,
+        "e": "Matn kanit (A), tenglik (B), maʼlumotlar (C), oʻqituvchi avtonomiyasi (D) va qadriyatlar (E) haqida — koʻp qatlamli muammo: B."
+       },
+       {
+        "q": "Yazar metnin tamamında aşağıdakilerden hangisini savunmaktadır?",
+        "o": [
+         "Edtech şirketlerinin araştırmaları bağımsız çalışmalarla örtüştüğünden politika yapımında esas alınabilir.",
+         "Dijital araçlar pedagojik amaç değil araç olarak konumlandırıldığında ve eşitlik vizyonuyla birleştirildiğinde eğitime değer katabilir.",
+         "Uzaktan öğrenme altyapısı güçlendirildiğinde dijital uçurum kendiliğinden kapanacaktır.",
+         "Öğrenci verilerinin toplanması pedagojik açıdan yararlı olduğundan normatif sorular ikincil planda kalmalıdır."
+        ],
+        "a": 1,
+        "e": "«Dijital araçlar amaç hâline geldiğinde en büyük zararı…», texnologiya — qadriyatlarni amalga oshiruvchi vosita (E) — B."
+       },
+       {
+        "q": "Metnin tamamından hareketle hangi çıkarım en güçlü biçimde desteklenmektedir?",
+        "o": [
+         "Dijital dönüşümün başarısı teknolojinin niteliğine bağlıdır; değer tercihlerinin belirleyiciliği sınırlıdır.",
+         "Pedagojik etkinlik, veri yönetişimi, öğretmen özerkliği ve eşitlik boyutları birbirine bağlıdır; dönüşümün yönünü teknik kapasite değil, toplumsal değer tercihleri belirler.",
+         "Meta-analitik çalışmaların edtech etkisini sınırlı bulması, dijital araçların hiçbir koşulda etkili olamayacağı anlamına gelir.",
+         "Öğretmenlerin ticari araştırmalara eleştirel yaklaşması mesleki gelişimlerini olumsuz etkiler."
+        ],
+        "a": 1,
+        "e": "«Dijital geleceği belirleyecek olan araçlar ya da teknolojik kapasite değil … toplumsal tercihlerdir» — B."
+       },
+       {
+        "q": "Kovid-19 salgını; okul kapanmalarının başarı uçurumlarını derinleştirdiğini ve okulun yalnızca bilgi aktarmakla kalmayıp eşitsiz ev koşullarını telafi eden bir mekanizma olarak da işlev gördüğünü ortaya koymuştur.",
+        "a": 1,
+        "e": "B xatbosh — pandemiya, maktablarning yopilishi va tenglashtiruvchi vazifa."
+       },
+       {
+        "q": "Öğrenci verilerinin kalıcı dijital izler bırakması ve bu veriye erişim ile saklama sürelerine ilişkin soruların normatif nitelik taşıması, eğitim teknolojisi tartışmasının pedagoji ile veri yönetişiminin kesişiminde yürütülmesini zorunlu kılmaktadır.",
+        "a": 2,
+        "e": "C xatbosh — sunʼiy intellekt platformalari va maʼlumotlar."
+       },
+       {
+        "q": "Bağımsız meta-analitik bulguların edtech etkisini ticari iddiaların çok altında göstermesi, öğretmenlerin hem araştırmayı eleştirel okuma kapasitesine hem de mesleki kararlarında ticari çıkarlardan korunmaya ihtiyaç duyduğunu ortaya koymaktadır.",
+        "a": 3,
+        "e": "D xatbosh — oʻqituvchilik kasbi va meta-tahlillar. Ortiqcha: A va E."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Geçen ay ziyaret ettiğiniz Umut Hastanesinin hasta ilişkileri ekibinden bir e-posta aldınız:\n\n«Değerli Hastamız Bilge Günay,\n\nHastanemizi tercih ettiğiniz için teşekkür ederiz. Ziyaretinizden memnun kalmış olmanızı içtenlikle dileriz.\n\nZiyaretiniz sırasında bekleme sürelerinin uzun olduğunu ve bazı randevu aksaklıkları yaşandığını biliyoruz. Bu konudaki düşüncelerinizi bizimle paylaşır mısınız?\n\nAyrıca hastalarımıza daha iyi hizmet sunmak için önerilerinizi memnuniyetle karşılarız. Geri bildiriminiz hizmet kalitemizi artırmamıza yardımcı olacaktır.\n\nSaygılarımızla,\nUmut Hastanesi Hasta İlişkileri Ekibi»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Qarindoshga doʻstona xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Amakivachchangiz (kuzeningiz) Aren Aydınga kasalxonadagi tajribangiz haqida xat yozing: nimalar yoqmadi va kasalxona nimani yaxshilashi kerak (taxminan 50 soʻz).",
+      "tr": "Kuzeniniz Aren Aydın’a hastane deneyiminiz hakkında bir mektup yazınız. Beğenmediğiniz şeyleri ve hastanenin neyi geliştirmesi gerektiğini belirtiniz.",
+      "m": "Selam Aren! Geçen ay Umut Hastanesine gittim ama hiç memnun kalmadım. Randevum saat onda olmasına rağmen bir buçuk saat bekledim. Bekleme salonu da çok kalabalık ve sıcaktı. Doktor iyiydi ama benimle sadece beş dakika ilgilendi. Bence hastane randevu sistemini düzeltmeli ve daha çok doktor çalıştırmalı. Sen nasılsın? Görüşmek üzere, sevgiler!\nBilge",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|aren"
+       ],
+       [
+        "Yoqmagan narsalar",
+        "memnun kalmadım|beğenmedim|bekle|kalabalık|uzun|geç|kötü|sorun|aksak"
+       ],
+       [
+        "Taklif",
+        "bence|olmalı|gerek|düzelt|geliştir|artır|çalıştır"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Kasalxonaning bemorlar bilan ishlash jamoasiga rasmiy xat yozing: hafsalangiz pir boʻlganini bildiring va kasalxonani qanday yaxshilash mumkinligi haqida takliflar bering (120–150 soʻz).",
+      "tr": "Hasta ilişkileri ekibine bir mektup yazınız. Hayal kırıklığınızı ifade ediniz ve hastanenin nasıl iyileştirilebileceğine dair önerilerde bulununuz.",
+      "m": "Sayın Umut Hastanesi Hasta İlişkileri Ekibi,\n\nE-postanız ve görüşlerimi sorduğunuz için teşekkür ederim. Geçen ayki ziyaretim maalesef beklentilerimi karşılamadı. Önceden randevu almama rağmen muayene için yaklaşık bir buçuk saat beklemek zorunda kaldım ve bu gecikme hakkında hiçbir bilgi verilmedi. Ayrıca kan tahlili sonucum sisteme geç girildiği için aynı gün tekrar doktora görünemedim. Bekleme salonunun kalabalık ve havasız olması da özellikle yaşlı hastalar için ciddi bir sorundu.\n\nHastanenizin hizmet kalitesini artırmak için birkaç önerim var. Öncelikle randevu saatlerine daha dikkatli uyulmasını ve gecikmelerde hastalara kısa mesajla bilgi verilmesini rica ediyorum. Yoğun saatlerde doktor ve hemşire sayısının artırılması da bekleme sürelerini kısaltacaktır. Bekleme salonuna daha fazla oturma yeri konulabilir. Son olarak tahlil sonuçlarının daha hızlı paylaşılması büyük kolaylık sağlar.\n\nÖnerilerimi dikkate alacağınızı umuyorum.\n\nSaygılarımla,\nBilge Günay",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|hasta ilişkileri"
+       ],
+       [
+        "Hafsala pir boʻlgani",
+        "hayal kırıklığı|beklenti|memnun kalmadım|maalesef|ne yazık ki|üzüldüm"
+       ],
+       [
+        "Muammolar",
+        "bekle|gecik|randevu|kalabalık|geç|sorun|uzun"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|artır|kısalt|bilgi veril"
+       ],
+       [
+        "Rasmiy ohang",
+        "rica|umuyor|dikkate|teşekkür ederim|teşekkür ediyorum"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Sogʻliqni saqlash xizmatlari haqidagi onlayn muhokamada qatnashyapsiz: «Sogʻligʻingiz bilan bogʻliq muammolarda davlat kasalxonasini afzal koʻrasizmi yoki xususiy klinikanimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Sağlık hizmetlerini ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Sağlık sorunlarınız için devlet hastanelerini mi yoksa özel klinikleri mi tercih edersiniz?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Devlet hastanesi mi, özel klinik mi?\n\nMerhaba arkadaşlar! Bu soru hepimizin hayatında önemli bir yer tutuyor. Bence doğru cevap, sağlık sorununun türüne göre değişiyor. Yine de ciddi hastalıklarda devlet hastanelerini tercih ediyorum.\n\nHer şeyden önce devlet hastaneleri çok daha ekonomik. Örneğin geçen yıl babam kalp ameliyatı oldu. Devlet hastanesinde tedavi masraflarının büyük kısmını sigorta karşıladı; aynı ameliyat özel bir klinikte ailemizin bütçesini çok zorlayacaktı. Ayrıca büyük devlet hastanelerinde her bölümün uzmanı ve modern cihazlar bir arada bulunuyor. Acil bir durumda bu çok önemli, çünkü hastayı başka bir yere göndermeye gerek kalmıyor.\n\nÖte yandan özel kliniklerin de ciddi avantajları var. Randevu almak çok kolay ve neredeyse hiç beklemiyorsunuz. Doktorlar hastaya daha fazla zaman ayırıyor, ortam da daha sakin ve temiz oluyor. Bu yüzden basit kontroller ya da diş tedavisi için özel klinikleri daha pratik buluyorum. Ancak her şeyin bir bedeli var ve fiyatlar herkesin karşılayabileceği düzeyde değil. Ayrıca bazı küçük kliniklerde gerekli cihazlar bulunmadığı için hastalar yine devlet hastanesine yönlendiriliyor.\n\nSonuç olarak ciddi ve pahalı tedavilerde devlet hastanesi, hızlı ve rutin işlemlerde ise özel klinik daha mantıklı. Siz hangisini tercih ediyorsunuz? Deneyimlerinizi yorumlarda paylaşırsanız çok sevinirim!",
+      "need": [
+       [
+        "Mavzu",
+        "devlet hastane|özel klinik|hastane|klinik"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|tercih ediyorum|tercih ederim"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|sebebiyle|bu yüzden|için"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|siz hangisini|yorum|paylaş|arkadaşlar|sizce"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "En sevdiğiniz film hangisi?",
+        "kw": "film|izle|sev|karakter|konu|oyuncu|sinema|aile|komedi|dram|hikâye|hikaye",
+        "m": "En sevdiğim film «Babam ve Oğlum». Bir baba ile oğlunun hikâyesini anlatan duygusal bir aile dramı. Filmi ailemle birlikte birkaç kez izledim ve her seferinde çok duygulandım. Oyuncular çok doğal oynuyor. Bu film bana ailenin ne kadar değerli olduğunu hatırlatıyor."
+       },
+       {
+        "q": "En son okuduğunuz kitap nedir?",
+        "kw": "kitap|oku|yazar|roman|konu|sev|öğren|sayfa|hikâye|hikaye",
+        "m": "En son Sabahattin Ali’nin «Kürk Mantolu Madonna» romanını okudum. Kitap, yalnız ve sessiz bir adamın büyük aşkını anlatıyor. Türkçesi biraz zordu, bu yüzden bilmediğim kelimeleri bir deftere yazdım. Hem dilimi geliştirdim hem de hikâyeden çok etkilendim."
+       },
+       {
+        "q": "Daha önce hayvanat bahçesine gittiniz mi?",
+        "kw": "hayvanat bahçesi|hayvan|git|gör|aslan|fil|zürafa|maymun|çocuk|aile|eğlen",
+        "m": "Evet, birkaç yıl önce kardeşlerimle Taşkent’teki hayvanat bahçesine gittim. Orada aslanları, filleri ve zürafaları ilk kez yakından gördüm. En çok maymunlar hoşuma gitti, çünkü çok eğlenceliydiler. Ama bazı hayvanların kafeslerinin küçük olması beni biraz üzdü."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "sinif",
+       "online"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|sınıf|öğretmen|öğrenci|ekran|tahta|ders|çevrim içi|online|bilgisayar|ev|yüz yüze|karşılaştır|farklı",
+        "m": "Birinci resimde geleneksel bir sınıf görüyorum. Öğretmen büyük bir akıllı tahtanın önünde ders anlatıyor, öğrenciler sıralarda oturup onu dinliyor. İkinci resimde ise bir öğrenci evde, bilgisayar ekranının karşısında çevrim içi derse katılıyor; ekranda diğer öğrencilerin yüzleri var. Birinci resimde öğretmen ve öğrenciler aynı yerde, yüz yüze iletişim kuruyor. İkincisinde ise herkes farklı bir yerde ve ders internet üzerinden yapılıyor."
+       },
+       {
+        "q": "Çevrim içi derslerin dezavantajları nelerdir?",
+        "kw": "dezavantaj|çevrim içi|online|internet|bağlantı|dikkat|iletişim|yalnız|göz|ekran|sorun|motivasyon",
+        "m": "Çevrim içi derslerin bence birkaç önemli dezavantajı var. İnternet bağlantısı koptuğunda dersin önemli bir kısmını kaçırabiliyoruz. Evde dikkatimiz daha kolay dağılıyor. Ayrıca arkadaşlarımızla ve öğretmenle gerçek bir iletişim kuramıyoruz. Uzun süre ekrana bakmak da gözlerimizi yoruyor."
+       },
+       {
+        "q": "Siz hangi eğitim türünü seçersiniz? Neden?",
+        "kw": "seç|tercih|yüz yüze|çevrim içi|online|sınıf|çünkü|bence|iletişim|öğretmen|arkadaş|zaman",
+        "m": "Ben yüz yüze eğitimi seçerim. Çünkü sınıfta öğretmene soru sormak ve hemen cevap almak çok daha kolay. Arkadaşlarımla birlikte çalışmak da beni motive ediyor. Ama çalışan biri olsaydım, zaman kazandırdığı için çevrim içi dersleri tercih edebilirdim."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "diller"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Yabancı dil öğrenmek neden önemlidir?",
+         "Sizce dil eğitiminde başarılı olmak için neler yapılmalıdır?",
+         "Sosyal medyanın dile etkisi var mıdır?"
+        ],
+        "kw": "dil|yabancı|öğren|konuş|kültür|iş|seyahat|pratik|kelime|sosyal medya|etki|kısaltma|başarı",
+        "m": "Resimde farklı dillerde selamlaşmaların yazıldığı renkli konuşma balonları görüyorum: «Hello», «Hola», «Bonjour», «Ciao» ve hatta Japonca ve Korece selamlar var. Bu resim bana dünyada ne kadar çok dil konuşulduğunu hatırlatıyor.\n\nBence yabancı dil öğrenmek çok önemli, çünkü yeni bir dil yeni bir dünyanın kapısını açıyor. Başka ülkelerde eğitim alabiliyor, daha iyi iş bulabiliyor ve farklı kültürlerden insanlarla doğrudan iletişim kurabiliyoruz. Örneğin ben Türkçe öğrendikten sonra Türk dizilerini altyazısız izlemeye başladım.\n\nDil eğitiminde başarılı olmak için her gün düzenli çalışmak gerekiyor. Sadece dil bilgisi kuralları ezberlemek yeterli değil; dinlemek, konuşmak ve yazmak da lazım. Hata yapmaktan korkmadan o dili konuşan insanlarla pratik yapmak en etkili yöntem bence.\n\nSosyal medyanın dile etkisi kesinlikle var. Bir yandan farklı dillerdeki içeriklere kolayca ulaşıyoruz ve bu öğrenmeyi kolaylaştırıyor. Öte yandan sosyal medyada kısaltmalar, yanlış yazımlar ve yabancı kelimeler çok fazla kullanılıyor. Bu da özellikle gençlerin kendi ana dillerini doğru kullanmasını zorlaştırıyor."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Lisansüstü eğitim için yabancı dil şartı doğru mu?»",
+        "pro": [
+         "Akademik kaynaklara erişimi kolaylaştırır.",
+         "Uluslararası kariyer fırsatları sunar.",
+         "Bilimsel çalışmaların yayılmasını sağlar."
+        ],
+        "con": [
+         "Herkes kaliteli dil eğitimine erişemez.",
+         "Uzmanlık alanına ayrılan zamanı azaltabilir.",
+         "Yetenekli öğrencilerin yurt dışına gitmesine yol açabilir."
+        ],
+        "kw": "lisansüstü|yüksek lisans|doktora|yabancı dil|şart|akademik|kaynak|kariyer|bilim|eşitlik|yetenek|yurt dışı|uzmanlık",
+        "m": "Lisansüstü eğitimde yabancı dil şartı, akademik kalite ile fırsat eşitliği arasındaki dengeyi ilgilendiren önemli bir konudur.\n\nŞartı savunanların güçlü gerekçeleri var. Bugün bilimsel makalelerin ve kaynakların büyük bölümü yabancı dillerde, özellikle İngilizce yayımlanıyor. Yabancı dil bilmeyen bir araştırmacı, alanındaki en güncel çalışmaları takip etmekte zorlanır. Ayrıca yabancı dil, uluslararası konferanslara katılmayı, ortak projeler yürütmeyi ve araştırma sonuçlarını dünyaya duyurmayı mümkün kılar.\n\nÖte yandan şarta karşı çıkanların argümanları da göz ardı edilemez. Herkes kaliteli dil eğitimine aynı ölçüde erişemiyor; özellikle küçük şehirlerde ya da maddi imkânı sınırlı ailelerde büyüyen yetenekli öğrenciler bu şart yüzünden elenebiliyor. Dil sınavına hazırlanmak, öğrencinin asıl uzmanlık alanına ayırması gereken zamanı da azaltıyor. Üstelik iyi yabancı dil bilen başarılı öğrencilerin yurt dışına gidip geri dönmemesi riski de var.\n\nBana göre yabancı dil şartı kaldırılmamalı, ancak daha adil bir hâle getirilmelidir. Üniversiteler lisansüstü öğrencilere ücretsiz dil kursları sunmalı, şart girişte değil eğitim süresince aşamalı olarak aranmalıdır. Kısacası amaç öğrenciyi elemek değil, onu uluslararası bilim dünyasına hazırlamak olmalıdır."
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 };

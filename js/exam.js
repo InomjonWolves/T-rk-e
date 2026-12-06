@@ -778,7 +778,18 @@ const MK_PICS = {
   umutsuz: ["Gün batımında taş merdivenlerde tek başına oturan, başını kollarına gömmüş üzgün bir genç", () => MK_PICS.umutsuz[5](), "img/mock/b2-umutsuz.jpg", 900, 279, () => `<rect class="pc-dusk1" width="200" height="130"/><rect class="pc-dusk2" y="44" width="200" height="86"/><rect class="pc-dusk3" y="70" width="200" height="60"/>
     <circle class="pc-glow" cx="52" cy="84" r="30"/><circle class="pc-sun" cx="52" cy="84" r="12"/><rect class="pc-mtn" y="88" width="200" height="42"/>
     ${[0, 1, 2, 3, 4, 5].map(i => `<rect class="pc-mtn2" x="${96 + i * 10}" y="${76 - i * 8}" width="${104 - i * 10}" height="${54 + i * 8}"/>`).join("")}
-    <circle class="pc-hair" cx="112" cy="60" r="8"/><path class="pc-hair" d="M104 64 q14 -4 18 10 l4 22 l-20 0 q-6 -16 -2 -32z"/><path class="pc-hair" d="M106 96 l-12 6 l2 4 l20 -4z"/>`]
+    <circle class="pc-hair" cx="112" cy="60" r="8"/><path class="pc-hair" d="M104 64 q14 -4 18 10 l4 22 l-20 0 q-6 -16 -2 -32z"/><path class="pc-hair" d="M106 96 l-12 6 l2 4 l20 -4z"/>`],
+  // Ticket b3 (2026-12-06): a classroom, an online lesson, greetings in many languages — the author's own pictures
+  sinif: ["Sınıfta öğretmen akıllı tahtanın önünde ders anlatıyor, öğrenciler sıralarda oturup dinliyor", () => MK_PICS.sinif[5](), "img/mock/b3-sinif.jpg", 580, 376, () => `<rect class="pc-room" width="200" height="130"/><rect class="pc-floor" y="96" width="200" height="34"/>
+    <rect class="pc-frame" x="60" y="12" width="80" height="48" rx="2"/><rect class="pc-win" x="64" y="16" width="72" height="40"/>
+    <circle class="pc-skin" cx="150" cy="40" r="7"/><rect class="pc-shirt2" x="143" y="48" width="14" height="30" rx="4"/>
+    ${[[30, 92], [70, 96], [110, 92], [50, 112], [95, 114], [140, 110]].map(([x, y]) => `<rect class="pc-table" x="${x - 14}" y="${y}" width="28" height="5"/><circle class="pc-hair" cx="${x}" cy="${y - 10}" r="7"/><rect class="pc-shirt" x="${x - 8}" y="${y - 4}" width="16" height="10" rx="3"/>`).join("")}`],
+  online: ["Evde bir öğrenci bilgisayar ekranından çevrim içi derse katılıyor; ekranda diğer öğrencilerin yüzleri var", () => MK_PICS.online[5](), "img/mock/b3-online.jpg", 580, 376, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-table" y="96" width="200" height="34"/>
+    <rect class="pc-frame" x="20" y="8" width="120" height="80" rx="3"/><rect class="pc-white" x="24" y="12" width="112" height="72"/>
+    ${[0, 1, 2].flatMap(r => [0, 1, 2].map(c => `<rect class="pc-win2" x="${28 + c * 36}" y="${16 + r * 22}" width="32" height="19"/><circle class="pc-skin" cx="${44 + c * 36}" cy="${24 + r * 22}" r="5"/>`)).join("")}
+    <circle class="pc-hair" cx="164" cy="62" r="16"/><rect class="pc-tom" x="146" y="76" width="40" height="40" rx="10"/><rect class="pc-b1" x="40" y="92" width="40" height="8" rx="1"/>`],
+  diller: ["Farklı dillerde selamlaşmaların yazılı olduğu renkli konuşma balonları: Hello, Hola, Bonjour, Ciao, Hallo…", () => MK_PICS.diller[5](), "img/mock/b3-diller.jpg", 900, 403, () => `<rect class="pc-sky" width="200" height="130"/>
+    ${[[100, 60, 30, "pc-c1"], [52, 40, 20, "pc-tom"], [150, 40, 20, "pc-leaf"], [60, 90, 18, "pc-b1"], [140, 90, 18, "pc-sun"], [100, 104, 16, "pc-c2"], [24, 70, 14, "pc-b2"], [178, 72, 14, "pc-f2"]].map(([x, y, r, c]) => `<ellipse class="${c}" cx="${x}" cy="${y}" rx="${r * 1.4}" ry="${r}"/><path class="${c}" d="M${x - 4} ${y + r - 2} l-6 10 l12 -8z"/><rect class="pc-white" x="${x - r * 0.7}" y="${y - 2}" width="${r * 1.4}" height="4" rx="2"/>`).join("")}`]
 };
 // [label, drawing, photo?, width, height]: a photo (the author's own, 2026-12-05) is shown when there is one; if it cannot be
 // loaded (offline, not cached yet) the drawing takes its place
