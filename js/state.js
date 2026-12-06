@@ -314,7 +314,7 @@ function lvlCheck() {
 
 /* Pamuk's mood follows the learner: a streak makes him glad, a long break makes him miss you */
 let PAMUK_LATER = null;
-function pamukSoon(mood, text) { if (SES && !SES.done) PAMUK_LATER = [mood, text]; else setTimeout(() => pamukSay(mood, text), 400); }
+function pamukSoon(mood, text) { if (SES && !SES.done || typeof mkInRun === "function" && mkInRun()) PAMUK_LATER = [mood, text]; else setTimeout(() => pamukSay(mood, text), 400); }
 function catStreakCheer(back) {
   if (S.streak > 1 && S.streak % 7 === 0) {
     addXPBonus(XP_VAL.streak7);

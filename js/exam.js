@@ -168,6 +168,7 @@ function mkQuit() {
   try { localStorage.removeItem(MK_KEY); } catch (e) {}
   Object.values(MK_RECS).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); MK_RECS = {};
   document.documentElement.classList.remove("mk-run");
+  mkLater();
 }
 function mkLeaveGuard(h) {
   if (!mkInRun() || h === "mock-" + MK.id) return false;
@@ -379,6 +380,8 @@ function mkSecDone() {
 }
 // Before listening: a test sentence and the volume
 const MK_CHECK_TR = "Sınav birazdan başlıyor. Sesimi net duyuyorsanız devam edin.";
+// The examiner's recorded voice (tools/audio-voice.json → cast; tools/audio-texts.js records these first)
+const MK_VOICE = "Sınav";
 const mkVolHTML = () => `<label class="mk-vol">${ICON.speak}<span class="sr">Ovoz balandligi</span><input type="range" min="10" max="100" step="5" value="${Math.round(mkVol() * 100)}" data-mkvol></label>`;
 const mkSoundCheck = () => `<div class="mk-check"><b>${ICON.ear}Ovozni tekshiring</b><p class="muted">Sinov gapini tinglang va ovoz balandligini sozlang. Imtihon boshlangach audioni toʻxtatib boʻlmaydi.</p>
   <div class="mk-check-row"><button class="btn btn-soft" data-act="mk-test-sound">${ICON.speak}Sinov ovozi</button>${mkVolHTML()}</div></div>`;
@@ -841,15 +844,18 @@ function mkSpTick(now) {
   if (bar) bar.textContent = c;
   if (now >= sp.until) { if (sp.st === "prep") mkSpTalk(); else mkSpStop(); }
 }
+// What the examiner reads: the question, and a picture task's three questions with it
+const mkReadOf = x => [x.q.q].concat(x.q.cues || []);
 // The question is read aloud (MK_READ_MS a character — a voice that never reports its end does not hold the turn)
 let MK_SP_N = 0, MK_READ_MS = 90;
 function mkSpGo() {
   const i = MK.sp.i, x = mkTurns(mkTest(MK.id))[i], run = ++MK_SP_N;
   ttsCancel();
-  MK.sp.st = "read"; MK.sp.until = 0; MK.sp.rd = Date.now() + (MK_READ_MS ? 2500 + x.q.q.length * MK_READ_MS : 0);
+  const lines = mkReadOf(x);
+  MK.sp.st = "read"; MK.sp.until = 0; MK.sp.rd = Date.now() + (MK_READ_MS ? 2500 + lines.join(" ").length * MK_READ_MS + (lines.length - 1) * 900 : 0);
   mkSave(); mkRender();
   if (!MK_READ_MS) return;
-  speakSeq([["", x.q.q]], () => { if (run === MK_SP_N && MK && MK.sp.i === i && MK.sp.st === "read") setTimeout(() => { if (run === MK_SP_N && MK.sp.st === "read") mkSpPrep(); }, 400); }, { rate: 1 });
+  speakSeq(lines.map(tr => [MK_VOICE, tr]), () => { if (run === MK_SP_N && MK && MK.sp.i === i && MK.sp.st === "read") setTimeout(() => { if (run === MK_SP_N && MK.sp.st === "read") mkSpPrep(); }, 400); }, { rate: 1 });
 }
 function mkSpPrep() {
   const x = mkTurns(mkTest(MK.id))[MK.sp.i];
@@ -1257,7 +1263,7 @@ function mkWriteCheck(text, tk) {
   const b = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Math.round(Math.max(0, Math.min(1, v)) * 50) / 10]));
   return { s, r, c, b };
 }
-const mkModel = (m, say) => m ? `<details class="mk-model"><summary>${ICON.spark}Namunaviy javob</summary><div class="mk-model-body"><p lang="tr">${esc(m).replace(/\n/g, "<br>")}</p>${say ? `<button class="btn btn-soft" data-act="say" data-t="${esc(m)}">${ICON.speak}Tinglash</button>` : ""}<small class="muted">Bu — yaxshi javobning bir namunasi. Uni yodlash shart emas: tuzilishi, bogʻlovchilari va soʻzlariga eʼtibor bering.</small></div></details>` : "";
+const mkModel = (m, say) => m ? `<details class="mk-model"><summary>${ICON.spark}Namunaviy javob</summary><div class="mk-model-body"><p lang="tr">${esc(m).replace(/\n/g, "<br>")}</p>${say ? `<button class="btn btn-soft" data-act="say" data-w="Aday" data-t="${esc(m)}">${ICON.speak}Tinglash</button>` : ""}<small class="muted">Bu — yaxshi javobning bir namunasi. Uni yodlash shart emas: tuzilishi, bogʻlovchilari va soʻzlariga eʼtibor bering.</small></div></details>` : "";
 function mkSpeakScore(text, x) {
   const ws = String(text || "").toLocaleLowerCase("tr").split(/\s+/).filter(w => /[a-zçğıöşü]/.test(w)), wc = ws.length;
   if (wc < 3) return { s: 0, wc };
@@ -1340,6 +1346,12 @@ function mkDone(t) {
   save();
   beep(v >= MOCK.scale.bands[1][1] ? "fanfare" : "done");
   if (v >= MOCK.scale.bands[1][1]) hapticDone();
+  mkLater();
+}
+// What waited for the exam's end (a new friend, an achievement, Pamuk's word) comes now
+function mkLater() {
+  setTimeout(celebrateQueued, 1200);
+  if (PAMUK_LATER) { const [m, x] = PAMUK_LATER; PAMUK_LATER = null; setTimeout(() => pamukSay(m, x), 1600); }
 }
 
 /* ---------- The result ---------- */
@@ -1662,7 +1674,7 @@ function mkAct(act, b) {
   if (act === "mk-fs") { S.mkFs = ((S.mkFs || 0) + 1) % 3; save(); mkFsApply(); toast(["Odatiy matn", "Kattaroq matn", "Eng katta matn"][S.mkFs]); return; }
   if (act.startsWith("mk-f")) { mkfAct(act, b); return; }
   if (act === "mk-lock") { toast("Bu sinov tez orada obuna yoki kitob kodi bilan ochiladi"); return; }
-  if (act === "mk-test-sound") { ttsCancel(); speakSeq([["", MK_CHECK_TR]], () => { if (typeof AEL !== "undefined" && AEL) try { AEL.volume = 1; } catch (e) {} }, { rate: 1 }); setTimeout(mkVolApply, 60); return; }
+  if (act === "mk-test-sound") { ttsCancel(); speakSeq([[MK_VOICE, MK_CHECK_TR]], () => { if (typeof AEL !== "undefined" && AEL) try { AEL.volume = 1; } catch (e) {} }, { rate: 1 }); setTimeout(mkVolApply, 60); return; }
   if (act === "mk-test-mic") { mkMicTest(); return; }
   if (act === "mk-ch") { mkChar(b.dataset.c); return; }
   if (act === "mk-strict") { S.mkStrict = !S.mkStrict; save(); b.setAttribute("aria-checked", String(S.mkStrict)); return; }

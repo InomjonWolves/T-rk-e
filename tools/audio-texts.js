@@ -11,14 +11,14 @@ const { launch, openApp } = require("../tests/helpers");
 async function collect() {
   const browser = await launch();
   try {
-    const { page } = await openApp(browser, "#home");
+    const { page } = await openApp(browser, "#home", { noSample: true }); // the tests' old sample mock is not the site's
     await page.evaluate(() => Promise.all([loadCourse(), loadOq(), loadPlb(), loadHk(), loadMock()]));
     const r = await page.evaluate(() => {
       const out = [], seen = new Set(), groups = [];
-      const add = (t, v = "a") => {
+      const add = (t, v = "a", max = 600) => {
         if (typeof t !== "string") return;
         const n = audioNorm(t);
-        if (!n || n.length > 600 || !/[a-zçğıöşü]/i.test(n)) return;
+        if (!n || n.length > max || !/[a-zçğıöşü]/i.test(n)) return;
         const k = v + "|" + n;
         if (!seen.has(k)) { seen.add(k); out.push([v, n]); }
       };
@@ -54,8 +54,17 @@ async function collect() {
         au.lines.forEach(([who, tr]) => { add(tr, "p:" + who); g.lines.push([who, audioNorm(tr)]); });
         groups.push(g);
       })));
-      // …and the model answers of the speaking tasks, in the plain voice
-      MOCK.tests.forEach(t => (t.s ? t.s.parts : []).forEach(p => p.qs.forEach(q => q.m && add(q.m))));
+      // …the speaking section: the examiner ("Sınav", MK_VOICE) reads every question (and a picture task's three
+      // questions, mkReadOf) and the sound check; the model answers in the candidate's voice ("Aday") — long answers too
+      const say = (g, who, tr, max) => { add(tr, "p:" + who, max); g.lines.push([who, audioNorm(tr)]); };
+      const chk = { id: "mk:check", lines: [] };
+      say(chk, MK_VOICE, MK_CHECK_TR); groups.push(chk);
+      MOCK.tests.forEach(t => {
+        if (!t.s) return;
+        const q = { id: `mk:${t.id}:sq`, lines: [] }, m = { id: `mk:${t.id}:sm`, lines: [] };
+        mkTurns(t).forEach(x => { mkReadOf(x).forEach(tr => say(q, MK_VOICE, tr)); if (x.q.m) say(m, "Aday", x.q.m, 1500); });
+        groups.push(q, m);
+      });
       // Placement test: listening comprehension sentences from its own bank
       Object.values(PLB).forEach(b => (b.l || []).forEach(x => add(x.t)));
       // Listening/speaking items built at run time from the course (dialog lines, oral answers)

@@ -87,6 +87,15 @@ test("audio: the text list covers every word, dialogs and readings; site config 
   assert.ok(p.length > 500 && p.some(x => x[0] === "p:Dilnoza") && p.some(x => x[0] === "p:_"), `${p.length} character lines`);
   const firstHk = list.groups.findIndex(g => g.id.startsWith("hk:"));
   assert.ok(list.groups.length > 40 && list.groups[0].id.startsWith("mk:") && firstHk > 0 && list.groups.slice(0, firstHk).every(g => g.id.startsWith("mk:")) && list.groups.every(g => g.lines.length && g.lines.every(([w, t]) => p.some(x => x[0] === "p:" + w && x[1] === t))));
+  // The mock exams' spoken parts (2026-12-06): the examiner reads the sound check and every speaking question (a picture
+  // task's three questions too) in a recorded voice, the model answers in the candidate's; the tests' sample is not the site's
+  const vc = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "tools", "audio-voice.json"), "utf8")).cast;
+  assert.ok(vc["Sınav"] && vc.Aday, "the examiner and the candidate have voices");
+  const g = id => list.groups.find(x => x.id === id) || { lines: [] };
+  assert.equal(g("mk:check").lines[0][0], "Sınav");
+  assert.ok(g("mk:b1:sq").lines.length >= 11 && g("mk:b1:sq").lines.some(([, t]) => t === "İnsanlar hep mutlu olabilir mi?"), "speaking questions and a picture task's questions");
+  assert.ok(g("mk:b1:sm").lines.length === 8 && g("mk:b1:sm").lines.every(([w]) => w === "Aday"), "model answers, the long ones too");
+  assert.ok(!list.groups.some(x => /^mk:1:/.test(x.id)), "no texts of the tests' old sample");
   const keys = new Set(list.map(([v, t]) => gen.audioKey(t, v)));
   assert.equal(keys.size, list.length, "no key collisions");
   assert.ok(list.some(x => x[1] === "Ben de memnun oldum."), "course dialog line");

@@ -124,7 +124,8 @@ function checkAch() {
   fresh.forEach(a => { const T = ACH_TIERS[achTier(a)]; celebrate({ eyebrow: achTier(a) > 1 ? `${T.uz} yutuq!` : "Yangi yutuq!", title: a.t, text: `${a.d}. Pamuk sizdan faxrlanadi! +${T.xp} XP`, ico: a.ico, c: a.c, r: achTier(a), ach: 1, share: true }); });
 }
 // During an exercise the pop-up waits for the result screen, so it never covers the answer buttons
-const celebrateLater = () => !!(SES && !SES.done);
+// Not over a practice or an exam in progress: they wait for its result (a mock exam: mkDone / mkQuit)
+const celebrateLater = () => !!(SES && !SES.done) || (typeof mkInRun === "function" && mkInRun());
 function celebrate(c) {
   ACH_QUEUE.push(c);
   if (ACH_QUEUE.length === 1 && !celebrateLater()) showCelebrate();

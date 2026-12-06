@@ -805,3 +805,32 @@ test("mock: speaking is scored honestly — silence, a few words or a silent mic
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test("mock: the examiner's recorded voice reads the questions (a picture task's too) and the sound check; a new friend or achievement waits for the exam's end (2026-12-06)", async () => {
+  const { page, errors } = await openApp(browser, "#mock-1", { sr: true });
+  await page.waitForSelector(".mk-test");
+  const r = await page.evaluate(async () => {
+    const said = []; speakSeq = (lines, done) => { said.push(lines); setTimeout(() => done && done(), 10); };
+    MK_READ_MS = 1; mkStart("1", "s"); mkBegin();
+    await new Promise(r => setTimeout(r, 300));
+    const cues = mkTurns(mkTest("1")).find(x => x.q.cues);
+    // An achievement while the exam runs does not cover it
+    const run = mkInRun(); celebrate({ eyebrow: "Yangi yutuq!", title: "Sinov", text: "x", c: "gold" });
+    await new Promise(r => setTimeout(r, 200));
+    const hidden = document.getElementById("celebrate").hidden;
+    mkQuit(); await new Promise(r => setTimeout(r, 1500));
+    return { first: said[0], cues: cues ? mkReadOf(cues) : null, q: cues && cues.q, run, hidden, after: !document.getElementById("celebrate").hidden };
+  });
+  assert.equal(r.first[0][0], "Sınav", "the examiner's voice (tools/audio-voice.json → cast)");
+  assert.ok(r.cues && r.cues.length === 1 + r.q.cues.length && r.cues[0] === r.q.q, "the picture task's questions read with it");
+  assert.deepEqual([r.run, r.hidden, r.after], [true, true, true]);
+  await page.evaluate(() => { ACH_QUEUE.length = 0; document.getElementById("celebrate").hidden = true; go("mock-1"); });
+  await page.waitForSelector(".mk-test");
+  await page.evaluate(() => { const said = window.__said = []; speakSeq = l => said.push(l); mkStart("1", "l"); });
+  await page.waitForSelector('[data-act="mk-test-sound"]');
+  await page.click('[data-act="mk-test-sound"]');
+  assert.equal(await page.evaluate(() => window.__said[0][0][0]), "Sınav");
+  assert.match(await page.evaluate(() => mkModel("Merhaba.", true)), /data-w="Aday"/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
