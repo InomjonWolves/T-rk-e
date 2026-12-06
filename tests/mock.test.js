@@ -561,12 +561,14 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   if (!(await page.locator(".mk-res").count())) await page.click('[data-act="mk-end"]');
   await page.waitForSelector(".mk-res", { timeout: 15000 });
   await calm(page);
-  const w = await page.evaluate(() => { const t = mkTest("1"), tk = t.w.tasks[2]; return { v: MK.score.w.v, raw: MK.score.w.raw, ai: MK.score.w.ai, items: t.w.tasks.map(x => mkWriteTask(t, x).score), wc: t.w.tasks.map(x => mkWriteTask(t, x).wc.status), h: CEFR.taskScore(mkWriteCheck(tk.m, tk).b, mkWc(tk, tk.m).cap) }; });
-  // 1.1: five bands 4 3 3 4 3 → 3,4 (the length fits); 1.2: far too short — capped at 3; 2: the quota was spent → the site's rules
-  assert.deepEqual(w.items, [3.4, 3, w.h]);
+  const w = await page.evaluate(() => { const t = mkTest("1"), tk = t.w.tasks[2]; return { v: MK.score.w.v, raw: MK.score.w.raw, ai: MK.score.w.ai, items: t.w.tasks.map(x => mkWriteTask(t, x).score), wc: t.w.tasks.map(x => mkWriteTask(t, x).wc.status), h: CEFR.taskScore(mkWriteCheck(tk.m, tk).b, mkWc(tk, tk.m).cap), short: (() => { const k = t.w.tasks[1], c = mkWc(k, MK.ans.w[k.id]); return [c.wc, mkShortCap(c.wc, mkWcLo(k), c.cap)]; })() }; });
+  // 1.1: five bands 4 3 3 4 3 → 3,4 (the length fits); 1.2: far too short — the cap of 3 shrinks with the square of the
+  // length (2026-12-06); 2: the quota was spent → the site's rules
+  assert.ok(w.short[0] < 20 && w.short[1] < 0.2, JSON.stringify(w.short));
+  assert.deepEqual(w.items, [3.4, w.short[1], w.h]);
   assert.deepEqual(w.wc, ["mos", "keskin_buzilgan", "mos"]);
   assert.equal(w.ai, 2);
-  assert.equal(w.raw, Math.round((6.4 + w.h) * 100) / 100);
+  assert.equal(w.raw, Math.round((3.4 + w.short[1] + w.h) * 100) / 100);
   assert.equal(w.v, await page.evaluate(raw => CEFR.writing18to75(raw), w.raw));
   assert.equal(seen.filter(s => s.op === "write").length, 3);
   assert.match(seen.find(s => s.op === "write" && s.b.task.id === "1.2").b.task.tr, /müdür/i);
@@ -603,7 +605,7 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   const s = await page.evaluate(() => ({ v: MK.score.s.v, raw: MK.score.s.raw, ai: MK.score.s.ai, talks: mkTurns(mkTest("1")).map(x => x.talk) }));
   // Bands pr 4 fl 3 gr 3 lx 3 co 4 → 3,4; how much was said limits it (2026-12-05): under 0,2 words a second — A1 (1),
   // under 0,45 — A2 (2), under 0,7 — task and coherence B1 (co 4 → 3: 3,2); band × 6 = 0–36
-  const words = SAID.split(/\s+/).length, per = s.talks.map(tk => words < tk * 0.2 ? 1 : words < tk * 0.45 ? 2 : words < tk * 0.7 ? 3.2 : 3.4);
+  const words = SAID.split(/\s+/).length, per = s.talks.map(tk => words < tk * 0.2 ? Math.round(words / (tk * 0.2) * 100) / 100 : words < tk * 0.45 ? 2 : words < tk * 0.7 ? 3.2 : 3.4);
   assert.equal(s.ai, n);
   assert.equal(s.raw, Math.round(6 * per.reduce((a, x, i) => a + x * s.talks[i], 0) / s.talks.reduce((a, x) => a + x, 0) * 100) / 100);
   assert.equal(s.v, await page.evaluate(raw => CEFR.speaking36to75(raw), s.raw));

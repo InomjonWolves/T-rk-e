@@ -61,7 +61,7 @@ var MOCK = {
       "audio": {
        "media": "mock-10-dinleme",
        "from": 0,
-       "to": 155,
+       "to": 156.7,
        "once": true
       },
       "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C). Namuna: «Niye ona karşı özverili davranmıyorsun?» → B «Fedakâr olmayı artık bıraktım.»",
@@ -154,8 +154,8 @@ var MOCK = {
       "lv": "B1",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 155,
-       "to": 323,
+       "from": 156.7,
+       "to": 328,
        "once": true
       },
       "d": "Ona bolasiga ertak aytib beradi. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
@@ -202,8 +202,8 @@ var MOCK = {
       "lv": "B2",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 323,
-       "to": 655.1,
+       "from": 328,
+       "to": 657.6,
        "once": true
       },
       "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
@@ -244,8 +244,8 @@ var MOCK = {
       "lv": "B1",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 655.1,
-       "to": 952.1,
+       "from": 657.6,
+       "to": 954.7,
        "once": true
       },
       "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
@@ -426,8 +426,8 @@ var MOCK = {
       "lv": "B2",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 952.1,
-       "to": 1407.6,
+       "from": 954.7,
+       "to": 1408.7,
        "once": true
       },
       "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
@@ -503,7 +503,7 @@ var MOCK = {
       "lv": "C1",
       "audio": {
        "media": "mock-10-dinleme",
-       "from": 1407.6,
+       "from": 1408.7,
        "once": true,
        "to": 1852.9
       },
@@ -747,7 +747,7 @@ var MOCK = {
       "lv": "B2",
       "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
       "title": "Müzik ve Yaratıcılık",
-      "text": "“Yaratıcılık nedir?” sorusu sorulduğunda aklımıza pek çok şey gelse de tanım olarak tanımını yapmak çoğu zaman zordur. Cevap ne olursa olsun aslında bütün ifadeler ortak bir paydada toplanır. Önemli olan yapılan tanımlar değil, yaratımlardır, ortaya konan üründür. Bu ürünler herkesin baktığı bakış açılarıyla değil, farklı bakış açılarıyla oluşmaktadır. Eleştirel bakabilmek, yeni önermelerde bulunabilmek, alışılagelen fikirleri kabullenememek, problemleri farklı yollardan çözmeye çalışmak yaratıcılık için oldukça önemlidir. Aslında ortada her zaman bir problem olması gerekmez, yaratıcılık her zaman bir ihtiyaca yönelik olarak ortaya çıkmaz. Bir anda bazen bir duygu sürükler sizi, bazen bir beyin fırtınası. Yaratıcılığın kimlere mahsus olduğu, kimlere yaratıcı denildiği, yaratılan ürünlerin ne kadar işe yaradığı, yaratılan ürünün hangi amaçla ortaya çıktığı, yaratıcılığın aklımıza gelen ilk örneklerle sınırlı olup olmadığı değildir aslında problemimiz. Varmak istediğimiz nokta yaratıcılığın ortak paydasının ne olduğudur.\n\nTüm dünyanın yaratıcılığıyla tanıyıp kabul ettiği, yaratıcı insanlar denildiğinde akla ilk gelen isimler vardır elbette. Örneğin Mozart, Beethoven, Edison, da Vinci, Picasso, Escher, Newton, Einstein... İster sanatçı olsun ister bilim insanı, bütün bu isimlerin kesiştiği tek bir ortak payda vardır: hâlâ yaşıyor olmaları. Çok fazla tanımı yapılsa da, farklı kavramlarla karıştırılsa da benim için yaratıcılığın tek bir tanımı vardır: ölümden sonra yaşamak. Diğer bir ifadeyle, yüzyıllar geçse de hâlâ konuşulmak, arkada bir iz bırakmak. Zaten insanlığın varoluşsal amacı da bu değil midir, iz bırakmak?\n\nTarih boyunca müziğin diğer bilim dallarıyla olan ilişkisine baktığımızda ünlü bilim insanlarının müzikle olan ilişkisini ve düşüncelerini ya da ünlü sanatçıların diğer bilim dallarıyla olan ilişkisini inceleyebiliyoruz.\n\nPisagor (MÖ 586), matematik, gökbilim ve müzik konularında çalışmıştır, sayı ve armoni bağıntısından söz etmektedir. Evrendeki cisimlerin hareket ederken belirli aralıklarla ses çıkardığını söyler. Ona göre, ruhun temizlenmesinde müzik bir araçtır. Pisagor okulunun (Quadrivium) programına göre müzik; geometri, aritmetik ve astronomi ile aynı düzeyde kabul görmüştür. Değişik uzunluklara sahip bir tel ile değişik sesler elde edildiğini ortaya çıkartan Pisagor, bugün kullanılmakta olan müzikal dizinin temelini oluşturması açısından oldukça önemli adımlar atmıştır.\n\nKonfüçyüs (MÖ 551-478), duyguların dışa vurumunun seslerle mümkün olduğunu savunarak, belirli modların insanlar üzerine etkisini incelemiş, insanların tedavi edilmesinde müziğin önemli bir yeri olduğunu vurgulamıştır. Büyük filozof “Bütün sesler dimağdan çıkar. Müzik de onların farkları ve uygunlukları arasında bir geçittir. Müzik içten gelmekle sükûneti sağlar.” demiştir.\n\nPlaton (MÖ 428-348) ise, müziği etiğin bir parçası olarak kabul etmektedir. Platon, karışıklıktan kaçınır ve basitliği savunur. Karışıklığın düzensizlik ve depresyona yol açacağını ifade eder. Platon müziğin eğlenceden ibaret olmadığını, ruhani bir boyutunun olduğunu söylemiştir. Platon'a göre müzik, insan ruhunu sakinleştiren, dinginleştiren bir sanattır. Ona göre melodi; söz, makam ve ritim karışımıdır. Sözleri müziğin efendisi olarak tanımlar. Müzik eğitiminin insanı yücelttiğini ve düzeni sağladığını savunur.\n\nKant (1724-1804), ilk kez estetik yargı sorununu ortaya atan kişilerdendir. Ona göre müzik, ton duyumlarının zaman içindeki oyunudur. Kant, sanatı duyumların güzel oyunu olarak görür. “Hoşa giden şey duyuları doğrudan etkileyendir.” demiştir.\n\nJohann Wolfgang von Goethe'nin (1749-1832) bilinen en ünlü eseri, operaya da konu olan “Faust”tur. Müziği dinî (kutsal) ve din dışı (dünyevi) olmak üzere ikiye ayırır. Dünyevi müzik kutsal olanla karıştırılmamalı ve tamamen güler yüzlü olmalıdır. Goethe'ye göre müzik, insanları her zaman kilise müziği olarak ritüele, halk müziği olarak dansa yönlendirir.\n\nA. Schopenhauer'a (1788-1860) göre en genel anlamıyla müzik özden söz eder. Schopenhauer müziği sanat kategorisinde en üste koyar ve duygu sanatı olarak ele alır.\n\nBu tarihsel süreç incelendiğinde müziğin hem sanat hem de bir bilim dalı olduğu yadsınamaz bir gerçek olarak karşımıza çıkmaktadır. Müziğin diğer disiplinlerle olan bu yakın ilişkisi müziği sadece bir eğlence aracı olarak görenlere de güzel bir yanıt olsa gerek. Bu açıklamalardan sonra, kendimize, hem bir sanat dalı hem de bilim dalı olan müziğin, hayatımızın ne kadar içinde olduğunu sormamız gerekiyor. Tabii ki bir müzisyenin salt bir yeteneğe ihtiyacı vardır, fakat sizce yukarıda bahsetmiş olduğum bilim insanlarının müzikle ilgilenmeleri ve varoluşsal anlamda müziği çözümlemeleri için üstün yeteneklere ihtiyaçları var mıydı? Hepsi için üstün yetenekli müzisyenler mi demeliyiz? Tabii ki hayır. Onlar sadece fark ettiler. Müzikle ilgilenmek, müziği hayatlarına almak için yeteneğin zorunlu olmadığını fark ettiler. Bu sebeple müziği ya felsefelerine dâhil ettiler ya da matematiklerine. İhtiyacımız olan tek şey farkındalık. İşte bu farkındalıktan sonra eleştirel bir düşünme içerisine girmemiz gerektiğini düşünüyorum. Bu aşamada “sanat – yaratıcılık – yetenek” kalıbının yerini “sanat – yaratıcılık – bilim” kalıbı alabilir. Uğraştığımız bilim dalı ne olursa olsun yaratıcı düşünmelerle sanata ulaşabilir, en azından sanatın içine bir nebze dahi olsa adım atabiliriz. İster bilim insanı olsun, ister sanat insanı, onları yaşadığımız yüzyılda tanıyor olmamızın tek sebebi adım atmış olmalarıdır. Onların eserleri, besteleri, buluşları hâlâ güncel ve değerlidir.",
+      "text": "“Yaratıcılık nedir?” sorusu sorulduğunda aklımıza pek çok şey gelse de tanım olarak tanımını yapmak çoğu zaman zordur. Cevap ne olursa olsun aslında bütün ifadeler ortak bir paydada toplanır. Önemli olan yapılan tanımlar değil, yaratımlardır, ortaya konan üründür. Bu ürünler herkesin baktığı bakış açılarıyla değil, farklı bakış açılarıyla oluşmaktadır. Eleştirel bakabilmek, yeni önermelerde bulunabilmek, alışılagelen fikirleri kabullenememek, problemleri farklı yollardan çözmeye çalışmak yaratıcılık için oldukça önemlidir. Aslında ortada her zaman bir problem olması gerekmez, yaratıcılık her zaman bir ihtiyaca yönelik olarak ortaya çıkmaz. Bir anda bazen bir duygu sürükler sizi, bazen bir beyin fırtınası. Yaratıcılığın kimlere mahsus olduğu, kimlere yaratıcı denildiği, yaratılan ürünlerin ne kadar işe yaradığı, yaratılan ürünün hangi amaçla ortaya çıktığı, yaratıcılığın aklımıza gelen ilk örneklerle sınırlı olup olmadığı değildir aslında problemimiz. Varmak istediğimiz nokta yaratıcılığın ortak paydasının ne olduğudur.\n\nTüm dünyanın yaratıcılığıyla tanıyıp kabul ettiği, yaratıcı insanlar denildiğinde akla ilk gelen isimler vardır elbette. Örneğin Mozart, Beethoven, Edison, da Vinci, Picasso, Escher, Newton, Einstein... İster sanatçı olsun ister bilim insanı, bütün bu isimlerin kesiştiği tek bir ortak payda vardır: hâlâ yaşıyor olmaları. Çok fazla tanımı yapılsa da, farklı kavramlarla karıştırılsa da benim için yaratıcılığın tek bir tanımı vardır: ölümden sonra yaşamak. Diğer bir ifadeyle, yüzyıllar geçse de hâlâ konuşulmak, arkada bir iz bırakmak. Zaten insanlığın varoluşsal amacı da bu değil midir, iz bırakmak?\n\nTarih boyunca müziğin diğer bilim dallarıyla olan ilişkisine baktığımızda ünlü bilim insanlarının müzikle olan ilişkisini ve düşüncelerini ya da ünlü sanatçıların diğer bilim dallarıyla olan ilişkisini inceleyebiliyoruz.\n\nPisagor (MÖ 586), matematik, gök bilimi ve müzik konularında çalışmıştır, sayı ve armoni bağıntısından söz etmektedir. Evrendeki cisimlerin hareket ederken belirli aralıklarla ses çıkardığını söyler. Ona göre, ruhun temizlenmesinde müzik bir araçtır. Pisagor okulunun (Quadrivium) programına göre müzik; geometri, aritmetik ve astronomi ile aynı düzeyde kabul görmüştür. Değişik uzunluklara sahip bir tel ile değişik sesler elde edildiğini ortaya çıkartan Pisagor, bugün kullanılmakta olan müzikal dizinin temelini oluşturması açısından oldukça önemli adımlar atmıştır.\n\nKonfüçyüs (MÖ 551-478), duyguların dışa vurumunun seslerle mümkün olduğunu savunarak, belirli modların insanlar üzerine etkisini incelemiş, insanların tedavi edilmesinde müziğin önemli bir yeri olduğunu vurgulamıştır. Büyük filozof “Bütün sesler dimağdan çıkar. Müzik de onların farkları ve uygunlukları arasında bir geçittir. Müzik içten gelmekle sükûneti sağlar.” demiştir.\n\nPlaton (MÖ 428-348) ise, müziği etiğin bir parçası olarak kabul etmektedir. Platon, karışıklıktan kaçınır ve basitliği savunur. Karışıklığın düzensizlik ve depresyona yol açacağını ifade eder. Platon müziğin eğlenceden ibaret olmadığını, ruhani bir boyutunun olduğunu söylemiştir. Platon'a göre müzik, insan ruhunu sakinleştiren, dinginleştiren bir sanattır. Ona göre melodi; söz, makam ve ritim karışımıdır. Sözleri müziğin efendisi olarak tanımlar. Müzik eğitiminin insanı yücelttiğini ve düzeni sağladığını savunur.\n\nKant (1724-1804), ilk kez estetik yargı sorununu ortaya atan kişilerdendir. Ona göre müzik, ton duyumlarının zaman içindeki oyunudur. Kant, sanatı duyumların güzel oyunu olarak görür. “Hoşa giden şey duyuları doğrudan etkileyendir.” demiştir.\n\nJohann Wolfgang von Goethe'nin (1749-1832) bilinen en ünlü eseri, operaya da konu olan “Faust”tur. Müziği dinî (kutsal) ve din dışı (dünyevi) olmak üzere ikiye ayırır. Dünyevi müzik kutsal olanla karıştırılmamalı ve tamamen güler yüzlü olmalıdır. Goethe'ye göre müzik, insanları her zaman kilise müziği olarak ritüele, halk müziği olarak dansa yönlendirir.\n\nA. Schopenhauer'a (1788-1860) göre en genel anlamıyla müzik özden söz eder. Schopenhauer müziği sanat kategorisinde en üste koyar ve duygu sanatı olarak ele alır.\n\nBu tarihsel süreç incelendiğinde müziğin hem sanat hem de bir bilim dalı olduğu yadsınamaz bir gerçek olarak karşımıza çıkmaktadır. Müziğin diğer disiplinlerle olan bu yakın ilişkisi müziği sadece bir eğlence aracı olarak görenlere de güzel bir yanıt olsa gerek. Bu açıklamalardan sonra, kendimize, hem bir sanat dalı hem de bilim dalı olan müziğin, hayatımızın ne kadar içinde olduğunu sormamız gerekiyor. Tabii ki bir müzisyenin salt bir yeteneğe ihtiyacı vardır, fakat sizce yukarıda bahsetmiş olduğum bilim insanlarının müzikle ilgilenmeleri ve varoluşsal anlamda müziği çözümlemeleri için üstün yeteneklere ihtiyaçları var mıydı? Hepsi için üstün yetenekli müzisyenler mi demeliyiz? Tabii ki hayır. Onlar sadece fark ettiler. Müzikle ilgilenmek, müziği hayatlarına almak için yeteneğin zorunlu olmadığını fark ettiler. Bu sebeple müziği ya felsefelerine dâhil ettiler ya da matematiklerine. İhtiyacımız olan tek şey farkındalık. İşte bu farkındalıktan sonra eleştirel bir düşünme içerisine girmemiz gerektiğini düşünüyorum. Bu aşamada “sanat – yaratıcılık – yetenek” kalıbının yerini “sanat – yaratıcılık – bilim” kalıbı alabilir. Uğraştığımız bilim dalı ne olursa olsun yaratıcı düşünmelerle sanata ulaşabilir, en azından sanatın içine bir nebze dahi olsa adım atabiliriz. İster bilim insanı olsun, ister sanat insanı, onları yaşadığımız yüzyılda tanıyor olmamızın tek sebebi adım atmış olmalarıdır. Onların eserleri, besteleri, buluşları hâlâ güncel ve değerlidir.",
       "o": [
        "Doğru",
        "Yanlış",
@@ -804,7 +804,7 @@ var MOCK = {
         "e": "Matnda yaratuvchanlik «hamma uchun muhim koʻnikma» deb aytilmagan — Verilmemiş."
        },
        {
-        "q": "Konfüçyüs, duyguların dışavurumunun seslerle mümkün olduğunu savunmuştur.",
+        "q": "Konfüçyüs, duyguların dışa vurumunun seslerle mümkün olduğunu savunmuştur.",
         "a": 0,
         "e": "«Konfüçyüs, duyguların dışa vurumunun seslerle mümkün olduğunu savunarak…» — Doğru."
        },
@@ -1200,7 +1200,7 @@ var MOCK = {
       "audio": {
        "media": "2-mock",
        "from": 0,
-       "to": 137,
+       "to": 137.95,
        "once": true
       }
      },
@@ -1247,7 +1247,7 @@ var MOCK = {
       ],
       "audio": {
        "media": "2-mock",
-       "from": 137,
+       "from": 137.95,
        "to": 332.8,
        "once": true
       }
@@ -1552,7 +1552,7 @@ var MOCK = {
       "audio": {
        "media": "2-mock",
        "from": 1028.5,
-       "to": 1507,
+       "to": 1508,
        "once": true
       }
      },
@@ -1625,7 +1625,7 @@ var MOCK = {
       ],
       "audio": {
        "media": "2-mock",
-       "from": 1507,
+       "from": 1508,
        "to": 2142.5,
        "once": true
       }
@@ -2303,7 +2303,7 @@ var MOCK = {
         "e": "Doğru: koʻp fan va sohalarni qamrab olgani uchun taʼriflash qiyinlashadi, har soha oʻz taʼrifini ishlatadi."
        },
        {
-        "q": "Toplumbilimciler göç olgusunu hukuki sınırlar temelinde ele almaktadır.",
+        "q": "Toplum bilimciler göç olgusunu hukuki sınırlar temelinde ele almaktadır.",
         "a": 1,
         "e": "Yanlış: jamiyatshunoslar koʻchishni ijtimoiy tartibga taʼsiri orqali oʻrganadi; huquqiy maqomlar — huquqshunoslarning mavzusi."
        }
@@ -2858,7 +2858,7 @@ var MOCK = {
       "lv": "B2",
       "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
       "title": "Karar Vermenin Nörobilimine Dair",
-      "text": "Yüzyıllar boyunca filozoflar ve ekonomistler, insanların temelde rasyonel varlıklar olduğunu varsaydı. Bu görüşe göre insanlar seçeneklerini soğukkanlılıkla değerlendirir, olası sonuçları dikkatle hesaplar ve kendileri için en iyi kararı alır. Homo economicus olarak bilinen bu model, yirminci yüzyılın büyük bölümüne kadar sosyal bilimlere egemen oldu. Ancak modern nörobilim ve davranışsal ekonomi alanlarındaki araştırmalar, bu anlayışın gerçeklikten ne kadar uzak olduğunu açıkça ortaya koydu. İnsan beynindeki karar alma süreci, bilim insanlarının uzun süre öngördüğünden çok daha karmaşık, duygusal ve evrimsel kısıtlamalarla şekillenmiş bir yapıya sahiptir. Bu durum, bireylerin kendi düşünce süreçleri hakkındaki köklü varsayımlarını yeniden ve derinlemesine sorgulamalarını zorunlu kılmaktadır.\n\nNörolojik açıdan bakıldığında kararlar, birbiriyle sürekli etkileşen iki farklı sistem aracılığıyla şekillenir. Birinci sistem prefrontal korteksle bağlantılıdır ve bilinçli, analitik düşünceyi yönetir. Bu sistem yavaş çalışır; seçenekleri karşılaştırmamıza ve uzun vadeli sonuçları ayrıntılı biçimde değerlendirmemize olanak tanır. İkinci sistem ise amigdala gibi daha eski beyin bölgelerinde yer alır ve çok daha hızlı işlev görür; bilinçli düşünme devreye girmeden önce güçlü duygusal tepkiler üretir. Nobel ödüllü psikolog Daniel Kahneman bu ayrımı ‘Sistem 1’ ve ‘Sistem 2’ olarak tanımlamış ve karar almada her iki sistemin de belirleyici rol oynadığını savunmuştur. Ancak günümüz nörobilimcileri, bu ayrımın pratikte çok daha girift bir gerçekliği yansıttığını ve iki sistemin çoğu zaman iç içe geçerek işlev gördüğünü hatırlatmaktadır.\n\nNörobilimdeki en ilgi çekici bulgulardan biri, duyguların karar alma sürecinde sandığımızdan çok daha önemli bir işlev üstlendiğini göstermektedir. Nörolog Antonio Damasio, beynin ventromedyal prefrontal korteks adı verilen bölgesinde hasar oluşan hastalar üzerinde kapsamlı araştırmalar yürüttü. Bu hastalar zekâ testlerinde normal puanlar alıyor ve mantıksal akıl yürütme becerilerini koruyordu. Buna karşın günlük hayattaki en basit kararları bile vermekte ciddi güçlük çektiler; önemsiz konularda saatlerce düşünüp taşınarak bir sonuca ulaşamadılar. Damasio’nun ‘somatik işaretleyici hipotezi’ne göre duygusal sinyaller, rasyonel analiz başlamadan önce belirli seçenekleri kabul edilebilir ya da olumsuz olarak işaretler; böylece hem karar sürecini hızlandırır hem de değerlendirme gerektiren seçenek sayısını yönetilebilir bir düzeye indirger. Bu çarpıcı bulgular, duyguların iyi karar almanın önünde bir engel değil, vazgeçilmez ve işlevsel bir bileşeni olduğunu açıkça kanıtlamaktadır.\n\nKarar almayı etkileyen bir diğer önemli etken ise zamansal indirim olarak adlandırılan eğilimdir. İnsanlar, ilerideki kazanımlar nesnel olarak daha değerli olsa bile anlık ödülleri genellikle çok daha cazip bulur. Beyin görüntüleme çalışmaları, anlık ödüllerin beyindeki ödül merkezlerini ertelenmiş ödüllere kıyasla çok daha güçlü biçimde harekete geçirdiğini ortaya koymaktadır. Atalarımız için hayatta kalmak adına mevcut kaynakları hemen ele geçirmek son derece işlevseldi; ancak aynı mekanizma, uzun vadeli tasarrufu, sağlıklı beslenmek için anlık isteklere direnmeyi ya da düzenli ders çalışmayı ciddi ölçüde zorlaştırmaktadır. Evrimsel açıdan avantajlı olan bu eğilim, modern yaşamın gerektirdiği uzun vadeli planlama anlayışıyla açıkça ve kaçınılmaz biçimde çelişmektedir.\n\nAraştırmacıları en çok şaşırtan bulgulardan biri ise sonradan gerekçe uydurma olgusudur. Çalışmalar, insanların bilinçdışı süreçler tarafından zaten alınmış olan kararlar için sonradan tutarlı ve inandırıcı açıklamalar ürettiğini ortaya koymaktadır. Yani kasıtlı bir tercih yaptığımızı zannettiğimizde, aslında yalnızca önceden verilmiş bir kararı sonradan anlamlandırıyor ve meşrulaştırıyor olabiliriz. Bu çarpıcı bulgu, irademizin ve özgür seçim yapma kapasitemizin gerçek sınırlarına ilişkin derin sorular doğurmakta; hem felsefe hem de psikoloji alanında canlı tartışmalara zemin hazırlamaktadır.\n\nTüm bu bulgular, insan iradesinin tamamen bir yanılsama olduğu anlamına gelmez. Aksine, beynin nasıl çalıştığını anlamak, daha bilinçli ve özgür seçimler yapabilmemize güçlü bir zemin hazırlar. Bilişsel davranışçı teknikler, farkındalık egzersizleri ve seçim ortamlarının akıllıca düzenlenmesi — uzmanların ‘dürtükleme’ adını verdiği yöntem — bu nörobiyolojik önyargıların üstesinden gelmek için bilim insanları tarafından geliştirilmiş etkili ve pratik araçlardır. Kendi beynimizin kısıtlarını, eğilimlerini ve önyargılarını tanımak; daha düşünceli, daha sorumlu ve nihayetinde daha özgür bireyler olabilmenin ilk ve en önemli adımını oluşturmaktadır.",
+      "text": "Yüzyıllar boyunca filozoflar ve ekonomistler, insanların temelde rasyonel varlıklar olduğunu varsaydı. Bu görüşe göre insanlar seçeneklerini soğukkanlılıkla değerlendirir, olası sonuçları dikkatle hesaplar ve kendileri için en iyi kararı alır. Homo economicus olarak bilinen bu model, yirminci yüzyılın büyük bölümüne kadar sosyal bilimlere egemen oldu. Ancak modern nörobilim ve davranışsal ekonomi alanlarındaki araştırmalar, bu anlayışın gerçeklikten ne kadar uzak olduğunu açıkça ortaya koydu. İnsan beynindeki karar alma süreci, bilim insanlarının uzun süre öngördüğünden çok daha karmaşık, duygusal ve evrimsel kısıtlamalarla şekillenmiş bir yapıya sahiptir. Bu durum, bireylerin kendi düşünce süreçleri hakkındaki köklü varsayımlarını yeniden ve derinlemesine sorgulamalarını zorunlu kılmaktadır.\n\nNörolojik açıdan bakıldığında kararlar, birbiriyle sürekli etkileşen iki farklı sistem aracılığıyla şekillenir. Birinci sistem prefrontal korteksle bağlantılıdır ve bilinçli, analitik düşünceyi yönetir. Bu sistem yavaş çalışır; seçenekleri karşılaştırmamıza ve uzun vadeli sonuçları ayrıntılı biçimde değerlendirmemize olanak tanır. İkinci sistem ise amigdala gibi daha eski beyin bölgelerinde yer alır ve çok daha hızlı işlev görür; bilinçli düşünme devreye girmeden önce güçlü duygusal tepkiler üretir. Nobel ödüllü psikolog Daniel Kahneman bu ayrımı ‘Sistem 1’ ve ‘Sistem 2’ olarak tanımlamış ve karar almada her iki sistemin de belirleyici rol oynadığını savunmuştur. Ancak günümüz nörobilimcileri, bu ayrımın pratikte çok daha girift bir gerçekliği yansıttığını ve iki sistemin çoğu zaman iç içe geçerek işlev gördüğünü hatırlatmaktadır.\n\nNörobilimdeki en ilgi çekici bulgulardan biri, duyguların karar alma sürecinde sandığımızdan çok daha önemli bir işlev üstlendiğini göstermektedir. Nörolog Antonio Damasio, beynin ventromedyal prefrontal korteks adı verilen bölgesinde hasar oluşan hastalar üzerinde kapsamlı araştırmalar yürüttü. Bu hastalar zekâ testlerinde normal puanlar alıyor ve mantıksal akıl yürütme becerilerini koruyordu. Buna karşın günlük hayattaki en basit kararları bile vermekte ciddi güçlük çektiler; önemsiz konularda saatlerce düşünüp taşınarak bir sonuca ulaşamadılar. Damasio’nun ‘somatik işaretleyici hipotezi’ne göre duygusal sinyaller, rasyonel analiz başlamadan önce belirli seçenekleri kabul edilebilir ya da olumsuz olarak işaretler; böylece hem karar sürecini hızlandırır hem de değerlendirme gerektiren seçenek sayısını yönetilebilir bir düzeye indirger. Bu çarpıcı bulgular, duyguların iyi karar almanın önünde bir engel değil, vazgeçilmez ve işlevsel bir bileşeni olduğunu açıkça kanıtlamaktadır.\n\nKarar almayı etkileyen bir diğer önemli etken ise zamansal indirim olarak adlandırılan eğilimdir. İnsanlar, ilerideki kazanımlar nesnel olarak daha değerli olsa bile anlık ödülleri genellikle çok daha cazip bulur. Beyin görüntüleme çalışmaları, anlık ödüllerin beyindeki ödül merkezlerini ertelenmiş ödüllere kıyasla çok daha güçlü biçimde harekete geçirdiğini ortaya koymaktadır. Atalarımız için hayatta kalmak adına mevcut kaynakları hemen ele geçirmek son derece işlevseldi; ancak aynı mekanizma, uzun vadeli tasarrufu, sağlıklı beslenmek için anlık isteklere direnmeyi ya da düzenli ders çalışmayı ciddi ölçüde zorlaştırmaktadır. Evrimsel açıdan avantajlı olan bu eğilim, modern yaşamın gerektirdiği uzun vadeli planlama anlayışıyla açıkça ve kaçınılmaz biçimde çelişmektedir.\n\nAraştırmacıları en çok şaşırtan bulgulardan biri ise sonradan gerekçe uydurma olgusudur. Çalışmalar, insanların bilinç dışı süreçler tarafından zaten alınmış olan kararlar için sonradan tutarlı ve inandırıcı açıklamalar ürettiğini ortaya koymaktadır. Yani kasıtlı bir tercih yaptığımızı zannettiğimizde, aslında yalnızca önceden verilmiş bir kararı sonradan anlamlandırıyor ve meşrulaştırıyor olabiliriz. Bu çarpıcı bulgu, irademizin ve özgür seçim yapma kapasitemizin gerçek sınırlarına ilişkin derin sorular doğurmakta; hem felsefe hem de psikoloji alanında canlı tartışmalara zemin hazırlamaktadır.\n\nTüm bu bulgular, insan iradesinin tamamen bir yanılsama olduğu anlamına gelmez. Aksine, beynin nasıl çalıştığını anlamak, daha bilinçli ve özgür seçimler yapabilmemize güçlü bir zemin hazırlar. Bilişsel davranışçı teknikler, farkındalık egzersizleri ve seçim ortamlarının akıllıca düzenlenmesi — uzmanların ‘dürtükleme’ adını verdiği yöntem — bu nörobiyolojik ön yargıların üstesinden gelmek için bilim insanları tarafından geliştirilmiş etkili ve pratik araçlardır. Kendi beynimizin kısıtlarını, eğilimlerini ve ön yargılarını tanımak; daha düşünceli, daha sorumlu ve nihayetinde daha özgür bireyler olabilmenin ilk ve en önemli adımını oluşturmaktadır.",
       "o": [
        "Doğru",
        "Yanlış",
@@ -2925,12 +2925,12 @@ var MOCK = {
         "e": "Verilmemiş: matnda Kahneman Nobel mukofoti sohibi ekani aytilgan, lekin mukofotni nima uchun olgani aytilmagan."
        },
        {
-        "q": "Metne göre insanlar, aslında bilinçdışı süreçlerle alınmış kararlar için sonradan açıklamalar üretebilir.",
+        "q": "Metne göre insanlar, aslında bilinç dışı süreçlerle alınmış kararlar için sonradan açıklamalar üretebilir.",
         "a": 0,
         "e": "Doğru: «sonradan gerekçe uydurma olgusu»."
        },
        {
-        "q": "Yazar, nörobiyolojik önyargıların farkında olmanın insanın daha iyi kararlar almasına katkı sağlayabileceğini savunmaktadır.",
+        "q": "Yazar, nörobiyolojik ön yargıların farkında olmanın insanın daha iyi kararlar almasına katkı sağlayabileceğini savunmaktadır.",
         "a": 0,
         "e": "Doğru: oxirgi xatbosh — oʻz moyilliklarimizni bilish yaxshiroq tanlovlarga zamin yaratadi."
        }
@@ -3714,7 +3714,7 @@ var MOCK = {
       "audio": {
        "media": "4-mock",
        "from": 1664.6,
-       "to": 2025.7,
+       "to": 2017.2,
        "once": true
       }
      }
@@ -3870,7 +3870,7 @@ var MOCK = {
        },
        {
         "h": "IV. paragraf",
-        "q": "Sanat eğitiminin değeri ve gerekliliği, giderek artan bütçe baskıları altında kurumlarda ciddi tehditlerle karşı karşıyadır. Geniş örneklemlerle yürütülen araştırmalar, sanat derslerinin yalnızca yaratıcılığı değil eleştirel düşünme, duygusal zekâ, kültürlerarası empati ve ekip çalışması gibi temel yetkinlikleri de anlamlı biçimde geliştirdiğini tutarlı biçimde ortaya koymaktadır. Buna karşın pek çok okul sistemi, bu dersleri ölçülebilir akademik performansla doğrudan ilişkilendirmenin güçlüğü gerekçesiyle müfredatın çeperlerine iterek tercihli etkinlikler düzeyine indirgemektedir. Bu yaklaşım son derece kısa görüşlüdür; zira yaratıcı ve sanatsal düşünme becerilerinden yoksun bireyler, teknoloji ve sosyal dönüşümün birlikte hızlandığı çağımızda giderek daha büyük bir dezavantajla karşılaşmaktadır.",
+        "q": "Sanat eğitiminin değeri ve gerekliliği, giderek artan bütçe baskıları altında kurumlarda ciddi tehditlerle karşı karşıyadır. Geniş örneklemlerle yürütülen araştırmalar, sanat derslerinin yalnızca yaratıcılığı değil eleştirel düşünme, duygusal zekâ, kültürler arası empati ve ekip çalışması gibi temel yetkinlikleri de anlamlı biçimde geliştirdiğini tutarlı biçimde ortaya koymaktadır. Buna karşın pek çok okul sistemi, bu dersleri ölçülebilir akademik performansla doğrudan ilişkilendirmenin güçlüğü gerekçesiyle müfredatın çeperlerine iterek tercihli etkinlikler düzeyine indirgemektedir. Bu yaklaşım son derece kısa görüşlüdür; zira yaratıcı ve sanatsal düşünme becerilerinden yoksun bireyler, teknoloji ve sosyal dönüşümün birlikte hızlandığı çağımızda giderek daha büyük bir dezavantajla karşılaşmaktadır.",
         "a": 4,
         "e": "Byudjet bosimi ostida sanʼat darslari — E."
        },
@@ -4041,7 +4041,7 @@ var MOCK = {
    },
    "w": {
     "min": 60,
-    "ctx": "Geçen ay kullandığınız HızlıYol şehirlerarası otobüs firmasının müşteri ilişkileri ekibinden bir e-posta aldınız:\n\n«Değerli Yolcumuz Bilge Günay,\n\nFirmamızı tercih ettiğiniz için teşekkür ederiz. Yolculuğunuzdan memnun kalmış olmanızı içtenlikle dileriz.\n\nYolculuğunuz sırasında bazı hizmetlerimizin yetersiz kaldığının farkındayız. Sizi en çok rahatsız eden durumları bizimle paylaşır mısınız?\n\nAyrıca yolcularımıza daha iyi hizmet sunmak için önerilerinizi bekliyoruz. Geri bildiriminiz hizmet kalitemizi artırmamıza yardımcı olacaktır.\n\nSaygılarımızla,\nHızlıYol Taşımacılık Müşteri İlişkileri Ekibi»",
+    "ctx": "Geçen ay kullandığınız HızlıYol şehirler arası otobüs firmasının müşteri ilişkileri ekibinden bir e-posta aldınız:\n\n«Değerli Yolcumuz Bilge Günay,\n\nFirmamızı tercih ettiğiniz için teşekkür ederiz. Yolculuğunuzdan memnun kalmış olmanızı içtenlikle dileriz.\n\nYolculuğunuz sırasında bazı hizmetlerimizin yetersiz kaldığının farkındayız. Sizi en çok rahatsız eden durumları bizimle paylaşır mısınız?\n\nAyrıca yolcularımıza daha iyi hizmet sunmak için önerilerinizi bekliyoruz. Geri bildiriminiz hizmet kalitemizi artırmamıza yardımcı olacaktır.\n\nSaygılarımızla,\nHızlıYol Taşımacılık Müşteri İlişkileri Ekibi»",
     "tasks": [
      {
       "id": "1.1",
@@ -4117,7 +4117,7 @@ var MOCK = {
       "lv": "B2",
       "d": "Transport tanlovi haqidagi onlayn muhokamada qatnashyapsiz: «Shaharlararo safarda avtobusni afzal koʻrasizmi yoki poyezdni?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
       "tr": "Ulaşım tercihlerini ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Şehirlerarası seyahat ederken otobüsü mü yoksa treni mi tercih edersiniz?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
-      "m": "Otobüs mü, tren mi?\n\nMerhaba arkadaşlar! Ben de sık sık şehirlerarası yolculuk yapıyorum ve bu soruyu çok düşündüm. Bence mümkün olan her durumda tren daha iyi bir tercih.\n\nHer şeyden önce tren çok daha konforlu. Koltuklar geniş, vagonun içinde rahatça yürüyebiliyorsunuz ve yolda kitap okumak ya da çalışmak mümkün. Örneğin geçen ay Taşkent’ten Semerkant’a hızlı trenle gittim; iki saatlik yolculuk boyunca bilgisayarımda rahatça çalıştım. Ayrıca trenler trafiğe takılmadığı için genellikle tam zamanında varıyor. Çevreye verdiği zarar da otobüse göre daha az. Üstelik trende kendinizi daha güvende hissediyorsunuz, çünkü karayolundaki kaza riski çok daha yüksek.\n\nÖte yandan otobüsün de bazı avantajları olduğunu kabul etmeliyim. Otobüsler neredeyse her şehre ve küçük kasabalara gidiyor, sefer sayısı da çok daha fazla. Bileti de genellikle daha ucuz oluyor. Tren hattı olmayan bir yere gidiyorsanız otobüs zaten tek seçenek. Ancak uzun yolculuklarda dar koltuklar, virajlı yollar ve mola yerlerinde kaybedilen zaman insanı çok yoruyor. Ben otobüste kitap okumaya çalıştığımda başım ağrıyor.\n\nSonuç olarak bütçem kısıtlı değilse ve gideceğim yerde istasyon varsa her zaman treni seçiyorum. Siz hangisini tercih ediyorsunuz, neden? Yorumlarda kendi deneyimlerinizi paylaşırsanız çok sevinirim!",
+      "m": "Otobüs mü, tren mi?\n\nMerhaba arkadaşlar! Ben de sık sık şehirler arası yolculuk yapıyorum ve bu soruyu çok düşündüm. Bence mümkün olan her durumda tren daha iyi bir tercih.\n\nHer şeyden önce tren çok daha konforlu. Koltuklar geniş, vagonun içinde rahatça yürüyebiliyorsunuz ve yolda kitap okumak ya da çalışmak mümkün. Örneğin geçen ay Taşkent’ten Semerkant’a hızlı trenle gittim; iki saatlik yolculuk boyunca bilgisayarımda rahatça çalıştım. Ayrıca trenler trafiğe takılmadığı için genellikle tam zamanında varıyor. Çevreye verdiği zarar da otobüse göre daha az. Üstelik trende kendinizi daha güvende hissediyorsunuz, çünkü karayolundaki kaza riski çok daha yüksek.\n\nÖte yandan otobüsün de bazı avantajları olduğunu kabul etmeliyim. Otobüsler neredeyse her şehre ve küçük kasabalara gidiyor, sefer sayısı da çok daha fazla. Bileti de genellikle daha ucuz oluyor. Tren hattı olmayan bir yere gidiyorsanız otobüs zaten tek seçenek. Ancak uzun yolculuklarda dar koltuklar, virajlı yollar ve mola yerlerinde kaybedilen zaman insanı çok yoruyor. Ben otobüste kitap okumaya çalıştığımda başım ağrıyor.\n\nSonuç olarak bütçem kısıtlı değilse ve gideceğim yerde istasyon varsa her zaman treni seçiyorum. Siz hangisini tercih ediyorsunuz, neden? Yorumlarda kendi deneyimlerinizi paylaşırsanız çok sevinirim!",
       "need": [
        [
         "Mavzu",
@@ -4220,8 +4220,8 @@ var MOCK = {
          "Bu başarı sizin için neden bu kadar anlamlıydı?",
          "Bu başarıdan sonra kendinizde nasıl bir değişim fark ettiniz?"
         ],
-        "kw": "başar|başarı|zirve|hedef|çalış|emek|gurur|zor|sınav|üniversite|değiş|özgüven|aile|anlam",
-        "m": "Resimde bir dağın zirvesine çıkmış, sırt çantalı dört genç görüyorum. Gün batımını ve uzaktaki vadileri izliyorlar. Uzun ve zor bir yürüyüşten sonra hedeflerine ulaşmışlar; bu resim bana başarı duygusunu hatırlatıyor.\n\nHayatımda başardığım en büyük şey, üniversite sınavını kazanıp istediğim bölüme girmekti. Bir yıl boyunca her gün sabahtan akşama kadar çalıştım. Bazen çok yoruldum, vazgeçmek istediğim anlar da oldu.\n\nBu başarı benim için çok anlamlıydı, çünkü ailemde üniversiteye giden ilk kişi bendim. Annemle babam benim için büyük fedakârlıklar yapmıştı. Sonucu öğrendiğim gün annemin mutluluk gözyaşlarını hiç unutmayacağım.\n\nBu başarıdan sonra kendimde büyük bir değişim fark ettim. Özgüvenim arttı; düzenli ve sabırlı çalışırsam zor hedeflere de ulaşabileceğimi anladım. Artık yeni bir işe başlarken korkmuyorum, adım adım ilerlemeyi biliyorum. Tıpkı resimdeki gençler gibi, zirveye tek adımda değil, küçük adımlarla çıkılıyor."
+        "kw": "başar|başarı|zirve|hedef|çalış|emek|gurur|zor|sınav|üniversite|değiş|öz güven|aile|anlam",
+        "m": "Resimde bir dağın zirvesine çıkmış, sırt çantalı dört genç görüyorum. Gün batımını ve uzaktaki vadileri izliyorlar. Uzun ve zor bir yürüyüşten sonra hedeflerine ulaşmışlar; bu resim bana başarı duygusunu hatırlatıyor.\n\nHayatımda başardığım en büyük şey, üniversite sınavını kazanıp istediğim bölüme girmekti. Bir yıl boyunca her gün sabahtan akşama kadar çalıştım. Bazen çok yoruldum, vazgeçmek istediğim anlar da oldu.\n\nBu başarı benim için çok anlamlıydı, çünkü ailemde üniversiteye giden ilk kişi bendim. Annemle babam benim için büyük fedakârlıklar yapmıştı. Sonucu öğrendiğim gün annemin mutluluk gözyaşlarını hiç unutmayacağım.\n\nBu başarıdan sonra kendimde büyük bir değişim fark ettim. Öz güvenim arttı; düzenli ve sabırlı çalışırsam zor hedeflere de ulaşabileceğimi anladım. Artık yeni bir işe başlarken korkmuyorum, adım adım ilerlemeyi biliyorum. Tıpkı resimdeki gençler gibi, zirveye tek adımda değil, küçük adımlarla çıkılıyor."
        }
       ]
      },

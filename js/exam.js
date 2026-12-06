@@ -1120,6 +1120,10 @@ async function mkAiWrite(t) {
 const mkAvgOf = (b, ks) => { const v = ks.map(k => b[k]).filter(x => typeof x === "number"); return v.length ? CEFR.fsum(v) / v.length : 0; };
 // A task's length window: the agency's for the three tasks of the format, its own range otherwise
 const mkWc = (tk, txt) => CEFR.wordCheck(txt, tk.id, CEFR.WLIM[tk.id] ? null : { min: Math.round(tk.min * 0.8), max: Math.round(tk.max * 1.15) });
+/* Far too short (under 60% of the window's lower bound): the experts' cap of 3 shrinks with the square of the length —
+   60% → 3, 40% → 1,3, 20% → 0,3 — so a few sentences cannot reach B1 (2026-12-06: a text a fifth of the length scored 40+) */
+const mkShortCap = (wc, lo, cap) => wc < lo * 0.6 ? Math.min(cap, Math.round(3 * Math.pow(wc / (lo * 0.6), 2) * 100) / 100) : cap;
+const mkWcLo = tk => (CEFR.WLIM[tk.id] || { min: Math.round(tk.min * 0.8) }).min;
 /* One writing task → { score (0–6), s (0–100), ai, b, wc } — the examiner's five criteria averaged (or the site's rules'),
    capped by the length: a bit off the window → at most 4,5, far off → at most 3 */
 function mkWriteTask(t, tk) {
@@ -1128,7 +1132,7 @@ function mkWriteTask(t, tk) {
   let b, ai = false, h = null;
   if (r && r.b && r.txt === txt) { b = Object.assign({}, r.b); ai = true; }
   else { h = mkWriteCheck(txt, tk); b = h.b; }
-  const score = CEFR.taskScore(Object.assign({}, b, Object.fromEntries(CEFR.WCRIT.filter(k => typeof b[k] !== "number").map(k => [k, mkAvgOf(b, CEFR.WCRIT)]))), wc.cap);
+  const score = CEFR.taskScore(Object.assign({}, b, Object.fromEntries(CEFR.WCRIT.filter(k => typeof b[k] !== "number").map(k => [k, mkAvgOf(b, CEFR.WCRIT)]))), mkShortCap(wc.wc, mkWcLo(tk), wc.cap));
   return { score, s: Math.round(score / 6 * 100), ai, b, wc, h };
 }
 // The examiner's report on one answer: bands, points, mistakes, the corrected text, strengths and advice
@@ -1260,7 +1264,8 @@ let MK_LOUD = 8, MK_LOUD_MS = 800;
 const MK_SAID_MIN = 3;
 function mkSaidCap(band, wc, talk) {
   if (wc < MK_SAID_MIN) return 0;
-  if (wc < talk * 0.2) return Math.min(band, 1);
+  // A few words for a long turn: the A1 band shrinks with them (2026-12-06: six words a turn gave A2)
+  if (wc < talk * 0.2) return Math.min(band, Math.round(wc / (talk * 0.2) * 100) / 100);
   if (wc < talk * 0.45) return Math.min(band, 2);
   return band;
 }

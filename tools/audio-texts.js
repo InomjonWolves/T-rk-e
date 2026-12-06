@@ -59,12 +59,15 @@ async function collect() {
       const say = (g, who, tr, max) => { add(tr, "p:" + who, max); g.lines.push([who, audioNorm(tr)]); };
       const chk = { id: "mk:check", lines: [] };
       say(chk, MK_VOICE, MK_CHECK_TR); groups.push(chk);
+      // Every ticket's questions first (the exam reads them aloud), then the model answers (heard only on request)
+      const sm = [];
       MOCK.tests.forEach(t => {
         if (!t.s) return;
         const q = { id: `mk:${t.id}:sq`, lines: [] }, m = { id: `mk:${t.id}:sm`, lines: [] };
         mkTurns(t).forEach(x => { mkReadOf(x).forEach(tr => say(q, MK_VOICE, tr)); if (x.q.m) say(m, "Aday", x.q.m, 1500); });
-        groups.push(q, m);
+        groups.push(q); sm.push(m);
       });
+      groups.push(...sm);
       // Placement test: listening comprehension sentences from its own bank
       Object.values(PLB).forEach(b => (b.l || []).forEach(x => add(x.t)));
       // Listening/speaking items built at run time from the course (dialog lines, oral answers)
