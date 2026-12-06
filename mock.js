@@ -1106,6 +1106,532 @@ var MOCK = {
    "tr": "2. Bilet",
    "uz": "2-bilet",
    "free": true,
+   "l": {
+    "min": 45,
+    "extra": 10,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C). Namuna: «Niye ona karşı özverili davranmıyorsun?» → B «Fedakâr olmayı artık bıraktım.»",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Evet, salıya ne dersin?",
+         "Ne zaman gelelim?",
+         "Bekle, anneme danışayım."
+        ],
+        "a": 2,
+        "e": "Savol: «Hafta sonu yemeğe çıkmak ister misin?» — «Bekle, anneme danışayım» — kutib turing, onamdan soʻrab koʻray. A dagi «salı» (seshanba) dam olish kuni emas."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Yarın erken kalkmam gerekiyordu.",
+         "Sonraki toplantıda orada olacağım.",
+         "Toplantı oldukça verimli geçti."
+        ],
+        "a": 0,
+        "e": "Savol: «Akşamki toplantıya neden katılamadınız?» — sababini aytadi: ertaga erta turishim kerak edi."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Evet, zor bir sınav.",
+         "Sanırım ertelendi.",
+         "Evet, kaç zamandır ağzını bıçak açmıyor."
+        ],
+        "a": 1,
+        "e": "Savol: «Bugün deneme sınavı olacaktı. Gelişmeler ne durumda?» — «Sanırım ertelendi» — menimcha, keyinga qoldirildi."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Evet, tüm takı ürünlerini bulabilirsiniz.",
+         "Tabii ki, her çeşit porselen ürünleri burada.",
+         "Buzdolabı mı yoksa çamaşır makinesi mi arıyorsunuz?"
+        ],
+        "a": 2,
+        "e": "Savol: «Burası beyaz eşya mağazası mı?» — sotuvchi muzlatgich yoki kir yuvish mashinasi kerakligini soʻraydi."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Söyleyecek çok şeyim olduğu için.",
+         "Çoğu zaman sessizliği tercih ederim.",
+         "Belki de konuşkan olduğumdan böyle."
+        ],
+        "a": 1,
+        "e": "Savol: «Niye bu kadar içine kapandın ki?» (nega bunchalik oʻzingga yopilib olding?) — «Çoğu zaman sessizliği tercih ederim»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Zannettiğin kadar hoşgörülü olduğumu sanmıyorum.",
+         "Yolda trafik kilitlendi, çaresiz kaldım.",
+         "Erken gitmeyi tercih ettim."
+        ],
+        "a": 0,
+        "e": "Gap: «Ona karşı çok müsamahakâr davranıyorsun» (unga juda bagʻrikenglik qilyapsan) — «oʻylaganingdek bagʻrikeng emasman»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Sağ ol!",
+         "Sen de gör!",
+         "Hepimiz çok yaşayalım!"
+        ],
+        "a": 1,
+        "e": "«Çok yaşa!» (aksirganda aytiladi) ga odatiy javob — «Sen de gör!»."
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Pişmanlık duyduğum bir durum yok.",
+         "Evet, sebebini bilmem ama gördüğün gibi kaygılanıyorum.",
+         "Şüphelendiğim falan yok."
+        ],
+        "a": 1,
+        "e": "Savol: «Sen sabah sabah niye bu kadar kuşkulanıyorsun?» — sababini bilmayman, lekin koʻrib turganingdek xavotirdaman."
+       }
+      ],
+      "audio": {
+       "media": "2-mock",
+       "from": 0,
+       "to": 137,
+       "once": true
+      }
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Kelajakdagi kasblar haqidagi matnni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "qs": [
+       {
+        "q": "Gelecekte kişisel becerilerin ön plana çıkacağı işler gözde olacak.",
+        "a": 0,
+        "e": "Doğru: «gelecekte kişisel becerilerin ön plana çıkacağı işler gözde olacak»."
+       },
+       {
+        "q": "Ortalama küresel yıllık büyüme hızı %2,9 olarak hesaplandı.",
+        "a": 1,
+        "e": "Yanlış: yozuvda yillik oʻsish surʼati %2,7 deyiladi, %2,9 emas."
+       },
+       {
+        "q": "Yaşlanan nüfus nedeniyle her iş kolunda çalışan ihtiyacı devam edecek.",
+        "a": 0,
+        "e": "Doğru: «yaşlanan nüfus nedeniyle her iş kolunda çalışan ihtiyacı devam edecek»."
+       },
+       {
+        "q": "Bilgisayarla ilgili tüm iş alanlarında gelecek 6 yılda gerileme olacak.",
+        "a": 0,
+        "e": "Doğru: «bilgisayarla ilgili tüm iş alanlarında gelecek 6 yılda gerileme olacak»."
+       },
+       {
+        "q": "En fazla düşüş sağlık alanında yaşanacak.",
+        "a": 1,
+        "e": "Yanlış: eng katta pasayish sogʻliqni saqlashda emas, toʻqimachilikda (tekstil) boʻladi; hamshiralarga talab esa oshadi."
+       },
+       {
+        "q": "Dinleme metnine göre otomasyon, gelişen teknoloji ürünlerinden biri değildir.",
+        "a": 1,
+        "e": "Yanlış: matn aynan «Otomasyon, algoritmalar, yapay zekâlar, gelişen teknoloji…» deb boshlanadi — avtomatlashtirish ham shu qatorda."
+       }
+      ],
+      "audio": {
+       "media": "2-mock",
+       "from": 137,
+       "to": 332.8,
+       "once": true
+      }
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Görsellikteki sınırları aşan teknoloji",
+       "Deterjanlarla beyazlık kaybı",
+       "Niteliği ve yaşam emniyetini ön planda tutan bir ürün",
+       "Güvenlikte sınırlı başarılar",
+       "Az miktarla yüksek sonuç, kirli eşyalarınız parlasın",
+       "Tek bir teknolojiyle yıl boyu rahatlık"
+      ],
+      "qs": [
+       {
+        "q": "1. konuşmacı",
+        "a": 4,
+        "e": "1-notiq — kir yuvish kukuni reklamasi: kam kukun bilan ohakni eritadi, oq kiyim birinchi kundagidek qoladi — E. «Beyazlık kaybı» (B) — muammo, reklamaning gʻoyasi emas."
+       },
+       {
+        "q": "2. konuşmacı",
+        "a": 0,
+        "e": "2-notiq — televizor reklamasi: «milyonlarca renk», haqiqiy tasvir sifati — A."
+       },
+       {
+        "q": "3. konuşmacı",
+        "a": 2,
+        "e": "3-notiq — lift kompaniyasi: insonlar xavfsizligi, sifat va estetika — C."
+       },
+       {
+        "q": "4. konuşmacı",
+        "a": 5,
+        "e": "4-notiq — konditsioner: «her mevsimi tek mevsim gibi», yuqori energiya samaradorligi — F. Ortiqcha: B va D."
+       }
+      ],
+      "audio": {
+       "media": "2-mock",
+       "from": 332.8,
+       "to": 609.3,
+       "once": true
+      }
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "map": {
+       "w": 370,
+       "h": 190,
+       "roads": [
+        {
+         "t": "Kazasker Caddesi",
+         "x": 0,
+         "y": 53,
+         "w": 370,
+         "h": 14,
+         "tx": 185
+        }
+       ],
+       "boxes": [
+        {
+         "l": "A",
+         "x": 85,
+         "y": 31,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "B",
+         "x": 167,
+         "y": 31,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "C",
+         "x": 248,
+         "y": 31,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "D",
+         "x": 13,
+         "y": 93,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "E",
+         "x": 136,
+         "y": 96,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "F",
+         "x": 275,
+         "y": 73,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "G",
+         "x": 305,
+         "y": 73,
+         "w": 22,
+         "h": 22
+        },
+        {
+         "l": "H",
+         "x": 72,
+         "y": 125,
+         "w": 22,
+         "h": 22
+        }
+       ],
+       "named": [
+        {
+         "t": "Dik yolu",
+         "x": 112,
+         "y": 4,
+         "w": 30,
+         "h": 24,
+         "fs": 6
+        },
+        {
+         "t": "Belediye Binası",
+         "x": 103,
+         "y": 70,
+         "w": 58,
+         "h": 24,
+         "fs": 6
+        },
+        {
+         "t": "Candır Göleti",
+         "x": 196,
+         "y": 70,
+         "w": 59,
+         "h": 50,
+         "fs": 6
+        },
+        {
+         "t": "Eski tren istasyonu",
+         "x": 290,
+         "y": 28,
+         "w": 76,
+         "h": 20,
+         "fs": 5.5
+        },
+        {
+         "t": "Gişe",
+         "x": 8,
+         "y": 122,
+         "w": 38,
+         "h": 22,
+         "fs": 7
+        },
+        {
+         "t": "Eski demir yolu hattı",
+         "x": 26,
+         "y": 160,
+         "w": 96,
+         "h": 24,
+         "fs": 6
+        },
+        {
+         "t": "Turizm Danışma Bürosu",
+         "x": 186,
+         "y": 150,
+         "w": 82,
+         "h": 34,
+         "fs": 5.5
+        }
+       ],
+       "img": {
+        "src": "img/mock/b2-kroki.jpg",
+        "w": 1000,
+        "h": 513,
+        "alt": "Kroki: Kazasker Caddesi; Dik yolu, Belediye Binası, Candır Göleti, Turizm Danışma Bürosu, Eski tren istasyonu, Gişe, Eski demir yolu hattı; A–H harfli yerler"
+       }
+      },
+      "qs": [
+       {
+        "q": "Kütüphane",
+        "a": 3,
+        "e": "Kutubxona — Gişe'ning biroz yuqorisida va chap tomonida, katta yoʻldan ichkarida, eski temir yoʻlga yaqin: D."
+       },
+       {
+        "q": "Büfe",
+        "a": 4,
+        "e": "Bufet — Belediye Binası'ning dar ostida, unga deyarli yopishgan: E."
+       },
+       {
+        "q": "Eski Otel",
+        "a": 7,
+        "e": "Eski mehmonxona — xaritaning pastida, eski temir yoʻl va Gişe'ga yaqin, katta yoʻlga ulanadigan kichik yoʻl boʻyida: H."
+       },
+       {
+        "q": "Alışveriş Merkezi",
+        "a": 1,
+        "e": "Savdo markazi (AVM) — sport zalidan (A) sharqqa, Kazasker Caddesi'da, chorrahalardan uzoq, markaziy joyda: B."
+       },
+       {
+        "q": "Giyim Mağazası",
+        "a": 6,
+        "e": "Kiyim doʻkoni — muzeydan (F) sharqda, unga juda yaqin, caddega parallel yoʻlning biroz ostida: G. Ortiqcha harflar: A (sport zali), C (benzin quyish shoxobchasi), F (muzey)."
+       }
+      ],
+      "audio": {
+       "media": "2-mock",
+       "from": 609.3,
+       "to": 1028.5,
+       "once": true
+      }
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "h": "1-suhbat · Kemal Sunal",
+        "q": "Dinleme metninde aşağıdakilerin hangisine değinilmiştir?",
+        "o": [
+         "Kemal Sunal’ın halkın sevgisini neye borçlu olduğu",
+         "Kemal Sunal’ın ünlü olmanın ayrıcalıklarını açıklaması",
+         "Sunucu tarafından Kemal Sunal’ın sanat hayatına nasıl başladığının sorulması"
+        ],
+        "a": 0,
+        "e": "Boshlovchi «Bu sevginin ortidagi sir nima?» deb soʻraydi — xalq sevgisini nimaga qarzdor ekani: A."
+       },
+       {
+        "q": "Konuşmaya göre Kemal Sunal’ın yaşam tarzı hakkında hangi çıkarım yapılabilir?",
+        "o": [
+         "Halktan biri gibi yaşamak onun bilinçli bir tercihi ve yaşam felsefesidir.",
+         "Özel hayatında sanatçı kimliğini sürdürmeye özen göstermektedir.",
+         "Tanınmamak için çoğu zaman sosyal hayattan uzak kalmayı tercih etmektedir."
+        ],
+        "a": 0,
+        "e": "«Vatandaş gibi davranmak istiyorum» — mashhurlik imtiyozlaridan voz kechadi: xalq orasida yashash — ongli tanlovi: A."
+       },
+       {
+        "h": "2-suhbat · Bilim kadını",
+        "q": "Bilim kadınının ebeveynlik yaklaşımıyla ilgili aşağıdakilerden hangisi söylenebilir?",
+        "o": [
+         "Çocuklarıyla yalnızca akademik başarı üzerine odaklı bir ilişki kurmaktadır.",
+         "Fiziksel olarak her zaman yanında olamasa da duygusal bağı korumaya çalışmaktadır.",
+         "Eşine ebeveynlik konusunda tüm sorumluluğu devretmiştir."
+        ],
+        "a": 1,
+        "e": "U koʻp safarda boʻlsa ham, kechki ovqatda bolalar bilan maktab va doʻstlari haqida gaplashib, bogʻlanishni saqlaydi: B."
+       },
+       {
+        "q": "Bilim kadınının eşinin mesleğinin benzer olması, metne göre aşağıdakilerden hangisine olanak sağlamaktadır?",
+        "o": [
+         "Bilimsel rekabetten uzak durmalarına",
+         "Karşılıklı anlayış ve destekle iş bölümü yapmalarına",
+         "Ortak projelerde çalışarak daha fazla zaman geçirmelerine"
+        ],
+        "a": 1,
+        "e": "Eri ham astrofizik — «birbirimizin derdinden anlıyoruz»: biri anjumanda boʻlsa, ikkinchisi ota-onalik qiladi: B."
+       },
+       {
+        "h": "3-suhbat · Siber güvenlik",
+        "q": "Bilim adamının siber güvenlik stratejileriyle ilgili temel önerisi nedir?",
+        "o": [
+         "Şirketlerin, güvenlik mevzuatlarını göz ardı etmeden tamamen yeni sistemlere geçmesi gerekir.",
+         "Kullanılabilirliği yüksek teknolojiler yardımıyla güvenlik önlemlerinin daha etkin uygulanabileceği düşünülmektedir.",
+         "Tüm kurumsal sistemlerde yalnızca hazır yazılım çözümlerine yönelmesi gerektiği vurgulanmaktadır."
+        ],
+        "a": 1,
+        "e": "«Orta yolu teknoloji ile bulabiliriz… kullanılabilir teknolojilerle daha aktif hâle getirilebilir»: B."
+       },
+       {
+        "q": "Aydınlatma metinleriyle ilgili hangi çıkarım yapılabilir?",
+        "o": [
+         "Aydınlatma metinleri sadece güvenlik uzmanları tarafından yazılmalıdır.",
+         "Web geliştirme araçları, mevzuata uygun içeriklerin hazırlanmasını kolaylaştırabilir.",
+         "Bu metinler sadece büyük şirketlerin uyması gereken kurallardır."
+        ],
+        "a": 1,
+        "e": "WordPress kabi platformalarda aydınlatma metni oson tayyorlanadigan qoʻshimchalar yozilishi mumkin: B."
+       }
+      ],
+      "audio": {
+       "media": "2-mock",
+       "from": 1028.5,
+       "to": 1507,
+       "once": true
+      }
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Nobel adabiyot mukofoti haqidagi matnni tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Dinlediğiniz metne göre edebiyat uzmanları arasından seçilen üyelerden ölenlerin yerine yenisini kim seçiyor?",
+        "o": [
+         "Nobel Kurumu Başkanlığı",
+         "Nobel Kurumu üyeleri",
+         "Yarışmayla seçiliyor"
+        ],
+        "a": 1,
+        "e": "«Ölenlerin yerine yenisini diğer üyeler seçiyor» — akademiya aʼzolarining oʻzi: B."
+       },
+       {
+        "q": "Nobel ödülüne kim aday önerebiliyor?",
+        "o": [
+         "Sadece Nobel Kurumu yetkilileri",
+         "Yazar birlikleri, üniversiteler, Akademi üyeleri",
+         "Yazarın yaşadığı ülkenin Yazarlar Birliği"
+        ],
+        "a": 1,
+        "e": "Yozuvchilar tashkilotlari, universitetlar, akademiya aʼzolari nomzod koʻrsata oladi: B."
+       },
+       {
+        "q": "Eserler seçilirken genelde hangi kriterler belirleniyor?",
+        "o": [
+         "Edebiyatta yenilik ve dili zenginleştirme",
+         "Eserin evrensel ve çevrilebilir olması, kronolojik bir karakter taşıması",
+         "Eserin yalnızca başka bir dile kolay çevrilebilmesi"
+        ],
+        "a": 0,
+        "e": "«Genel olarak edebiyatta yenilik, çıtayı yükseltme, dili zenginleştirme gibi kriterlerden söz edilir» — umumiy mezonlar: A. B dagilar — kotibning oʻz mezonlari."
+       },
+       {
+        "q": "Eserin evrensel bir karakter taşıması için hangi özelliğe sahip olması gerekiyor?",
+        "o": [
+         "Başka ülkelerdeki okurlarca önceden tanınmış olması",
+         "Yaratıldığı kültürün dışında da anlaşılabilmesi",
+         "Yaratıldığı zamandan sonra da okunabilmesi"
+        ],
+        "a": 1,
+        "e": "Birinchi toʻsiq — geografik: asar yaratilgan madaniyatdan tashqarida ham tushunilishi kerak: B."
+       },
+       {
+        "q": "Eserin kronolojik bir mesafeyi aşabilmesi neye dayanır?",
+        "o": [
+         "Yaratıldığı zamandan sonra da okunabilmesine",
+         "Eser yaratılmadan önce ün kazanmasına",
+         "Eser yaratılırken başka ülkelerin kültürünün de göz önüne alınmasına"
+        ],
+        "a": 0,
+        "e": "«Yaratıldığı zamandan başka bir zaman içinde de yaşayacak» — 100 yildan keyin ham oʻqiladimi: A."
+       },
+       {
+        "q": "Orhan Pamuk, Batı romanının anlatım geleneklerini neyle geliştirmiştir?",
+        "o": [
+         "Fars, Arap ve Türk gelenekleriyle",
+         "Avrupa gelenekleriyle",
+         "Dünya gelenekleriyle"
+        ],
+        "a": 0,
+        "e": "Orhan Pamuk Gʻarb romanini fors, arab va turk hikoya anʼanalari bilan rivojlantirgan: A."
+       }
+      ],
+      "audio": {
+       "media": "2-mock",
+       "from": 1507,
+       "to": 2142.5,
+       "once": true
+      }
+     }
+    ]
+   },
    "r": {
     "min": 60,
     "parts": [
