@@ -292,7 +292,8 @@ test("mock: strict listening — the stream stops when leaving and goes on from 
   await page.waitForSelector(".mk-intro");
   assert.match(await page.textContent(".mk-intro"), /har bir yozuv 2 marta/);
   assert.equal(await page.locator(".mk-road").count(), 0, "one section: no steps");
-  await page.evaluate(() => { MK_GAP = 20; speakSeq = (lines, done) => setTimeout(done, 250); });
+  // Each recording lasts long enough for the exit dialog below (a slow server: between two recordings nothing plays)
+  await page.evaluate(() => { MK_GAP = 20; speakSeq = (lines, done) => setTimeout(done, 3000); });
   await page.click('[data-act="mk-go"]');
   await page.waitForFunction(() => MK_PLAYING);
   assert.match(await page.textContent(".mk-cond"), /Eshittirilmoqda: 1-qism · 1-yozuv[^]*1\/2-marta/);
