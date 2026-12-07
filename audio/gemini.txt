@@ -123,6 +123,7 @@
 0fhctvix0b9 Umbriel
 0fp2mez9sn2 Leda
 0fqa9y143cp Achird
+0fqy3ycn16v Kore
 0fsovp2kfiu Zephyr
 0fwgsu4zvs5 Laomedeia
 0fwi251qoxi Achird
@@ -185,6 +186,7 @@
 0lfhca53unj Kore
 0lh4cim7lne Achird
 0lhbobclcoi Achird
+0liklhcn1t0 Kore
 0lmo8yiha1o Erinome
 0lne5asbg3v Kore
 0lngrugjbc8 Kore
@@ -407,6 +409,7 @@
 1bt8ixg5b19 Leda
 1c1hl6o8itb Kore
 1capt6k5wo9 Kore
+1cfgqe14oww Kore
 1cou7ai8ne9 Leda
 1dnqrrthym9 Kore
 1dp678lvynh Sadaltager
@@ -575,6 +578,7 @@
 1xbgmhf9p8c Achird
 1xbu1zmm6aw Puck
 1xs5764pytw Puck
+1xt5bm44ds5 Kore
 1y1dn9sqx0r Kore
 1ydkzfc6346 Erinome
 1ygxqv07c66 Erinome
@@ -585,6 +589,7 @@
 1z0e0uys8em Achird
 1z3kh9fjbej Kore
 1zb31j3s1cp Laomedeia
+1zdgq3i6j04 Kore
 1ze1iyyfr2n Erinome
 1zyjp2566md Kore
 208n0c93kyz Kore
@@ -606,6 +611,7 @@
 223xhsw04nz Puck
 22c1qddswc7 Achird
 22fe7pkmhyc Leda
+22q3tserw26 Kore
 22t428w30gl Laomedeia
 22vmbtqcllv Leda
 2344se29uy9 Kore
