@@ -65,6 +65,7 @@ async function collect() {
         if (!t.s) return;
         const q = { id: `mk:${t.id}:sq`, lines: [] }, m = { id: `mk:${t.id}:sm`, lines: [] };
         mkTurns(t).forEach(x => { mkReadOf(x).forEach(tr => say(q, MK_VOICE, tr)); if (x.q.m) say(m, "Aday", x.q.m, 1500); });
+        (t.w ? t.w.tasks : []).forEach(tk => { if (tk.m) say(m, "Aday", tk.m, 1800); }); // the writing models (2026-12-07)
         groups.push(q); sm.push(m);
       });
       groups.push(...sm);

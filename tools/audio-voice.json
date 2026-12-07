@@ -4,6 +4,7 @@
   "a": "Kore",
   "b": "Charon",
   "fill": true,
+  "upgrade": true,
   "cast": {
     "_": "Kore",
     "Dilnoza": "Leda",

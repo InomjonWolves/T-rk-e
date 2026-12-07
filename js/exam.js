@@ -1455,10 +1455,10 @@ function mkReviewHTML(t, sec) {
     body = t.w.tasks.map(tk => {
       const mine = MK.ans.w[tk.id] || "", x = mkWriteTask(t, tk), r = (MK.aw || {})[tk.id], lv = mkBandLv(x.score);
       const head = `<b>${esc(tk.t)}</b><span class="mk-wrv-sc"><span class="tag ${LV_COLOR[lv] || "pink"}-t">${lv}</span>${mkN2(x.score)}/6${(MK.hw || {})[tk.id] ? ` · <span class="muted">qoʻlyozma</span>` : ""}</span>${mine.trim() ? mkWcNote(x.wc) : ""}`;
-      if (!mine.trim()) return `<div class="mk-wrv">${head}<p class="muted">Bu topshiriq yozilmagan.</p>${mkModel(tk.m)}</div>`;
+      if (!mine.trim()) return `<div class="mk-wrv">${head}<p class="muted">Bu topshiriq yozilmagan.</p>${mkModel(tk.m, true)}</div>`;
       const body2 = x.ai ? mkAiReport(r, "w", x.b, tk.need.map(n => n[0]), mine)
         : `${r && r.err ? `<p class="mk-ocr-note err">${esc(r.err)} — oddiy tekshiruv bilan baholandi.</p>` : ""}${mkBandsHTML(x.b, "w")}<details class="mk-more"><summary>Batafsil tekshiruv</summary>${wrResultHtml(x.h.r, "Topshiriq talablari")}</details>`;
-      return `<div class="mk-wrv">${head}${body2}<details class="mk-more"><summary>Sizning matningiz · ${mkWords(mine)} soʻz</summary><div class="mk-mine" lang="tr">${esc(mine)}</div></details>${mkModel(tk.m)}</div>`;
+      return `<div class="mk-wrv">${head}${body2}<details class="mk-more"><summary>Sizning matningiz · ${mkWords(mine)} soʻz</summary><div class="mk-mine" lang="tr">${esc(mine)}</div></details>${mkModel(tk.m, true)}</div>`;
     }).join("");
   } else {
     const turns = mkTurns(t);

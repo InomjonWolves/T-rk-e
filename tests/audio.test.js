@@ -94,7 +94,11 @@ test("audio: the text list covers every word, dialogs and readings; site config 
   const g = id => list.groups.find(x => x.id === id) || { lines: [] };
   assert.equal(g("mk:check").lines[0][0], "Sınav");
   assert.ok(g("mk:b1:sq").lines.length >= 11 && g("mk:b1:sq").lines.some(([, t]) => t === "İnsanlar hep mutlu olabilir mi?"), "speaking questions and a picture task's questions");
-  assert.ok(g("mk:b1:sm").lines.length === 8 && g("mk:b1:sm").lines.every(([w]) => w === "Aday"), "model answers, the long ones too");
+  // eight speaking models and the three writing models (2026-12-07 — heard from the writing review), the long ones too
+  assert.ok(g("mk:b1:sm").lines.length === 11 && g("mk:b1:sm").lines.every(([w]) => w === "Aday"), "model answers, the long ones too");
+  const ids = list.groups.map(x => x.id), sq = ids.filter(i => /^mk:b\d+:sq$/.test(i)), sm = ids.filter(i => /^mk:b\d+:sm$/.test(i));
+  assert.ok(sq.length === 4 && Math.max(...sq.map(i => ids.indexOf(i))) < Math.min(...sm.map(i => ids.indexOf(i))), "every ticket's questions before the models");
+  assert.ok(ids.findIndex(i => !/^mk:/.test(i)) > Math.max(...sm.map(i => ids.indexOf(i))), "the exam first");
   assert.ok(!list.groups.some(x => /^mk:1:/.test(x.id)), "no texts of the tests' old sample");
   const keys = new Set(list.map(([v, t]) => gen.audioKey(t, v)));
   assert.equal(keys.size, list.length, "no key collisions");
@@ -207,6 +211,14 @@ print(json.dumps([m.align(t, W("Read", "the", "following", "Dilnoza", "eve", "ge
   const solo = n => gen.plan(cfg, list, new Map(), new Map([[k, n]])).jobs.filter(j => j.solo).map(j => j.lines[0].text);
   assert.deepEqual(solo(1), [T]);
   assert.deepEqual(solo(9), []);
+  // The old plain-voice recordings again in Gemini's voice: sentences before single words (2026-12-07); a line a
+  // character already says in its own Gemini voice is not recorded again
+  const up = [["a", "Merhaba"], ["a", "Tekrar eder misiniz?"]];
+  up.groups = [];
+  const uj = gen.plan({ a: "Kore", b: "Charon", upgrade: true, cast: {} }, up, new Map()).jobs.map(j => j.lines.map(l => l.text).join("|"));
+  assert.deepEqual(uj, ["Tekrar eder misiniz?", "Merhaba"]);
+  assert.deepEqual(gen.plan({ a: "Kore", b: "Charon", cast: {} }, up, new Map()).jobs, [], "only with upgrade on");
+  assert.deepEqual(gen.plan({ a: "Kore", b: "Charon", upgrade: true, cast: {} }, up, new Map(up.map(([v, t]) => [gen.audioKey(t, v), "Kore"]))).jobs, [], "done in Gemini's voice — not again");
   const src = fs.readFileSync(path.join(ROOT, "tools/audio-gen.js"), "utf8");
   assert.match(src, /job\.solo && !job\.p1 \? job\.lines\[0\]\.text/, "no instruction with a line recorded again");
   assert.match(src, /afade=t=in:d=0\.012,areverse,afade=t=in:d=0\.05,areverse/, "fades on every piece");

@@ -1,7 +1,8 @@
 // Recorded audio for the site and the app (.github/workflows/audio.yml): Gemini TTS (Google AI Studio, free key).
 //   node tools/audio-gen.js   records audio/<k2>/<key>.mp3: first every line of the stories and course dialogs in its
 //                             character's own voice ("p:<speaker>" texts of tools/audio-texts.js), then — when
-//                             "fill" is on — the texts that have no recording at all; removes files no text needs any
+//                             "fill" is on — the texts that have no recording at all, then — when "upgrade" is on —
+//                             the old plain-voice recordings again (sentences first, then words); removes files no text needs any
 //                             more and rewrites audio/index.txt. audio/gemini.txt lists "<key> <voice>" of what Gemini
 //                             recorded (a voice changed in tools/audio-voice.json is recorded again).
 // The free tier allows a few requests a minute and a day, so requests carry many lines: a conversation of two speakers
@@ -229,6 +230,23 @@ function plan(cfg, list, done, redo = new Map()) {
     for (const [k, [vv, text]] of want) if (vv === v && !fs.existsSync(fileOf(k))) { expect.set(k, cfg[v]); need.push({ key: k, who: v, text }); }
     const long = need.filter(x => x.text.length > 250), short = need.filter(x => x.text.length <= 250);
     for (const c of chunks(short, FILL_N, 400).concat(long.map(x => [x]))) jobs.push({ lines: c, voice: cfg[v] });
+  }
+  // The old plain-voice recordings (Microsoft, 2026-11) again in Gemini's voice ("upgrade"): sentences first (3+ words —
+  // where the voice matters most), single words and short phrases after (the author's order, 2026-12-07). A line a
+  // character already says in its own Gemini voice ("p:…") is skipped — the app plays that one. The old file stays
+  // until Gemini's recording is cut cleanly.
+  if (cfg.upgrade) {
+    const said = new Set();
+    for (const [k, [v, text]] of want) if (v.startsWith("p:") && done.has(k) && fs.existsSync(fileOf(k))) said.add(text);
+    const old = [];
+    for (const [k, [v, text]] of want) if ((v === "a" || v === "b") && !expect.has(k) && !said.has(text) && fs.existsSync(fileOf(k)) && done.get(k) !== cfg[v]) old.push({ key: k, who: v, text });
+    const wc = x => x.text.split(/\s+/).length;
+    for (const part of [old.filter(x => wc(x) >= 3), old.filter(x => wc(x) < 3)]) for (const v of ["a", "b"]) {
+      const need = part.filter(x => x.who === v);
+      need.forEach(x => expect.set(x.key, cfg[v]));
+      const long = need.filter(x => x.text.length > 250), short = need.filter(x => x.text.length <= 250);
+      for (const c of chunks(short, FILL_N, 400).concat(long.map(x => [x]))) jobs.push({ lines: c, voice: cfg[v] });
+    }
   }
   return { want, expect, jobs };
 }
