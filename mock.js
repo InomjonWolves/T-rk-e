@@ -88,8 +88,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "İşler tıkırında.",
-         "Her şey yolunda.",
+         "İşler tıkırında, keyfim yerinde.",
+         "Her şey yolunda, merak etme sakın.",
          "İşler ters gidiyor, canım sıkkın."
         ],
         "a": 2,
@@ -99,7 +99,7 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Bu proje benim için ekmek kapısı.",
-         "Proje pek önemli değil.",
+         "Proje benim için pek önemli değil.",
          "Zaten farklı işlerle meşgulüm."
         ],
         "a": 0,
@@ -118,8 +118,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Zaten net bir fikrim var.",
-         "Bu iş kafamı patlattı.",
+         "Zaten net bir fikrim var, hiç düşünmedim.",
+         "Bu iş kafamı patlattı ama karar verdim.",
          "Her kafadan bir ses çıkıyor, kafam karıştı."
         ],
         "a": 2,
@@ -128,7 +128,7 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Zaten her şey yolundaydı.",
+         "Zaten her şey yolundaydı, merak etme.",
          "Pes etmeyi hiç düşünmedim.",
          "İşler çok zorlaştı, baş edemedim."
         ],
@@ -139,8 +139,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "İşler çoğalınca yetişmekte zorlandım.",
-         "Zaten her şeyi ben hallettim.",
-         "Başkasına güvenemedim."
+         "Zaten her şeyi kendi başıma hallettim.",
+         "Başkasına güvenemediğim için devretmedim."
         ],
         "a": 0,
         "e": "Savol: «Bu işi neden başkasına devrettin?». Ishni boshqaga topshirish sababi: «İşler çoğalınca yetişmekte zorlandım» — ishlar koʻpayib, ulgurmay qoldim."
@@ -468,7 +468,7 @@ var MOCK = {
         "o": [
          "Sadece akademik dersler vermekle sınırlıydı.",
          "Uzay araştırmaları ve teleskop teknolojileri üzerine akademik projelerde yer alıyordu.",
-         "Sadece teorik astrofizik üzerinde çalışıyordu, pratikte bir projede yer almıyordu."
+         "Sadece teorik astrofizik üzerinde çalışıyordu, pratikte hiçbir projede yer almıyordu."
         ],
         "a": 1,
         "e": "NASA taklifidan oldin u kosmik tadqiqotlar va teleskop texnologiyalari boʻyicha akademik loyihalarda ishlagan — B."
@@ -477,9 +477,9 @@ var MOCK = {
         "h": "3-suhbat · Uğur Nabi Yalçın",
         "q": "Uğur Nabi Yalçın, sosyal medya şirketlerinin Türkiye'de temsilci açmasının hukuki sürece olan etkisini nasıl değerlendirmektedir?",
         "o": [
-         "Temsilci açılması, sürecin hukuki yönünün zayıflamasına yol açmıştır.",
-         "Temsilci açılmasının ardından, sürecin hızlanarak olumlu yönde ilerlediğini belirtmektedir.",
-         "Temsilci açılması, yalnızca ekonomik açıdan olumlu etkiler yaratmıştır."
+         "Sürecin yavaşladığını ve hukuki yönünün zayıfladığını belirtmektedir.",
+         "Sürecin hızlandığını ve olumlu yönde ilerlediğini belirtmektedir.",
+         "Yalnızca ekonomik açıdan olumlu etkiler yarattığını belirtmektedir."
         ],
         "a": 1,
         "e": "Uning fikricha, kompaniyalar Turkiyada vakil ochgach, huquqiy jarayon tezlashib, ijobiy tomonga oʻzgargan — B."
@@ -487,9 +487,9 @@ var MOCK = {
        {
         "q": "Uğur Nabi Yalçın'ın söylemlerinden çıkarılabilecek en önemli mesaj nedir?",
         "o": [
-         "Hukukçuların dijitalleşmeye uyum sağlaması, yalnızca kişisel veri güvenliği açısından önemlidir.",
-         "Teknolojiyle uyum sağlamak, hukukçular için zorunlu hale gelmiş ve gelecekte yargılama sürecinin verimliliğini artıracaktır.",
-         "Dijitalleşme sadece mahkemelerle sınırlıdır ve hukukun diğer alanlarında geçerli değildir."
+         "Dijitalleşme yalnızca kişisel veri güvenliği açısından hukukçular için önemlidir.",
+         "Teknolojiye uyum hukukçular için zorunludur ve yargılamayı daha verimli kılacaktır.",
+         "Dijitalleşme sadece mahkemeleri ilgilendirir, hukukun diğer alanlarını etkilemez."
         ],
         "a": 1,
         "e": "Asosiy fikr: texnologiyaga moslashish huquqshunoslar uchun majburiy boʻlib qoldi va kelajakda sud jarayonini samaraliroq qiladi — B."
@@ -511,9 +511,9 @@ var MOCK = {
        {
         "q": "Aşağıdakilerden hangisi endüstri mühendisliği mesleği gerektiren özelliklerden biri değildir?",
         "o": [
-         "çok yönlü olarak karar verebilmek",
-         "insan ihtiyaçlarını karşılayabilmek üzere becerikli olmak",
-         "ikna etme yeteneği yüksek olmak"
+         "olaylara çok yönlü bakarak karar verebilmek",
+         "insan ihtiyaçlarını karşılamada becerikli olmak",
+         "karşısındakini ikna etme yeteneği yüksek olmak"
         ],
         "a": 1,
         "e": "Matnda sanab oʻtilgan xususiyatlar ichida «insonlar ehtiyojini qondirishga mohir boʻlish» yoʻq — B."
@@ -561,9 +561,9 @@ var MOCK = {
        {
         "q": "Endüstri mühendisi olmak isteyenlerde bulunması ya da kazanması gereken son yeterlilik hangisidir?",
         "o": [
-         "herhangi bir konuda yaratma yeteneğini kendinde bulundurmak",
-         "ilişki ve sosyal etkileşimlerde başarılı olmak",
-         "sorumluluk sahibi olmak"
+         "herhangi bir konuda yaratıcı olabilmek",
+         "ilişkilerde ve sosyal etkileşimde başarılı olmak",
+         "işinde sorumluluk sahibi ve dikkatli olmak"
         ],
         "a": 0,
         "e": "Sanab oʻtilgan malakalarning oxirgisi — har qanday sohada yaratuvchanlik qobiliyatiga ega boʻlish — A."
@@ -789,10 +789,10 @@ var MOCK = {
        {
         "q": "Aşağıdakilerden hangisi metinden çıkarılabilir?",
         "o": [
-         "İnsanlar, yaratıcılıklarını ne kadar beslerlerse o kadar sanata yaklaşırlar.",
-         "Sanat yeteneği doğuştan gelir.",
-         "Sonradan yetenek kazanılmaz.",
-         "Sanatçı olmak için önce yetişkin olmak gerekir."
+         "Yaratıcılığını besleyen herkes sanata yaklaşabilir.",
+         "Sanat yeteneği doğuştan gelir, sonradan kazanılamaz.",
+         "Sanatçı olmak için önce yetişkin olmak gerekir.",
+         "Yalnızca özel yeteneği olanlar sanatla uğraşabilir."
         ],
         "a": 0,
         "e": "Oxirgi xatbosh: ijodiy fikrlash bilan har kim sanʼatga yaqinlashadi, buning uchun alohida isteʼdod shart emas."
@@ -1168,8 +1168,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Zannettiğin kadar hoşgörülü olduğumu sanmıyorum.",
-         "Yolda trafik kilitlendi, çaresiz kaldım.",
-         "Erken gitmeyi tercih ettim."
+         "Müsaade ederseniz bugün biraz erken çıkacağım.",
+         "Trafik yüzünden toplantıya geç kalmışım."
         ],
         "a": 0,
         "e": "Gap: «Ona karşı çok müsamahakâr davranıyorsun» (unga juda bagʻrikenglik qilyapsan) — «oʻylaganingdek bagʻrikeng emasman»."
@@ -1510,7 +1510,7 @@ var MOCK = {
         "o": [
          "Çocuklarıyla yalnızca akademik başarı üzerine odaklı bir ilişki kurmaktadır.",
          "Fiziksel olarak her zaman yanında olamasa da duygusal bağı korumaya çalışmaktadır.",
-         "Eşine ebeveynlik konusunda tüm sorumluluğu devretmiştir."
+         "Eşine ebeveynlik konusunda tüm sorumluluğu devretmiş ve çocuklarıyla ilgilenmemektedir."
         ],
         "a": 1,
         "e": "U koʻp safarda boʻlsa ham, kechki ovqatda bolalar bilan maktab va doʻstlari haqida gaplashib, bogʻlanishni saqlaydi: B."
@@ -1529,9 +1529,9 @@ var MOCK = {
         "h": "3-suhbat · Siber güvenlik",
         "q": "Bilim adamının siber güvenlik stratejileriyle ilgili temel önerisi nedir?",
         "o": [
-         "Şirketlerin, güvenlik mevzuatlarını göz ardı etmeden tamamen yeni sistemlere geçmesi gerekir.",
-         "Kullanılabilirliği yüksek teknolojiler yardımıyla güvenlik önlemlerinin daha etkin uygulanabileceği düşünülmektedir.",
-         "Tüm kurumsal sistemlerde yalnızca hazır yazılım çözümlerine yönelmesi gerektiği vurgulanmaktadır."
+         "Şirketler mevzuatı beklemeden tamamen yeni sistemlere geçmelidir.",
+         "Kullanılabilir teknolojilerle güvenlik önlemleri daha etkin uygulanabilir.",
+         "Kurumlar yalnızca hazır yazılım çözümlerine yönelmek zorundadır."
         ],
         "a": 1,
         "e": "«Orta yolu teknoloji ile bulabiliriz… kullanılabilir teknolojilerle daha aktif hâle getirilebilir»: B."
@@ -1539,9 +1539,9 @@ var MOCK = {
        {
         "q": "Aydınlatma metinleriyle ilgili hangi çıkarım yapılabilir?",
         "o": [
-         "Aydınlatma metinleri sadece güvenlik uzmanları tarafından yazılmalıdır.",
-         "Web geliştirme araçları, mevzuata uygun içeriklerin hazırlanmasını kolaylaştırabilir.",
-         "Bu metinler sadece büyük şirketlerin uyması gereken kurallardır."
+         "Bu metinleri yalnızca siber güvenlik uzmanları hazırlayabilir.",
+         "Web araçları, mevzuata uygun metin hazırlamayı kolaylaştırabilir.",
+         "Bu kurallara yalnızca büyük şirketlerin uyması zorunludur."
         ],
         "a": 1,
         "e": "WordPress kabi platformalarda aydınlatma metni oson tayyorlanadigan qoʻshimchalar yozilishi mumkin: B."
@@ -1575,7 +1575,7 @@ var MOCK = {
         "o": [
          "Sadece Nobel Kurumu yetkilileri",
          "Yazar birlikleri, üniversiteler, Akademi üyeleri",
-         "Yazarın yaşadığı ülkenin Yazarlar Birliği"
+         "Yazarın yaşadığı ülkenin Yazarlar Birliği başkanı"
         ],
         "a": 1,
         "e": "Yozuvchilar tashkilotlari, universitetlar, akademiya aʼzolari nomzod koʻrsata oladi: B."
@@ -1614,8 +1614,8 @@ var MOCK = {
         "q": "Orhan Pamuk, Batı romanının anlatım geleneklerini neyle geliştirmiştir?",
         "o": [
          "Fars, Arap ve Türk gelenekleriyle",
-         "Avrupa gelenekleriyle",
-         "Dünya gelenekleriyle"
+         "Fransız ve Rus roman gelenekleriyle",
+         "Yunan, Latin ve İtalyan gelenekleriyle"
         ],
         "a": 0,
         "e": "Orhan Pamuk Gʻarb romanini fors, arab va turk hikoya anʼanalari bilan rivojlantirgan: A."
@@ -1816,7 +1816,7 @@ var MOCK = {
         "o": [
          "atalara saygı göstermek esastır.",
          "bir insan atalarının devamı niteliğindedir.",
-         "iyilik ve kötülük tanrılarının varlığına inanılır.",
+         "iyilik ve kötülük tanrılarının varlığına ve gücüne inanılır.",
          "hastaları tedavi etmek için ovo isimli taşlar kullanılır."
         ],
         "a": 3,
@@ -2191,7 +2191,7 @@ var MOCK = {
         "o": [
          "Bu şehir son yıllarda çok hızlı gelişti.",
          "Ailemiz burada, köklü bir hayatımız var, ayrılmak kolay değil.",
-         "Büyük şehirlerde yaşamanın hem avantajı hem dezavantajı var."
+         "Büyük şehirlerde yaşamanın hem avantajı hem de dezavantajı var tabii."
         ],
         "a": 1,
         "e": "Savol: «Bu şehirde neden yaşamaya devam ediyorsunuz?» — sababini aytadi: oilamiz shu yerda, ildizimiz bor."
@@ -2230,7 +2230,7 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Eve geç gelmek bazen kaçınılmaz oluyor.",
-         "Akşam yemeklerini dışarıda yemek çok pahalıya çıkıyor.",
+         "Akşam yemeklerini dışarıda yemek bazen çok pahalıya çıkıyor.",
          "Yolda eski bir arkadaşıma rastladım, kısa bir sohbet ettik."
         ],
         "a": 2,
@@ -2559,9 +2559,9 @@ var MOCK = {
         "h": "2-suhbat · Titan",
         "q": "Titan’da hidrojenin yüzeye yakın azalması neden yaşam kanıtı olarak değerlendirilmektedir?",
         "o": [
-         "Hidrojenin Titan’ın atmosferinde normalde hiç bulunmaması gerektiği için",
-         "McKay’in hipotezine göre oradaki canlıların hidrojen tükettiği ve bu tüketimin ölçülebilir bir azalmaya yol açacağı öngörüldüğü için",
-         "Hidrojenin sıvı metanla birleşerek organik bileşikler oluşturduğunun bilinmesi nedeniyle"
+         "Hidrojenin Titan’ın atmosferinde normalde hiç bulunmaması gerektiği bilindiği için",
+         "Varsayılan canlıların hidrojen tüketip ölçülebilir bir azalmaya yol açacağı düşünüldüğü için",
+         "Hidrojenin sıvı metanla birleşerek organik bileşikler oluşturduğu kanıtlandığı için"
         ],
         "a": 1,
         "e": "Olim taxmini: u yerdagi tirik mavjudotlar vodorod isteʼmol qiladi, shuning uchun yuzaga yaqin vodorod kamayishi kerak: B."
@@ -2590,9 +2590,9 @@ var MOCK = {
        {
         "q": "Aşağıdaki ifadelerden hangisi doğrudur?",
         "o": [
-         "Konuşmacı, Mimar Sinan’ın matematik dehası olduğunu kesin bir bilgi olarak sunmaktadır.",
-         "Konuşmacı, Sinan’ın matematiksel yetkinliğini çıkarımsal bir mantıkla savunmakta ancak bunu kesin bir bilgi olarak sunmaktan kaçınmaktadır.",
-         "Konuşmacı, Sinan’ın eserlerinin niteliğinden çok sayısına odaklanarak büyüklüğünü ön plana çıkarmaktadır."
+         "Konuşmacı, Mimar Sinan’ın matematik dehası olduğunu kesin ve belgelenmiş bir bilgi olarak sunuyor.",
+         "Konuşmacı, Sinan’ın matematik yetkinliğini çıkarımla savunuyor ama kesin bilgi olarak sunmuyor.",
+         "Konuşmacı, Sinan’ın büyüklüğünü eserlerinin niteliğinden çok sayısıyla açıklamaya çalışıyor."
         ],
         "a": 1,
         "e": "Notiq «bilmiyorum ama olması lazım» deydi — aniq maʼlumot sifatida emas, mantiqiy xulosa sifatida: B."
@@ -2644,9 +2644,9 @@ var MOCK = {
        {
         "q": "Metne göre sanayi sonrası toplumda bireyden beklenen temel niteliklerin ortak paydası nedir?",
         "o": [
-         "Uzmanlaşmış teknik beceri ve iş verimliliğine odaklanma",
+         "Uzmanlaşmış teknik beceri, disiplin ve iş verimliliğine odaklanma",
          "Esneklik, özerklik, iletişim ve iş birliği gibi dinamik yetkinlikler",
-         "Standart sınav başarısı ve akademik bilgi birikimi"
+         "Standart sınav başarısı, ezber gücü ve akademik bilgi birikimi"
         ],
         "a": 1,
         "e": "Ijodkorlik, tanqidiy fikrlash, moslashuvchanlik, mustaqillik, muloqot, hamkorlik: B."
@@ -2654,8 +2654,8 @@ var MOCK = {
        {
         "q": "Postmodernizmin eğitim felsefesi olarak eleştirilmesinin temel gerekçesi nedir?",
         "o": [
-         "Öğrenci merkezli yaklaşımı ön plana çıkararak öğretmenin rolünü sınırlaması",
-         "Eğitimsel çıkarımlarının yetersiz kalması, ağırlıklı olarak siyasal, sosyal ve ekonomik alanlara yönelmesi",
+         "Öğrenci merkezli yaklaşımı öne çıkararak öğretmenin rolünü fazlasıyla sınırlaması",
+         "Eğitimsel çıkarımlarının zayıf kalıp siyasal, sosyal ve ekonomik alanlara yönelmesi",
          "Evrensel bilgi anlayışını tamamen reddederek kültürel göreceliği mutlaklaştırması"
         ],
         "a": 1,
@@ -2665,8 +2665,8 @@ var MOCK = {
         "q": "Postmodern eğitim anlayışında “görecelik” kavramının program tasarımına yansıması nasıl yorumlanabilir?",
         "o": [
          "Programın sabit ve herkese eşit biçimde uygulanan bir çerçeve içinde tutulması gerektiği",
-         "Farklı kültürel değerlerin ve bireysel gerçekliklerin programa yansıtılmasını zorunlu kılan esnek bir yaklaşım",
-         "Bilimsel bilginin programdaki ağırlığının artırılarak göreceliğin sınırlandırılması"
+         "Farklı kültürel değerleri ve bireysel gerçeklikleri programa yansıtan esnek bir yaklaşım",
+         "Bilimsel bilginin programdaki ağırlığı artırılarak göreceliğin olabildiğince sınırlandırılması"
         ],
         "a": 1,
         "e": "Dasturlarda koʻp qirralilik va koʻp madaniyatlilik, nisbiylik va individuallik — moslashuvchan yondashuv: B."
@@ -2865,10 +2865,10 @@ var MOCK = {
        {
         "q": "Damasio’nun araştırması, aşağıdakilerden hangisini en doğrudan sorgulamaktadır?",
         "o": [
-         "Duyguların karar almayı her zaman olumsuz etkilediği düşüncesini",
-         "Entelektüel kapasitenin tek başına iyi karar almak için yeterli olduğu varsayımını",
-         "Amigdalanın uzun vadeli planlamada belirleyici rol oynadığı görüşünü",
-         "Farkındalık egzersizlerinin beyin hasarını telafi edebildiği iddiasını"
+         "Duyguların karar alma sürecini her zaman olumsuz yönde etkilediği düşüncesini",
+         "Entelektüel kapasitenin tek başına iyi karar için yeterli olduğu varsayımını",
+         "Amigdalanın uzun vadeli planlamada tek başına belirleyici rol oynadığı görüşünü",
+         "Farkındalık egzersizlerinin beyin hasarını tamamen telafi edebildiği iddiasını"
         ],
         "a": 1,
         "e": "Bemorlarning zakovati joyida (testlarda normal ball), lekin oddiy qaror ham qabul qila olmagan — demak, aql oʻzi yetarli emas: B. A ham yaqin, lekin «en doğrudan» — B."
@@ -2876,9 +2876,9 @@ var MOCK = {
        {
         "q": "Metne göre ‘zamansal indirim’ eğilimi modern insanda neden sorun yaratmaktadır?",
         "o": [
-         "Bu eğilim, beynin ödül merkezlerinin tamamen işlevsiz kalmasına yol açar.",
-         "Atalarımızdan miras kalan bu mekanizma, uzun vadeli hedefler gerektiren günümüz yaşamıyla çelişir.",
-         "Anlık ödüller prefrontal korteksi kalıcı olarak hasar görmeye zorlar.",
+         "Bu eğilim, zamanla beynin ödül merkezlerinin tamamen işlevsiz kalmasına yol açar.",
+         "Atalardan kalan bu mekanizma, uzun vadeli hedefler isteyen günümüz yaşamıyla çelişir.",
+         "Anlık ödüller prefrontal korteksin kalıcı olarak hasar görmesine neden olmaktadır.",
          "Bu eğilim yalnızca finansal kararlarda etkili olup diğer alanlarda gözlemlenmez."
         ],
         "a": 1,
@@ -2887,10 +2887,10 @@ var MOCK = {
        {
         "q": "Kahneman’ın Sistem 1 ve Sistem 2 ayrımı hakkında metinden çıkarılabilecek en doğru yargı hangisidir?",
         "o": [
-         "Her iki sistem de tamamen bağımsız çalışır ve birbirini hiç etkilemez.",
+         "Her iki sistem de tamamen bağımsız çalışır ve birbirini hiçbir koşulda etkilemez.",
          "Sistem 2, insanı her zaman Sistem 1’den daha iyi kararlara ulaştırır.",
          "Bu çerçeve karar almayı anlamada yararlı olmakla birlikte gerçekliği tam olarak yansıtmaz.",
-         "Kahneman’ın modeli nörobilimciler tarafından tamamen geçersiz kabul edilmektedir."
+         "Kahneman’ın modeli nörobilimciler tarafından tamamen ve kesin olarak geçersiz kabul edilmektedir."
         ],
         "a": 2,
         "e": "Bugungi neyrobiologlar bu ajratish amalda ancha murakkab ekanini va ikki tizim koʻpincha birga ishlashini eslatadi — C."
@@ -2952,9 +2952,9 @@ var MOCK = {
         "q": "Bu metnin ana fikrini en doğru ifade eden seçenek hangisidir?",
         "o": [
          "Dijital teknoloji eğitimdeki fırsat eşitsizliğini ortadan kaldırabilir; asıl mesele araçların yaygınlaştırılmasıdır.",
-         "Eğitimde dijital dönüşüm; pedagojik kanıt, veri yönetişimi, öğretmen özerkliği ve eşitlik boyutlarını kapsayan çok katmanlı bir zorluktur.",
-         "Kovid-19 salgını, teknolojinin eğitime entegrasyonunun başarılı olamayacağını kanıtlamıştır.",
-         "Yapay zekâ destekli platformlar öğretmenin rolünü gereksiz kılacak düzeyde etkilidir."
+         "Eğitimde dijital dönüşüm; kanıt, veri, öğretmen özerkliği ve eşitlik boyutları olan çok katmanlı bir zorluktur.",
+         "Kovid-19 salgını, teknolojinin eğitime entegrasyonunun hiçbir koşulda başarılı olamayacağını kanıtlamıştır.",
+         "Yapay zekâ destekli platformlar, öğretmenin sınıftaki rolünü tamamen gereksiz kılacak kadar etkilidir."
         ],
         "a": 1,
         "e": "Matn kanit (A), tenglik (B), maʼlumotlar (C), oʻqituvchi avtonomiyasi (D) va qadriyatlar (E) haqida — koʻp qatlamli muammo: B."
@@ -2963,8 +2963,8 @@ var MOCK = {
         "q": "Yazar metnin tamamında aşağıdakilerden hangisini savunmaktadır?",
         "o": [
          "Edtech şirketlerinin araştırmaları bağımsız çalışmalarla örtüştüğünden politika yapımında esas alınabilir.",
-         "Dijital araçlar pedagojik amaç değil araç olarak konumlandırıldığında ve eşitlik vizyonuyla birleştirildiğinde eğitime değer katabilir.",
-         "Uzaktan öğrenme altyapısı güçlendirildiğinde dijital uçurum kendiliğinden kapanacaktır.",
+         "Dijital araçlar amaç değil araç olarak görülüp eşitlik vizyonuyla birleşirse eğitime değer katabilir.",
+         "Uzaktan öğrenme altyapısı güçlendirildiğinde dijital uçurum herhangi bir müdahaleye gerek kalmadan kapanacaktır.",
          "Öğrenci verilerinin toplanması pedagojik açıdan yararlı olduğundan normatif sorular ikincil planda kalmalıdır."
         ],
         "a": 1,
@@ -2973,10 +2973,10 @@ var MOCK = {
        {
         "q": "Metnin tamamından hareketle hangi çıkarım en güçlü biçimde desteklenmektedir?",
         "o": [
-         "Dijital dönüşümün başarısı teknolojinin niteliğine bağlıdır; değer tercihlerinin belirleyiciliği sınırlıdır.",
-         "Pedagojik etkinlik, veri yönetişimi, öğretmen özerkliği ve eşitlik boyutları birbirine bağlıdır; dönüşümün yönünü teknik kapasite değil, toplumsal değer tercihleri belirler.",
+         "Dijital dönüşümün başarısı teknolojinin niteliğine bağlıdır; değer tercihlerinin belirleyiciliği ise oldukça sınırlı kalmaktadır.",
+         "Etkinlik, veri, öğretmen özerkliği ve eşitlik birbirine bağlıdır; dönüşümün yönünü teknik kapasite değil, değer tercihleri belirler.",
          "Meta-analitik çalışmaların edtech etkisini sınırlı bulması, dijital araçların hiçbir koşulda etkili olamayacağı anlamına gelir.",
-         "Öğretmenlerin ticari araştırmalara eleştirel yaklaşması mesleki gelişimlerini olumsuz etkiler."
+         "Öğretmenlerin edtech şirketlerinin ticari araştırmalarına eleştirel yaklaşması, mesleki gelişimlerini olumsuz etkilemektedir."
         ],
         "a": 1,
         "e": "«Dijital geleceği belirleyecek olan araçlar ya da teknolojik kapasite değil … toplumsal tercihlerdir» — B."
@@ -3251,7 +3251,7 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Bu konu çok önemli, herkesin bilmesi lazım.",
-         "Bu konuşmayı yarın da yapabiliriz, acele etme.",
+         "Bu konuşmayı yarın da yapabiliriz, hiç acele etmene gerek yok.",
          "Çok uzun süredir içimde tutuyordum, artık söylemeliyim."
         ],
         "a": 2,
@@ -3300,9 +3300,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Size sürpriz yapmak istedim ama sonradan düşüncesizce davrandığımı anladım.",
-         "Ziyaretleri önceden planlamak her zaman daha iyi olur.",
-         "O gün sizi görmek çok güzel oldu, hep böyle gelelim."
+         "Sürpriz yapmak istedim ama düşüncesizce davrandığımı sonra anladım.",
+         "Ziyaretleri önceden planlamak bence her zaman daha iyi bir fikirdir.",
+         "O gün sizi görmek çok güzeldi, bundan sonra hep birlikte gelelim."
         ],
         "a": 0,
         "e": "Savol: «Neden haber vermeden geldin o gün?» — «Sizni xursand qilmoqchi edim, keyin oʻylamay ish qilganimni tushundim»."
@@ -3574,7 +3574,7 @@ var MOCK = {
         "q": "Konuşmacı ışık hızını aşmanın fiziksel olarak neden imkânsız olduğunu açıklarken hangi argümanı kullanmaktadır?",
         "o": [
          "Işık hızına ulaşıldığında zamanın tamamen durduğunu ve ilerlemenin olanaksız hâle geldiğini",
-         "Hız arttıkça kütlenin de artmasının ve ışık hızında kütlenin sonsuza ulaşmasının böyle bir hareketi imkânsız kıldığını",
+         "Hız arttıkça kütlenin büyüdüğünü ve ışık hızında sonsuza ulaşan kütlenin hareketi imkânsız kıldığını",
          "Işık hızında hareket eden bir cismin enerjisinin tükeneceğini ve durma noktasına geleceğini"
         ],
         "a": 1,
@@ -3615,8 +3615,8 @@ var MOCK = {
         "h": "3-suhbat · Hesap",
         "q": "Konuşmacı hesabı arkadaşlarına söylemek yerine garsondan yardım istemeyi tercih etmiştir. Bu tercih onun hakkında ne söylemektedir?",
         "o": [
-         "Arkadaşlarına güvenmediği için sorunu kendi başına çözmeye çalıştığını",
-         "Geleneği bozmamak ve misafirperver görünümünü korumak adına kişisel zorluğunu gizlemeyi seçtiğini",
+         "Arkadaşlarına güvenmediği için sorunu tek başına, kimseye söylemeden çözmeye çalıştığını",
+         "Geleneği bozmamak ve misafirperverliğini korumak için zorluğunu gizlemeyi seçtiğini",
          "Garsonun daha önce de benzer durumlarda yardım ettiğini bildiği için ona başvurduğunu"
         ],
         "a": 1,
@@ -3690,8 +3690,8 @@ var MOCK = {
         "q": "Metnin genelinde virüslerin biyolojik mücadele aracı olarak öne çıkarılmasının ardındaki ortak gerekçe aşağıdakilerden hangisidir?",
         "o": [
          "Virüslerin kimyasal yöntemlere kıyasla daha hızlı ve kesin sonuç vermesi",
-         "Kimyasal müdahalelerin çevre ve ekosistem üzerindeki olumsuz etkilerinden kaçınma isteği",
-         "Virüslerin hedef türler dışındaki canlılara hiçbir zarar vermemesi"
+         "Kimyasal müdahalelerin çevreye ve ekosisteme verdiği zarardan kaçınma isteği",
+         "Virüslerin hedef türler dışındaki hiçbir canlıya ve bitkiye zarar vermemesi"
         ],
         "a": 1,
         "e": "Hamma misollarda maqsad — kimyoviy dorilarning atrof-muhit va tabiatga zararidan qochish: B."
@@ -3700,8 +3700,8 @@ var MOCK = {
         "q": "Metnin bütünü değerlendirildiğinde virüslerin insan hayatındaki rolüne ilişkin en kapsamlı yargı hangisidir?",
         "o": [
          "Virüsler yalnızca hastalık etkeni olduklarından kontrolsüz kullanımları ciddi riskler doğurur.",
-         "Virüsler doğru koşullarda yönetildiğinde ekolojik sorunlara çözüm üretebilecek biyolojik araçlara dönüşebilir.",
-         "Virüslerin yararlı amaçlarla kullanımı kimyasal yöntemlerin önüne geçecek düzeye ulaşmıştır."
+         "Doğru koşullarda yönetilen virüsler ekolojik sorunlara çözüm üreten biyolojik araçlara dönüşebilir.",
+         "Virüslerin yararlı amaçlarla kullanımı, kimyasal yöntemlerin önüne geçecek bir düzeye çoktan ulaşmıştır."
         ],
         "a": 1,
         "e": "Viruslar toʻgʻri boshqarilsa, ekologik muammolarga yechim boʻladigan biologik vositaga aylanadi: B."
@@ -3911,7 +3911,7 @@ var MOCK = {
        {
         "q": "Bağırsağın ‘ikinci beyin’ olarak adlandırılmasının temel nedeni metinde nasıl açıklanmaktadır?",
         "o": [
-         "Bağırsak, beyin gibi bilinçli düşünce ve karar alma süreçlerini yönetmektedir.",
+         "Bağırsak, beyin gibi bilinçli düşünce ve karar alma süreçlerini tek başına yönetmektedir.",
          "Bağırsak-beyin ekseninde sinyaller yalnızca bağırsaktan beyne doğru iletilmektedir.",
          "Bağırsak yaklaşık beş yüz milyon nöron içermekte ve çift yönlü sinyal iletimini sağlamaktadır.",
          "Bağırsak, beyinden daha fazla nörotransmitter üretmektedir."
@@ -3987,9 +3987,9 @@ var MOCK = {
         "q": "Bu metnin genel ana fikrini en doğru biçimde ifade eden seçenek hangisidir?",
         "o": [
          "Küresel ekonomik eşitsizlik yalnızca bir dağıtım sorunudur; yeniden dağıtım politikaları hayata geçirildiğinde diğer tüm sorunlar kendiliğinden çözülecektir.",
-         "Ekonomik eşitsizlik; servet yoğunlaşması, fırsat uçurumu, vergi arbitrajı ve teknolojinin çifte etkisiyle demokratik yönetişimi de tehdit eden çok katmanlı bir yapısal sorundur ve güç dengelerinin doğrudan ele alınmasını gerektirmektedir.",
-         "İskandinav modelleri evrensel olarak uygulanabilir olduğundan tüm ülkeler bu modeli benimsediğinde eşitsizlik sorunu çözüme kavuşacaktır.",
-         "Teknolojik ilerleme ekonomik fırsatları demokratikleştirdiğinden eşitsizlik sorunu uzun vadede kendiliğinden azalacaktır."
+         "Eşitsizlik; servet yoğunlaşması, fırsat uçurumu, vergi arbitrajı ve teknolojinin etkisiyle demokrasiyi tehdit eden yapısal bir sorundur ve güç dengeleri ele alınmalıdır.",
+         "İskandinav modelleri evrensel olarak uygulanabilir olduğundan, tüm ülkeler bu modeli benimsediğinde eşitsizlik sorunu kısa sürede çözüme kavuşacaktır.",
+         "Teknolojik ilerleme ekonomik fırsatları giderek demokratikleştirdiğinden, eşitsizlik sorunu uzun vadede herhangi bir müdahale olmadan kendiliğinden azalacaktır."
         ],
         "a": 1,
         "e": "Matn har xatboshida boshqa jihatni koʻrsatadi va xulosa — kuch muvozanatini bevosita hal qilish: B."
@@ -3997,9 +3997,9 @@ var MOCK = {
        {
         "q": "Yazar, ekonomik eşitsizlikle mücadele konusunda metnin tamamında aşağıdakilerden hangisini savunmaktadır?",
         "o": [
-         "Ekonomik büyüme sağlandığında eşitsizlik kendiliğinden azalacağından yapısal müdahalelere gerek yoktur.",
-         "Vergi politikası teknik bir kalibrasyon meselesi olduğundan siyasi müzakere olmadan uzmanlar tarafından belirlenmelidir.",
-         "Eşitsizliği azaltmak için piyasa çıktıları üzerinde değil, sistemin bünyesindeki güç asimetrileri, kurumsal çerçeve ve yapısal engeller üzerinde doğrudan çalışılması gerekmektedir.",
+         "Ekonomik büyüme sağlandığında eşitsizlik zamanla kendiliğinden azalacağından, yapısal ve kurumsal müdahalelere hiç gerek kalmayacaktır.",
+         "Vergi politikası yalnızca teknik bir kalibrasyon meselesi olduğundan, siyasi müzakereye gerek duyulmadan uzmanlarca belirlenmelidir.",
+         "Eşitsizliği azaltmak için piyasa çıktıları değil, sistemdeki güç asimetrileri, kurumsal çerçeve ve yapısal engeller doğrudan ele alınmalıdır.",
          "Dijital araçların fırsatları demokratikleştirmesi eşitsizlik sorununu büyük ölçüde çözdüğünden yapısal dönüşüm öncelikleri yeniden değerlendirilmelidir."
         ],
         "a": 2,
@@ -4008,9 +4008,9 @@ var MOCK = {
        {
         "q": "Metnin tamamından hareketle aşağıdaki çıkarımların hangisi en güçlü biçimde desteklenmektedir?",
         "o": [
-         "Ekonomik eşitsizlik; servetin yapısal birikimi, fırsat engellerinin kuşaklar boyu aktarımı, vergi arbitrajı ve teknolojinin çifte etkisiyle birbirine bağlı bir sorun ağı oluşturmakta ve tek bir politika aracının kapasitesini aşmaktadır.",
-         "Liyakat sistemi gerçek anlamda işlediğinden kuşaklar arası hareketlilikteki sınırlılıklar bireysel çabadaki farklılıklarla açıklanabilir.",
-         "Küresel asgari kurumlar vergisi hayata geçirildiğinde ekonomik eşitsizliğin temel dinamikleri büyük ölçüde giderilecektir.",
+         "Eşitsizlik; servet birikimi, fırsat engellerinin kuşaktan kuşağa aktarımı, vergi arbitrajı ve teknolojinin çifte etkisiyle bağlı bir sorun ağıdır ve tek bir politika aracını aşar.",
+         "Liyakat sistemi gerçek anlamda işlediğinden, kuşaklar arası hareketlilikteki sınırlılıklar büyük ölçüde bireysel çabadaki farklılıklarla açıklanabilir.",
+         "Küresel asgari kurumlar vergisi hayata geçirildiğinde, ekonomik eşitsizliğin temel dinamikleri büyük ölçüde ve kısa sürede giderilecektir.",
          "Teknolojinin hem eşitsizliği azaltma hem de derinleştirme kapasitesine sahip olması, dijitalleşmenin eşitsizlik üzerindeki etkisinin öngörülemez olduğu anlamına gelmektedir."
         ],
         "a": 0,
@@ -4264,8 +4264,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Dersler çok zor geçti.",
-         "Hocamız çok anlayışlıdır.",
+         "Dersler bu dönem çok zor geçti.",
+         "Hocamız çok anlayışlı ve sabırlıdır.",
          "Pazartesi ve çarşamba sabahları."
         ],
         "a": 2,
@@ -4327,8 +4327,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Kitapları kütüphaneden aldım.",
-         "Kitaplar çok pahalıydı.",
+         "Kitapları okulun kütüphanesinden ödünç aldım.",
+         "Kitaplar biraz pahalıydı ama hepsini aldım.",
          "Her gece yatmadan önce iki saat okudum."
         ],
         "a": 2,
@@ -4349,8 +4349,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Sınıfın en yüksek notunu ben aldım.",
-         "Öğretmenim yarın izinli.",
-         "Teşekkür ederim, sen de."
+         "Öğretmenim yarın izinli, ders yapılmayacak.",
+         "Teşekkür ederim, ben de seni tebrik ederim."
         ],
         "a": 0,
         "e": "Savol: «Öğretmenin seni neden tebrik etti?» (oʻqituvching seni nega tabrikladi?) — sabab: sinfda eng yuqori bahoni olganman: A.",
@@ -4369,9 +4369,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Derslere internetten katılıyorum.",
+         "Derslere her gün internetten bağlanıp katılıyorum.",
          "Başta zorlandım ama artık evden çalışmak hoşuma gidiyor.",
-         "Bilgisayarım yeni değil."
+         "Bilgisayarım yeni değil ama hızlı çalışıyor."
         ],
         "a": 1,
         "e": "Savol: «Çevrim içi derslere alışabildin mi?» (onlayn darslarga koʻnika oldingmi?) — B: avval qiynaldim, endi yoqyapti. A savolni takrorlaydi, javob emas.",
@@ -4391,7 +4391,7 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Yeni dil kursu yarın başlıyor.",
-         "O dili on yaşında öğrenmeye başladım.",
+         "O dili on yaşında, okulda öğrenmeye başladım.",
          "Başta zorlandım ama zamanla dilim çözüldü."
         ],
         "a": 2,
@@ -4411,9 +4411,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Burs başvurusu dün sona erdi.",
+         "Burs başvuruları dün akşam saat beşte sona erdi.",
          "Bir yıl boyunca gece gündüz demeden çalıştım.",
-         "Bursla yurt dışına gideceğim."
+         "Bu bursla gelecek yıl yurt dışına gideceğim."
         ],
         "a": 1,
         "e": "Savol: «Bu bursu kazanmak için ne kadar çalıştın?» (bu grantni yutish uchun qancha ishlading?) — «gece gündüz demeden» — kechayu kunduz: B.",
@@ -4811,8 +4811,8 @@ var MOCK = {
        {
         "q": "Oya Hanım’ın mezuniyet sonrası planı hakkında hangisi doğrudur?",
         "o": [
-         "Üniversitede öğretim üyesi olmak istiyor.",
-         "Kendi özel okulunu açmayı düşünüyor.",
+         "Akademide kalıp üniversitede öğretim üyesi olmak istiyor.",
+         "Kendi özel okulunu açıp orada müdür olmayı düşünüyor.",
          "Öğretmenler için uygulamaya dönük bir program hazırlamak istiyor."
         ],
         "a": 2,
@@ -4865,8 +4865,8 @@ var MOCK = {
         "q": "Öğretmenin önerilerinden biri hangisidir?",
         "o": [
          "Öğrenciyi okuldaki bir kulübe katılmaya teşvik etmek",
-         "Öğrenciyi başka bir sınıfa aldırmak",
-         "Öğrenciye özel matematik dersi aldırmak"
+         "Öğrenciyi başka bir şubeye ve öğretmene aldırmak",
+         "Öğrenciye her hafta özel matematik dersi aldırmak"
         ],
         "a": 0,
         "e": "Oʻqituvchi psixolog bilan uchrashuv va «bilim kulübü»ga taklif qilishni taklif qiladi: A."
@@ -4874,9 +4874,9 @@ var MOCK = {
        {
         "q": "Tolga Bey’e göre platformda kurs tamamlama oranının yüksek olmasının nedeni nedir?",
         "o": [
-         "Kursların tamamen ücretsiz olması",
-         "Öğrencilerin gruplara ayrılıp mentorlar tarafından takip edilmesi",
-         "Videoların uzun ve ayrıntılı olması"
+         "Kursların tamamen ücretsiz ve sertifikalı olması",
+         "Öğrencilerin küçük gruplarda mentorlarca takip edilmesi",
+         "Videoların uzun, ayrıntılı ve eğlenceli olması"
         ],
         "a": 1,
         "e": "«Öğrencileri küçük gruplara ayırıp her gruba bir mentor atayarak başardık»: B. Videolar esa qisqa (10 daqiqagacha).",
@@ -4917,8 +4917,8 @@ var MOCK = {
        {
         "q": "Platformun yeni sürümü hangi soruna çözüm getirmeyi amaçlamaktadır?",
         "o": [
-         "Videoların çok kısa olması",
-         "Mentor sayısının yetersizliği",
+         "Videoların çok kısa ve yüzeysel kalması",
+         "Mentor sayısının öğrenci sayısına yetmemesi",
          "Kırsal bölgelerdeki zayıf internet bağlantısı"
         ],
         "a": 2,
@@ -4982,9 +4982,9 @@ var MOCK = {
        {
         "q": "Ebbinghaus’un deneyinde anlamsız heceler kullanmasının amacı nedir?",
         "o": [
-         "Deneyi daha kısa sürede tamamlamak",
-         "Önceki bilgi ve çağrışımların sonuçları etkilemesini engellemek",
-         "Belleğin dil öğrenmedeki rolünü ölçmek"
+         "Deneyi daha kısa sürede ve daha az emekle tamamlamak",
+         "Önceki bilgi ve çağrışımların sonucu etkilemesini önlemek",
+         "Belleğin yabancı dil öğrenmedeki rolünü ölçebilmek"
         ],
         "a": 1,
         "e": "«Anlamsız heceler seçmesinin nedeni, önceki bilgilerin ve çağrışımların sonuçları etkilemesini önlemekti»: B."
@@ -5002,8 +5002,8 @@ var MOCK = {
        {
         "q": "Konuşmacıya göre tekrarın unutma üzerindeki etkisi nedir?",
         "o": [
-         "Tekrar sayısı arttıkça bilgi daha hızlı unutulur.",
-         "Tekrar yalnızca ilk gün yapıldığında etkilidir.",
+         "Tekrar sayısı arttıkça bilgi beklenenden daha hızlı unutulur.",
+         "Tekrar yalnızca öğrenilen ilk gün yapıldığında etkili olur.",
          "Doğru zamanda yapılan her tekrar bir sonraki unutmayı geciktirir."
         ],
         "a": 2,
@@ -5032,8 +5032,8 @@ var MOCK = {
        {
         "q": "Ebbinghaus’un deneyinin sınırlılığı olarak hangisi belirtilmiştir?",
         "o": [
-         "Deneyin yalnızca araştırmacının kendisi üzerinde yapılmış olması",
-         "Deneyin çok kısa bir süre sürmesi",
+         "Deneyin yalnızca araştırmacının kendisi üzerinde yapılması",
+         "Deneyin çok kısa bir sürede ve az heceyle yapılması",
          "Sonuçların sonraki çalışmalarla çürütülmüş olması"
         ],
         "a": 0,
@@ -5227,10 +5227,10 @@ var MOCK = {
        {
         "q": "Metne göre yirminci yüzyılın başındaki araştırmaların yanıltıcı olmasının nedeni nedir?",
         "o": [
-         "Araştırmaların yalnızca yetişkinlerle yapılması",
-         "Testlerin çocukların iyi bilmediği dilde yapılması ve ekonomik koşulların göz ardı edilmesi",
-         "İki dilli çocukların testlere katılmayı reddetmesi",
-         "Araştırmacıların tek bir ülkeden veri toplaması"
+         "Araştırmaların yalnızca yetişkinlerle ve tek dilli kişilerle yapılması",
+         "Testlerin çocukların bilmediği dilde yapılması, ekonomik durumun yok sayılması",
+         "İki dilli çocukların testlere katılmayı reddetmesi ve yarıda bırakması",
+         "Araştırmacıların tek bir ülkeden ve tek bir okuldan veri toplaması"
         ],
         "a": 1,
         "e": "«Testler çocukların iyi bilmediği dilde yapılmış, ailelerin ekonomik durumu ise hiç hesaba katılmamıştı»: B."
@@ -5238,10 +5238,10 @@ var MOCK = {
        {
         "q": "Bilim insanları iki dilli çocukların dikkat konusundaki başarısını neyle açıklıyor?",
         "o": [
-         "Bu çocukların daha erken yaşta okula başlamasıyla",
-         "Ailelerin bu çocuklarla daha fazla vakit geçirmesiyle",
-         "Beynin bir dili etkinleştirip diğerini bastırma çabasının bir egzersiz işlevi görmesiyle",
-         "İki dilli çocukların doğuştan daha zeki olmasıyla"
+         "Bu çocukların okula daha erken yaşta başlayıp daha çok ders görmesiyle",
+         "Ailelerin bu çocuklarla her gün daha fazla vakit geçirip ilgilenmesiyle",
+         "Beynin bir dili açıp diğerini bastırma çabasının egzersiz işlevi görmesiyle",
+         "İki dilli çocukların doğuştan daha zeki ve dikkatli olmalarıyla"
         ],
         "a": 2,
         "e": "Miya doim bir tilni faollashtirib, ikkinchisini bostiradi — bu «günlük egzersiz»: C."
@@ -5260,9 +5260,9 @@ var MOCK = {
        {
         "q": "Yazara göre ailelerin dikkat etmesi gereken en önemli nokta hangisidir?",
         "o": [
-         "Mutlaka «bir ebeveyn, bir dil» yöntemini uygulamak",
-         "İkinci dili yalnızca ödevler aracılığıyla öğretmek",
-         "Çocuğun iki dili karıştırmasını hemen düzeltmek",
+         "Mutlaka ve her koşulda «bir ebeveyn, bir dil» yöntemini uygulamak",
+         "İkinci dili yalnızca okul ödevleri aracılığıyla öğretmeye çalışmak",
+         "Çocuğun iki dili karıştırdığı her durumda onu hemen düzeltmek",
          "Çocuğun iki dille de yeterli ve anlamlı biçimde karşılaşmasını sağlamak"
         ],
         "a": 3,
@@ -5313,10 +5313,10 @@ var MOCK = {
        {
         "q": "Metnin ana fikri aşağıdakilerden hangisidir?",
         "o": [
-         "Diplomalar değerini tamamen yitirmiştir ve üniversiteler yakında kapanacaktır.",
-         "Üniversiteler, mesleki beceri ile temel araştırma misyonunu dengeleyen esnek bir yapıya evrilmek zorundadır.",
-         "Sertifika programları üniversitelerin yerini almalıdır.",
-         "Teknoloji şirketleri üniversitelerin müfredatını belirlemelidir."
+         "Diplomalar değerini tamamen yitirmiştir ve üniversiteler yakında kapanmak zorunda kalacaktır.",
+         "Üniversiteler, mesleki beceri ile temel araştırmayı dengeleyen esnek bir yapıya dönüşmelidir.",
+         "Kısa sertifika programları gelecekte üniversitelerin yerini tamamen almalıdır.",
+         "Teknoloji şirketleri üniversitelerin müfredatını doğrudan kendileri belirlemelidir."
         ],
         "a": 1,
         "e": "Matn ikki tomonni koʻrsatadi (B, D — oʻzgarish zarur; C — fundamental tadqiqot muhim) va E da sintez: B."
@@ -5335,10 +5335,10 @@ var MOCK = {
        {
         "q": "Yazar, C paragrafında temel araştırmaların önemini hangi gerekçeyle savunmaktadır?",
         "o": [
-         "Temel araştırmaların üniversitelere doğrudan gelir sağlaması",
-         "Temel araştırmaların öğrenci sayısını artırması",
-         "Şirketlerin temel araştırmalara yatırım yapmayı reddetmesi",
-         "Bugünkü pek çok teknolojinin, başta pratik amacı olmayan akademik çalışmalara dayanması"
+         "Temel araştırmaların üniversitelere patentler aracılığıyla doğrudan gelir sağlaması",
+         "Temel araştırmaların üniversitelere gelen öğrenci sayısını önemli ölçüde artırması",
+         "Özel şirketlerin temel araştırmalara yatırım yapmayı açıkça reddetmesi",
+         "Bugünkü pek çok teknolojinin pratik amacı olmayan akademik çalışmalara dayanması"
         ],
         "a": 3,
         "e": "«Pek çok teknolojinin kökeninde… hiçbir pratik amacı olmayan akademik çalışmalar bulunmaktadır»: D."
@@ -5595,9 +5595,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Geçen hafta telefonuma indirdim.",
-         "Genellikle yabancı dildeki makaleleri özetletmek için.",
-         "Uygulama tamamen ücretsiz."
+         "Geçen hafta telefonuma indirdim, çok beğendim.",
+         "Genellikle yabancı makaleleri özetletmek için.",
+         "Uygulama tamamen ücretsiz, sen de indirebilirsin."
         ],
         "a": 1,
         "e": "Savol: «Bu yapay zekâ uygulamasını en çok ne için kullanıyorsun?» (bu ilovadan koʻproq nima uchun foydalanasan?) — maqsad: maqolalarni qisqartirish: B.",
@@ -5618,7 +5618,7 @@ var MOCK = {
         "o": [
          "Her zaman başka kaynaklardan kontrol ederim.",
          "Robot bana çok hızlı cevap verdi.",
-         "Evet, dün onunla uzun uzun konuştum."
+         "Evet, dün onunla uzun uzun konuştum, çok eğlendim."
         ],
         "a": 0,
         "e": "Savol: «Sohbet robotunun verdiği bilgilere güveniyor musun?» (chat-botning maʼlumotlariga ishonasanmi?) — A: har doim boshqa manbalardan tekshiraman.",
@@ -5658,9 +5658,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "İşime her sabah otobüsle gidiyorum.",
-         "Hiç sanmıyorum; o rutin işleri yapar, ben de yaratıcı işlere odaklanırım.",
-         "Yeni bir iş arıyorum ama henüz bulamadım."
+         "İşime her sabah otobüsle gidiyorum, yarım saat sürüyor.",
+         "Sanmıyorum; o rutin işleri yapar, ben yaratıcı işlere odaklanırım.",
+         "Yeni bir iş arıyorum ama henüz uygun bir şey bulamadım."
         ],
         "a": 1,
         "e": "Savol: «Sence yapay zekâ senin işini elinden alır mı?» (sunʼiy intellekt ishingni tortib oladimi?) — B: yoʻq, u bir xil ishlarni qiladi, men ijodiy ishga eʼtibor beraman.",
@@ -5680,8 +5680,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Harita güncel değilmiş; yeni açılan köprüyü göstermiyordu.",
-         "Yolculuk üç saat sürdü.",
-         "Bir dahaki sefere trenle giderim."
+         "Yolculuk tam üç saat sürdü, çok yorulduk.",
+         "Bir dahaki sefere navigasyon yerine trenle gitmeyi düşünüyorum."
         ],
         "a": 0,
         "e": "Savol: «Navigasyon uygulaması seni neden yanlış yola soktu?» (navigator nega adashtirdi?) — sabab: xarita yangilanmagan: A.",
@@ -5700,9 +5700,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Programı kardeşim önerdi.",
+         "Programı kardeşim önerdi, o da işinde kullanıyor.",
          "Denedim; çeviriler o kadar iyi ki ağzım açık kaldı.",
-         "Çeviri yapmak için sözlük kullanıyorum."
+         "Çeviri yaparken hâlâ kâğıt sözlük kullanıyorum."
         ],
         "a": 1,
         "e": "Savol: «Yeni çeviri programını denedin mi, nasıl buldun?» (yangi tarjima dasturini sinab koʻrdingmi?) — «ağzım açık kaldı» — hayratdan ogʻzim ochilib qoldi: B.",
@@ -5721,8 +5721,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Fotoğraf makinem çok eski.",
-         "Bu fotoğrafları tatilde çektik.",
+         "Fotoğraf makinem çok eski, yenisini alacağım.",
+         "Bu fotoğrafları geçen yaz tatilde birlikte çektik.",
          "Hiç kimse; bir uygulama otomatik olarak düzenledi."
         ],
         "a": 2,
@@ -5742,8 +5742,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Çocuklarım ilkokula gidiyor.",
-         "Ekranımızı geçen yıl yeniledik.",
+         "Çocuklarım bu yıl ikisi de ilkokula başladı.",
+         "Ekranımızı geçen yıl daha büyüğüyle değiştirdik.",
          "Endişeleniyorum, bu yüzden günde bir saatle sınırladık."
         ],
         "a": 2,
@@ -6152,9 +6152,9 @@ var MOCK = {
        {
         "q": "Kadın, sanal asistandan neden şikâyetçidir?",
         "o": [
-         "Asistanın şifresini kendisine sormadan değiştirmesi",
-         "Asistanın yanlış bakiye bilgisi vermesi",
-         "Asistanın sürekli aynı soruları sorup onu bir insana yönlendirmemesi"
+         "Asistanın şifresini kendisine sormadan değiştirmiş olması",
+         "Asistanın ona hesabıyla ilgili yanlış bakiye bilgisi vermesi",
+         "Asistanın aynı soruları sorup onu bir insana yönlendirmemesi"
         ],
         "a": 2,
         "e": "«Sürekli aynı soruları soruyor, bir türlü bir insanla görüşemedim»: C.",
@@ -6206,8 +6206,8 @@ var MOCK = {
         "q": "Murat Bey’e göre sürücüsüz araçların önündeki asıl engel nedir?",
         "o": [
          "Yazılımın beklenmedik durumları yorumlamakta zorlanması",
-         "Araçların çok pahalı olması",
-         "İnsanların bu araçlara binmek istememesi"
+         "Araçların çok pahalı olması ve az sayıda üretilmesi",
+         "İnsanların bu araçlara binmekten korkması ve çekinmesi"
         ],
         "a": 0,
         "e": "«Asıl sorun teknoloji değil, belirsiz durumlar» — bolaning yoʻlga chiqishi, politsiyaning qoʻl ishorasi: A.",
@@ -6249,7 +6249,7 @@ var MOCK = {
         "q": "Murat Bey, sürücüsüz araçların ilk olarak nerelerde kullanılacağını düşünmektedir?",
         "o": [
          "Şehir merkezlerindeki kalabalık caddelerde",
-         "Okul servislerinde",
+         "Okul servislerinde ve toplu taşıma otobüslerinde",
          "Yayaların az, rotaların belli olduğu kapalı alanlarda"
         ],
         "a": 2,
@@ -6313,9 +6313,9 @@ var MOCK = {
        {
         "q": "Konuşmacıya göre «makineler tarafsızdır» düşüncesi neden yanıltıcıdır?",
         "o": [
-         "Makinelerin de insanlar gibi duyguları olduğu için",
+         "Makinelerin de insanlar gibi duygulara ve fikirlere sahip olması",
          "Sistemler, toplumsal eşitsizlikleri içeren geçmiş verilerden öğrendiği için",
-         "Makineler çok az veriyle çalıştığı için"
+         "Makinelerin çok az ve güncelliğini yitirmiş veriyle çalışması"
         ],
         "a": 1,
         "e": "«Geçmişte üretilmiş verilerden öğrenir ve bu veriler toplumdaki eşitsizlikleri de içinde taşır»: B."
@@ -6323,9 +6323,9 @@ var MOCK = {
        {
         "q": "Örnekteki işe alım sistemi kadın adayları neden düşük puanlamıştır?",
         "o": [
-         "Şirket yöneticileri sisteme böyle bir talimat verdiği için",
-         "Kadın adayların başvuruları eksik olduğu için",
-         "Geçmiş kayıtlarda teknik pozisyonlara çoğunlukla erkekler alınmış olduğu için"
+         "Şirket yöneticileri sisteme açıkça böyle bir talimat verdiği için",
+         "Kadın adayların başvuru formlarını eksik ve hatalı doldurması",
+         "Geçmişte teknik pozisyonlara çoğunlukla erkekler alındığı için"
         ],
         "a": 2,
         "e": "Oʻtgan oʻn yilda texnik lavozimlarga asosan erkaklar olingan, tizim shu qolipni oʻrgangan: C. «Kimse sisteme… söylememişti» — A notoʻgʻri."
@@ -6333,9 +6333,9 @@ var MOCK = {
        {
         "q": "Cinsiyet bilgisinin verilerden silinmesi sorunu neden çözmemiştir?",
         "o": [
-         "Sistem cinsiyeti başka bilgilerden dolaylı olarak tahmin edebildiği için",
-         "Silme işlemi teknik olarak imkânsız olduğu için",
-         "Adaylar cinsiyetlerini özgeçmişlerine yeniden eklediği için"
+         "Sistem cinsiyeti başka bilgilerden dolaylı olarak çıkarabildiği için",
+         "Silme işlemi teknik olarak imkânsız ve çok pahalı olduğu için",
+         "Adaylar cinsiyetlerini özgeçmişlerine yeniden ve açıkça yazdığı için"
         ],
         "a": 0,
         "e": "Tizim maktab va klub nomlaridan jinsni bilvosita taxmin qilgan: A."
@@ -6364,8 +6364,8 @@ var MOCK = {
         "q": "Konuşmacı algoritmaları neden bir aynaya benzetmektedir?",
         "o": [
          "Toplumun ön yargılarını daha büyük bir ölçekte yansıttıkları için",
-         "Her kullanıcıya farklı sonuç verdikleri için",
-         "Kendi hatalarını kendileri düzelttikleri için"
+         "Her kullanıcıya ve her ülkeye farklı sonuçlar gösterdikleri için",
+         "Zamanla kendi hatalarını görüp kendileri düzelttikleri için"
         ],
         "a": 0,
         "e": "«Bize çoğu zaman kendi ön yargılarımızı daha büyük bir ölçekte gösterirler»: A."
@@ -6558,10 +6558,10 @@ var MOCK = {
        {
         "q": "Metnin ilk paragrafında vurgulanan değişiklik nedir?",
         "o": [
-         "Videoların artık kolayca taklit edilebildiği için kesin bir kanıt sayılamaması",
-         "Video çekmenin eskisinden daha pahalı hâle gelmesi",
-         "İnsanların artık video izlemeyi tercih etmemesi",
-         "Sosyal medyada video paylaşmanın yasaklanması"
+         "Videoların kolayca taklit edilebildiği için artık kesin kanıt sayılmaması",
+         "Video çekmenin eskisinden çok daha pahalı ve zahmetli hâle gelmesi",
+         "İnsanların artık video yerine yazılı haberleri tercih etmesi",
+         "Sosyal medyada video paylaşmanın birçok ülkede yasaklanması"
         ],
         "a": 0,
         "e": "Avval video dalil boʻlardi, endi yuz va ovozni bir necha soatda taqlid qilish mumkin: A."
@@ -6580,10 +6580,10 @@ var MOCK = {
        {
         "q": "Metne göre yanlış haberlerle ilgili hangisi doğrudur?",
         "o": [
-         "Yanlış haberler doğru haberlerden daha yavaş yayılır.",
-         "Yalanlamalar yanlış haberi gören herkese ulaşır.",
-         "Yanlış haberler daha hızlı yayılır, yalanlamalar ise çoğu zaman aynı kitleye ulaşmaz.",
-         "Yanlış haberler yalnızca ünlü kişileri etkiler."
+         "Yanlış haberler, doğru haberlere göre daha yavaş ve daha dar bir alanda yayılır.",
+         "Yalanlamalar, yanlış haberi gören herkese kısa sürede ve eksiksiz olarak ulaşır.",
+         "Yanlış haberler daha hızlı yayılır; yalanlamalar çoğu zaman aynı kitleye ulaşmaz.",
+         "Yanlış haberler çoğunlukla yalnızca ünlü kişileri ve siyasetçileri etkiler."
         ],
         "a": 2,
         "e": "«Yanlış haberler… çok daha hızlı paylaşıldığını, yalanlamaların ise aynı kitleye çoğu zaman hiç ulaşmadığını»: C."
@@ -6591,10 +6591,10 @@ var MOCK = {
        {
         "q": "Yazara göre sahte içeriklere karşı en güvenilir yöntem hangisidir?",
         "o": [
-         "Videodaki göz kırpma sıklığını saymak",
-         "Yüz ile boyun arasındaki renk farkına bakmak",
-         "Videoyu birkaç kez izlemek",
-         "İçeriğin kaynağını sorgulayıp güvenilir kuruluşlardan doğrulamak"
+         "Videodaki kişinin göz kırpma sıklığını dikkatle saymak",
+         "Yüz ile boyun arasındaki renk ve ışık farkına bakmak",
+         "Videoyu yavaşlatarak birkaç kez dikkatle izlemek",
+         "İçeriğin kaynağını sorgulayıp güvenilir yerlerden doğrulamak"
         ],
         "a": 3,
         "e": "Belgilar kamayib bormoqda, shuning uchun «en güvenilir yöntem… kaynağını sorgulamak ve… doğrulamaktır»: D."
@@ -6644,10 +6644,10 @@ var MOCK = {
        {
         "q": "Metnin ana fikri hangisidir?",
         "o": [
-         "Yapay zekâ teknolojileri tamamen yasaklanmalıdır.",
-         "Yapay zekâyı düzenlemek; riskleri, uluslararası boyutu ve toplumsal katılımı birlikte gözeten dengeli bir yaklaşım gerektirir.",
-         "Düzenlemeler yalnızca büyük şirketleri ilgilendirir.",
-         "Risk temelli yaklaşım bütün sorunları çözmüştür."
+         "Yapay zekâ teknolojileri, riskleri nedeniyle tüm ülkelerde tamamen yasaklanmalıdır.",
+         "Düzenleme, riskleri, uluslararası boyutu ve toplumsal katılımı birlikte gözetmelidir.",
+         "Yapay zekâ düzenlemeleri yalnızca büyük teknoloji şirketlerini ilgilendiren bir konudur.",
+         "Risk temelli yaklaşım, yapay zekânın yarattığı bütün sorunları tek başına çözmüştür."
         ],
         "a": 1,
         "e": "Matn tartibga solishning qiyinligi, xavf yondashuvi, uning tanqidi, xalqaro va demokratik jihatlarini koʻrsatadi: B."
@@ -6655,10 +6655,10 @@ var MOCK = {
        {
         "q": "A paragrafına göre hükümetlerin karşı karşıya kaldığı ikilem nedir?",
         "o": [
-         "Erken düzenlemenin yeniliği engelleyebilmesi, geç düzenlemenin ise toplumu korumasız bırakabilmesi",
-         "Yapay zekâya ve eğitime yapılacak yatırım arasında seçim yapmak",
-         "Yerli ve yabancı şirketler arasında tercih yapmak",
-         "Teknolojiyi geliştirecek yeterli mühendis bulamamak"
+         "Erken düzenlemenin yeniliği boğabilmesi, geç düzenlemenin toplumu korumasız bırakması",
+         "Yapay zekâya mı yoksa eğitime mi yatırım yapılacağına karar vermek zorunda kalmak",
+         "Yerli ve yabancı teknoloji şirketleri arasında hangisini destekleyeceğini seçmek",
+         "Teknolojiyi geliştirecek yeterli sayıda mühendis ve uzman bulamamak"
         ],
         "a": 0,
         "e": "«Erken ve katı bir düzenleme yeniliği boğabilir; geç kalınmış bir düzenleme ise toplumu… terk edebilir»: A."
@@ -6669,7 +6669,7 @@ var MOCK = {
          "Film öneri sistemlerinin yüksek riskli sayılması",
          "Bağımsız denetimlerin gereksiz bulunması",
          "Uyum maliyetlerinin küçük girişimleri piyasadan çıkarabilmesi",
-         "Metin üretme araçlarının her bağlamda zararsız olması"
+         "Metin üretme araçlarının her bağlamda ve her koşulda zararsız olması"
         ],
         "a": 2,
         "e": "«Yüksek uyum maliyetlerinin… küçük girişimleri piyasadan silebileceği kaygısı»: C."
@@ -6926,9 +6926,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Ofisimiz şehrin merkezinde.",
+         "Ofisimiz şehrin merkezinde, metroya çok yakın.",
          "Her gün yeni bir şey öğrenmek beni çok mutlu ediyor.",
-         "Geçen ay işe başladım."
+         "Geçen ay işe başladım, hâlâ alışmaya çalışıyorum."
         ],
         "a": 1,
         "e": "Savol: «Yeni işinde en çok neyi seviyorsun?» (yangi ishingda nimani koʻproq yoqtirasan?) — har kuni yangi narsa oʻrganish: B.",
@@ -6948,8 +6948,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Trafikte kaybettiğim iki saati kendime ayırabiliyorum.",
-         "Evimiz iki katlı.",
-         "Haftada iki gün ofise gidiyorum."
+         "Evimiz iki katlı ve bahçesi oldukça geniş.",
+         "Haftada iki gün ofise, üç gün evden çalışıyorum."
         ],
         "a": 0,
         "e": "Savol: «Neden evden çalışmayı tercih ediyorsun?» (nega uydan ishlashni afzal koʻrasan?) — sabab: tirbandlikda yoʻqotadigan ikki soat oʻzimga qoladi: A.",
@@ -6968,9 +6968,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Mülakat yarın sabah onda.",
-         "Mülakata takım elbiseyle gittim.",
-         "Sorular zordu, ama kendimi iyi ifade ettiğimi düşünüyorum."
+         "Mülakat yarın sabah onda, biraz heyecanlıyım.",
+         "Mülakata yeni aldığım takım elbisemle gittim.",
+         "Sorular zordu ama kendimi iyi ifade ettim."
         ],
         "a": 2,
         "e": "Savol: «Mülakat nasıl geçti?» (ish suhbati qanday oʻtdi?) — oʻtgan zamondagi baho: C. A kelajak haqida.",
@@ -6989,7 +6989,7 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Daha önce bir bankada çalışıyordum.",
+         "Daha önce bir bankada çalışıyordum, orayı özlemiyorum.",
          "İşlerim tıkırında; artık düzenli müşterilerim var.",
          "Serbest çalışanlar vergi ödemek zorunda."
         ],
@@ -7011,8 +7011,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Veri analizi alanında iş bulmamı sağladı.",
-         "Program altı ay sürdü.",
-         "Programın ücreti biraz yüksekti."
+         "Program altı ay sürdü, hafta sonları ders vardı.",
+         "Programın ücreti biraz yüksekti ama taksit yaptılar."
         ],
         "a": 0,
         "e": "Savol: «Bu sertifika programı sana ne kazandırdı?» (bu dastur senga nima berdi?) — natija: maʼlumotlar tahlili sohasida ish topdim: A.",
@@ -7031,8 +7031,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Kararımı verdikten sonra çok rahatladım.",
-         "Üniversitede iki yıl okudum.",
+         "Kararımı verdikten sonra kendimi çok rahat hissettim.",
+         "Üniversitede iki yıl işletme okudum, sonra bıraktım.",
          "Birkaç farklı alanda staj yaptıktan sonra karar verdim."
         ],
         "a": 2,
@@ -7052,9 +7052,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Zam yılda bir kez yapılıyor.",
+         "Zamlar şirketimizde yılda yalnızca bir kez yapılıyor.",
          "Yıl sonundaki performans değerlendirmesini beklememi söyledi.",
-         "Yöneticim yeni bir proje başlattı."
+         "Yöneticim bu hafta yeni ve büyük bir proje başlattı."
         ],
         "a": 1,
         "e": "Savol: «Yöneticin zam talebine ne cevap verdi?» (rahbaring maosh oshirish soʻroviga nima dedi?) — yil oxiridagi baholashni kutishimni aytdi: B.",
@@ -7073,8 +7073,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "İş yerim evime çok yakın.",
-         "İşimi her zaman çok sevdim.",
+         "İş yerim evime çok yakın, yürüyerek gidiyorum.",
+         "İşimi her zaman çok sevdim, orayı özleyeceğim.",
          "Bana daha iyi bir teklif geldi; kaçırmak istemedim."
         ],
         "a": 2,
@@ -7424,9 +7424,9 @@ var MOCK = {
        {
         "q": "Jasur Bey bir şirkette çalışmak istemesinin nedeni olarak ne söylüyor?",
         "o": [
-         "Serbest çalışırken yeterli para kazanamaması",
-         "Bir ekibin parçası olup deneyimli meslektaşlardan öğrenmek istemesi",
-         "Müşteri bulmakta zorlanması"
+         "Serbest çalışırken yeterli ve düzenli para kazanamaması",
+         "Bir ekipte çalışıp deneyimli meslektaşlardan öğrenmek istemesi",
+         "Serbest çalışırken yeni müşteri bulmakta çok zorlanması"
         ],
         "a": 1,
         "e": "«Büyük projelerde bir ekibin parçası olmayı ve deneyimli meslektaşlardan öğrenmeyi özledim»: B.",
@@ -7468,7 +7468,7 @@ var MOCK = {
         "q": "Maaş sorusuna verdiği cevaptan Jasur Bey hakkında ne anlaşılmaktadır?",
         "o": [
          "Yalnızca yüksek maaşla ilgilendiği",
-         "Maaş konusunda hiçbir beklentisi olmadığı",
+         "Maaş ve çalışma saatleri konusunda hiçbir beklentisi olmadığı",
          "Gelişim fırsatlarına en az maaş kadar önem verdiği"
         ],
         "a": 2,
@@ -7478,7 +7478,7 @@ var MOCK = {
         "q": "Defne’nin kafasının karışık olmasının nedeni nedir?",
         "o": [
          "Ailesinin beklentisiyle kendi ilgisinin farklı olması",
-         "Sınav sonuçlarının beklediğinden düşük olması",
+         "Sınav sonuçlarının beklediğinden çok daha düşük gelmesi",
          "Hangi şehirde okuyacağına karar verememesi"
         ],
         "a": 0,
@@ -7520,9 +7520,9 @@ var MOCK = {
        {
         "q": "Danışmanın Defne’ye somut önerisi nedir?",
         "o": [
-         "Hemen mühendislik bölümüne kaydolmak",
-         "Bir sanat kursuna yazılmak",
-         "Karar vermeden önce bir şirkette kısa bir gözlem stajı yapmak"
+         "Hiç beklemeden hemen mühendislik bölümüne kaydolmak",
+         "Yaz tatilinde bir resim ve tasarım kursuna yazılmak",
+         "Karar vermeden önce kısa bir gözlem stajı yapmak"
         ],
         "a": 2,
         "e": "«Yaz tatilinde bir yazılım şirketinde iki haftalık bir gözlem stajı yap»: C."
@@ -7531,7 +7531,7 @@ var MOCK = {
         "q": "Rustam Bey’in market zinciri örneği neyi açıklamaktadır?",
         "o": [
          "Veri biliminin şirketlere nasıl karar desteği sağladığını",
-         "Marketlerde çalışmanın zorluklarını",
+         "Büyük marketlerde kasiyer olarak çalışmanın zorluklarını",
          "Mevsimlik ürünlerin fiyatlarının neden arttığını"
         ],
         "a": 0,
@@ -7644,7 +7644,7 @@ var MOCK = {
        {
         "q": "«Yaratıcı yıkım» kavramı neyi ifade etmektedir?",
         "o": [
-         "Yeni teknolojilerin yalnızca iş kaybına yol açmasını",
+         "Yeni teknolojilerin her dönemde yalnızca iş kaybına yol açmasını",
          "Teknolojinin bazı meslekleri yok ederken yenilerini doğurmasını",
          "Fabrikaların işçiler tarafından tahrip edilmesini"
         ],
@@ -7654,9 +7654,9 @@ var MOCK = {
        {
         "q": "Konuşmacıya göre geçiş dönemlerinde gelir eşitsizliğinin artmasının nedeni nedir?",
         "o": [
-         "Yeni işlerin maaşlarının çok düşük olması",
-         "Devletlerin vergileri artırması",
-         "İşini kaybeden kişilerin yeni işlere hemen uyum sağlayamaması"
+         "Yeni ortaya çıkan işlerin maaşlarının çok düşük olması",
+         "Devletlerin geçiş döneminde vergileri sürekli artırması",
+         "İşini kaybedenlerin yeni işlere hemen uyum sağlayamaması"
         ],
         "a": 2,
         "e": "Ishini yoʻqotgan va yangi ishni olgan odam koʻpincha bir kishi emas, 40 yoshli dizgichi bir kechada dasturchi boʻlmaydi: C."
@@ -7674,9 +7674,9 @@ var MOCK = {
        {
         "q": "Araştırmalara göre aşağıdakilerden hangisi doğrudur?",
         "o": [
-         "Tümüyle otomasyona açık meslekler sanıldığından azdır; ama çoğu meslekte bazı görevler otomatikleşebilir.",
-         "Mesleklerin büyük çoğunluğu tamamen ortadan kalkacaktır.",
-         "Hiçbir meslekteki görevler otomasyondan etkilenmeyecektir."
+         "Tamamen otomatikleşen meslek azdır; ama çoğu meslekte bazı görevler otomatikleşir.",
+         "Mesleklerin büyük çoğunluğu önümüzdeki on yılda tamamen ortadan kalkacaktır.",
+         "Hiçbir meslekteki görevler otomasyondan ve yapay zekâdan etkilenmeyecektir."
         ],
         "a": 0,
         "e": "«Tümüyle otomasyona açık mesleklerin sanıldığından az… hemen her meslekte bazı görevlerin otomasyona açık»: A."
@@ -7684,9 +7684,9 @@ var MOCK = {
        {
         "q": "Konuşmacı eğitim politikalarına ilişkin ne önermektedir?",
         "o": [
-         "Mesleki eğitimin lise yıllarında tamamlanmasını",
-         "Yapay zekâ derslerinin bütün okullarda zorunlu olmasını",
-         "Yetişkinlerin hayat boyu yeniden beceri kazanabileceği esnek sistemler kurulmasını"
+         "Mesleki eğitimin tamamen lise yıllarında bitirilip sonra hiç sürdürülmemesini",
+         "Yapay zekâ derslerinin ilkokuldan itibaren bütün okullarda zorunlu olmasını",
+         "Yetişkinlerin hayat boyu yeni beceri kazanabileceği esnek sistemler kurulmasını"
         ],
         "a": 2,
         "e": "«Yetişkinlerin hayatları boyunca yeniden beceri kazanabileceği esnek sistemler kurulmalı»: C."
@@ -7879,10 +7879,10 @@ var MOCK = {
        {
         "q": "Metne göre işverenlerin yumuşak becerilere daha çok önem vermesinin başlıca nedeni nedir?",
         "o": [
-         "Diplomaların artık tamamen değersiz hâle gelmesi",
-         "Teknik bilgilerin hızla eskimesi ve kişilik özelliklerinin değiştirilmesinin zor olması",
-         "Adayların teknik sınavlarda başarısız olması",
-         "Yumuşak becerilerin kolayca ölçülebilmesi"
+         "Üniversite diplomalarının artık iş piyasasında tamamen değersiz hâle gelmesi",
+         "Teknik bilginin hızla eskimesi, kişilik özelliklerinin ise zor değiştirilmesi",
+         "Adayların çoğunun teknik sınavlarda ve mülakatlarda başarısız olması",
+         "Yumuşak becerilerin teknik bilgilere göre çok daha kolay ölçülebilmesi"
         ],
         "a": 1,
         "e": "«Başlıca nedeni, teknik bilgilerin hızla eskimesi… kişilik özelliklerini değiştirmenin çok daha zor»: B."
@@ -7891,7 +7891,7 @@ var MOCK = {
         "q": "Yazar, «iletişimi güçlüdür» ifadesini neden örnek olarak vermektedir?",
         "o": [
          "Özgeçmişe yazılan bir ifadenin tek başına kanıt olmadığını göstermek için",
-         "Adayların özgeçmişlerini kısa tutması gerektiğini anlatmak için",
+         "Adayların özgeçmişlerini olabildiğince kısa ve sade tutması gerektiğini anlatmak için",
          "İletişim becerisinin en önemli beceri olduğunu vurgulamak için",
          "İşverenlerin özgeçmişleri okumadığını eleştirmek için"
         ],
@@ -7901,10 +7901,10 @@ var MOCK = {
        {
         "q": "Şirketlerin yumuşak becerileri ölçmek için kullandığı yöntemlerden biri hangisidir?",
         "o": [
-         "Adaylara yazılı dil bilgisi sınavı yapmak",
-         "Adayların okul notlarını incelemek",
-         "Adaylara geçmişte karşılaştıkları zorlukları nasıl aştıklarını sormak",
-         "Adaylardan referans mektubu istemek"
+         "Adaylara yazılı bir dil bilgisi ve yazım sınavı yapmak",
+         "Adayların okul ve üniversite notlarını ayrıntılı incelemek",
+         "Adaylara geçmişteki zorlukları nasıl aştıklarını sormak",
+         "Adaylardan eski işverenlerinden referans mektubu istemek"
         ],
         "a": 2,
         "e": "Kompaniyalar guruh vazifalari beradi va «geçmişte karşılaştıkları zorlukları ve bunları nasıl aştıklarını» soʻraydi: C."
@@ -7912,10 +7912,10 @@ var MOCK = {
        {
         "q": "Son paragrafa göre yumuşak beceriler nasıl geliştirilebilir?",
         "o": [
-         "Yalnızca bu konuda yazılmış kitapları okuyarak",
-         "Doğuştan geldikleri için geliştirilemezler",
-         "Teknik sertifika programlarına katılarak",
-         "Kulüp, iş ve topluluk önünde konuşma gibi gerçek deneyimler kazanarak"
+         "Yalnızca bu konuda yazılmış kişisel gelişim kitaplarını okuyarak",
+         "Bu beceriler doğuştan geldiği için sonradan geliştirilemezler",
+         "Teknik sertifika programlarına ve çevrim içi kurslara katılarak",
+         "Kulüp, iş ve topluluk önünde konuşma gibi gerçek deneyimlerle"
         ],
         "a": 3,
         "e": "«Kitaplardan çok deneyimin önemli» — klub, yarim stavka ish, ommaviy nutq: D."
@@ -7965,10 +7965,10 @@ var MOCK = {
        {
         "q": "Metnin ana fikri hangisidir?",
         "o": [
-         "Girişimcilik, gençlerin mutlaka seçmesi gereken bir kariyer yoludur.",
-         "Girişimciliğin romantik efsanesi, gerçekte başarıyı belirleyen deneyimi, kamu desteğini ve kültürel koşulları gölgede bırakmaktadır.",
-         "Yeni kurulan şirketlerin hepsi ilk yıl içinde kapanır.",
-         "Girişimcilik ekonomik açıdan hiçbir değer taşımaz."
+         "Girişimcilik, her gencin başarılı olmak için mutlaka seçmesi gereken tek kariyer yoludur.",
+         "Girişimciliğin romantik efsanesi, başarıyı belirleyen deneyimi, kamu desteğini ve kültürü gölgeler.",
+         "Yeni kurulan şirketlerin neredeyse hepsi, kuruldukları ilk yıl içinde kapanmak zorunda kalır.",
+         "Girişimcilik ekonomik açıdan hiçbir değer taşımaz ve devlet tarafından desteklenmemelidir."
         ],
         "a": 1,
         "e": "Matn afsonani (A) faktlar bilan solishtiradi (B, C, D) va xulosa qiladi (E): B. D notoʻgʻri — E xatboshida tadbirkorlik qadrli deyiladi."
@@ -8247,7 +8247,7 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Şifrem çok uzun ve karmaşık.",
+         "Şifrem çok uzun ve karmaşık, unutmam imkânsız.",
          "Hatırlamıyorum, sanırım iki yıl önce.",
          "Şifremi kimseyle paylaşmam."
         ],
@@ -8269,8 +8269,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Evet, iki farklı haber sitesinden teyit ettim.",
-         "Haberi sabah okudum.",
-         "Bu haber çok ilgimi çekti."
+         "Haberi bu sabah kahvaltıda telefonumdan okudum.",
+         "Bu haber en çok gençlerin ilgisini çekiyor."
         ],
         "a": 0,
         "e": "Savol: «Bu haberi paylaşmadan önce doğruluğunu kontrol ettin mi?» (ulashishdan oldin tekshirdingmi?) — A: ha, ikki saytdan tasdiqladim.",
@@ -8289,8 +8289,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Hesaplarımı kapatmak çok kolaydı.",
-         "Hesaplarımı geçen ay kapattım.",
+         "Hesaplarımı kapatmak sandığımdan çok daha kolaydı.",
+         "Hesaplarımı geçen ay bir hafta içinde kapattım.",
          "Kendimi sürekli başkalarıyla kıyaslamaktan yorulmuştum."
         ],
         "a": 2,
@@ -8331,8 +8331,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Telefonum yeni bir model.",
-         "Mesaj sabah saat sekizde geldi.",
+         "Telefonum yeni bir model, çok hızlı.",
+         "Mesaj sabah saat sekizde gelmişti galiba.",
          "Hayır, hemen sildim ve bankamı aradım."
         ],
         "a": 2,
@@ -8352,9 +8352,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Evet, ekranın başından kalkmıyor; gözü başka bir şey görmüyor.",
-         "Kardeşim on iki yaşında.",
-         "Bilgisayarımız biraz yavaş."
+         "Evet, ekranın başından kalkmıyor; gözü başka şey görmüyor.",
+         "Kardeşim on iki yaşında, bu yıl ortaokula gidiyor.",
+         "Bilgisayarımız biraz yavaş, yenisini almalıyız."
         ],
         "a": 0,
         "e": "Savol: «Kardeşin bütün gün bilgisayar oyunu mu oynuyor?» — «gözü başka bir şey görmüyor» — boshqa hech narsani koʻrmayapti: A.",
@@ -8373,9 +8373,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Dersler her gün saat dokuzda başlıyor.",
+         "Dersler her gün saat dokuzda başlayıp öğlen bitiyor.",
          "Okulun kendi geliştirdiği bir uygulamayı kullanıyoruz.",
-         "Öğretmenimiz çok anlayışlı."
+         "Öğretmenimiz derste çok anlayışlı ve sabırlı."
         ],
         "a": 1,
         "e": "Savol: «Çevrim içi derslere katılmak için hangi programı kullanıyorsunuz?» (onlayn darslar uchun qaysi dastur?) — maktabning oʻz ilovasi: B.",
@@ -8394,9 +8394,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Fotoğraf çekmeyi çok severim.",
-         "Telefonumun kamerası çok iyi.",
-         "Kişisel hayatımın yabancılar tarafından görülmesini istemiyorum."
+         "Fotoğraf çekmeyi çok severim, her gün çekerim.",
+         "Telefonumun kamerası çok iyi, renkleri canlı.",
+         "Özel hayatımı yabancıların görmesini istemiyorum."
         ],
         "a": 2,
         "e": "Savol: «Fotoğraflarını neden herkese açık paylaşmıyorsun?» (suratlaringni nega hammaga ochiq joylamaysan?) — sabab: shaxsiy hayotimni begonalar koʻrishini istamayman: C.",
@@ -8787,7 +8787,7 @@ var MOCK = {
         "q": "Kerem annesine ne yapmasını tavsiye etmektedir?",
         "o": [
          "Arayan kişiye geri dönüp bilgilerini doğrulamasını",
-         "Sosyal medya hesaplarını hemen kapatmasını",
+         "Sosyal medya hesaplarını ve e-postasını hemen kapatmasını",
          "Bankayı kartın arkasındaki numaradan kendisinin aramasını"
         ],
         "a": 2,
@@ -8839,8 +8839,8 @@ var MOCK = {
        {
         "q": "Doktorun vurguladığı «asıl nokta» nedir?",
         "o": [
-         "Ekran süresinin ödül olarak kullanılması",
-         "Çocuğa daha pahalı oyuncaklar alınması",
+         "Ekran süresinin çocuğa ödül olarak kullanılması",
+         "Çocuğa ekran yerine pahalı oyuncaklar alınması",
          "Ebeveynlerin kendi telefon kullanımıyla örnek olması"
         ],
         "a": 2,
@@ -8959,9 +8959,9 @@ var MOCK = {
        {
         "q": "Sayfayı aşağı çekerek yenileme hareketi neden kumar makinesine benzetilmektedir?",
         "o": [
-         "Her yenilemede ne çıkacağının belirsiz olması beynin ödül sistemini harekete geçirdiği için",
-         "Kullanıcılardan para istediği için",
-         "Yalnızca yetişkinler tarafından kullanıldığı için"
+         "Belirsiz sonuç beynin ödül sistemini harekete geçirdiği için",
+         "Her yenilemede kullanıcılardan küçük bir ücret istediği için",
+         "Yalnızca yetişkinler tarafından ve geceleri kullanıldığı için"
         ],
         "a": 0,
         "e": "«Her yenilemede ne çıkacağını bilmemek, beynin ödül sistemini harekete geçirir»: A."
@@ -8979,9 +8979,9 @@ var MOCK = {
        {
         "q": "Araştırmalara göre bildirimle bölünen bir işe yeniden odaklanmak ne kadar sürebilir?",
         "o": [
-         "Birkaç saniye",
+         "Yalnızca birkaç saniye",
          "Ortalama yirmi dakika",
-         "Yaklaşık iki saat"
+         "Yaklaşık iki saat kadar"
         ],
         "a": 1,
         "e": "«Ortalama yirmi dakika sürebildiğini»: B."
@@ -8990,8 +8990,8 @@ var MOCK = {
         "q": "Konuşmacının yaptığı «önemli ayrım» hangisidir?",
         "o": [
          "Sorunun teknolojinin kendisinde değil, tasarım tercihlerinde olduğu",
-         "Çocukların yetişkinlerden daha az etkilendiği",
-         "Reklamların tamamen yasaklanması gerektiği"
+         "Çocukların bu tasarımlardan yetişkinlerden daha az etkilendiği",
+         "Uygulamalardaki reklamların tamamen yasaklanması gerektiği"
         ],
         "a": 0,
         "e": "«Sorun teknolojinin kendisi değil, bizim yerimize karar veren tasarım tercihleridir»: A."
@@ -8999,8 +8999,8 @@ var MOCK = {
        {
         "q": "Konuşmacının bireysel düzeyde önerdiği adımlardan biri hangisidir?",
         "o": [
-         "Telefonu tamamen bırakmak",
-         "Daha hızlı bir telefon almak",
+         "Telefonu ve sosyal medyayı tamamen bırakmak",
+         "Bildirimleri hızlı görmek için yeni telefon almak",
          "Telefonu yatak odasının dışında şarj etmek"
         ],
         "a": 2,
@@ -9194,10 +9194,10 @@ var MOCK = {
        {
         "q": "Bilim insanlarına göre ilk paragrafta sözü edilen eş zamanlılık neyi kanıtlamaz?",
         "o": [
-         "Gençlerin sosyal medyada daha çok vakit geçirdiğini",
+         "Gençlerin sosyal medyada eskisinden daha çok vakit geçirdiğini",
          "Sosyal medyanın gençlerdeki kaygı ve depresyonun nedeni olduğunu",
-         "Kaygı belirtilerinin arttığını",
-         "Araştırmaların son on yılda yapıldığını"
+         "Gençlerde kaygı ve depresyon belirtilerinin arttığını",
+         "Bu araştırmaların son on yıl içinde yapılmış olduğunu"
         ],
         "a": 1,
         "e": "Ikki hodisaning bir vaqtda boʻlishi biri ikkinchisining sababi ekanini anglatmaydi: B."
@@ -9205,7 +9205,7 @@ var MOCK = {
        {
         "q": "Metne göre sosyal medyanın etkisini belirleyen asıl etken nedir?",
         "o": [
-         "Kullanılan telefonun markası",
+         "Kullanılan telefonun markası ve modeli",
          "Gençlerin yaşadığı şehir",
          "Sosyal medyanın nasıl kullanıldığı",
          "Günde kaç saat uyunduğu"
@@ -9216,10 +9216,10 @@ var MOCK = {
        {
         "q": "Görüntüye dayalı platformların ergenler üzerindeki olumsuz etkisi neden daha derin olabilir?",
         "o": [
-         "Ergenlik döneminde kimlik ve öz güvenin henüz gelişmekte olması",
-         "Ergenlerin bu platformları daha az kullanması",
-         "Bu platformların çok pahalı olması",
-         "Ergenlerin filtre kullanmayı bilmemesi"
+         "Ergenlikte kimlik ve öz güvenin henüz gelişmekte olması",
+         "Ergenlerin bu platformları yetişkinlerden daha az kullanması",
+         "Bu platformların ergenler için ücretli ve pahalı olması",
+         "Ergenlerin fotoğraflarda filtre kullanmayı hiç bilmemesi"
         ],
         "a": 0,
         "e": "«Kimlik ve öz güven henüz gelişmekteyken bu kıyaslar daha derin izler bırakabiliyor»: A."
@@ -9280,10 +9280,10 @@ var MOCK = {
        {
         "q": "Yazar, A paragrafında «saklayacak bir şeyim yok» argümanını neden yetersiz bulmaktadır?",
         "o": [
-         "Bu argüman yalnızca suçlular tarafından kullanıldığı için",
-         "Mahremiyeti suç saklamakla eşitleyip insan onuru ve özgürlükle bağını görmezden geldiği için",
-         "Gözetimin tamamen yasal olduğunu kabul ettiği için",
-         "Devletlerin gözetim yapmasını engellediği için"
+         "Bu argümanın çoğunlukla yalnızca suç işlemiş kişilerce kullanıldığı için",
+         "Mahremiyeti suç saklamakla eşitleyip onun onur ve özgürlükle bağını görmediği için",
+         "Devletin yaptığı her türlü gözetimin tamamen yasal olduğunu kabul ettiği için",
+         "Devletlerin gerektiğinde gözetim yapmasını tamamen engellediği için"
         ],
         "a": 1,
         "e": "«Mahremiyeti suç saklamakla eşitleyerek onun insan onuru ve özgürlükle olan derin bağını göz ardı eder»: B."
@@ -9294,7 +9294,7 @@ var MOCK = {
          "Bilginin tamamen gizli kalması",
          "Doktorların hastalarına yeterli bilgi vermemesi",
          "Bilginin bağlamından koparılıp başka amaçlarla kullanılması",
-         "İşverenlerin çalışanlarının sağlığıyla ilgilenmemesi"
+         "İşverenlerin çalışanlarının sağlığıyla hiç ama hiç ilgilenmemesi"
         ],
         "a": 2,
         "e": "«Sorun bilginin kendisi değil, bağlamından koparılarak başka amaçlarla kullanılmasıdır»: C."
@@ -9302,10 +9302,10 @@ var MOCK = {
        {
         "q": "D paragrafında sözü edilen «caydırıcı etki» nedir?",
         "o": [
-         "İzlendiğini bilen insanların düşüncelerini ifade etmekten ve araştırma yapmaktan kaçınması",
-         "Cezaların suç oranını azaltması",
-         "Şirketlerin reklam gelirlerinin düşmesi",
-         "Kullanıcıların uygulamaları silmesi"
+         "İzlendiğini bilen insanların fikrini söylemekten ve araştırmaktan kaçınması",
+         "Ağır cezaların insanları korkutarak suç oranını önemli ölçüde azaltması",
+         "Kullanıcılar azaldıkça şirketlerin reklam gelirlerinin hızla düşmesi",
+         "Gözetimden korkan kullanıcıların uygulamaları telefonlarından silmesi"
         ],
         "a": 0,
         "e": "Kuzatilayotganini bilgan odamlar fikr bildirish va izlanishdan qochadi: A."
@@ -9562,8 +9562,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Müze saat beşte kapanıyor.",
-         "Bilet fiyatları oldukça uygundu.",
+         "Müze hafta içi saat beşte, hafta sonu altıda kapanıyor.",
+         "Bilet fiyatları öğrenciler için oldukça uygundu.",
          "Dinozor iskeletlerinin olduğu salon beni büyüledi."
         ],
         "a": 2,
@@ -9583,7 +9583,7 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Teleskobu bir arkadaşımdan ödünç aldım.",
+         "Teleskobu geçen hafta bir arkadaşımdan ödünç aldım.",
          "Hava açık olursa bu gece balkonda kuracağım.",
          "Yıldızları izlemeyi çok severim."
         ],
@@ -9605,8 +9605,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Çünkü hem temiz hem de köyümüzde bol bulunan bir kaynak.",
-         "Projemi geçen hafta teslim ettim.",
-         "Güneş panelleri oldukça pahalı."
+         "Projemi geçen hafta öğretmenime teslim ettim.",
+         "Güneş panelleri pahalı ama uzun yıllar dayanıyor."
         ],
         "a": 0,
         "e": "Savol: «Projen için neden güneş enerjisini seçtin?» (nega quyosh energiyasini tanlading?) — sabab: toza va qishlogʻimizda koʻp: A.",
@@ -9625,7 +9625,7 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Deneye sabah erkenden başladık.",
+         "Deneye sabah erkenden başladık, öğlen bitti.",
          "Sonuçları yarın hocamıza sunacağız.",
          "Galiba karışımın sıcaklığını yanlış ölçtük."
         ],
@@ -9647,7 +9647,7 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Üniversitede okuyan üç genç kız.",
-         "Uygulama tamamen ücretsiz.",
+         "Uygulama tamamen ücretsiz, herkes indirebilir.",
          "Geçen yıl piyasaya çıktı."
         ],
         "a": 0,
@@ -9667,9 +9667,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Dün akşam sinemaya gittim.",
+         "Dün akşam arkadaşlarımla sinemaya gittim, çok kalabalıktı.",
          "Bayılırım, özellikle uzay yolculuğunu anlatanlara.",
-         "Film iki saat sürdü."
+         "Film tam iki saat sürdü, hiç sıkılmadım."
         ],
         "a": 1,
         "e": "Savol: «Bilim kurgu filmlerinden hoşlanır mısın?» (ilmiy fantastika filmlarini yoqtirasanmi?) — «bayılırım» — juda yoqtiraman: B.",
@@ -9688,7 +9688,7 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Mühendislik zor bir bölüm.",
+         "Mühendislik zor bir bölüm, dört yıl sürüyor.",
          "Sınav haziranda yapılacak.",
          "Evet, hem de ilk tercihini kazandı."
         ],
@@ -10058,8 +10058,8 @@ var MOCK = {
        {
         "q": "Burak Bey’in uygulaması ne işe yaramaktadır?",
         "o": [
-         "Hastanelerdeki işitme cihazlarını onarır.",
-         "İşitme cihazlarını daha ucuza satar.",
+         "Hastanelerdeki eski işitme cihazlarını onarır.",
+         "İşitme cihazlarını internetten daha ucuza satar.",
          "Sıradan bir telefonla işitme testi yapılmasını sağlar."
         ],
         "a": 2,
@@ -10102,8 +10102,8 @@ var MOCK = {
         "q": "Selma Hanım’ı asıl düşündüren nedir?",
         "o": [
          "Telefon testinin hastane cihazları kadar güvenilir olup olmadığı",
-         "Uygulamanın kaç dilde kullanılabileceği",
-         "Burak Bey’in daha önce bir şirket kurup kurmadığı"
+         "Uygulamanın kaç farklı dilde ve ülkede kullanılabileceği",
+         "Burak Bey’in daha önce başka bir şirket kurup kurmadığı"
         ],
         "a": 0,
         "e": "«Bir telefon testi, hastanedeki cihazlar kadar güvenilir olabilir mi?»: A."
@@ -10113,7 +10113,7 @@ var MOCK = {
         "o": [
          "Balkonda yeterince yer olmadığı için",
          "Şehir ışıkları yüzünden meteorların çoğu görünmeyeceği için",
-         "Gece yarısından sonra balkonun çok soğuk olacağı için"
+         "Gece yarısından sonra balkonun çok soğuk ve rüzgârlı olacağı için"
         ],
         "a": 1,
         "e": "«Şehir ışıkları gökyüzünü çok aydınlatıyor; balkondan ancak en parlak birkaçını görürüz»: B.",
@@ -10154,9 +10154,9 @@ var MOCK = {
        {
         "q": "Kerem’e göre teleskop neden gereksizdir?",
         "o": [
-         "Teleskop çok ağır olduğu için",
-         "Meteorlar her yerde belirebildiği için teleskobun dar görüş alanı işe yaramaz",
-         "Teleskobun gece kullanılamadığı için"
+         "Teleskop çok ağır ve taşıması zor olduğu için oraya götürülemez",
+         "Meteorlar her yerde belirebildiği için dar görüş alanı işe yaramaz",
+         "Teleskobun gece karanlığında doğru kullanılamaması ve ayar istemesi"
         ],
         "a": 1,
         "e": "«Gökyüzünün çok dar bir bölümünü gösterir. Meteorlar her yerde belirebildiği için en iyisi çıplak gözle»: B."
@@ -10165,8 +10165,8 @@ var MOCK = {
         "q": "Mehmet Bey’e göre vatandaş bilimi nedir?",
         "o": [
          "Gönüllülerin veri toplayarak bilimsel araştırmalara katkıda bulunması",
-         "Bilim insanlarının halka ücretsiz ders vermesi",
-         "Devletin bilimsel araştırmaları denetlemesi"
+         "Bilim insanlarının halka hafta sonları ücretsiz ders vermesi",
+         "Devletin bütün bilimsel araştırmaları denetlemesi ve onaylaması"
         ],
         "a": 0,
         "e": "«Bilim insanı olmayan gönüllülerin bilimsel araştırmalara veri toplayarak katkıda bulunmasıdır»: A.",
@@ -10207,9 +10207,9 @@ var MOCK = {
        {
         "q": "Gönüllülerin hataları nasıl telafi edilmektedir?",
         "o": [
-         "Gönüllülere ücretli eğitim verilerek",
-         "Uygulama hatalı fotoğrafları otomatik olarak sildiği için",
-         "Aynı tür çok sayıda kişi tarafından kaydedilip şüpheli kayıtlar uzmanlarca kontrol edildiği için"
+         "Gönüllülere uygulamaya başlamadan önce ücretli bir eğitim verildiği için",
+         "Uygulama hatalı ve bulanık fotoğrafları otomatik olarak sildiği için",
+         "Çok sayıda kayıt karşılaştırılıp şüpheliler uzmanlarca kontrol edildiği için"
         ],
         "a": 2,
         "e": "Koʻp kishi bir turni qayd etganda xatolar bir-birini muvozanatlaydi, shubhali yozuvlarni mutaxassislar tekshiradi: C."
@@ -10261,7 +10261,7 @@ var MOCK = {
         "q": "Fleming’in penisilini keşfetmesine yol açan gözlem nedir?",
         "o": [
          "Küfün çevresindeki bakterilerin ölmüş olması",
-         "Bakterilerin soğukta daha hızlı üremesi",
+         "Bakterilerin soğukta daha hızlı ve yoğun üremesi",
          "Tatilde okuduğu bir makale"
         ],
         "a": 0,
@@ -10270,7 +10270,7 @@ var MOCK = {
        {
         "q": "Yapışkan not kâğıdı hikâyesindeki kimyager aslında ne yapmaya çalışıyordu?",
         "o": [
-         "Yeni bir kâğıt türü üretmeye",
+         "Yeni ve dayanıklı bir kâğıt türü üretmeye",
          "Ofis malzemeleri satmaya",
          "Güçlü bir yapıştırıcı geliştirmeye"
         ],
@@ -10290,8 +10290,8 @@ var MOCK = {
        {
         "q": "Pasteur’ün sözüyle anlatılmak istenen nedir?",
         "o": [
-         "Bilimde başarının tamamen şansa bağlı olduğu",
-         "Bilim insanlarının tatile çıkmaması gerektiği",
+         "Bilimde başarının tamamen şansa ve tesadüfe bağlı olduğu",
+         "Bilim insanlarının tatile çıkmaması ve hep çalışması gerektiği",
          "Tesadüfleri fark etmek için bilgi birikimi ve merak gerektiği"
         ],
         "a": 2,
@@ -10301,7 +10301,7 @@ var MOCK = {
         "q": "Konuşmacı günümüz bilim politikalarını neden eleştirmektedir?",
         "o": [
          "Yalnızca kısa sürede somut sonuç vaat eden projeleri desteklediği için",
-         "Bilim insanlarına çok fazla özgürlük tanıdığı için",
+         "Bilim insanlarına gereğinden fazla özgürlük ve zaman tanıdığı için",
          "Temel araştırmalara gereğinden fazla bütçe ayırdığı için"
         ],
         "a": 0,
@@ -10310,9 +10310,9 @@ var MOCK = {
        {
         "q": "Konuşmacının vardığı sonuç hangisidir?",
         "o": [
-         "Tesadüfi keşiflerin artık mümkün olmadığı",
-         "Sonucu önceden bilinmeyen temel araştırmaların da desteklenmesi gerektiği",
-         "Bütün araştırmaların özel şirketlerce yapılması gerektiği"
+         "Tesadüfi keşiflerin günümüz biliminde artık mümkün olmadığı",
+         "Sonucu önceden bilinmeyen temel araştırmaların da desteklenmesi",
+         "Bütün araştırmaların devlet yerine özel şirketlerce yapılması gerektiği"
         ],
         "a": 1,
         "e": "«Sonucu önceden bilinmeyen temel araştırmaların da desteklenmesi gerektiğini savunuyor»: B."
@@ -10505,10 +10505,10 @@ var MOCK = {
        {
         "q": "Metne göre bir bulgu ne zaman bilimsel bilgi olarak kabul edilir?",
         "o": [
-         "Başka araştırmacılar aynı yöntemle tekrarladığında da aynı sonuç elde edilirse",
-         "Ünlü bir dergide yayımlandığında",
-         "Çok sayıda bilim insanı tarafından okunduğunda",
-         "Medyada geniş yer bulduğunda"
+         "Başka araştırmacılar aynı yöntemle tekrarlayıp aynı sonucu bulursa",
+         "Tanınmış ve saygın bir bilimsel dergide yayımlandığında",
+         "Çok sayıda bilim insanı tarafından okunup alıntılandığında",
+         "Televizyonda ve sosyal medyada geniş yer bulduğunda"
         ],
         "a": 0,
         "e": "«Bir bulgu ancak bu şekilde doğrulandığında bilimsel bilgi olarak kabul edilir»: A."
@@ -10527,10 +10527,10 @@ var MOCK = {
        {
         "q": "Yazara göre tekrarlanabilirlik krizi neyi göstermektedir?",
         "o": [
-         "Bilimin tamamen güvenilmez olduğunu",
-         "Psikolojinin bir bilim olmadığını",
+         "Bilimin hiçbir alanda güvenilir olmadığını",
+         "Psikolojinin aslında bir bilim dalı olmadığını",
          "Bilimin kendi hatalarını düzeltebilen bir sistem olduğunu",
-         "Dergilerin artık makale yayımlamaması gerektiğini"
+         "Dergilerin artık hiçbir alanda makale yayımlamaması gerektiğini"
         ],
         "a": 2,
         "e": "«Bilimin kendini düzelten bir sistem olduğunu gösterir»: C."
@@ -10538,10 +10538,10 @@ var MOCK = {
        {
         "q": "Bazı dergilerin aldığı önlem nedir?",
         "o": [
-         "Yalnızca olumlu sonuçları yayımlamak",
-         "Araştırmacılardan yöntem ve hipotezlerini çalışmadan önce kaydettirmelerini istemek",
-         "Az katılımcılı çalışmaları ödüllendirmek",
-         "Araştırma verilerini gizli tutmak"
+         "Yalnızca olumlu sonuç veren çalışmaları hızla yayımlamak",
+         "Yöntem ve hipotezlerin çalışmadan önce kaydedilmesini istemek",
+         "Az katılımcıyla yapılan çalışmaları ödüllendirmek",
+         "Araştırma verilerini başka araştırmacılardan tamamen gizli tutmak"
         ],
         "a": 1,
         "e": "«Çalışmaya başlamadan önce yöntemlerini ve hipotezlerini kaydettirmesini istiyor»: B."
@@ -10591,10 +10591,10 @@ var MOCK = {
        {
         "q": "A paragrafında sözü edilen «çelişki» nedir?",
         "o": [
-         "Bilim insanlarının makalelerini yayımlamak istememesi",
-         "Dergilerin çok az makale kabul etmesi",
-         "Araştırmaları vergileriyle destekleyen yurttaşların sonuçlara ulaşmak için yeniden ödeme yapması",
-         "Kamu kaynaklarının yalnızca özel şirketlere ayrılması"
+         "Bilim insanlarının makalelerini dergilerde yayımlamak istememesi",
+         "Dergilerin her yıl çok az sayıda makaleyi yayına kabul etmesi",
+         "Araştırmayı vergisiyle destekleyen yurttaşın sonuç için yine ödemesi",
+         "Kamu kaynaklarının araştırmada yalnızca özel şirketlere ayrılması"
         ],
         "a": 2,
         "e": "Soliq toʻlab tadqiqotni moliyalagan fuqaro natijani oʻqish uchun yana pul toʻlaydi: C."
@@ -10603,9 +10603,9 @@ var MOCK = {
         "q": "B paragrafına göre ham verilerin paylaşılmasının yararlarından biri hangisidir?",
         "o": [
          "Başka araştırmacıların sonuçları denetleyebilmesi",
-         "Makalelerin daha kısa yazılması",
+         "Makalelerin daha kısa ve anlaşılır yazılması",
          "Deneylerin daha pahalıya mal olması",
-         "Dergilerin abonelik ücretlerini artırması"
+         "Dergilerin abonelik ücretlerini her yıl artırması"
         ],
         "a": 0,
         "e": "«Başka araştırmacılar sonuçları denetleyebilir»: A."
@@ -10613,10 +10613,10 @@ var MOCK = {
        {
         "q": "Yazara göre açık bilimin yaygınlaşması için en çok neye ihtiyaç vardır?",
         "o": [
-         "Daha fazla dergi kurulmasına",
-         "Hassas verilerin tamamen gizli tutulmasına",
-         "Laboratuvar sayısının artırılmasına",
-         "Bilim insanlarını değerlendirme biçiminin köklü olarak değişmesine"
+         "Her alanda daha fazla bilimsel dergi kurulmasına",
+         "Hassas verilerin her durumda tamamen gizli tutulmasına",
+         "Üniversitelerdeki laboratuvar sayısının artırılmasına",
+         "Bilim insanlarının değerlendirilme biçiminin köklü değişmesine"
         ],
         "a": 3,
         "e": "«Bilim insanlarının nasıl değerlendirildiğine dair köklü bir değişimi gerektiriyor»: D."
@@ -10870,8 +10870,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Çünkü metro hem daha hızlı hem de daha ucuz.",
-         "Arabamı geçen yıl aldım.",
-         "İş yerim şehir merkezinde."
+         "Arabamı geçen yıl ikinci el olarak aldım.",
+         "İş yerim şehir merkezindeki büyük binada."
         ],
         "a": 0,
         "e": "Savol: «Neden artık işe arabayla gitmiyorsun?» (nega endi ishga mashinada bormaysan?) — sabab: metro tezroq va arzonroq: A.",
@@ -10890,8 +10890,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Dolap dedemden kaldı.",
-         "Odam oldukça küçük.",
+         "Dolabı geçen ay bir antikacıdan aldık.",
+         "Odamın duvarlarını geçen hafta boyadım.",
          "Hayır, boyayıp balkonda kullanacağım."
         ],
         "a": 2,
@@ -10911,9 +10911,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Plastikleri ayrı topluyoruz.",
+         "Plastikleri ve camları ayrı ayrı topluyoruz.",
          "Apartmanın girişinde, asansörün yanında.",
-         "Her salı toplanıyor."
+         "Kutular her salı sabahı boşaltılıyor."
         ],
         "a": 1,
         "e": "Savol: «Geri dönüşüm kutuları nerede?» (qayta ishlash qutilari qayerda?) — joy: kirish yoʻlagida, lift yonida: B.",
@@ -10932,9 +10932,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Evet, ama önce mahallemize şarj istasyonu kurulmasını bekliyorum.",
-         "Arabalar çok hızlı gidiyor.",
-         "Ehliyetimi on yıl önce aldım."
+         "Evet, ama önce mahalleye şarj istasyonu kurulsun.",
+         "Elektrikli arabalar çok sessiz ve hızlı gidiyor.",
+         "Ehliyetimi on yıl önce, üniversitedeyken aldım."
         ],
         "a": 0,
         "e": "Savol: «Elektrikli araba almayı düşünüyor musun?» — A: ha, lekin avval mahallamizga quvvatlash shoxobchasi qurilishini kutyapman.",
@@ -10953,9 +10953,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Domates salatasını çok severim.",
-         "Oldu, hem de marketten aldıklarımızdan çok daha lezzetli.",
-         "Tohumları ilkbaharda ektim."
+         "Domates salatasını ve domates çorbasını çok severim.",
+         "Oldu, hem de marketten aldıklarımızdan daha lezzetli.",
+         "Tohumları ilkbaharda balkondaki saksılara ektim."
         ],
         "a": 1,
         "e": "Savol: «Bahçede yetiştirdiğin domatesler oldu mu?» (bogʻda oʻstirgan pomidoring pishdimi?) — B: pishdi, doʻkondagidan ancha mazali.",
@@ -10974,8 +10974,8 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Faturayı internetten ödedim.",
-         "Fatura her ayın beşinde geliyor.",
+         "Faturayı bu sabah bankanın uygulamasından ödedim.",
+         "Fatura her ayın beşinde e-posta ile geliyor.",
          "Bütün lambaları tasarruflu ampullerle değiştirdik."
         ],
         "a": 2,
@@ -10995,9 +10995,9 @@ var MOCK = {
        {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
-         "Pazar her cumartesi kuruluyor.",
-         "Çantamı annem dikti.",
-         "Plastik poşet kullanmak istemiyorum."
+         "Pazar her cumartesi sabah erkenden kuruluyor.",
+         "Bu çantayı annem eski bir kumaştan dikti.",
+         "Artık plastik poşet kullanmak istemiyorum."
         ],
         "a": 2,
         "e": "Savol: «Pazara giderken neden yanına bez çanta alıyorsun?» (bozorga nega mato sumka olib ketasan?) — sabab: plastik paket ishlatmoqchi emasman: C.",
@@ -11017,8 +11017,8 @@ var MOCK = {
         "q": "Duyduğunuz soruya uygun cevap:",
         "o": [
          "Harika, her yere yürüyerek gidebiliyorum.",
-         "Geçen ay taşındık.",
-         "Mahallenin adını hatırlamıyorum."
+         "Geçen ay taşındık, eşyalar hâlâ kolilerde.",
+         "Mahallenin adını bir türlü hatırlayamıyorum."
         ],
         "a": 0,
         "e": "Savol: «Yeni mahallen yaşamak için nasıl?» (yangi mahallang yashash uchun qanday?) — A: ajoyib, hamma joyga piyoda bora olaman.",
@@ -11429,8 +11429,8 @@ var MOCK = {
         "q": "Oya’nın sözünü ettiği uygulama ne işe yaramaktadır?",
         "o": [
          "Satılamayan yiyeceklerin gün sonunda ucuza satılmasını sağlar.",
-         "Evdeki yiyeceklerin son kullanma tarihini hatırlatır.",
-         "Yemek tarifleri önerir."
+         "Evdeki yiyeceklerin son kullanma tarihini her sabah hatırlatır.",
+         "Evdeki malzemelere göre yemek tarifleri önerir."
         ],
         "a": 0,
         "e": "«Gün sonunda satamadıkları yiyecekleri yarı fiyatına bu uygulamadan satıyormuş»: A.",
@@ -11471,7 +11471,7 @@ var MOCK = {
        {
         "q": "Cem’e göre asıl sorun nedir?",
         "o": [
-         "Fırınlardaki ekmeklerin pahalı olması",
+         "Fırınlardaki ekmeklerin her geçen gün pahalanması",
          "Dondurucularının çok küçük olması",
          "Plansız ve gereğinden fazla alışveriş yapmaları"
         ],
@@ -11481,8 +11481,8 @@ var MOCK = {
        {
         "q": "Kaan Bey’e göre akıllı şehir nedir?",
         "o": [
-         "Her sokağında kamera bulunan şehir",
-         "Verileri kullanarak yaşayanların hayatını kolaylaştıran şehir",
+         "Her sokağında ve meydanında kamera bulunan şehir",
+         "Verileri kullanarak halkın hayatını kolaylaştıran şehir",
          "En yeni teknolojilere en çok parayı harcayan şehir"
         ],
         "a": 1,
@@ -11524,9 +11524,9 @@ var MOCK = {
        {
         "q": "Kaan Bey’e göre şehirler öncelikle neye yatırım yapmalıdır?",
         "o": [
-         "Toplu taşımaya, bisiklet yollarına ve yürünebilir mahallelere",
-         "Daha geniş otoyollara",
-         "Yeni sensörlere ve kameralara"
+         "Toplu taşıma, bisiklet yolu ve yürünebilir mahallelere",
+         "Daha geniş otoyollara ve büyük katlı otoparklara",
+         "Yeni sensörlere, kameralara ve akıllı trafik ekranlarına"
         ],
         "a": 0,
         "e": "«Pahalı teknolojilerden önce iyi bir toplu taşımaya, güvenli bisiklet yollarına ve yürünebilir mahallelere»: A."
@@ -11582,7 +11582,7 @@ var MOCK = {
         "q": "Konuşmacıya göre doğrusal ekonomi modeli hangi varsayıma dayanıyordu?",
         "o": [
          "Nüfusun azalacağı",
-         "Ürünlerin onarılabileceği",
+         "Ürünlerin her zaman onarılabileceği",
          "Kaynakların sınırsız olduğu"
         ],
         "a": 2,
@@ -11591,9 +11591,9 @@ var MOCK = {
        {
         "q": "Döngüsel ekonominin temel önerisi nedir?",
         "o": [
-         "Daha fazla fabrika kurmak",
+         "Daha fazla fabrika ve geri dönüşüm tesisi kurmak",
          "Atık kavramını tasarım aşamasında ortadan kaldırmak",
-         "Bütün ürünleri geri dönüştürmek"
+         "Kullanılan bütün ürünleri geri dönüştürmek"
         ],
         "a": 1,
         "e": "«Atık kavramını daha tasarım aşamasında ortadan kaldırmak»: B. C — maʼruzachi buni asosiy maqsad emas deydi."
@@ -11602,8 +11602,8 @@ var MOCK = {
         "q": "Telefon üreticileri örneği neyi göstermektedir?",
         "o": [
          "Ürünlerin onarılabilir biçimde tasarlanabileceğini",
-         "Telefonların giderek ucuzladığını",
-         "Bataryaların çevreye zarar vermediğini"
+         "Telefonların her yıl giderek daha da ucuzladığını",
+         "Bataryaların çevreye hiçbir zarar vermediğini"
         ],
         "a": 0,
         "e": "Batareya va ekranni foydalanuvchi oʻzi almashtira oladi: A."
@@ -11623,7 +11623,7 @@ var MOCK = {
         "o": [
          "Ürünü daha sık yenilemek kârlı hâle gelir.",
          "Ürünü dayanıklı yapmak şirketin kendi çıkarına olur.",
-         "Şirket elektrik üretmeye başlar."
+         "Şirket lamba yerine elektrik üretmeye başlar."
         ],
         "a": 1,
         "e": "«Ürünü dayanıklı yapmak şirketin kendi çıkarına oluyor»: B."
@@ -11632,8 +11632,8 @@ var MOCK = {
         "q": "Konuşmacıya göre bu geçişin önündeki zorluklardan biri hangisidir?",
         "o": [
          "Onarım hakkını güvence altına alan yasalara ihtiyaç duyulması",
-         "Teknolojinin henüz yeterli olmaması",
-         "Şirketlerin bu modelle hiç ilgilenmemesi"
+         "Gereken teknolojinin henüz hiçbir ülkede yeterince gelişmemiş olması",
+         "Şirketlerin bu yeni modelle hiç ilgilenmemesi"
         ],
         "a": 0,
         "e": "«Onarım hakkını güvence altına alan yasalar… gerekiyor»: A."
@@ -11838,9 +11838,9 @@ var MOCK = {
         "q": "Araştırmalara göre bugün insanlar giysilerini nasıl kullanmaktadır?",
         "o": [
          "Daha az giysi alıp daha uzun süre giyiyorlar.",
-         "Giysilerini genellikle onarıyorlar.",
-         "Daha çok giysi alıyor, ama her birini daha kısa süre giyiyorlar.",
-         "Yalnızca ikinci el giysi alıyorlar."
+         "Giysilerini atmak yerine genellikle onarıp giyiyorlar.",
+         "Daha çok giysi alıp her birini daha kısa süre giyiyorlar.",
+         "Çoğunlukla yalnızca ikinci el giysi satın alıyorlar."
         ],
         "a": 2,
         "e": "«İki kat fazla giysi satın alıyor; ama her birini neredeyse yarı yarıya daha kısa süre giyiyor»: C."
@@ -11912,10 +11912,10 @@ var MOCK = {
        {
         "q": "A paragrafına göre şehirler neden iklim krizinde kilit bir konumdadır?",
         "o": [
-         "Nüfusun azalmakta olduğu yerler oldukları için",
-         "Hem enerji tüketimi ve karbon salımının büyük bölümünden sorumlu hem de çözümün anahtarı oldukları için",
-         "Kırsal alanlardan daha serin oldukları için",
-         "Yeşil alanları en çok olan yerler oldukları için"
+         "Nüfusun hızla azalmakta olduğu ve göç veren yerler oldukları için",
+         "Salımın büyük kısmından sorumlu olup çözümün de anahtarı oldukları için",
+         "Kırsal alanlara göre daha serin ve daha az kirli oldukları için",
+         "Ülkedeki yeşil alanların en çok bulunduğu yerler oldukları için"
         ],
         "a": 1,
         "e": "«İklim krizinin hem başlıca nedeni hem de çözümün anahtarı»: B."
@@ -11923,10 +11923,10 @@ var MOCK = {
        {
         "q": "«Yeşil soylulaştırma» nedir?",
         "o": [
-         "Şehirlerdeki parkların özel şirketlere satılması",
-         "Zengin mahallelerin daha çok ağaçlandırılması",
-         "Bisiklet yollarının yalnızca şehir merkezinde yapılması",
-         "Yeşillendirilen mahallelerde fiyatlar yükselince eski sakinlerin taşınmak zorunda kalması"
+         "Şehirlerdeki parkların ve yeşil alanların özel şirketlere satılması",
+         "Yalnızca zengin mahallelerin daha çok ve daha sık ağaçlandırılması",
+         "Bisiklet yollarının yalnızca şehir merkezinde ve turistik yerlerde yapılması",
+         "Yeşillenen mahallede kiralar artınca eski sakinlerin taşınmak zorunda kalması"
         ],
         "a": 3,
         "e": "Yashillashtirilgan mahallada ijara oshib, eski aholi koʻchib ketishga majbur boʻladi: D."
@@ -11935,9 +11935,9 @@ var MOCK = {
         "q": "Yazara göre geleceğin şehri nasıl olmalıdır?",
         "o": [
          "Yalnızca yeşil değil, herkes için yaşanabilir",
-         "Mümkün olduğunca büyük parklara sahip",
-         "Tamamen arabasız",
-         "Yalnızca yeni binalardan oluşan"
+         "Mümkün olduğunca büyük parklara ve ormanlara sahip",
+         "Tamamen arabasız ve yalnızca yaya yollu",
+         "Yalnızca yeni ve yüksek binalardan oluşan"
         ],
         "a": 0,
         "e": "«Yalnızca yeşil değil, herkes için yaşanabilir olmalı»: A."

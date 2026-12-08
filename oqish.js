@@ -8,7 +8,7 @@ var OQ = [
     q: [
       { q: "Ali kaç yaşında?", o: ["On iki", "On sekiz", "Beş", "On"], a: 0 },
       { q: "Ali'nin annesi ne iş yapıyor?", o: ["Doktor", "Öğretmen", "Öğrenci", "Aşçı"], a: 1 },
-      { q: "Leyla nerede okuyor?", o: ["Lisede", "İlkokulda", "Üniversitede", "Kursta"], a: 2 },
+      { q: "Leyla nerede okuyor?", o: ["Lisede", "İlkokulda", "Üniversitede", "Dil kursunda"], a: 2 },
       { q: "Akşamları aile ne yapıyor?", o: ["Televizyon izliyor", "Birlikte yemek yiyor", "Parkta yürüyor", "Kitap okuyor"], a: 1 }
     ]
   },
@@ -64,7 +64,7 @@ var OQ = [
       { q: "Kerem'in nesi ağrıyordu?", o: ["Başı", "Boğazı", "Karnı", "Dişi"], a: 1 },
       { q: "Doktor ne dedi?", o: ["Grip olmuş", "Kolu kırılmış", "Hiç hasta değil", "Hastanede kalmalı"], a: 0 },
       { q: "Kerem kaç gün evde dinlenecek?", o: ["Bir", "İki", "Üç", "Beş"], a: 2 },
-      { q: "Kerem neden üzüldü?", o: ["İlaç acı", "Futbol maçını kaçıracak", "Doktordan korkuyor", "Çorbayı sevmiyor"], a: 1 }
+      { q: "Kerem neden üzüldü?", o: ["İlaç çok acı geliyor", "Futbol maçını kaçıracak", "Doktordan korkuyor", "Annesinin çorbasını sevmiyor"], a: 1 }
     ]
   },
   {
@@ -73,9 +73,9 @@ var OQ = [
     gloss: [["imkân", "imkoniyat"], ["esnek", "moslashuvchan"], ["masraf", "xarajat"], ["öte yandan", "boshqa tomondan"], ["bulanıklaşmak", "xiralashmoq, aniq boʻlmay qolmoq"], ["mola", "tanaffus"]],
     q: [
       { q: "Metne göre evden çalışmanın avantajı hangisi değildir?", o: ["Trafikte zaman kaybetmemek", "Esnek çalışma saatleri", "Yol masrafının azalması", "Daha yüksek maaş"], a: 3 },
-      { q: "Bazı çalışanlar neden şikâyet ediyor?", o: ["Kendilerini yalnız hissediyorlar", "İnternetleri yavaş", "Patronları kızgın", "Evleri küçük"], a: 0 },
-      { q: "\"Sınır bulanıklaşıyor\" ne anlama geliyor?", o: ["İş ve özel hayat birbirine karışıyor", "Çalışanlar işi bırakıyor", "Şirketler kapanıyor", "İnsanlar daha az çalışıyor"], a: 0 },
-      { q: "Uzmanlar ne öneriyor?", o: ["Hiç mola vermemeyi", "Ayrı bir çalışma köşesi oluşturmayı", "Gece çalışmayı", "Her gün ofise gitmeyi"], a: 1 }
+      { q: "Bazı çalışanlar neden şikâyet ediyor?", o: ["Kendilerini yalnız hissediyorlar", "İnternet bağlantıları çok yavaş", "Patronları onlara sürekli kızıyor", "Evleri çalışmak için çok küçük"], a: 0 },
+      { q: "\"Sınır bulanıklaşıyor\" ne anlama geliyor?", o: ["İş ve özel hayat birbirine karışıyor", "Çalışanlar işlerini tamamen bırakıyor", "Şirketler birer birer kapanıyor", "İnsanlar eskisinden daha az çalışıyor"], a: 0 },
+      { q: "Uzmanlar ne öneriyor?", o: ["Gün boyu hiç mola vermemeyi", "Ayrı bir çalışma köşesi oluşturmayı", "Geceleri daha geç saatte çalışmayı", "Her gün mutlaka ofise gitmeyi"], a: 1 }
     ]
   },
   {
@@ -85,8 +85,8 @@ var OQ = [
     q: [
       { q: "Gençler günde ortalama kaç saat sosyal medyada?", o: ["İki", "Üç", "Dört", "Altı"], a: 2 },
       { q: "Aşırı kullanımın etkisi hangisidir?", o: ["Uyku düzeni bozulabilir", "Notlar yükselir", "Daha çok spor yapılır", "Göz rengi değişir"], a: 0 },
-      { q: "Bazı gençler neden mutsuz?", o: ["Başkalarının mükemmel görünen hayatlarını görüyorlar", "İnternet pahalı", "Telefonları eski", "Arkadaşları yok"], a: 0 },
-      { q: "Psikologlar ne tavsiye ediyor?", o: ["Telefonu tamamen atmayı", "Yatmadan önce telefonu bırakmayı", "Gece geç yatmayı", "Daha çok paylaşım yapmayı"], a: 1 }
+      { q: "Bazı gençler neden mutsuz?", o: ["Başkalarının mükemmel hayatlarını görüyorlar", "İnternet paketleri çok pahalı geliyor", "Telefonları eski ve sık sık bozuluyor", "Okulda hiç gerçek arkadaşları yok"], a: 0 },
+      { q: "Psikologlar ne tavsiye ediyor?", o: ["Telefonu tamamen çöpe atmayı", "Yatmadan önce telefonu bırakmayı", "Her gece daha geç saatte yatmayı", "Daha çok fotoğraf paylaşmayı"], a: 1 }
     ]
   },
   {
@@ -94,9 +94,9 @@ var OQ = [
     text: "Sevgili Dilnoza,\n\nİstanbul'dan selamlar! Dün sabah erkenden Sultanahmet'e gittim. Ayasofya'yı ve Topkapı Sarayı'nı gezdim. Sarayda o kadar çok tarihî eser vardı ki saatlerin nasıl geçtiğini anlamadım.\n\nÖğleden sonra vapurla Asya yakasına, Kadıköy'e geçtim. Vapurda simit alıp martılara attım; çok eğlenceliydi. Kadıköy çarşısında baharat ve lokum aldım, senin için de küçük bir hediye seçtim. Akşam Moda sahilinde gün batımını izledim.\n\nEğer bir gün buraya gelirsen sana mutlaka eşlik ederim.\n\nSevgilerle,\nMalika",
     gloss: [["gezmek", "aylanmoq, tomosha qilmoq"], ["tarihî eser", "tarixiy obida"], ["vapur", "parom, kema"], ["martı", "chagʻalay"], ["gün batımı", "quyosh botishi"], ["eşlik etmek", "hamroh boʻlmoq"]],
     q: [
-      { q: "Malika sabah nereye gitti?", o: ["Kadıköy'e", "Sultanahmet'e", "Moda'ya", "Taksim'e"], a: 1 },
+      { q: "Malika sabah nereye gitti?", o: ["Kadıköy'e", "Sultanahmet'e", "Üsküdar'a", "Beyoğlu'na"], a: 1 },
       { q: "Asya yakasına nasıl geçti?", o: ["Metroyla", "Otobüsle", "Vapurla", "Taksiyle"], a: 2 },
-      { q: "Kadıköy'de ne aldı?", o: ["Kitap", "Baharat ve lokum", "Kıyafet", "Saat"], a: 1 },
+      { q: "Kadıköy'de ne aldı?", o: ["Kitap ve dergi", "Baharat ve lokum", "Kıyafet ve şapka", "Saat ve gözlük"], a: 1 },
       { q: "Akşam ne yaptı?", o: ["Müzeye gitti", "Gün batımını izledi", "Sinemaya gitti", "Otelde dinlendi"], a: 1 }
     ]
   },
@@ -106,7 +106,7 @@ var OQ = [
     gloss: [["köklü", "tomiri chuqur, qadimiy"], ["gelenek", "anʼana"], ["kendine özgü", "oʻziga xos"], ["öğütülmüş", "maydalangan, tuyilgan"], ["gösterge", "koʻrsatkich, belgi"], ["hatır", "hurmat, eʼtibor"]],
     q: [
       { q: "Kahve İstanbul'a ne zaman ulaşmış?", o: ["14. yüzyılda", "16. yüzyılda", "18. yüzyılda", "20. yüzyılda"], a: 1 },
-      { q: "Kahvehaneler neye dönüşmüştür?", o: ["Sohbet edilen ve haberlerin paylaşıldığı yerlere", "Pazar yerlerine", "Okullara", "Kütüphanelere"], a: 0 },
+      { q: "Kahvehaneler neye dönüşmüştür?", o: ["Sohbet ve haber paylaşım yerlerine", "Alışveriş yapılan pazar yerlerine", "Çocukların ders aldığı okullara", "Kitap okunan sessiz kütüphanelere"], a: 0 },
       { q: "Metne göre iyi bir kahvenin göstergesi nedir?", o: ["Rengi", "Köpüğü", "Fiyatı", "Fincanı"], a: 1 },
       { q: "Atasözü neyi vurgular?", o: ["Kahvenin pahalı olduğunu", "Kahvenin dostlukla bağını", "Kahvenin sağlığa zararını", "Kahvenin acı olduğunu"], a: 1 }
     ]
@@ -116,10 +116,10 @@ var OQ = [
     text: "Yapay zekâ destekli uygulamalar, dil öğrenme biçimimizi hızla değiştiriyor. Artık öğrenciler, telaffuzlarını anında değerlendiren ya da yazdıkları metinlerdeki hataları açıklayan araçlara kolayca ulaşabiliyor. Bu teknolojiler, özellikle bir öğretmene düzenli olarak erişimi olmayan öğrenciler için büyük bir fırsat sunuyor.\n\nBununla birlikte uzmanlar bazı noktalara dikkat çekiyor: Makine çevirisine fazla güvenmek, öğrencinin kendi cümlelerini kurma becerisini zayıflatabilir. Ayrıca dil yalnızca kelimelerden ve kurallardan ibaret değildir; kültürel bağlam, mimikler ve gerçek insanlarla kurulan iletişim de öğrenmenin ayrılmaz bir parçasıdır.\n\nBu nedenle en verimli yöntemin, teknolojiyi gerçek konuşma pratiğiyle dengelemek olduğu düşünülüyor.",
     gloss: [["destekli", "yordamida, qoʻllab-quvvatlanadigan"], ["değerlendirmek", "baholamoq"], ["erişim", "kirish imkoni"], ["beceri", "koʻnikma"], ["ibaret olmak", "iborat boʻlmoq"], ["dengelemek", "muvozanatlamoq"]],
     q: [
-      { q: "Metne göre bu araçlar kimler için özellikle bir fırsattır?", o: ["Öğretmene düzenli erişimi olmayanlar için", "Sadece çocuklar için", "Profesyonel çevirmenler için", "Yazılımcılar için"], a: 0 },
-      { q: "Makine çevirisine fazla güvenmenin riski nedir?", o: ["Telefonun bozulması", "Cümle kurma becerisinin zayıflaması", "Kelime sayısının artması", "Daha hızlı öğrenme"], a: 1 },
-      { q: "Metne göre dil neyden ibaret değildir?", o: ["Sadece kelime ve kurallardan", "Sadece kültürden", "Sadece mimiklerden", "Sadece konuşmadan"], a: 0 },
-      { q: "En verimli yöntem nedir?", o: ["Sadece uygulama kullanmak", "Teknolojiyi gerçek konuşma pratiğiyle dengelemek", "Sadece kitap okumak", "Hiç teknoloji kullanmamak"], a: 1 }
+      { q: "Metne göre bu araçlar kimler için özellikle bir fırsattır?", o: ["Öğretmene düzenli erişimi olmayanlar için", "Sadece okul çağındaki çocuklar için", "Profesyonel çevirmen ve editörler için", "Yazılımcılar ve mühendisler için"], a: 0 },
+      { q: "Makine çevirisine fazla güvenmenin riski nedir?", o: ["Telefonun sık sık bozulması", "Cümle kurma becerisinin zayıflaması", "Öğrenilen kelime sayısının artması", "Dilin çok daha hızlı öğrenilmesi"], a: 1 },
+      { q: "Metne göre dil neyden ibaret değildir?", o: ["Sadece kelime ve kurallardan", "Sadece kültür ve gelenekten", "Sadece jest ve mimiklerden", "Sadece konuşma ve dinlemeden"], a: 0 },
+      { q: "En verimli yöntem nedir?", o: ["Sadece dil öğrenme uygulamalarını kullanmak", "Teknolojiyi gerçek konuşma pratiğiyle dengelemek", "Sadece ders kitaplarını okuyup ezberlemek", "Hiçbir şekilde teknoloji kullanmamak"], a: 1 }
     ]
   },
   {
@@ -128,9 +128,9 @@ var OQ = [
     gloss: [["faaliyet", "faoliyat"], ["belirgin", "sezilarli"], ["fayda sağlamak", "foyda keltirmoq"], ["üstelik", "buning ustiga"], ["sürdürülebilir", "barqaror, davomli"], ["tükenmişlik", "charchab qolish, kuyib qolish"]],
     q: [
       { q: "Metinde hangi gönüllülük örneği yoktur?", o: ["Ağaç dikmek", "Yaşlıları ziyaret etmek", "Çocuklara ders vermek", "Ev inşa etmek"], a: 3 },
-      { q: "Gönüllülük gönüllüye ne kazandırır?", o: ["Yeni beceriler ve tanışıklıklar", "Yüksek maaş", "Ücretsiz tatil", "Diploma"], a: 0 },
-      { q: "Tükenmişlik hangi durumda yaşanabilir?", o: ["Kişi gücünü ve zamanını gerçekçi planlamazsa", "Kişi çok uyursa", "Kişi hiç gönüllü olmazsa", "Kişi yalnız çalışırsa"], a: 0 },
-      { q: "Metnin ana fikri nedir?", o: ["Gönüllülük artıyor ve hem topluma hem gönüllüye fayda sağlıyor", "Gençler çalışmak istemiyor", "Gönüllülük zararlıdır", "Sadece yaşlılar gönüllü oluyor"], a: 0 }
+      { q: "Gönüllülük gönüllüye ne kazandırır?", o: ["Yeni beceriler ve tanışıklıklar", "Yüksek maaş ve ek gelir", "Ücretsiz tatil ve hediyeler", "Diploma ve resmî sertifika"], a: 0 },
+      { q: "Tükenmişlik hangi durumda yaşanabilir?", o: ["Kişi gücünü ve zamanını gerçekçi planlamazsa", "Kişi her gün çok uzun süre uyursa", "Kişi hiçbir zaman gönüllü olmazsa", "Kişi her işi yalnız başına yaparsa"], a: 0 },
+      { q: "Metnin ana fikri nedir?", o: ["Gönüllülük artıyor ve herkese fayda sağlıyor", "Gençler artık hiç çalışmak istemiyor", "Gönüllülük hem topluma hem kişiye zararlıdır", "Sadece yaşlılar gönüllü olarak çalışıyor"], a: 0 }
     ]
   },
   {
@@ -138,9 +138,9 @@ var OQ = [
     text: "Unutkanlıktan yakınmayan yoktur. Bir ismi hatırlayamadığımızda ya da anahtarı nereye koyduğumuzu bulamadığımızda belleğimizin bizi yarı yolda bıraktığını düşünürüz. Oysa sinir bilimciler, unutmanın bir kusur değil, sağlıklı bir belleğin vazgeçilmez işlevi olduğunu ileri sürmektedir.\n\nBeyin, karşılaştığı her ayrıntıyı saklasaydı önemli olanla önemsiz olanı ayırt edemezdi. Dün öğle yemeğinde ne yediğimizi unutmamız, bugünkü toplantının saatini hatırlamamızı kolaylaştırır. Araştırmalar, beynin uyku sırasında gün içinde edinilen bilgileri elediğini, sık kullanılan bağlantıları güçlendirirken kullanılmayanları zayıflattığını göstermektedir. Başka bir deyişle unutmak, yeni bilgiye yer açmaksızın öğrenmenin mümkün olmadığı bir düzende, öğrenmenin ön koşuludur.\n\nBu bulgu, ders çalışma alışkanlıklarımız açısından da önemlidir. Bir bilgiyi unutmak üzereyken yeniden hatırlamaya çalışmak, onu art arda on kez okumaktan daha kalıcı bir iz bırakır. Zorlanarak hatırlanan bilgi, beyin tarafından \"önemli\" olarak işaretlenir.\n\nElbette her unutkanlık zararsız değildir; günlük yaşamı aksatan bellek kayıpları mutlaka bir uzmana danışılmayı gerektirir. Ancak sıradan unutkanlıklar için kendimizi suçlamak yerine şunu hatırlamakta fayda var: iyi bir bellek her şeyi saklayan değil, neyi bırakacağını bilen bellektir.",
     gloss: [["yakınmak", "nolimoq, shikoyat qilmoq"], ["bellek", "xotira"], ["sinir bilimci", "neyrobiolog"], ["işlev", "vazifa, funksiya"], ["ayırt etmek", "ajrata olmoq"], ["elemek", "saralamoq, elakdan oʻtkazmoq"], ["ön koşul", "dastlabki shart"], ["aksatmak", "izdan chiqarmoq"]],
     q: [
-      { q: "Sinirbilimcilere göre unutmak nedir?", o: ["Sağlıklı bir belleğin vazgeçilmez işlevi", "Belleğin en büyük kusuru", "Yaşlılığın belirtisi", "Dikkatsizliğin sonucu"], a: 0 },
-      { q: "Beyin her ayrıntıyı saklasaydı ne olurdu?", o: ["Daha hızlı öğrenirdik", "Hiç uyumamız gerekmezdi", "Önemli olanla önemsiz olanı ayırt edemezdik", "Hiçbir şeyi unutmazdık ve mutlu olurduk"], a: 2 },
-      { q: "Hangi yöntem daha kalıcı bir iz bırakır?", o: ["Bilgiyi art arda on kez okumak", "Bilgiyi unutmak üzereyken yeniden hatırlamaya çalışmak", "Bilgiyi yüksek sesle okumak", "Bilgiyi hiç tekrar etmemek"], a: 1 },
+      { q: "Sinirbilimcilere göre unutmak nedir?", o: ["Sağlıklı bir belleğin vazgeçilmez işlevi", "Belleğin en büyük ve en tehlikeli kusuru", "Yaşlılığın ve yorgunluğun belirtisi", "Dikkatsizliğin ve tembelliğin sonucu"], a: 0 },
+      { q: "Beyin her ayrıntıyı saklasaydı ne olurdu?", o: ["Her şeyi daha hızlı ve kolay öğrenirdik", "Hiç uyumamız ve dinlenmemiz gerekmezdi", "Önemli olanla önemsiz olanı ayırt edemezdik", "Hiçbir şeyi unutmazdık ve mutlu olurduk"], a: 2 },
+      { q: "Hangi yöntem daha kalıcı bir iz bırakır?", o: ["Bilgiyi aynı gün art arda on kez okumak", "Bilgiyi unutmak üzereyken yeniden hatırlamak", "Bilgiyi her gün yüksek sesle okumak", "Bilgiyi bir kez okuyup hiç tekrar etmemek"], a: 1 },
       { q: "Yazara göre iyi bir bellek nasıldır?", o: ["Her şeyi saklar", "Hiçbir şeyi unutmaz", "Yalnızca sayıları hatırlar", "Neyi bırakacağını bilir"], a: 3 }
     ]
   },
@@ -149,10 +149,10 @@ var OQ = [
     text: "Büyük şehirlerde yaşayanların çoğu gürültüye o kadar alışmıştır ki onu artık fark etmez. Oysa beden fark etmeyi sürdürür. Araştırmalar, sürekli trafik gürültüsüne maruz kalan kişilerde uyku bozukluklarının, yüksek tansiyonun ve dikkat dağınıklığının daha sık görüldüğünü ortaya koymaktadır. Gürültü, hava kirliliğinden sonra kent sağlığını tehdit eden ikinci büyük çevresel etken sayılmaktadır.\n\nSorun yalnızca ses düzeyiyle ilgili değildir. Beklenmedik ve denetleyemediğimiz sesler, sürekli ama düzenli seslerden çok daha yorucudur. Açık ofislerde çalışanların verimindeki düşüşün nedeni çoğu zaman sesin yüksekliği değil, yarım yamalak duyulan konuşmalardır; zira beyin, anlamlı sesi istemeksizin çözmeye çalışır.\n\nBuna karşın sessizlik bir lüks olarak görülmeye başlanmıştır. Bazı şehirler parklarda \"sessiz bölgeler\" oluşturmakta, trenlerde telefonla konuşulmayan vagonlar ayırmaktadır. Uzmanlara göre günde yalnızca birkaç dakikalık gerçek sessizlik bile stres düzeyini belirgin biçimde düşürmektedir.\n\nSessizlik, sesin yokluğundan ibaret değildir; düşüncenin kendini duyabildiği bir alandır. Şehirleri planlarken yolları ve binaları hesaba kattığımız kadar, insanın susabileceği yerleri de hesaba katmamız gerekir.",
     gloss: [["bozukluk", "buzilish"], ["tansiyon", "qon bosimi"], ["dikkat dağınıklığı", "diqqatning tarqoqligi"], ["yarım yamalak", "chala-chulpa"], ["çözmek", "anglamoq, yechmoq"], ["ibaret", "iborat"], ["hesaba katmak", "hisobga olmoq"]],
     q: [
-      { q: "Sürekli gürültüye maruz kalan kişilerde ne görülür?", o: ["Daha iyi uyku", "Uyku bozuklukları, yüksek tansiyon ve dikkat dağınıklığı", "Daha güçlü hafıza", "İşitme yeteneğinin artması"], a: 1 },
-      { q: "Hangi sesler daha yorucudur?", o: ["Beklenmedik ve denetleyemediğimiz sesler", "Sürekli ve düzenli sesler", "Doğa sesleri", "Kısık sesli müzik"], a: 0 },
-      { q: "Açık ofislerde verim neden düşer?", o: ["Ses çok yüksek olduğu için", "Işık yetersiz olduğu için", "Çalışanlar çok konuştuğu için", "Beyin, yarım yamalak duyulan konuşmaları çözmeye çalıştığı için"], a: 3 },
-      { q: "Yazara göre sessizlik nedir?", o: ["Yalnızca sesin yokluğu", "Bir lüks ve gereksiz bir istek", "Düşüncenin kendini duyabildiği bir alan", "Şehirlerde imkânsız bir durum"], a: 2 }
+      { q: "Sürekli gürültüye maruz kalan kişilerde ne görülür?", o: ["Daha iyi uyku, düşük tansiyon ve dinçlik", "Uyku bozukluğu, yüksek tansiyon, dikkat dağınıklığı", "Daha güçlü hafıza ve daha hızlı düşünme", "İşitme yeteneğinin zamanla artması"], a: 1 },
+      { q: "Hangi sesler daha yorucudur?", o: ["Beklenmedik ve denetleyemediğimiz sesler", "Sürekli, düzenli ve tekdüze sesler", "Rüzgâr ve yağmur gibi doğa sesleri", "Kısık sesle çalınan sakin müzik"], a: 0 },
+      { q: "Açık ofislerde verim neden düşer?", o: ["Ses düzeyi her zaman çok yüksek olduğu için", "Ofisteki ışık çalışmak için yetersiz olduğu için", "Çalışanlar birbirleriyle çok fazla konuştuğu için", "Beyin yarım duyulan konuşmaları çözmeye çalıştığı için"], a: 3 },
+      { q: "Yazara göre sessizlik nedir?", o: ["Yalnızca sesin tamamen yokluğu", "Bir lüks ve gereksiz bir istek", "Düşüncenin kendini duyabildiği bir alan", "Şehirlerde imkânsız bir durum"], a: 2 }
     ]
   },
   {
@@ -160,9 +160,9 @@ var OQ = [
     text: "Her dilde, başka dillere tek sözcükle aktarılamayan kavramlar vardır. Türkçedeki \"hüzün\", yalnızca üzüntü demek değildir; içinde bir yitirmişlik duygusu, biraz da tatlı bir kabulleniş taşır. \"Gönül\" sözcüğünü \"kalp\" diye çevirdiğimizde ise anlamın yarısı yolda kalır: kalp bir organdır, gönül ise sevginin, isteğin ve kırgınlığın yaşadığı yerdir.\n\nDil bilimciler bu tür sözcükleri bir eksiklik olarak değil, bir pencere olarak görür. Bir toplum neye ad vermişse ona dikkat ediyor demektir. Misafirlikle ilgili sözcüklerin zenginliği, o kültürde konukseverliğin taşıdığı önemi ele verir. Özbekçe ile Türkçe arasında bu açıdan şaşırtıcı bir yakınlık bulunur: iki dilde de \"gönül\" ve \"koʻngil\" neredeyse aynı kapıları açar.\n\nÖte yandan çevrilemezlik mutlak değildir. Tek sözcükle karşılanamayan bir kavram, bir cümleyle, bir örnekle, kimi zaman da bir hikâyeyle anlatılabilir. İyi çevirmen sözcüğün karşılığını aramakla yetinmez; o sözcüğün okurda uyandırdığı duyguyu başka bir dilde yeniden kurmaya çalışır.\n\nYabancı dil öğrenenler için bu sözcükler en değerli kazanımlardır. Çünkü onları gerçekten anladığımız gün, o dili konuşmakla kalmaz, o dilde hissetmeye de başlarız.",
     gloss: [["aktarmak", "oʻgirmoq, yetkazmoq"], ["yitirmişlik", "yoʻqotganlik hissi"], ["kabulleniş", "tan olish, koʻnish"], ["kırgınlık", "ranjish"], ["ele vermek", "oshkor qilmoq"], ["mutlak", "mutlaq"], ["kazanım", "yutuq"]],
     q: [
-      { q: "Yazara göre \"hüzün\" sözcüğü neyi içerir?", o: ["Yalnızca üzüntüyü", "Öfke ve kırgınlığı", "Bir yitirmişlik duygusunu ve tatlı bir kabullenişi", "Sevinci ve umudu"], a: 2 },
+      { q: "Yazara göre \"hüzün\" sözcüğü neyi içerir?", o: ["Yalnızca derin bir üzüntü ve gözyaşı", "Öfke, kırgınlık ve sessiz bir isyan", "Yitirmişlik duygusu ve tatlı bir kabulleniş", "Sevinç, umut ve geleceğe dair heyecan"], a: 2 },
       { q: "Dil bilimciler çevrilemeyen sözcükleri nasıl görür?", o: ["Bir pencere olarak", "Bir eksiklik olarak", "Gereksiz sözcükler olarak", "Çeviri hatası olarak"], a: 0 },
-      { q: "İyi çevirmen ne yapmaya çalışır?", o: ["Her sözcüğü sözlükteki karşılığıyla değiştirir", "Çevrilemeyen sözcükleri metinden çıkarır", "Metni kısaltır", "Sözcüğün uyandırdığı duyguyu başka dilde yeniden kurar"], a: 3 },
+      { q: "İyi çevirmen ne yapmaya çalışır?", o: ["Her sözcüğü sözlükteki karşılığıyla değiştirir", "Çevrilemeyen sözcükleri metinden çıkarır", "Metni kısaltıp en önemli kısımlarını bırakır", "Sözcüğün uyandırdığı duyguyu başka dilde yeniden kurar"], a: 3 },
       { q: "Bu sözcükleri gerçekten anladığımızda ne olur?", o: ["Ana dilimizi unuturuz", "O dilde hissetmeye de başlarız", "Çeviri yapmayı bırakırız", "Sözlüğe ihtiyacımız artar"], a: 1 }
     ]
   }

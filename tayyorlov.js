@@ -25,7 +25,7 @@ var PREP = { units: [
       { au: [["Spiker", "Sayın yolcular, İzmir otobüsü teknik bir arıza nedeniyle yirmi dakika gecikecektir. Otobüs üç numaralı perondan kalkacaktır."]],
         q: "Otobüs neden gecikiyor?", o: ["Hava kötü olduğu için", "Teknik bir sorun yüzünden", "Şoför gelmediği için"], a: 1, e: "«teknik bir arıza nedeniyle» — texnik nosozlik sababli." },
       { au: [["Oya", "Bu ceket kaç lira?"], ["Kaan", "Normalde bin iki yüz lira ama bu hafta yüzde yirmi indirim var."], ["Oya", "O zaman alıyorum."]],
-        q: "Oya ceket için kaç lira ödeyecek?", o: ["Bin iki yüz lira", "Bin lira", "Dokuz yüz altmış lira"], a: 2, e: "1200 liradan 20% chegirma: 1200 − 240 = 960 lira (dokuz yüz altmış)." },
+        q: "Oya ceket için kaç lira ödeyecek?", o: ["Bin iki yüz lira", "İki yüz kırk lira", "Dokuz yüz altmış lira"], a: 2, e: "1200 liradan 20% chegirma: 1200 − 240 = 960 lira (dokuz yüz altmış)." },
       { au: [["Cem", "Ece, yarın kütüphaneye gelecek misin?"], ["Ece", "Gelmek isterdim ama annem hastanede, onun yanında olmam lazım."]],
         q: "Ece yarın nerede olacak?", o: ["Kütüphanede", "Hastanede", "Evde"], a: 1, e: "«annem hastanede, onun yanında olmam lazım» — kasalxonada onasining yonida boʻladi." },
       { au: [["Gül", "Doktor bey, bu ilacı ne zaman içmeliyim?"], ["Mehmet Bey", "Günde iki kez, sabah ve akşam yemekten sonra için. Aç karnına içmeyin."]],
@@ -113,7 +113,7 @@ var PREP = { units: [
       au: [["Selma", "Burak, otel rezervasyonunu yaptın mı?"], ["Burak", "Baktım ama deniz manzaralı odalar çok pahalı, bütçemizi aşıyor."], ["Selma", "Peki kiralık daire olmaz mı? Mutfağı olursa yemekleri kendimiz yaparız."], ["Burak", "Haklısın, hem daha ucuz hem daha rahat. Bu akşam birkaç ilana bakarım."]],
       qs: [
         { q: "Burak neden otel rezervasyonu yapmadı?", o: ["Oteller dolu olduğu için", "Odalar fazla pahalı olduğu için", "Tatil iptal olduğu için"], a: 1, e: "«çok pahalı, bütçemizi aşıyor»." },
-        { q: "Burak bu akşam ne yapacak?", o: ["Kiralık ev ilanlarına bakacak", "Otele telefon edecek", "Yemek yapacak"], a: 0, e: "«Bu akşam birkaç ilana bakarım» — ijara uy eʼlonlari." }
+        { q: "Burak bu akşam ne yapacak?", o: ["Kiralık ev ilanlarına bakacak", "Otele telefon edip oda ayırtacak", "Arkadaşıyla yemek yapacak"], a: 0, e: "«Bu akşam birkaç ilana bakarım» — ijara uy eʼlonlari." }
       ] },
     { k: "set", d: "2-suhbat. Tinglang va ikki savolga javob bering.",
       au: [["Gül", "Hastaneden geldim, bir buçuk saat bekledim!"], ["Emre", "Randevun yok muydu?"], ["Gül", "Vardı, ama kimse gecikme hakkında bilgi vermedi. Hasta ilişkileri birimine bir şikâyet yazacağım."], ["Emre", "İyi fikir. Önerilerini de yaz, belki bir şey değişir."]],
@@ -250,7 +250,7 @@ var PREP = { units: [
         { q: "Okulların neyi öğretmesi gerektiği tartışılıyor.", a: 3, e: "D — tanqidiy fikrlash, ijodkorlik, hamkorlik." },
         { q: "İnsanların bu teknolojiyi farkında olmadan kullandığı söyleniyor.", a: 0, e: "A — «fark etmeden… etkileşim hâlinde»." },
         { q: "Yazar, değişime hazırlanmanın önemini vurguluyor.", a: 4, e: "E — «Değişimden korkmak yerine ona hazırlanan toplumlar…»." },
-        { q: "Metnin genel amacı nedir?", o: ["Yapay zekânın tehlikelerini abartmak", "Yapay zekânın iş dünyasına etkisini dengeli biçimde ele almak", "Yeni meslekleri tanıtmak"], a: 1, e: "Muallif xavotirlarni ham, imkoniyatlarni ham koʻrsatadi va muvozanatli xulosa qiladi." }
+        { q: "Metnin genel amacı nedir?", o: ["Yapay zekânın iş dünyasındaki tehlikelerini abartmak", "Yapay zekânın iş dünyasına etkisini dengeli biçimde ele almak", "Yapay zekâ ile ortaya çıkan yeni meslekleri tanıtmak"], a: 1, e: "Muallif xavotirlarni ham, imkoniyatlarni ham koʻrsatadi va muvozanatli xulosa qiladi." }
       ] }
   ] },
 /* ---------------- Yozish (Yazma) ---------------- */
@@ -287,8 +287,8 @@ var PREP = { units: [
   steps: [
     { k: "set", quz: 1, d: "Rasmiy xat qismlarini toʻgʻri tanlang.", qs: [
       { q: "Rasmiy xatning boshi:", o: ["Selam millet,", "Sayın Yetkili,", "Canım dostum,"], a: 1, e: "«Sayın Yetkili» yoki «Sayın + muassasa nomi»." },
-      { q: "Muammoni odobli aytish:", o: ["Otel berbattı, hiç beğenmedim!", "Maalesef konaklamamdan memnun kalmadım.", "Bir daha asla gelmem."], a: 1, e: "Rasmiy xatda his-tuygʻu odobli ifodalanadi." },
-      { q: "Taklif:", o: ["Bence personel sayısı artırılabilir.", "Personel çok tembel.", "Ne yaparsanız yapın."], a: 0, e: "Aniq va odobli taklif: «… artırılabilir»." },
+      { q: "Muammoni odobli aytish:", o: ["Otel berbattı, hayatımda böyle bir yer görmedim!", "Maalesef konaklamamdan memnun kalmadım.", "Bir daha asla ama asla bu otele gelmem."], a: 1, e: "Rasmiy xatda his-tuygʻu odobli ifodalanadi." },
+      { q: "Taklif:", o: ["Bence personel sayısı artırılabilir.", "Personeliniz çok tembel ve ilgisiz.", "Ne yaparsanız yapın, umurumda değil."], a: 0, e: "Aniq va odobli taklif: «… artırılabilir»." },
       { q: "Xatning oxiri:", o: ["Görüşürüz!", "Hadi bay bay,", "Saygılarımla,"], a: 2, e: "Rasmiy xat — «Saygılarımla,»." }
     ] },
     { k: "write", d: "Topshiriq. «Yıldız» avtobus kompaniyasi bilan safaringiz yomon oʻtdi: avtobus 2 soat kechikdi, konditsioner ishlamadi va hech kim maʼlumot bermadi. Kompaniyaning mijozlar xizmatiga rasmiy xat yozing: hafsalangiz pir boʻlganini bildiring va xizmatni yaxshilash boʻyicha takliflar bering. (120–150 soʻz)",
@@ -310,7 +310,7 @@ var PREP = { units: [
     { k: "set", quz: 1, d: "Insho qismlariga mos bogʻlovchini tanlang.", qs: [
       { q: "Qarshi fikrni boshlash: «___ bazı insanlar uzaktan eğitimin daha verimli olduğunu düşünüyor.»", o: ["Öte yandan", "Sonuç olarak", "Örneğin"], a: 0, e: "«Öte yandan» — boshqa tomondan; qarshi fikrni boshlaydi." },
       { q: "Misol keltirish: «___ geçen yıl tüm derslerimi çevrim içi aldım.»", o: ["Kısacası", "Örneğin", "Buna rağmen"], a: 1, e: "«Örneğin» — masalan." },
-      { q: "Xulosa: «___ bence en iyi yol iki yöntemi birleştirmektir.»", o: ["Ayrıca", "Sonuç olarak", "Oysa"], a: 1, e: "«Sonuç olarak» — xulosa qilib aytganda." }
+      { q: "Xulosa: «___ bence en iyi yol iki yöntemi birleştirmektir.»", o: ["Bunun yanında", "Sonuç olarak", "Öte yandan"], a: 1, e: "«Sonuç olarak» — xulosa qilib aytganda." }
     ] },
     { k: "write", d: "Topshiriq. Talabalar forumidagi muhokama: «Üniversite eğitimi yüz yüze mi olmalı, yoksa çevrim içi mi?» Fikringizni dalillar va misollar bilan yozing. (180–200 soʻz)",
       tr: "Bir öğrenci forumunda şu soru tartışılıyor: «Üniversite eğitimi yüz yüze mi olmalı, yoksa çevrim içi mi?» Görüşünüzü gerekçeleriyle ve örneklerle yazınız.",
@@ -346,8 +346,8 @@ var PREP = { units: [
   pack: "ex-egitim",
   steps: [
     { k: "set", d: "Taqqoslash uchun toʻgʻri iborani tanlang.", qs: [
-      { q: "«___ insanlar yemek yiyor ama ortamlar çok farklı.»", o: ["Her iki resimde de", "Hiçbir resimde", "Sadece"], a: 0, e: "«Her iki resimde de» — ikkala rasmda ham." },
-      { q: "«Birinci resimde aile evde yemek yiyor, ___ insanlar bir restoranda.»", o: ["ikincisinde ise", "çünkü", "örneğin"], a: 0, e: "«ikincisinde ise» — ikkinchisida esa." },
+      { q: "«___ insanlar yemek yiyor ama ortamlar çok farklı.»", o: ["Her iki resimde de", "Hiçbir resimde", "Sadece birinci resimde"], a: 0, e: "«Her iki resimde de» — ikkala rasmda ham." },
+      { q: "«Birinci resimde aile evde yemek yiyor, ___ insanlar bir restoranda.»", o: ["ikincisinde ise", "çünkü ikincisinde", "örneğin üçüncüsünde"], a: 0, e: "«ikincisinde ise» — ikkinchisida esa." },
       { q: "«Ev yemekleri restoran yemeklerinden ___ sağlıklı.»", o: ["en", "daha", "çok çok"], a: 1, e: "Qiyoslash: «-den daha …»." }
     ] },
     { k: "speak", d: "Tasavvur qiling: birinchi rasmda talabalar sinfda oʻqituvchi bilan, ikkinchisida bir talaba uyda kompyuter oldida dars qilyapti. Savollarga javob bering.", qs: [

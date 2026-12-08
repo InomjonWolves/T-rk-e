@@ -294,7 +294,7 @@ Object.assign(BX, {
     { t: "c", q: "Choy ichasizmi? (taklif)", o: ["Çay içer misiniz?", "Çay içiyor musunuz?", "Çay içtiniz mi?"], a: 0, e: "Taklif va iltimosda geniş zaman soʻroq shakli ishlatiladi." },
     { t: "c", q: "Yordam berasizmi?", o: ["Yardım eder misiniz?", "Yardım ediyor musunuz?", "Yardım edermisiniz?"], a: 0 },
     { t: "c", q: "Eshikni ochib yuborasanmi?", o: ["Kapıyı açar mısın?", "Kapıyı açar misin?", "Kapıyı açtın mı?"], a: 0 },
-    { t: "c", q: "Taklifni muloyim rad etish:", o: ["Teşekkürler, almayayım.", "Hayır, istemem!", "Yok!"], a: 0 },
+    { t: "c", q: "Taklifni muloyim rad etish:", o: ["Teşekkürler, almayayım.", "Hayır, istemiyorum işte!", "İstemem, bırak beni!"], a: 0 },
     { t: "t", q: "Tuzu ___ misiniz? (vermek)", ans: ["verir"], uz: "Tuzni uzatib yuborasizmi?" },
     { t: "t", q: "Biraz yavaş ___ musunuz? (konuşmak)", ans: ["konuşur"], uz: "Biroz sekinroq gapirasizmi?" }
   ],
@@ -671,7 +671,7 @@ Object.assign(BX, {
     { t: "t", q: "Ahmet yarın İzmir'e ___ söyledi. (gitmek, -ishini)", ans: ["gideceğini"], uz: "Ahmet ertaga Izmirga borishini aytdi." }
   ],
   "B1.21": [
-    { t: "c", q: "«Kelasanmi?» → Kelish-kelmasligimni soʻradi.", o: ["Gelip gelmeyeceğimi sordu.", "Gelecek misin sordu.", "Gelmemi sordu."], a: 0 },
+    { t: "c", q: "«Kelasanmi?» → Kelish-kelmasligimni soʻradi.", o: ["Gelip gelmeyeceğimi sordu.", "Gelmemi istediğini söyledi.", "Gelecek misin diye bağırdı."], a: 0 },
     { t: "c", q: "«Qayerda yashaysan?» → Qayerda yashashimni soʻradi.", o: ["Nerede oturduğumu sordu.", "Nerede oturuyorsun sordu.", "Nerede oturmamı sordu."], a: 0 },
     { t: "c", q: "«Soat necha?» → Soat necha boʻlganini soʻradi.", o: ["Saatin kaç olduğunu sordu.", "Saatin kaç oldu sordu.", "Saatin kaç olacağı sordu."], a: 0 },
     { t: "c", q: "sormak feʼlining maʼnosi:", o: ["soʻramoq", "aytmoq", "javob bermoq"], a: 0 },
@@ -698,7 +698,7 @@ Object.assign(BX, {
     { t: "c", q: "Ham ishlayman, ham oʻqiyman.", o: ["Hem çalışıyorum hem de okuyorum.", "Ne çalışıyorum ne de okuyorum.", "Ya çalışıyorum ya da okuyorum."], a: 0 },
     { t: "c", q: "Na choy, na qahva ichaman.", o: ["Ne çay ne kahve içiyorum.", "Ne çay ne kahve içmiyorum.", "Hem çay hem kahve içmiyorum."], a: 0, e: "ne … ne bilan feʼl boʻlishli turadi." },
     { t: "c", q: "Yo bugun, yo ertaga kelaman.", o: ["Ya bugün ya da yarın geleceğim.", "Ne bugün ne de yarın geleceğim.", "Hem bugün hem de yarın geleceğim."], a: 0 },
-    { t: "c", q: "xoh … xoh", o: ["ister … ister", "hem … hem", "ne … ne"], a: 0 },
+    { t: "c", q: "xoh … xoh", o: ["ister … ister", "ya … ya da", "hem … hem de"], a: 0 },
     { t: "t", q: "___ Türkçe hem İngilizce biliyor. (ham)", ans: ["hem"], uz: "Ham turkcha, ham inglizcha biladi." },
     { t: "o", s: "Ne çay ne kahve içiyorum", uz: "Na choy, na qahva ichaman." }
   ],
@@ -845,7 +845,7 @@ Object.assign(BX, {
   "B2.15": [
     { t: "c", q: "Uyda oʻtirgandan koʻra parkka boraylik.", o: ["Evde oturmaktansa parka gidelim.", "Evde oturmaktan parka gidelim.", "Evde oturarak parka gidelim."], a: 0 },
     { t: "c", q: "Dars qilish oʻrniga oʻyin oʻynadi.", o: ["Ders çalışacağına oyun oynadı.", "Ders çalışacak oyun oynadı.", "Ders çalışarak oyun oynadı."], a: 0 },
-    { t: "c", q: "-mAktAnsA nimani bildiradi?", o: ["Afzal koʻrish", "Sabab", "Vaqt"], a: 0 },
+    { t: "c", q: "-mAktAnsA nimani bildiradi?", o: ["Afzal koʻrish", "Sabab bildirish", "Vaqt va payt"], a: 0 },
     { t: "c", q: "Yolgʻon gapirgandan koʻra jim tur.", o: ["Yalan söylemektense sus.", "Yalan söylemektensa sus.", "Yalan söylemekten sus."], a: 0, e: "Ikki xil: -maktansa / -mektense." },
     { t: "t", q: "Taksiye ___ yürüyelim. (binmek, -gandan koʻra)", ans: ["binmektense"], uz: "Taksiga mingandan koʻra piyoda yuraylik." },
     { t: "t", q: "Yardım ___ bizi izledi. (etmek, -ish oʻrniga)", ans: ["edeceğine"], uz: "Yordam berish oʻrniga bizni kuzatib turdi." }
@@ -1004,7 +1004,7 @@ Object.assign(BX, {
 Object.assign(BX, {
   "C1.01": [
     { t: "c", q: "Ruxsat olmasdan xonaga kirdi.", o: ["İzin alarak odaya girdi.", "İzin almaksızın odaya girdi.", "İzin aldığı için odaya girdi."], a: 1 },
-    { t: "c", q: "Qaysi gap rasmiy uslubda?", o: ["Durmadan çalıştı.", "Hiç durmaksızın çalışmıştır.", "Durmadan çalıştı ya."], a: 1 },
+    { t: "c", q: "Qaysi gap rasmiy uslubda?", o: ["Hiç durmadan çalıştı işte.", "Hiç durmaksızın çalışmıştır.", "Durmadan çalıştı, biliyorsun."], a: 1 },
     { t: "t", q: "Sözlüğe ___ metni çevirdi. (bakmak)", ans: ["bakmaksızın"], uz: "Lugʻatga qaramasdan matnni tarjima qildi." },
     { t: "t", q: "Ara ___ üç saat konuştu. (vermek)", ans: ["vermeksizin"], uz: "Tanaffus qilmasdan uch soat gapirdi." },
     { t: "o", s: "Hata yapmaktan korkmaksızın konuşmalısın", uz: "Xato qilishdan qoʻrqmasdan gapirishing kerak." }
