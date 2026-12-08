@@ -598,10 +598,14 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   await page.click('[data-act="mk-end"]');
   await page.waitForSelector(".mk-res", { timeout: 15000 });
   await calm(page);
-  const s = await page.evaluate(() => ({ v: MK.score.s.v, raw: MK.score.s.raw, ai: MK.score.s.ai, talks: mkTurns(mkTest("1")).map(x => x.talk) }));
+  const s = await page.evaluate(SAID => ({ v: MK.score.s.v, raw: MK.score.s.raw, ai: MK.score.s.ai, talks: mkTurns(mkTest("1")).map(x => x.talk),
+    off: mkTurns(mkTest("1")).map(x => mkHonest(SAID, mkTurnSrc(x), (x.q.kw || "").split("|").filter(Boolean).map(k => mkRe(k))).topic === 0) }), SAID);
   // Bands pr 4 fl 3 gr 3 lx 3 co 4 → 3,4; how much was said limits it (2026-12-05): under 0,2 words a second — A1 (1),
-  // under 0,45 — A2 (2), under 0,7 — task and coherence B1 (co 4 → 3: 3,2); band × 6 = 0–36
-  const words = SAID.split(/\s+/).length, per = s.talks.map(tk => words < tk * 0.2 ? Math.round(words / (tk * 0.2) * 100) / 100 : words < tk * 0.45 ? 2 : words < tk * 0.7 ? 3.2 : 3.4);
+  // under 0,45 — A2 (2), under 0,7 — task and coherence B1 (co 4 → 3: 3,2); band × 6 = 0–36. The same answer to a
+  // question it is not about (2026-12-08): coherence at most 1
+  const words = SAID.split(/\s+/).length, r2 = x => Math.round(x * 100) / 100;
+  const per = s.talks.map((tk, i) => { const lo = words < tk * 0.2 ? r2(words / (tk * 0.2)) : null, b = lo != null ? [lo, lo, lo, lo, lo] : words < tk * 0.45 ? [2, 2, 2, 2, 2] : [4, 3, 3, 3, words < tk * 0.7 ? 3 : 4];
+    if (s.off[i]) b[4] = Math.min(b[4], 1); return b.reduce((a, x) => a + x, 0) / 5; });
   assert.equal(s.ai, n);
   assert.equal(s.raw, Math.round(6 * per.reduce((a, x, i) => a + x * s.talks[i], 0) / s.talks.reduce((a, x) => a + x, 0) * 100) / 100);
   assert.equal(s.v, await page.evaluate(raw => CEFR.speaking36to75(raw), s.raw));
@@ -796,13 +800,14 @@ test("mock: speaking is scored honestly — silence, a few words or a silent mic
       nothing: turn(null, "").band, two: turn(null, "evet hayır").band,
       aiEmpty: turn({ said: "", b: ai }, "").band, aiTwo: turn({ said: "evet tamam", b: ai }, "").band,
       micSilent: turn({ silent: 1, err: "x" }, many).band,
-      aiFew: turn({ said: "Ben bir öğrenciyim", b: ai }, "").band, aiMany: turn({ said: many, b: ai }, "").band,
+      aiFew: turn({ said: "Ben bir öğrenciyim", b: ai }, "").band, aiMany: turn({ said: many, b: ai }, "").band, aiGood: turn({ said: x.q.m, b: ai }, "").band,
       zeroSection: (() => { MK.as = {}; MK.ans.s = {}; return mkScoreSec(t, "s").v; })(), talk: x.talk
     };
   });
   assert.deepEqual([r.nothing, r.two, r.aiEmpty, r.aiTwo, r.micSilent], [0, 0, 0, 0, 0]);
   assert.equal(r.zeroSection, 0, "no answers — 0/75, not 30+");
-  assert.ok(r.aiFew <= 2 && r.aiMany === 4, JSON.stringify(r));
+  // One word forty times is padding (2026-12-08), a real answer of that length keeps its grade
+  assert.ok(r.aiFew <= 2 && r.aiMany <= 1 && r.aiGood === 4, JSON.stringify(r));
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -895,6 +900,35 @@ test("mock: the voiced tickets say and show which question (or speaker) is heard
   assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll(".mk-q.live")].map(e => e.id)), ["mkq-16"]);
   await page.evaluate(() => window.__seq.done());
   assert.equal(await page.evaluate(() => document.querySelectorAll(".mk-q.live").length), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("mock: honest grading — copied, repeated, off-topic or non-Turkish answers are capped whatever graded them; every model answer passes (2026-12-08)", async () => {
+  const { page, errors } = await openApp(browser, "#mock", { noSample: true });
+  const r = await page.evaluate(async () => {
+    await loadMock(); const caught = [];
+    MOCK.tests.forEach(t => {
+      (t.w ? t.w.tasks : []).forEach(tk => { if (tk.m && mkHonestCap({ ta: 5, gr: 5, lx: 5, co: 5, sp: 5 }, mkHonest(tk.m, mkTaskSrc(t, tk), tk.need.map(n => mkRe(n[1]))), "w").length) caught.push(t.id + " " + tk.id); });
+      mkTurns(t).forEach((x, i) => { if (x.q.m && mkHonestCap({ pr: 5, fl: 5, gr: 5, lx: 5, co: 5 }, mkHonest(x.q.m, mkTurnSrc(x), (x.q.kw || "").split("|").filter(Boolean).map(k => mkRe(k))), "s").length) caught.push(t.id + " s" + i); });
+    });
+    const t = mkTest("b5"), tk = t.w.tasks[2], src = mkTaskSrc(t, tk), need = tk.need.map(n => mkRe(n[1]));
+    const cap = txt => { const b = { ta: 5, gr: 5, lx: 5, co: 5, sp: 5 }; mkHonestCap(b, mkHonest(txt, src, need), "w"); return b; };
+    // The writing score itself: an AI grade of C1 for a copied task text still scores low
+    MK = { id: "b5", ans: { w: { [tk.id]: tk.tr + "\n" + tk.tr } }, aw: { [tk.id]: { txt: tk.tr + "\n" + tk.tr, b: { ta: 5, gr: 5, lx: 5, co: 5, sp: 5 }, points: [] } } };
+    const copied = mkWriteTask(t, tk).score;
+    MK.ans.w[tk.id] = tk.m; MK.aw[tk.id] = { txt: tk.m, b: { ta: 5, gr: 5, lx: 5, co: 5, sp: 5 }, points: tk.need.map(() => true) };
+    const model = mkWriteTask(t, tk).score; MK = null;
+    return { caught, copy: cap(tk.tr + " " + tk.tr), rep: cap("Ben okulu çok seviyorum. ".repeat(14)),
+      off: cap("Dün akşam annemle pazara gittik ve domates, biber, patlıcan aldık. Sonra eve dönüp yemek pişirdik. Çok lezzetliydi."),
+      uz: cap("Men maktabga boraman lekin kerak yaxshi ham endi hozir chunki bugun"), copied, model };
+  });
+  assert.deepEqual(r.caught, [], "the site's own model answers are never capped");
+  assert.ok(Math.max(...Object.values(r.copy)) <= 1, "copied task text");
+  assert.ok(r.rep.lx <= 1 && r.rep.co <= 1, "one sentence over and over");
+  assert.ok(r.off.ta <= 1, "another topic");
+  assert.ok(Math.max(...Object.values(r.uz)) <= 1, "Uzbek words");
+  assert.ok(r.copied <= 1.5 && r.model >= 4.5, `copied ${r.copied}, model ${r.model}`);
   assert.deepEqual(errors, []);
   await page.close();
 });

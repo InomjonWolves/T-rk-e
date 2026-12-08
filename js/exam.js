@@ -1284,9 +1284,14 @@ function mkWriteTask(t, tk) {
   if (!wc.wc) return { score: 0, s: 0, ai: false, wc };
   let b, ai = false, h = null;
   if (r && r.b && r.txt === txt) { b = Object.assign({}, r.b); ai = true; }
-  else { h = mkWriteCheck(txt, tk); b = h.b; }
-  const score = CEFR.taskScore(Object.assign({}, b, Object.fromEntries(CEFR.WCRIT.filter(k => typeof b[k] !== "number").map(k => [k, mkAvgOf(b, CEFR.WCRIT)]))), mkShortCap(wc.wc, mkWcLo(tk), wc.cap));
-  return { score, s: Math.round(score / 6 * 100), ai, b, wc, h };
+  else { h = mkWriteCheck(txt, tk); b = Object.assign({}, h.b); }
+  // The honesty checks cap any grade; copied and repeated words do not count for the length
+  const hon = mkHonest(txt, mkTaskSrc(t, tk), tk.need.map(n => mkRe(n[1]))), notes = mkHonestCap(b, hon, "w");
+  // The examiner's own list of required points: fewer than half covered — the task band at most A2, none — A1
+  if (ai && r.points && r.points.length) { const k = r.points.filter(Boolean).length / r.points.length; if (k === 0) b.ta = Math.min(b.ta, 1); else if (k < 0.5) b.ta = Math.min(b.ta, 2); }
+  const own = Math.min(wc.wc, hon.own || 0), wo = own < wc.wc ? mkWc(tk, " x".repeat(own)) : wc;
+  const score = CEFR.taskScore(Object.assign({}, b, Object.fromEntries(CEFR.WCRIT.filter(k => typeof b[k] !== "number").map(k => [k, mkAvgOf(b, CEFR.WCRIT)]))), mkShortCap(own, mkWcLo(tk), Math.min(wc.cap, wo.cap)));
+  return { score, s: Math.round(score / 6 * 100), ai, b, wc, h, hon, notes };
 }
 // The examiner's report on one answer: bands, points, mistakes, the corrected text, strengths and advice
 const MK_ERRT = { grammar: "grammatika", spelling: "imlo", word: "soʻz", punct: "tinish belgisi", style: "uslub", pron: "talaffuz" };
@@ -1426,16 +1431,75 @@ function mkSpeakTurn(x, i) {
   const r = (MK.as || {})[i], a = MK.ans.s[i] || {}, heard = a.text || "";
   // The microphone heard nothing (its level stayed at silence): no answer, whatever a model or a recognizer made of it
   if (a.silent || (r && r.silent)) return { band: 0, s: 0, ai: false, silent: true, wc: 0, h: { wc: 0 } };
+  const kw = (x.q.kw || "").split("|").filter(Boolean).map(k => mkRe(k));
   if (r && r.b) {
-    const wc = mkWords(r.said), b = Object.assign({}, r.b);
+    const hon = mkHonest(r.said, mkTurnSrc(x), kw), wc = Math.min(mkWords(r.said), hon.own || 0), b = Object.assign({}, r.b);
     Object.keys(b).forEach(k => { if (typeof b[k] === "number") b[k] = mkSaidCap(b[k], wc, x.talk); });
     if (wc >= x.talk * 0.45 && wc < x.talk * 0.7) ["co", "ta"].forEach(k => { if (typeof b[k] === "number") b[k] = Math.min(b[k], 3); });
+    const notes = mkHonestCap(b, hon, "s");
+    if (r.points && r.points.length > 1 && !r.points.some(Boolean)) b.co = Math.min(b.co, 1);
     const band = wc < MK_SAID_MIN ? 0 : mkAvgOf(b, MK_SCRIT.concat(MK_SCRIT.some(k => typeof b[k] === "number") ? [] : ["ta"]));
-    return { band, s: Math.round(band / 6 * 100), ai: true, b, wc, silent: wc < MK_SAID_MIN };
+    return { band, s: Math.round(band / 6 * 100), ai: true, b, wc, silent: wc < MK_SAID_MIN, hon, notes };
   }
-  const h = mkSpeakScore(r && r.said ? r.said : heard, x), band = mkSaidCap(h.s / 100 * 5, h.wc || 0, x.talk);
-  return { band, s: Math.round(band / 6 * 100), ai: false, h, silent: (h.wc || 0) < MK_SAID_MIN };
+  const said = r && r.said ? r.said : heard, hon = mkHonest(said, mkTurnSrc(x), kw), h = mkSpeakScore(said, x);
+  // The site's estimate as bands, so the same caps apply: one band for all five criteria
+  const b = Object.fromEntries(MK_SCRIT.map(k => [k, mkSaidCap(h.s / 100 * 5, Math.min(h.wc || 0, hon.own || 0), x.talk)])), notes = mkHonestCap(b, hon, "s");
+  const band = mkAvgOf(b, MK_SCRIT);
+  return { band, s: Math.round(band / 6 * 100), ai: false, h, silent: (h.wc || 0) < MK_SAID_MIN, hon, notes };
 }
+
+/* ---------- Honesty checks (2026-12-08) ----------
+   Whatever graded an answer (the AI examiner or the site's own rules), some things cap it for sure, so that only a real,
+   relevant answer in Turkish scores — never length alone:
+   - copy: the share of the answer's word triples taken from the task or the question itself (copied sentences are not
+     the candidate's language; their words do not count for the length either);
+   - rep: the same sentence said again and again, or very few different words (padding);
+   - foreign: Cyrillic, or many words that cannot be Turkish (q, x, w, Uzbek ʻ ʼ …);
+   - topic: none of the task's own words and none of its required points — an answer about something else.
+   mkHonest(text, src, kw) → { wc, own (words that count), copy, rep, foreign, topic } */
+const MK_TRW = s => String(s || "").toLocaleLowerCase("tr").replace(/[’ʼʻ`]/g, "'").match(/[a-zçğıöşüâîû']+|[Ѐ-ӿ]+/g) || [];
+const MK_STOP = new Set("ve ile ama bu şu o bir de da mi mı mu mü ne için gibi çok daha en her ben sen biz siz onlar var yok olan olarak ya veya ki ise değil kadar sonra önce şey".split(" "));
+function mkHonest(text, src, kw) {
+  const ws = MK_TRW(text), wc = ws.length;
+  if (!wc) return { wc: 0, own: 0, copy: 0, rep: 0, foreign: 0, topic: 0 };
+  // Copy: word triples of the answer found in the task (with 18+ words of task text to compare against)
+  const sw = MK_TRW(src), tri = new Set();
+  for (let i = 0; i + 2 < sw.length; i++) tri.add(sw[i] + " " + sw[i + 1] + " " + sw[i + 2]);
+  const hit = new Array(wc).fill(false);
+  if (sw.length >= 18) for (let i = 0; i + 2 < wc; i++) if (tri.has(ws[i] + " " + ws[i + 1] + " " + ws[i + 2])) hit[i] = hit[i + 1] = hit[i + 2] = true;
+  // Repeats: a sentence (4+ words) that came before
+  const seen = new Set();
+  String(text).split(/[.!?…\n]+/).forEach(sn => { const w = MK_TRW(sn); if (w.length < 4) return; const k = w.join(" ");
+    if (seen.has(k)) { let at = -1; for (let i = 0; i + w.length <= wc; i++) if (!hit[i] && ws.slice(i, i + w.length).join(" ") === k) { at = i; } if (at >= 0) for (let j = at; j < at + w.length; j++) hit[j] = "r"; }
+    seen.add(k); });
+  const copied = hit.filter(h => h === true).length, repeated = hit.filter(h => h === "r").length, own = wc - copied - repeated;
+  const uniq = new Set(ws.filter(w => w.length > 2)).size, long = ws.filter(w => w.length > 2).length;
+  const rep = Math.max(repeated / wc, long >= 40 ? Math.max(0, 0.42 - uniq / long) / 0.42 : 0);
+  const bad = ws.filter(w => /[Ѐ-ӿ]/.test(w) || /[qxw]/.test(w) || /'[a-zçğıöşü]*'/.test(w) || /^(men|sen|lekin|kerak|yaxshi|yahşi|ham|endi|hozir|chunki|okay|konechno)$/.test(w)).length;
+  // Topic: the answer's content words (5-letter stems) shared with the task's own words, or a required point found
+  const stem = w => w.replace(/'/g, "").slice(0, 5), mine = new Set(ws.filter(w => w.length >= 5 && !MK_STOP.has(w)).map(stem));
+  const task = new Set(sw.filter(w => w.length >= 5 && !MK_STOP.has(w)).map(stem));
+  let shared = 0; mine.forEach(x => { if (task.has(x)) shared++; });
+  const kwHit = (kw || []).filter(k => k && k.test(" " + ws.join(" ") + " ")).length;
+  return { wc, own, copy: copied / wc, rep, foreign: bad / wc, topic: shared + kwHit, kwHit };
+}
+// The caps those checks put on a grade's bands (b — criteria 0–6, changed in place); notes — what the learner is told
+function mkHonestCap(b, h, sec) {
+  const notes = [], cap = (ks, v) => ks.forEach(k => { if (typeof b[k] === "number") b[k] = Math.min(b[k], v); });
+  const ta = sec === "w" ? "ta" : "co", all = Object.keys(b);
+  if (!h.wc) return notes;
+  if (h.foreign >= 0.3) { cap(all, 1); notes.push("Javob turkcha emas yoki koʻp soʻz boshqa tilda."); }
+  else if (h.foreign >= 0.08) { cap(["lx"], 2); cap(["gr"], 3); }
+  if (h.copy >= 0.5) { cap(all, 1); notes.push("Javobning yarmidan koʻpi topshiriq matnidan koʻchirilgan."); }
+  else if (h.copy >= 0.25) { cap([ta, "lx"], 2); notes.push("Javobning bir qismi topshiriq matnidan koʻchirilgan — oʻz soʻzlaringiz bilan yozing."); }
+  if (h.rep >= 0.5) { cap(all, 1); notes.push("Bir xil gap yoki soʻzlar koʻp takrorlangan."); }
+  else if (h.rep >= 0.2) { cap(["lx", "co"], 2); notes.push("Gaplar takrorlangan — fikrni yangi soʻzlar bilan rivojlantiring."); }
+  if (h.topic === 0 && h.wc >= 12) { cap([ta], 1); notes.push("Javob topshiriq mavzusiga oid emas."); }
+  return notes;
+}
+const mkHonestNotes = n => n && n.length ? `<div class="mk-flag bad mk-honest">${ICON.target}<span><b>Bahoga cheklov qoʻyildi</b>${n.map(x => `<small>${esc(x)}</small>`).join("")}</span></div>` : "";
+const mkTaskSrc = (t, tk) => [tk.tr, tk.ctx ? t.w.ctx : "", (tk.need || []).map(n => n[0]).join(". ")].join("\n");
+const mkTurnSrc = x => [x.q.q, (x.q.cues || []).join(". "), x.p.pro ? x.p.pro.join(". ") : "", x.p.con ? x.p.con.join(". ") : ""].join("\n");
 
 /* ---------- Scoring ---------- */
 /* The site's own writing check when the examiner is not there: five criteria, each 0–1 (bands 0–5) */
@@ -1443,7 +1507,8 @@ function mkWriteCheck(text, tk) {
   const r = wrCheck(text || "", { u: { id: "", level: tk.lv || "B1" }, tgt: { min: tk.min, max: tk.max, unit: "soʻz" }, goals: tk.need.map(([l, src]) => [l, mkRe(src)]) });
   if (!r.wc) return { s: 0, r, c: { ta: 0, gr: 0, lx: 0, co: 0, sp: 0 }, b: { ta: 0, gr: 0, lx: 0, co: 0, sp: 0 } };
   const vol = Math.min(1, r.wc / tk.min), goals = r.goals.length ? r.goals.filter(g => g.ok).length / r.goals.length : 1;
-  const ta = Math.max(0, 0.6 * goals + 0.4 * vol - (r.wc > tk.max * 1.6 ? 0.15 : 0));
+  // Task: the required points it covers (length has its own rule — CEFR.wordCheck); a point-less text cannot pass B1
+  const ta = Math.max(0, 0.85 * goals + 0.15 * vol - (r.wc > tk.max * 1.6 ? 0.15 : 0));
   const sp = 1 - Math.min(1, r.spell.length / Math.max(3, r.wc / 15)), pu = r.sc ? 1 - Math.min(1, (r.lowerStart + r.noEnd) / r.sc) : 0;
   const gr = 0.6 * goals + 0.4 * sp, spl = 0.6 * sp + 0.4 * pu;
   const ws = String(text).toLocaleLowerCase("tr").match(/[a-zçğıöşüâîû]{3,}/g) || [], ttr = ws.length ? new Set(ws).size / ws.length : 0;
@@ -1627,7 +1692,7 @@ function mkReviewHTML(t, sec) {
       if (!mine.trim()) return `<div class="mk-wrv">${head}<p class="muted">Bu topshiriq yozilmagan.</p>${mkModel(tk.m, true)}</div>`;
       const body2 = x.ai ? mkAiReport(r, "w", x.b, tk.need.map(n => n[0]), mine)
         : `${r && r.err ? `<p class="mk-ocr-note err">${esc(r.err)} — oddiy tekshiruv bilan baholandi.</p>` : ""}${mkBandsHTML(x.b, "w")}<details class="mk-more"><summary>Batafsil tekshiruv</summary>${wrResultHtml(x.h.r, "Topshiriq talablari")}</details>`;
-      return `<div class="mk-wrv">${head}${body2}<details class="mk-more"><summary>Sizning matningiz · ${mkWords(mine)} soʻz</summary><div class="mk-mine" lang="tr">${esc(mine)}</div></details>${mkModel(tk.m, true)}</div>`;
+      return `<div class="mk-wrv">${head}${mkHonestNotes(x.notes)}${body2}<details class="mk-more"><summary>Sizning matningiz · ${mkWords(mine)} soʻz</summary><div class="mk-mine" lang="tr">${esc(mine)}</div></details>${mkModel(tk.m, true)}</div>`;
     }).join("");
   } else {
     const turns = mkTurns(t);
@@ -1636,7 +1701,7 @@ function mkReviewHTML(t, sec) {
       const lv = mkBandLv(y.band), head = `<b lang="tr">${esc(x.q.q)}</b><span class="mk-wrv-sc"><span class="tag ${LV_COLOR[lv] || "pink"}-t">${lv}</span>${mkN2(y.band)}/6</span>`;
       const rep2 = (y.silent ? `<p class="mk-ocr-note err">Ovoz eshitilmadi yoki juda kam gapirildi — bu javobga ball berilmadi. Mikrofonni tekshirib, qayta urinib koʻring.</p>` : "") + (y.ai ? mkAiReport(r, "s", y.b, br.points)
         : `${r && r.err && !r.silent ? `<p class="mk-ocr-note err">${esc(r.err)} — oddiy tekshiruv bilan baholandi.</p>` : ""}<small class="muted">${y.h.wc || 0} soʻz${y.h.wc ? ` · bogʻlovchilar: ${y.h.conns} · mavzu soʻzlari: ${y.h.hits}` : ""}</small>`);
-      return `<div class="mk-wrv">${head}<div class="mk-mine" lang="tr">${said ? esc(said) : '<span class="muted">Javob yozib olinmagan</span>'}</div>${mkRecAudio(i)}${rep2}${mkModel(x.q.m, true)}</div>`;
+      return `<div class="mk-wrv">${head}${mkHonestNotes(y.notes)}<div class="mk-mine" lang="tr">${said ? esc(said) : '<span class="muted">Javob yozib olinmagan</span>'}</div>${mkRecAudio(i)}${rep2}${mkModel(x.q.m, true)}</div>`;
     }).join("") + `<p class="muted mk-note">${sc.ai ? "Nutqingizni AI imtihonchi tingladi va matnga aylantirdi." : "Nutqingizni brauzer matnga aylantirdi — baʼzi soʻzlar notoʻgʻri eshitilgan boʻlishi mumkin."}</p>`;
   }
   const sum = sec === "l" || sec === "r" ? `${sc.right}/${sc.n} toʻgʻri` : sc.raw != null ? `${mkN2(sc.raw)}/${sec === "w" ? 18 : 36}` : mkLevel(sc.v);
