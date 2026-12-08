@@ -738,7 +738,7 @@ test("mock: a test that comes section by section — test 10's listening (one re
   // Listed; the full test is only picked among whole tests. A draft is not listed and never picked
   assert.equal(await page.locator('.mk-card-top[href="#mock-b1"]').count(), 1);
   assert.equal(await page.evaluate(() => mkPick("all")), "1");
-  await page.evaluate(() => { mkTest("b1").draft = true; S.mk = { 1: { n: 3 }, b2: { n: 5 }, b3: { n: 5 }, b4: { n: 5 } }; route(); });
+  await page.evaluate(() => { mkTest("b1").draft = true; S.mk = { 1: { n: 3 } }; MOCK.tests.forEach(t => { if (t.id !== "1" && t.id !== "b1") S.mk[t.id] = { n: 5 }; }); route(); });
   await page.waitForSelector(".mk-cards");
   assert.equal(await page.locator('.mk-card-top[href="#mock-b1"]').count(), 0);
   assert.deepEqual(await page.evaluate(() => [mkPick("all"), mkPick("r")]), ["1", "1"]);
@@ -778,9 +778,9 @@ test("mock: tests taken off the site leave nothing behind — the old sample and
   assert.equal(await page.locator(".mk-dn-best").count(), 0, "no best score from the old tests");
   await page.evaluate(() => { location.hash = "#mock"; });
   await page.waitForSelector(".mk-cards");
-  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4"], ["b1"], ["b1"], ["b1|r|0.0"]]);
+  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10"], ["b1"], ["b1"], ["b1|r|0.0"]]);
   assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
-  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4"]);
+  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -849,7 +849,7 @@ test("mock: ticket b2 — reading, writing and speaking come first, its photos e
   const whole = true;
   assert.deepEqual(r.secs, whole ? ["l", "r", "w", "s"] : ["r", "w", "s"]);
   assert.equal(r.whole, whole);
-  assert.ok(["b1", "b2", "b3", "b4"].includes(r.pick), "the full test picks only a whole ticket");
+  assert.ok(/^b([1-9]|10)$/.test(r.pick), "the full test picks only a whole ticket");
   if (whole) assert.ok(await page.evaluate(id => { const t = mkTest(id); return mkOneRec(t) && mkQs(t, "l").length === 35 && mkQs(t, "l").every(x => Number.isInteger(x.q.a) && x.q.e); }, id), "one recording, every key and explanation");
   assert.equal(r.turns, 8);
   assert.ok(r.models && r.svg);

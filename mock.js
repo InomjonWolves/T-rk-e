@@ -4247,6 +4247,7896 @@ var MOCK = {
      }
     ]
    }
+  },
+  {
+   "id": "b5",
+   "tr": "5. Bilet",
+   "uz": "5-bilet · Taʼlim",
+   "l": {
+    "min": 40,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Dersler çok zor geçti.",
+         "Hocamız çok anlayışlıdır.",
+         "Pazartesi ve çarşamba sabahları."
+        ],
+        "a": 2,
+        "e": "Savol: «Dersler bu dönem hangi günler yapılıyor?» (bu semestr darslar qaysi kunlari?) — kunlar aytilgan javob: C.",
+        "audio": {
+         "cast": {
+          "Ayşe": "f"
+         },
+         "lines": [
+          [
+           "Ayşe",
+           "Dersler bu dönem hangi günler yapılıyor?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Kurs ücreti bütçemi aşıyordu.",
+         "Kursa yarın yazılacağım.",
+         "Kurs merkezi şehrin tam ortasında."
+        ],
+        "a": 0,
+        "e": "Savol: «Neden kursa yazılmaktan vazgeçtin?» (nega kursga yozilishdan voz kechding?) — sabab: kurs narxi byudjetdan oshib ketgan: A.",
+        "audio": {
+         "cast": {
+          "Can": "m"
+         },
+         "lines": [
+          [
+           "Can",
+           "Neden kursa yazılmaktan vazgeçtin?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Danışmanım çok yardımcı oldu.",
+         "Ayın sonuna kadar vaktim var.",
+         "Tezimin konusu yapay zekâ."
+        ],
+        "a": 1,
+        "e": "Savol: «Tezini ne zaman teslim etmen gerekiyor?» (dissertatsiyani qachon topshirishing kerak?) — muddat: oy oxirigacha: B.",
+        "audio": {
+         "cast": {
+          "Oya": "f"
+         },
+         "lines": [
+          [
+           "Oya",
+           "Tezini ne zaman teslim etmen gerekiyor?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Kitapları kütüphaneden aldım.",
+         "Kitaplar çok pahalıydı.",
+         "Her gece yatmadan önce iki saat okudum."
+        ],
+        "a": 2,
+        "e": "Savol: «Bu kadar kitabı bir haftada nasıl bitirdin?» (shuncha kitobni bir haftada qanday tugatding?) — usul: har kecha ikki soat oʻqiganman: C. A kitob qayerdan olinganini aytadi.",
+        "audio": {
+         "cast": {
+          "Cem": "m"
+         },
+         "lines": [
+          [
+           "Cem",
+           "Bu kadar kitabı bir haftada nasıl bitirdin?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Sınıfın en yüksek notunu ben aldım.",
+         "Öğretmenim yarın izinli.",
+         "Teşekkür ederim, sen de."
+        ],
+        "a": 0,
+        "e": "Savol: «Öğretmenin seni neden tebrik etti?» (oʻqituvching seni nega tabrikladi?) — sabab: sinfda eng yuqori bahoni olganman: A.",
+        "audio": {
+         "cast": {
+          "Ece": "f"
+         },
+         "lines": [
+          [
+           "Ece",
+           "Öğretmenin seni neden tebrik etti?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Derslere internetten katılıyorum.",
+         "Başta zorlandım ama artık evden çalışmak hoşuma gidiyor.",
+         "Bilgisayarım yeni değil."
+        ],
+        "a": 1,
+        "e": "Savol: «Çevrim içi derslere alışabildin mi?» (onlayn darslarga koʻnika oldingmi?) — B: avval qiynaldim, endi yoqyapti. A savolni takrorlaydi, javob emas.",
+        "audio": {
+         "cast": {
+          "Tolga": "m"
+         },
+         "lines": [
+          [
+           "Tolga",
+           "Çevrim içi derslere alışabildin mi?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Yeni dil kursu yarın başlıyor.",
+         "O dili on yaşında öğrenmeye başladım.",
+         "Başta zorlandım ama zamanla dilim çözüldü."
+        ],
+        "a": 2,
+        "e": "Savol: «Yeni bir dil öğrenmek senin için zor oldu mu?» (yangi til oʻrganish senga qiyin boʻldimi?) — «dilim çözüldü» — tilim chiqdi, gapira boshladim: C.",
+        "audio": {
+         "cast": {
+          "Gül": "f"
+         },
+         "lines": [
+          [
+           "Gül",
+           "Yeni bir dil öğrenmek senin için zor oldu mu?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Burs başvurusu dün sona erdi.",
+         "Bir yıl boyunca gece gündüz demeden çalıştım.",
+         "Bursla yurt dışına gideceğim."
+        ],
+        "a": 1,
+        "e": "Savol: «Bu bursu kazanmak için ne kadar çalıştın?» (bu grantni yutish uchun qancha ishlading?) — «gece gündüz demeden» — kechayu kunduz: B.",
+        "audio": {
+         "cast": {
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Kaan",
+           "Bu bursu kazanmak için ne kadar çalıştın?"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "d": "Radiodagi «umr boʻyi oʻrganish» haqidagi eshittirishni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "audio": {
+       "cast": {
+        "Sunucu": "f"
+       },
+       "lines": [
+        [
+         "Sunucu",
+         "Değerli dinleyiciler, bugünkü programımızda ömür boyu öğrenme kavramını konuşacağız."
+        ],
+        [
+         "Sunucu",
+         "Eskiden insanlar okulda öğrendikleriyle bütün meslek hayatlarını geçirebiliyordu; bugün ise bilgi çok hızlı eskiyor."
+        ],
+        [
+         "Sunucu",
+         "Yapılan bir araştırmaya göre çalışanların yarısından fazlası, son beş yılda işinde yeni bir beceri öğrenmek zorunda kalmış."
+        ],
+        [
+         "Sunucu",
+         "Ömür boyu öğrenme yalnızca diploma almak demek değildir; bir müzik aleti çalmayı ya da yeni bir yemek tarifini öğrenmek de bu sürecin bir parçasıdır."
+        ],
+        [
+         "Sunucu",
+         "Uzmanlar, yetişkinlerin en iyi kısa ve düzenli çalışmalarla öğrendiğini söylüyor. Günde yirmi dakikalık çalışma, haftada bir kez yapılan üç saatlik çalışmadan daha verimli olabiliyor."
+        ],
+        [
+         "Sunucu",
+         "Belediyemizin halk eğitim merkezinde bu yıl kırktan fazla ücretsiz kurs açıldı."
+        ],
+        [
+         "Sunucu",
+         "Kurslara on sekiz yaşını doldurmuş herkes katılabiliyor; üst yaş sınırı yok. Geçen yılın en yaşlı katılımcısı, bilgisayar kursunu başarıyla tamamlayan yetmiş sekiz yaşında emekli bir öğretmendi."
+        ],
+        [
+         "Sunucu",
+         "Kayıtlar merkezin internet sitesinden yapılıyor; internet kullanamayanlar ise merkeze gelerek de kayıt olabilir."
+        ],
+        [
+         "Sunucu",
+         "Unutmayın, öğrenmenin yaşı yoktur. Bir sonraki programda görüşmek üzere!"
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Konuşmacıya göre günümüzde okulda öğrenilen bilgiler bütün meslek hayatı için yeterlidir.",
+        "a": 1,
+        "e": "Yanlış: «eskiden» shunday edi, «bugün ise bilgi çok hızlı eskiyor» — bilim tez eskiradi."
+       },
+       {
+        "q": "Araştırmaya göre çalışanların yarısından fazlası son beş yılda yeni bir beceri öğrenmiştir.",
+        "a": 0,
+        "e": "Doğru: «çalışanların yarısından fazlası, son beş yılda … yeni bir beceri öğrenmek zorunda kalmış»."
+       },
+       {
+        "q": "Konuşmacı, müzik aleti çalmak gibi hobileri ömür boyu öğrenmenin dışında tutmaktadır.",
+        "a": 1,
+        "e": "Yanlış: musiqa asbobi chalish ham «bu sürecin bir parçasıdır» — shu jarayonning bir qismi."
+       },
+       {
+        "q": "Uzmanlara göre kısa ve düzenli çalışmalar, uzun ve seyrek çalışmalardan daha verimli olabilir.",
+        "a": 0,
+        "e": "Doğru: kuniga 20 daqiqa haftada bir marta 3 soatdan samaraliroq boʻlishi mumkin."
+       },
+       {
+        "q": "Halk eğitim merkezinde bu yıl açılan ücretsiz kursların sayısı kırkı geçmiştir.",
+        "a": 0,
+        "e": "Doğru: «kırktan fazla ücretsiz kurs açıldı»."
+       },
+       {
+        "q": "Kurslara kayıtlar yalnızca internet üzerinden yapılmaktadır.",
+        "a": 1,
+        "e": "Yanlış: internetdan foydalana olmaydiganlar markazga kelib ham yozilishi mumkin."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Toʻrt kishining oʻrganish tajribasi haqidagi hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Hatalardan öğrenmenin değeri",
+       "Teknolojinin öğrenmeye getirdiği dikkat sorunu",
+       "Akranlarla birlikte öğrenmenin gücü",
+       "Öğretmenin rol model olması",
+       "Ezberci eğitimin sınırları",
+       "Uzaktan eğitimin maliyet avantajı"
+      ],
+      "audio": {
+       "cast": {
+        "Selma": "f",
+        "Burak": "m",
+        "Leyla": "f",
+        "Emre": "m"
+       },
+       "lines": [
+        [
+         "Selma",
+         "Üniversitede en zor dersim istatistikti. Hocanın anlattıklarını derste anlamıyordum, ama sınavdan önce dört arkadaşla bir çalışma grubu kurduk. Her birimiz bir konuyu üstlenip diğerlerine anlattı. Bir konuyu başkasına anlatmaya çalışırken kendi eksiklerimi de fark ettim. Dönem sonunda hepimiz dersi geçtik; tek başıma çalışsaydım bunu başarabileceğimi sanmıyorum."
+        ],
+        [
+         "Burak",
+         "Lisede tarih derslerinde yüzlerce tarihi ve ismi ezberlerdik. Sınavda iyi not alıyordum, ama birkaç hafta sonra hiçbirini hatırlamıyordum. Olayların nedenlerini, birbiriyle bağlantısını hiç tartışmadık. Bugün tarihi seviyorsam, bunu okul dışında okuduğum kitaplara borçluyum. Bence yalnızca hatırlamaya dayalı bir sistem, öğrenciyi düşünmekten alıkoyuyor."
+        ],
+        [
+         "Leyla",
+         "Bir yazılım şirketinde stajyer olarak çalışırken yazdığım bir kod yüzünden sistem birkaç saat çöktü. Utancımdan yerin dibine girdim. Ama yöneticim beni azarlamak yerine hatanın nedenini birlikte bulmamızı istedi. O gün öğrendiğim şeyi hiçbir kitaptan öğrenemezdim. Artık bir hata yaptığımda onu saklamıyorum; ondan ne çıkarabileceğime bakıyorum."
+        ],
+        [
+         "Emre",
+         "Ders çalışırken telefonumu hep yanımda tutardım. Bir bildirim geldiğinde bir saniye bakayım diyordum, sonra yarım saat geçiyordu. Bir gün çalışma süremi ölçtüm: üç saatlik çalışmanın ancak bir saati gerçekten verimliydi. Şimdi telefonu başka bir odada bırakıyorum. Teknoloji harika bir araç, ama dikkatimizi çalmasına izin vermemeliyiz."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "1. konuşmacı (Selma)",
+        "a": 2,
+        "e": "Selma toʻrt doʻsti bilan guruh boʻlib oʻqigan, mavzuni boshqalarga tushuntirib oʻz kamchiligini topgan: C — tengdoshlar bilan oʻrganish."
+       },
+       {
+        "q": "2. konuşmacı (Burak)",
+        "a": 4,
+        "e": "Burak sanalar va ismlarni yodlagan, lekin tez unutgan; sabablar muhokama qilinmagan: E — yodlashga asoslangan taʼlimning chegarasi."
+       },
+       {
+        "q": "3. konuşmacı (Leyla)",
+        "a": 0,
+        "e": "Leyla xato kod yozgan, rahbari esa xatoning sababini birga topishni soʻragan: A — xatolardan oʻrganish."
+       },
+       {
+        "q": "4. konuşmacı (Emre)",
+        "a": 1,
+        "e": "Emre telefon bildirishnomalari diqqatini bolgani, uch soatning faqat bir soati samarali boʻlganini aytadi: B. Ortiqcha: D va F."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "d": "Universitet kampusi boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "map": {
+       "w": 370,
+       "h": 200,
+       "gate": {
+        "t": "Ana Giriş",
+        "x": 147,
+        "y": 182,
+        "w": 76,
+        "h": 16
+       },
+       "paths": [
+        [
+         185,
+         182,
+         185,
+         40
+        ],
+        [
+         40,
+         110,
+         330,
+         110
+        ]
+       ],
+       "named": [
+        {
+         "t": "Rektörlük",
+         "x": 140,
+         "y": 6,
+         "w": 90,
+         "h": 30,
+         "fs": 8
+        }
+       ],
+       "marks": [
+        {
+         "t": "Fıskiye",
+         "x": 185,
+         "y": 110,
+         "r": 13
+        }
+       ],
+       "boxes": [
+        {
+         "l": "A",
+         "x": 20,
+         "y": 24,
+         "w": 90,
+         "h": 52
+        },
+        {
+         "l": "B",
+         "x": 20,
+         "y": 124,
+         "w": 90,
+         "h": 48
+        },
+        {
+         "l": "C",
+         "x": 260,
+         "y": 24,
+         "w": 90,
+         "h": 52
+        },
+        {
+         "l": "D",
+         "x": 260,
+         "y": 124,
+         "w": 90,
+         "h": 48
+        },
+        {
+         "l": "E",
+         "x": 118,
+         "y": 52,
+         "w": 50,
+         "h": 40
+        },
+        {
+         "l": "F",
+         "x": 202,
+         "y": 52,
+         "w": 50,
+         "h": 40
+        },
+        {
+         "l": "G",
+         "x": 118,
+         "y": 128,
+         "w": 50,
+         "h": 40
+        },
+        {
+         "l": "H",
+         "x": 202,
+         "y": 128,
+         "w": 50,
+         "h": 40
+        }
+       ]
+      },
+      "audio": {
+       "cast": {
+        "Rehber": "f"
+       },
+       "lines": [
+        [
+         "Rehber",
+         "Kampüsümüze hoş geldiniz! Şu anda ana girişteyiz. Karşınızda, yolun sonunda gördüğünüz bina rektörlük; kampüsün tam ortasında da bir fıskiye var."
+        ],
+        [
+         "Rehber",
+         "Ana girişten girer girmez sağınızdaki küçük bina kafeterya. Derse yetişmeye çalışırken kahvenizi buradan alabilirsiniz."
+        ],
+        [
+         "Rehber",
+         "Fıskiyeye doğru yürürken solunuzda, fıskiyeye varmadan önceki küçük bina ise kütüphanemiz. Sınav dönemlerinde gece yarısına kadar açık."
+        ],
+        [
+         "Rehber",
+         "Fıskiyeye geldiğinizde sola dönüp yolun sonuna kadar yürürseniz, yolun sağ tarafında spor salonunu görürsünüz."
+        ],
+        [
+         "Rehber",
+         "Fıskiyeden sağa dönüp yolun sonuna kadar giderseniz, yolun sağında kalan büyük bina yemekhanemiz. Öğle yemeği on ikiden ikiye kadar veriliyor."
+        ],
+        [
+         "Rehber",
+         "Son olarak, fıskiyeyi geçip rektörlüğe doğru ilerlerken hemen sağınızdaki küçük bina bilgisayar laboratuvarı. Öğrenci kartınızla girebilirsiniz."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Kütüphane",
+        "a": 6,
+        "e": "«Fıskiyeye doğru yürürken solunuzda, fıskiyeye varmadan önceki küçük bina» — kirishdan shimolga yurganda chapda, favvoradan oldin: G."
+       },
+       {
+        "q": "Spor salonu",
+        "a": 0,
+        "e": "Favvoradan chapga (gʻarbga) burilib yoʻl oxirigacha — yoʻlning oʻng tomoni (shimol): A."
+       },
+       {
+        "q": "Yemekhane",
+        "a": 3,
+        "e": "Favvoradan oʻngga (sharqqa) burilib yoʻl oxirigacha — yoʻlning oʻng tomonidagi katta bino (janub): D."
+       },
+       {
+        "q": "Bilgisayar laboratuvarı",
+        "a": 5,
+        "e": "Favvorani oʻtib rektoratga qarab yurganda darhol oʻngdagi kichik bino: F."
+       },
+       {
+        "q": "Kafeterya",
+        "a": 7,
+        "e": "«Ana girişten girer girmez sağınızdaki küçük bina» — kirgan zahoti oʻngda: H. Ortiqcha: B, C, E."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Oya Hanım’ın yüksek lisans için kendi ülkesindeki bir üniversiteyi seçmesinin temel nedeni nedir?",
+        "o": [
+         "Yurt dışındaki üniversitelerin ücretleri çok yüksek olduğu için",
+         "Araştırmasının verilerini yerinde toplaması gerektiği için",
+         "Ailesinden uzakta yaşamak istemediği için"
+        ],
+        "a": 1,
+        "e": "Oya tadqiqot maʼlumotlarini qishloq maktablaridan oʻzi yigʻishi kerak: «yurt dışında olsaydım sahaya düzenli gidemezdim»: B.",
+        "h": "1-suhbat · Grant suhbati",
+        "audio": {
+         "cast": {
+          "Mehmet Bey": "m",
+          "Oya": "f"
+         },
+         "lines": [
+          [
+           "Mehmet Bey",
+           "Oya Hanım, başvurunuzda yüksek lisans için yurt dışını değil, kendi ülkenizdeki bir üniversiteyi seçtiğinizi yazmışsınız. Biraz açar mısınız?"
+          ],
+          [
+           "Oya",
+           "Tabii. Araştırma konum, bölgemizdeki küçük köy okullarında dijital eğitim. Verileri bizzat bu okullardan toplamam gerekiyor; yurt dışında olsaydım sahaya düzenli gidemezdim."
+          ],
+          [
+           "Mehmet Bey",
+           "Peki, burs kazanırsanız mezuniyetten sonra ne yapmayı planlıyorsunuz?"
+          ],
+          [
+           "Oya",
+           "Açıkçası akademide kalmaktan çok uygulamaya dönük çalışmak istiyorum. Okullarla birlikte öğretmenlere yönelik bir eğitim programı hazırlamayı hedefliyorum."
+          ],
+          [
+           "Mehmet Bey",
+           "Komitemiz, bursiyerlerden iki yıl boyunca her dönem bir ilerleme raporu bekliyor. Bu sizin için sorun olur mu?"
+          ],
+          [
+           "Oya",
+           "Hiç olmaz, hatta düzenli geri bildirim almak işime yarar."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Oya Hanım’ın mezuniyet sonrası planı hakkında hangisi doğrudur?",
+        "o": [
+         "Üniversitede öğretim üyesi olmak istiyor.",
+         "Kendi özel okulunu açmayı düşünüyor.",
+         "Öğretmenler için uygulamaya dönük bir program hazırlamak istiyor."
+        ],
+        "a": 2,
+        "e": "«Akademide kalmaktan çok uygulamaya dönük… öğretmenlere yönelik bir eğitim programı hazırlamayı hedefliyorum»: C."
+       },
+       {
+        "q": "Öğretmen veliyi asıl hangi konu için çağırmıştır?",
+        "o": [
+         "Öğrencinin matematik notlarının düşmesi",
+         "Öğrencinin davranışlarındaki değişiklik",
+         "Öğrencinin okula sık sık geç kalması"
+        ],
+        "a": 1,
+        "e": "Oʻqituvchi baholar pasayganini aytadi, lekin «sizi asıl bunun için çağırmadım» — Deniz jim boʻlib qolgan, doʻstlaridan uzoqlashgan: B.",
+        "h": "2-suhbat · Ota-ona yigʻilishi",
+        "audio": {
+         "cast": {
+          "Cem": "m",
+          "Ayşe": "f"
+         },
+         "lines": [
+          [
+           "Cem",
+           "Ayşe Hanım, Deniz’in matematik notları son dönemde biraz düştü, ama sizi asıl bunun için çağırmadım."
+          ],
+          [
+           "Ayşe",
+           "Öyle mi? Ben de notlar yüzünden diye endişelenmiştim."
+          ],
+          [
+           "Cem",
+           "Hayır. Deniz derste çok sessizleşti; eskiden en çok soru soran öğrencilerimden biriydi. Teneffüslerde de arkadaşlarıyla pek vakit geçirmiyor."
+          ],
+          [
+           "Ayşe",
+           "Haklısınız, evde de daha içine kapanık. Geçen ay taşındık; belki eski mahallesini ve arkadaşlarını özlüyordur."
+          ],
+          [
+           "Cem",
+           "Bu çok olası. Okulumuzun rehberlik öğretmeniyle bir görüşme ayarlayalım. Ayrıca Deniz’i bilim kulübüne davet edebilirim; orada ilgi alanı ortak öğrencilerle tanışır."
+          ],
+          [
+           "Ayşe",
+           "Çok iyi olur. Ben de evde onunla daha çok konuşmaya çalışacağım."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Öğretmenin önerilerinden biri hangisidir?",
+        "o": [
+         "Öğrenciyi okuldaki bir kulübe katılmaya teşvik etmek",
+         "Öğrenciyi başka bir sınıfa aldırmak",
+         "Öğrenciye özel matematik dersi aldırmak"
+        ],
+        "a": 0,
+        "e": "Oʻqituvchi psixolog bilan uchrashuv va «bilim kulübü»ga taklif qilishni taklif qiladi: A."
+       },
+       {
+        "q": "Tolga Bey’e göre platformda kurs tamamlama oranının yüksek olmasının nedeni nedir?",
+        "o": [
+         "Kursların tamamen ücretsiz olması",
+         "Öğrencilerin gruplara ayrılıp mentorlar tarafından takip edilmesi",
+         "Videoların uzun ve ayrıntılı olması"
+        ],
+        "a": 1,
+        "e": "«Öğrencileri küçük gruplara ayırıp her gruba bir mentor atayarak başardık»: B. Videolar esa qisqa (10 daqiqagacha).",
+        "h": "3-suhbat · Onlayn taʼlim platformasi",
+        "audio": {
+         "cast": {
+          "Sunucu": "f",
+          "Tolga": "m"
+         },
+         "lines": [
+          [
+           "Sunucu",
+           "Tolga Bey, kurduğunuz çevrim içi eğitim platformu kısa sürede yüz bin kullanıcıya ulaştı. Sizce başarının sırrı ne?"
+          ],
+          [
+           "Tolga",
+           "Videolarımızı kısa tutuyoruz; hiçbir ders on dakikayı geçmiyor. Ama asıl fark, her videonun sonunda öğrencinin hemen uygulayabileceği küçük bir görev olması."
+          ],
+          [
+           "Sunucu",
+           "Eleştirmenler, çevrim içi kurslarda tamamlama oranının çok düşük olduğunu söylüyor. Sizin platformunuzda durum nasıl?"
+          ],
+          [
+           "Tolga",
+           "Sektör ortalaması yüzde on civarında; bizde bu oran yüzde otuz beşe çıktı. Bunu, öğrencileri küçük gruplara ayırıp her gruba bir mentor atayarak başardık. İnsan, birinin onu takip ettiğini bilince yarı yolda bırakmıyor."
+          ],
+          [
+           "Sunucu",
+           "Önümüzdeki dönem için planlarınız neler?"
+          ],
+          [
+           "Tolga",
+           "Kırsal bölgelerde internet bağlantısı hâlâ zayıf. Bu yüzden derslerin indirilip çevrim dışı izlenebileceği bir sürüm hazırlıyoruz."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Platformun yeni sürümü hangi soruna çözüm getirmeyi amaçlamaktadır?",
+        "o": [
+         "Videoların çok kısa olması",
+         "Mentor sayısının yetersizliği",
+         "Kırsal bölgelerdeki zayıf internet bağlantısı"
+        ],
+        "a": 2,
+        "e": "«Kırsal bölgelerde internet bağlantısı hâlâ zayıf… çevrim dışı izlenebileceği bir sürüm»: C."
+       }
+      ]
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Xotira va «unutish egri chizigʻi» haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "audio": {
+       "cast": {
+        "Elif Hoca": "f"
+       },
+       "lines": [
+        [
+         "Elif Hoca",
+         "Bugünkü dersimizde belleğin işleyişine dair en eski ve en çok tekrarlanan deneylerden birini ele alacağız."
+        ],
+        [
+         "Elif Hoca",
+         "On dokuzuncu yüzyılın sonunda Alman psikolog Hermann Ebbinghaus, anlamsız hecelerden oluşan listeleri ezberleyerek kendi belleğini sınadı. Anlamsız heceler seçmesinin nedeni, önceki bilgilerin ve çağrışımların sonuçları etkilemesini önlemekti."
+        ],
+        [
+         "Elif Hoca",
+         "Ebbinghaus, öğrendiklerinin önemli bir kısmını ilk saatler içinde unuttuğunu, sonrasında ise unutmanın giderek yavaşladığını gördü. Bu bulgu bugün unutma eğrisi olarak bilinir: eğri başta keskin biçimde düşer, ardından yataylaşır."
+        ],
+        [
+         "Elif Hoca",
+         "Ancak asıl önemli bulgu, bilginin her tekrar edilişinde eğrinin daha yavaş düşmesiydi. Başka bir deyişle, doğru zamanda yapılan her tekrar bir sonraki unutmayı geciktirir."
+        ],
+        [
+         "Elif Hoca",
+         "Aralıklı tekrar adı verilen yöntem bu ilkeye dayanır: bilgi pekiştikçe tekrarlar arasındaki süre uzatılır; örneğin bir gün, üç gün, bir hafta, bir ay."
+        ],
+        [
+         "Elif Hoca",
+         "Araştırmalar, aynı toplam süre harcandığında, sınavdan önceki geceye yığılan çalışmanın aralıklı çalışmaya göre çok daha hızlı unutulduğunu göstermektedir."
+        ],
+        [
+         "Elif Hoca",
+         "Öğrencilerin yığarak çalışmayı yine de tercih etmesinin bir nedeni, bu yöntemin kısa vadede yarattığı akıcılık yanılsamasıdır: bilgi o an tanıdık geldiği için öğrenilmiş sanılır."
+        ],
+        [
+         "Elif Hoca",
+         "Bir diğer etkili teknik ise kendini sınamadır. Notları yeniden okumak yerine bilgiyi hafızadan çağırmaya çalışmak, bellekteki izi güçlendirir."
+        ],
+        [
+         "Elif Hoca",
+         "Elbette deneyin sınırlılıkları da vardır: tek bir denek, yani Ebbinghaus’un kendisi üzerinde yürütülmüştür ve anlamsız heceler gerçek hayattaki anlamlı bilgiden farklıdır. Yine de sonraki yüzyılda yapılan pek çok çalışma, genel eğilimin anlamlı malzemeler için de geçerli olduğunu doğrulamıştır."
+        ],
+        [
+         "Elif Hoca",
+         "Bugün dil öğrenme uygulamalarının çoğu, kelimeleri tam da unutulmak üzereyken karşımıza çıkaran algoritmalarla bu ilkeyi kullanmaktadır."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Ebbinghaus’un deneyinde anlamsız heceler kullanmasının amacı nedir?",
+        "o": [
+         "Deneyi daha kısa sürede tamamlamak",
+         "Önceki bilgi ve çağrışımların sonuçları etkilemesini engellemek",
+         "Belleğin dil öğrenmedeki rolünü ölçmek"
+        ],
+        "a": 1,
+        "e": "«Anlamsız heceler seçmesinin nedeni, önceki bilgilerin ve çağrışımların sonuçları etkilemesini önlemekti»: B."
+       },
+       {
+        "q": "Unutma eğrisine göre aşağıdakilerden hangisi doğrudur?",
+        "o": [
+         "Unutma, öğrenmeden sonraki ilk saatlerde en hızlıdır.",
+         "Unutma, zaman geçtikçe giderek hızlanır.",
+         "Bilgi ilk günlerde hiç unutulmaz, sonra birden kaybolur."
+        ],
+        "a": 0,
+        "e": "Egri chiziq «başta keskin biçimde düşer, ardından yataylaşır» — unutish dastlabki soatlarda eng tez: A."
+       },
+       {
+        "q": "Konuşmacıya göre tekrarın unutma üzerindeki etkisi nedir?",
+        "o": [
+         "Tekrar sayısı arttıkça bilgi daha hızlı unutulur.",
+         "Tekrar yalnızca ilk gün yapıldığında etkilidir.",
+         "Doğru zamanda yapılan her tekrar bir sonraki unutmayı geciktirir."
+        ],
+        "a": 2,
+        "e": "«Doğru zamanda yapılan her tekrar bir sonraki unutmayı geciktirir»: C."
+       },
+       {
+        "q": "Öğrencilerin yığarak çalışmayı tercih etmesinin nedeni olarak ne gösterilmektedir?",
+        "o": [
+         "Aralıklı çalışmanın toplamda daha fazla zaman gerektirmesi",
+         "Bilginin o an tanıdık gelmesi yüzünden öğrenilmiş sanılması",
+         "Sınav sorularının genellikle ezbere dayanması"
+        ],
+        "a": 1,
+        "e": "«Akıcılık yanılsaması: bilgi o an tanıdık geldiği için öğrenilmiş sanılır»: B. A notoʻgʻri — taqqoslash bir xil umumiy vaqt bilan qilingan."
+       },
+       {
+        "q": "Konuşmacı «kendini sınama» tekniğini nasıl tanımlamaktadır?",
+        "o": [
+         "Notları defalarca yeniden okumak",
+         "Öğrenilenleri bir arkadaşa yazılı olarak anlatmak",
+         "Bilgiyi hafızadan çağırmaya çalışmak"
+        ],
+        "a": 2,
+        "e": "«Notları yeniden okumak yerine bilgiyi hafızadan çağırmaya çalışmak»: C."
+       },
+       {
+        "q": "Ebbinghaus’un deneyinin sınırlılığı olarak hangisi belirtilmiştir?",
+        "o": [
+         "Deneyin yalnızca araştırmacının kendisi üzerinde yapılmış olması",
+         "Deneyin çok kısa bir süre sürmesi",
+         "Sonuçların sonraki çalışmalarla çürütülmüş olması"
+        ],
+        "a": 0,
+        "e": "«Tek bir denek, yani Ebbinghaus’un kendisi üzerinde yürütülmüştür»: A. C notoʻgʻri — keyingi tadqiqotlar natijani tasdiqlagan."
+       }
+      ]
+     }
+    ]
+   },
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "Okuma Alışkanlığı Nasıl Kazanılır?",
+      "text": "Okuma alışkanlığı, çocuklukta kazanıldığında hayat boyu (1) ___ bir hazinedir. Araştırmalar, evde kitap okunan ailelerde büyüyen çocukların kelime dağarcığının daha geniş olduğunu gösteriyor. Ancak bu alışkanlığı kazandırmak için çocuğa kitabı bir (2) ___ gibi sunmamak gerekir. «Bu kitabı bitirmeden tablet yok» gibi cümleler, okumayı bir cezaya dönüştürür.\n\nUzmanlara göre en etkili yöntem, çocuğun ilgi alanına uygun kitaplar seçmektir. Dinozorları seven bir çocuk, önce dinozor ansiklopedilerine, sonra da bilim kurgu (3) ___ yönelebilir. Kütüphaneye birlikte gitmek ve kitabı çocuğun kendisinin seçmesine izin vermek de merakı artırır.\n\nEbeveynlerin örnek olması da en az bu kadar önemlidir. Elinden telefonu düşürmeyen bir annenin ya da babanın çocuğuna «kitap oku» demesi pek (4) ___ değildir. Akşamları ailece yarım saatlik bir okuma zamanı belirlemek, zamanla herkes için keyifli bir (5) ___ hâline gelebilir.\n\nSon olarak, okumanın yalnızca kâğıt kitaplarla sınırlı olmadığını unutmamak gerekir. Sesli kitaplar ve çocuk dergileri de okuma sevgisini (6) ___ araçlardır. Önemli olan, çocuğun okumayı bir zorunluluk değil, bir keyif olarak görmesidir.",
+      "o": [
+       "ödev",
+       "besleyen",
+       "kitaplığa",
+       "sürecek",
+       "alışkanlık",
+       "zorunlu",
+       "romanlarına",
+       "inandırıcı"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 3,
+        "e": "«Hayat boyu sürecek bir hazine» — umr boʻyi davom etadigan xazina: «sürecek» (sifatdosh, otdan oldin)."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 0,
+        "e": "«Kitabı bir ödev gibi sunmamak» — kitobni uy vazifasidek bermaslik: keyingi gap ham majburlash haqida."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 6,
+        "e": "«Bilim kurgu romanlarına yönelebilir» — qoʻshma ot egalik qoʻshimchasi va yoʻnalish kelishigi bilan: «romanlarına»."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 7,
+        "e": "Telefondan boshini koʻtarmaydigan ota-onaning «kitob oʻqi» deyishi ishonarli emas: «pek inandırıcı değildir»."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 4,
+        "e": "«Keyifli bir alışkanlık hâline gelebilir» — yoqimli odatga aylanishi mumkin."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 1,
+        "e": "«Okuma sevgisini besleyen araçlar» — oʻqishga muhabbatni oziqlantiradigan vositalar. Ortiqcha: «kitaplığa», «zorunlu»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Gün boyu bilgisayar başında çalışıyorum; akşamları ellerimle bir şey üretip kafamı dağıtmak istiyorum.",
+       "Oğlum on yaşında; oyun oynamak yerine bilgisayarda kendi oyununu yazmayı hayal ediyor.",
+       "Gelecek yıl hangi üniversiteyi seçeceğime karar veremedim; kampüsleri görmeden tercih yapmak istemiyorum.",
+       "Annem çocukken okula gönderilmemiş; altmış yaşında da olsa gazete okuyabilmek istiyor.",
+       "Eylülde yurt dışında işe başlayacağım; kısa sürede yoğun bir şekilde dil öğrenip bunu belgelemem gerek.",
+       "En sevdiğim romancının bütün kitaplarını okudum; onu bir kez yüz yüze görmek benim için hayal.",
+       "Kızım türev ve integral konularında zorlanıyor; önce öğretmenin anlatımını görüp sonra karar vermek istiyoruz.",
+       "Kursa gidecek zamanım yok; otobüste bile çalışabileceğim ve eksiklerimi gösterecek bir şey arıyorum.",
+       "Emekli olduktan sonra resim yapmaya başladım; tablolarımı sergileyebileceğim bir salon arıyorum.",
+       "Yüksek lisans için burs veren kurumları araştırıyorum; başvuru şartlarını öğrenmek istiyorum."
+      ],
+      "qs": [
+       {
+        "q": "YABANCI DİL MERKEZİ — Yaz döneminde yoğun İngilizce kursu: haftada beş gün, günde dört saat. Kur sonunda uluslararası geçerliliği olan sertifika. Erken kayıtta %15 indirim!",
+        "a": 4,
+        "e": "Qisqa muddatda jadal til va xalqaro sertifikat — sentyabrda chet elda ishlaydigan odamga: E."
+       },
+       {
+        "q": "KÜÇÜK MUCİTLER ATÖLYESİ — 8–12 yaş arası çocuklar için robotik ve kodlama. Bilgisayar bizden, hayal gücü sizden! Cumartesi sabahları, on kişilik gruplar.",
+        "a": 1,
+        "e": "8–12 yoshli bolalar uchun dasturlash — oʻz oʻyinini yozishni orzu qiladigan 10 yoshli bola: B."
+       },
+       {
+        "q": "ŞEHİR KÜTÜPHANESİ — Bu ay her perşembe akşamı yazar buluşmaları: sevdiğiniz yazarla tanışın, kitabınızı imzalatın. Giriş ücretsizdir, yer sınırlıdır.",
+        "a": 5,
+        "e": "Yozuvchi bilan uchrashuv — sevimli romannavisni yuzma-yuz koʻrishni orzu qilgan odam: F."
+       },
+       {
+        "q": "BİRE BİR MATEMATİK DERSİ — Deneyimli öğretmenden lise öğrencilerine evde ya da çevrim içi özel ders. Üniversite sınavına hazırlık. İlk ders deneme amaçlı ve ücretsizdir.",
+        "a": 6,
+        "e": "Matematika xususiy darsi, birinchi dars sinov uchun bepul — avval oʻqituvchining tushuntirishini koʻrmoqchi boʻlgan oila: G."
+       },
+       {
+        "q": "AÇIK KAMPÜS GÜNÜ — Üniversitemizi tanımak isteyen lise son sınıf öğrencileri ve aileleri, 12 Mayıs’ta laboratuvarlarımızı, kütüphanemizi ve yurtlarımızı gezebilir. Bölüm başkanlarıyla soru-cevap.",
+        "a": 2,
+        "e": "Ochiq eshiklar kuni — kampuslarni koʻrmasdan tanlov qilmoqchi boʻlmagan bitiruvchi: C."
+       },
+       {
+        "q": "OKUMA-YAZMA SEFERBERLİĞİ — Hiç okula gidememiş ya da okumayı unutmuş yetişkinler için halk eğitim merkezinde akşam kursları. Utanmayın, öğrenmenin yaşı yok!",
+        "a": 3,
+        "e": "Kattalar uchun savod kursi — bolaligida maktabga borolmagan 60 yoshli ona: D."
+       },
+       {
+        "q": "SERAMİK ATÖLYESİ — İş stresinden uzaklaşmak isteyenlere hafta içi akşamları çömlek yapımı. Önceden deneyim gerekmez; malzemeler atölyemizden.",
+        "a": 0,
+        "e": "Kechqurun qoʻl bilan kulolchilik — kun boʻyi kompyuterda ishlab, kechqurun chalgʻimoqchi boʻlgan odam: A."
+       },
+       {
+        "q": "SINAV KOÇU UYGULAMASI — Telefonunuza indirin: her gün size özel deneme testleri, yanlışlarınızın analizi ve haftalık ilerleme raporu. Aylık abonelik.",
+        "a": 7,
+        "e": "Telefondagi ilova, xatolar tahlili — kursga vaqti yoʻq, avtobusda ham oʻqimoqchi boʻlgan odam: H. Ortiqcha: I, J."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Geleceğin Okulu",
+      "o": [
+       "Sınıfın Fiziksel Yapısı Değişiyor",
+       "Notların Ötesinde Değerlendirme",
+       "Öğretmenin Yeni Rolü: Rehberlik",
+       "Okul Yemeklerinin Besin Değeri",
+       "Kişiye Özel Öğrenme Yolları",
+       "Duygusal Becerilerin Önemi",
+       "Okul ile Aile Arasındaki Köprü",
+       "Okul Üniformalarının Tarihi"
+      ],
+      "qs": [
+       {
+        "q": "Sıra sıra dizilmiş masalar ve öğretmenin tahtanın önünde durduğu klasik sınıf düzeni yavaş yavaş tarihe karışıyor. Yeni okullarda hareketli masalar, birkaç dakika içinde küçük grup çalışmasına ya da tüm sınıfın katıldığı bir tartışma çemberine dönüştürülebiliyor. Duvarlar yazı yazılabilen yüzeylerle kaplanıyor, köşelerde sessiz okuma alanları oluşturuluyor. Mimarlar, mekânın öğrenme biçimini doğrudan etkilediğini ve öğrencilerin gün boyu aynı sandalyeye bağlı kalmasının dikkati olumsuz etkilediğini vurguluyor.",
+        "a": 0,
+        "e": "Harakatlanuvchi partalar, devorlar, burchaklar, meʼmorlar — sinfning jismoniy tuzilishi: A.",
+        "h": "I. paragraf"
+       },
+       {
+        "q": "Bilgiye birkaç saniyede ulaşılabilen bir dünyada öğretmen artık bilginin tek kaynağı değil. Bu durum öğretmenliği değersizleştirmiyor; tam tersine, ona yeni bir anlam kazandırıyor. Geleceğin öğretmeni, öğrencinin doğru soruyu sormasına, güvenilir kaynağı yanlış bilgiden ayırmasına ve öğrendiklerini birbirine bağlamasına yardım eden bir yol göstericidir. Kısacası, ders anlatan kişiden çok, öğrenme sürecini tasarlayan ve yöneten bir uzman hâline gelmektedir.",
+        "a": 2,
+        "e": "Oʻqituvchi endi bilimning yagona manbai emas, yoʻl koʻrsatuvchi: C.",
+        "h": "II. paragraf"
+       },
+       {
+        "q": "Aynı sınıftaki otuz öğrencinin aynı konuyu aynı hızda öğrenmesini beklemek gerçekçi değildir. Dijital platformlar, her öğrencinin cevaplarını analiz ederek ona uygun zorlukta alıştırmalar sunabiliyor. Bir konuyu hızla kavrayan öğrenci bir sonraki aşamaya geçerken, zorlanan arkadaşı ek açıklamalar ve örneklerle desteklenebiliyor. Böylece hem sıkılan hem de geride kalan öğrenci sayısı azalıyor.",
+        "a": 4,
+        "e": "Har bir oʻquvchiga mos qiyinlikdagi mashqlar, oʻz tezligi: E — shaxsiy oʻrganish yoʻllari.",
+        "h": "III. paragraf"
+       },
+       {
+        "q": "Yıl sonunda verilen tek bir not, öğrencinin gerçekte neler öğrendiğini anlatmakta yetersiz kalıyor. Bu nedenle pek çok okul, proje dosyaları, sunumlar ve öğrencinin kendi gelişimini değerlendirdiği günlükler gibi yöntemleri kullanmaya başladı. Amaç, öğrenciyi bir sayıyla etiketlemek değil, güçlü ve gelişmeye açık yönlerini görünür kılmaktır. Bu yaklaşımda hata yapmak cezalandırılan bir durum değil, öğrenmenin doğal bir parçası olarak görülür.",
+        "a": 1,
+        "e": "Bitta baho yetarli emas: loyihalar, taqdimotlar, kundaliklar — baholashning boshqa usullari: B.",
+        "h": "IV. paragraf"
+       },
+       {
+        "q": "İş dünyasından gelen raporlar, işverenlerin teknik bilgiden çok empati, iş birliği ve stresle başa çıkma gibi becerileri aradığını gösteriyor. Bu beceriler kendiliğinden gelişmiyor; okulda bilinçli olarak öğretilmesi gerekiyor. Bazı okullarda haftalık programa eklenen derslerde öğrenciler duygularını tanımayı, anlaşmazlıkları konuşarak çözmeyi ve farklı görüşlere saygı duymayı öğreniyor. Araştırmalar, bu programlara katılan öğrencilerin akademik başarısının da arttığını ortaya koyuyor.",
+        "a": 5,
+        "e": "Empatiya, hamkorlik, stressni yengish, his-tuygularni tanish: F — hissiy koʻnikmalar.",
+        "h": "V. paragraf"
+       },
+       {
+        "q": "Çocuğun eğitimi okulun kapısında bitmiyor. Ebeveynlerin okulda olup bitenden haberdar olması ve öğretmenle düzenli iletişim kurması çocuğun motivasyonunu doğrudan etkiliyor. Mobil uygulamalar sayesinde veliler artık yalnızca karne gününde değil, her hafta çocuklarının gelişimini takip edebiliyor. Bazı okullar ise ailelerin de katıldığı atölyeler düzenleyerek okulu tüm mahalleyi kapsayan bir öğrenme merkezine dönüştürüyor.",
+        "a": 6,
+        "e": "Ota-onaning maktab bilan aloqasi: G. Ortiqcha: D (maktab ovqati) va H (forma tarixi).",
+        "h": "VI. paragraf"
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "İki Dilli Büyümek",
+      "text": "Dünya nüfusunun yarısından fazlasının günlük hayatında birden fazla dil kullandığı tahmin ediliyor. Buna rağmen uzun yıllar boyunca iki dilli büyümenin çocukların gelişimini olumsuz etkilediği düşünüldü. Yirminci yüzyılın başlarında yapılan bazı araştırmalar, iki dilli çocukların zekâ testlerinde daha düşük puanlar aldığını ileri sürüyordu. Ancak sonraki yıllarda bu çalışmaların ciddi yöntem hataları içerdiği anlaşıldı: testler çocukların iyi bilmediği dilde yapılmış, ailelerin ekonomik durumu ise hiç hesaba katılmamıştı.\n\n1960’lardan itibaren yürütülen daha dikkatli araştırmalar, tablonun tam tersini çizdi. İki dilli çocukların özellikle dikkati yönetme ve görevler arasında geçiş yapma konusunda tek dilli akranlarından daha başarılı olduğu gözlemlendi. Bilim insanları bunu, iki dilli beynin sürekli olarak bir dili etkinleştirip diğerini bastırmak zorunda kalmasıyla açıklıyor. Bu durum, beyin için bir tür günlük egzersiz işlevi görüyor.\n\nBununla birlikte iki dilliliğin bazı zorlukları da yok değil. İki dilli çocukların her bir dildeki kelime dağarcığı, ilk yıllarda tek dilli akranlarınınkinden biraz daha dar olabiliyor. Ne var ki iki dildeki kelimeler birlikte sayıldığında aradaki fark ortadan kalkıyor. Çocukların bir cümlede iki dili karıştırması da ailelerin sık sık endişelendiği bir konu. Uzmanlar, bunun bir karışıklık belirtisi değil, iki dili esnek biçimde kullanabilmenin doğal bir göstergesi olduğunu belirtiyor.\n\nPeki aileler ne yapmalı? Araştırmacılar en önemli etkenin, çocuğun her iki dille de yeterince ve anlamlı biçimde karşılaşması olduğunu vurguluyor. Bazı aileler «bir ebeveyn, bir dil» yöntemini uyguluyor: anne bir dilde, baba diğer dilde konuşuyor. Bu yöntem işe yarayabilir, ancak tek doğru yol değildir. Asıl belirleyici olan, dilin oyunlarda, masallarda ve günlük sohbetlerde canlı tutulmasıdır. Çocuğun ikinci dili yalnızca ödev yaparken duyması, o dili sevmesini zorlaştırır.",
+      "qs": [
+       {
+        "q": "Metne göre yirminci yüzyılın başındaki araştırmaların yanıltıcı olmasının nedeni nedir?",
+        "o": [
+         "Araştırmaların yalnızca yetişkinlerle yapılması",
+         "Testlerin çocukların iyi bilmediği dilde yapılması ve ekonomik koşulların göz ardı edilmesi",
+         "İki dilli çocukların testlere katılmayı reddetmesi",
+         "Araştırmacıların tek bir ülkeden veri toplaması"
+        ],
+        "a": 1,
+        "e": "«Testler çocukların iyi bilmediği dilde yapılmış, ailelerin ekonomik durumu ise hiç hesaba katılmamıştı»: B."
+       },
+       {
+        "q": "Bilim insanları iki dilli çocukların dikkat konusundaki başarısını neyle açıklıyor?",
+        "o": [
+         "Bu çocukların daha erken yaşta okula başlamasıyla",
+         "Ailelerin bu çocuklarla daha fazla vakit geçirmesiyle",
+         "Beynin bir dili etkinleştirip diğerini bastırma çabasının bir egzersiz işlevi görmesiyle",
+         "İki dilli çocukların doğuştan daha zeki olmasıyla"
+        ],
+        "a": 2,
+        "e": "Miya doim bir tilni faollashtirib, ikkinchisini bostiradi — bu «günlük egzersiz»: C."
+       },
+       {
+        "q": "Metinde iki dilli çocukların kelime dağarcığı hakkında ne söylenmektedir?",
+        "o": [
+         "İki dildeki kelimeler birlikte sayıldığında tek dilli akranlarından geri kalmazlar.",
+         "Her iki dilde de akranlarından çok daha geniş bir kelime dağarcığına sahiptirler.",
+         "Kelime dağarcıkları ancak ergenlik döneminde gelişmeye başlar.",
+         "İkinci dildeki kelime dağarcıkları birinci dildekini her zaman geçer."
+        ],
+        "a": 0,
+        "e": "Har bir tilda biroz torroq boʻlishi mumkin, lekin «birlikte sayıldığında aradaki fark ortadan kalkıyor»: A."
+       },
+       {
+        "q": "Yazara göre ailelerin dikkat etmesi gereken en önemli nokta hangisidir?",
+        "o": [
+         "Mutlaka «bir ebeveyn, bir dil» yöntemini uygulamak",
+         "İkinci dili yalnızca ödevler aracılığıyla öğretmek",
+         "Çocuğun iki dili karıştırmasını hemen düzeltmek",
+         "Çocuğun iki dille de yeterli ve anlamlı biçimde karşılaşmasını sağlamak"
+        ],
+        "a": 3,
+        "e": "«En önemli etken, çocuğun her iki dille de yeterince ve anlamlı biçimde karşılaşması»: D. «Bir ebeveyn, bir dil» — «tek doğru yol değildir»."
+       },
+       {
+        "q": "Dünya nüfusunun yarısından fazlasının günlük hayatta birden çok dil kullandığı tahmin edilmektedir.",
+        "a": 0,
+        "e": "Doğru: matnning birinchi gapi."
+       },
+       {
+        "q": "1960’lardan sonraki araştırmalar, iki dilliliğin çocukların gelişimini olumsuz etkilediği görüşünü doğrulamıştır.",
+        "a": 1,
+        "e": "Yanlış: ular «tablonun tam tersini çizdi» — aksincha natija bergan."
+       },
+       {
+        "q": "İki dilli çocuklar matematik derslerinde tek dilli akranlarından daha yüksek not alır.",
+        "a": 2,
+        "e": "Verilmemiş: matnda diqqat va vazifalar orasida oʻtish haqida gap bor, matematika baholari haqida emas."
+       },
+       {
+        "q": "Uzmanlara göre çocuğun bir cümlede iki dili karıştırması bir dil bozukluğunun işaretidir.",
+        "a": 1,
+        "e": "Yanlış: mutaxassislar buni «karışıklık belirtisi değil», tabiiy belgi deydi."
+       },
+       {
+        "q": "«Bir ebeveyn, bir dil» yöntemi en çok Avrupa ülkelerinde uygulanmaktadır.",
+        "a": 2,
+        "e": "Verilmemiş: usul qaysi mamlakatlarda koʻproq qoʻllanilishi aytilmagan."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Üniversitenin Geleceği: Diploma mı, Beceri mi?",
+      "text": "A) Yüzyıllar boyunca üniversite diploması, bireyin belirli bir bilgi birikimine sahip olduğunu kanıtlayan en güvenilir belge olarak kabul edildi. Ne var ki son yıllarda bazı büyük teknoloji şirketlerinin işe alımda diploma şartını kaldırması, bu kabulün sarsıldığını gösteriyor. Söz konusu şirketler, adayın hangi okuldan mezun olduğundan çok, gerçek bir problemi nasıl çözdüğüne bakmayı tercih ettiklerini açıklıyor.\n\nB) Bu eğilimin arkasında, bilginin yarı ömrünün giderek kısalması yatıyor. Dört yıllık bir lisans programının ilk yılında öğretilen bazı teknik bilgilerin, öğrenci mezun olduğunda çoktan güncelliğini yitirmiş olması artık şaşırtıcı değil. Bu durum, belirli bir alanda kısa sürede yetkinlik kazandıran sertifika programlarının ve mikro yeterlilik belgelerinin hızla yaygınlaşmasına yol açtı.\n\nC) Ancak üniversitenin işlevini yalnızca mesleki beceri kazandırmaya indirgemek, kurumun tarihsel misyonunu gözden kaçırmak anlamına gelir. Üniversite; eleştirel düşünmenin, farklı disiplinlerin bir araya geldiği tartışmaların ve kısa vadeli ekonomik getirisi olmayan temel araştırmaların yapıldığı ender mekânlardan biridir. Bugün kullandığımız pek çok teknolojinin kökeninde, ilk yapıldığında hiçbir pratik amacı olmayan akademik çalışmalar bulunmaktadır.\n\nD) Öte yandan üniversitelerin değişime direnmesi de kendi meşruiyetini tehdit ediyor. Eleştirmenler, pek çok programın müfredatının on yıllardır neredeyse hiç değişmediğini, öğrencilerin ise yüksek harçlar ödeyerek iş piyasasında karşılığı belirsiz bir diploma aldığını vurguluyor. Özellikle öğrenim kredisi borcunun genç kuşakların omzunda ağır bir yük hâline geldiği ülkelerde, üniversitenin bir yatırım olarak mantıklı olup olmadığı yüksek sesle sorgulanıyor.\n\nE) Muhtemel gelecek, bu iki ucun bir sentezi olacak gibi görünüyor. Bazı üniversiteler, lisans eğitimini sabit bir dört yıllık süreç olmaktan çıkarıp hayat boyu dönülebilen modüler bir yapıya dönüştürmeye başladı. Bu modelde mezunlar, meslek hayatları boyunca belirli aralıklarla kampüse dönerek kısa programlarla bilgilerini güncelliyor. Böylece üniversite, gençliğin birkaç yılını geçirdiği bir durak olmaktan çıkıp ömür boyu süren bir öğrenme ortaklığına dönüşüyor.",
+      "qs": [
+       {
+        "q": "Metnin ana fikri aşağıdakilerden hangisidir?",
+        "o": [
+         "Diplomalar değerini tamamen yitirmiştir ve üniversiteler yakında kapanacaktır.",
+         "Üniversiteler, mesleki beceri ile temel araştırma misyonunu dengeleyen esnek bir yapıya evrilmek zorundadır.",
+         "Sertifika programları üniversitelerin yerini almalıdır.",
+         "Teknoloji şirketleri üniversitelerin müfredatını belirlemelidir."
+        ],
+        "a": 1,
+        "e": "Matn ikki tomonni koʻrsatadi (B, D — oʻzgarish zarur; C — fundamental tadqiqot muhim) va E da sintez: B."
+       },
+       {
+        "q": "B paragrafına göre sertifika programlarının yaygınlaşmasının nedeni nedir?",
+        "o": [
+         "Üniversite harçlarının düşmesi",
+         "Teknoloji şirketlerinin üniversite kurması",
+         "Bazı teknik bilgilerin hızla eskimesi",
+         "Öğrencilerin eleştirel düşünmeye ilgisizliği"
+        ],
+        "a": 2,
+        "e": "«Bilginin yarı ömrünün giderek kısalması… güncelliğini yitirmiş olması»: C."
+       },
+       {
+        "q": "Yazar, C paragrafında temel araştırmaların önemini hangi gerekçeyle savunmaktadır?",
+        "o": [
+         "Temel araştırmaların üniversitelere doğrudan gelir sağlaması",
+         "Temel araştırmaların öğrenci sayısını artırması",
+         "Şirketlerin temel araştırmalara yatırım yapmayı reddetmesi",
+         "Bugünkü pek çok teknolojinin, başta pratik amacı olmayan akademik çalışmalara dayanması"
+        ],
+        "a": 3,
+        "e": "«Pek çok teknolojinin kökeninde… hiçbir pratik amacı olmayan akademik çalışmalar bulunmaktadır»: D."
+       },
+       {
+        "q": "Yüksek eğitim maliyetleri, gençlerin üniversiteye gitmenin akıllıca bir tercih olup olmadığını sorgulamasına neden olmaktadır.",
+        "a": 3,
+        "e": "D xatbosh — yuqori kontrakt va taʼlim krediti qarzi."
+       },
+       {
+        "q": "Bazı işverenler, adayların okul geçmişinden çok somut sorun çözme becerilerini değerlendirmektedir.",
+        "a": 0,
+        "e": "A xatbosh — kompaniyalar diplom shartini olib tashlagan."
+       },
+       {
+        "q": "Mezunların çalışma hayatları boyunca dönemsel olarak üniversiteye dönmesi, kurumun işlevini kökten değiştirmektedir.",
+        "a": 4,
+        "e": "E xatbosh — modulli tizim, umrbod oʻrganish hamkorligi. Ortiqcha: B va C."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Geçen ay tamamladığınız çevrim içi İspanyolca kursunun düzenleyicisinden bir e-posta aldınız:\n\n«Değerli Öğrencimiz Deniz Kaya,\n\n‘Temel İspanyolca’ kursumuzu tamamladığınız için teşekkür ederiz. Kursumuzdan memnun kalmış olmanızı umuyoruz.\n\nBazı öğrencilerimiz, canlı derslerde teknik sorunlar yaşadığını ve ödevlerine geç geri bildirim aldığını bildirdi. Sizin deneyiminiz nasıldı? Kursun hangi yönlerini beğendiğinizi, hangilerinin geliştirilmesi gerektiğini bizimle paylaşır mısınız?\n\nGörüşleriniz, gelecek dönemin programını hazırlarken bize yol gösterecek.\n\nSaygılarımızla,\nBilgiYolu Çevrim İçi Eğitim, Öğrenci Hizmetleri Ekibi»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Doʻstga xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Doʻstingiz Selin ham shu kursga yozilmoqchi. Unga xat yozib, kurs haqidagi tajribangizni aytib bering: nima yoqdi, nima yoqmadi va unga nima maslahat berasiz (taxminan 50 soʻz).",
+      "tr": "Arkadaşınız Selin de bu kursa yazılmayı düşünüyor. Ona bir mektup yazarak kursla ilgili deneyiminizi anlatınız. Beğendiğiniz ve beğenmediğiniz noktaları belirtiniz ve ona bir tavsiyede bulununuz.",
+      "m": "Selam Selin! Nasılsın? BilgiYolu’ndaki İspanyolca kursunu sonunda bitirdim. Öğretmenimiz çok sabırlıydı ve dersler gerçekten eğlenceliydi. Ama canlı derslerde bağlantı sık sık kesildi, ödevlerime de bazen iki hafta sonra cevap geldi. Yine de temel konuşmayı öğrendim ve çok eğlendim. Bence kursa yazıl, ama kayıttan önce teknik desteği sor. Görüşürüz, sevgiler!",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|selin"
+       ],
+       [
+        "Yoqqan tomonlar",
+        "beğendim|sevdim|sabırlı|eğlenceli|faydalı|güzel|iyi|öğrendim"
+       ],
+       [
+        "Yoqmagan tomonlar",
+        "ama|ancak|kesil|geç|sorun|beğenmedim|maalesef"
+       ],
+       [
+        "Maslahat",
+        "bence|tavsiye|yazıl|öner|sor|dikkat"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Oʻquvchilar xizmati jamoasiga rasmiy xat yozing: kursning qaysi tomonlari yoqqanini, qanday muammolar boʻlganini aytib, kursni yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "tr": "Öğrenci hizmetleri ekibine bir mektup yazınız. Kursun beğendiğiniz yönlerini ve karşılaştığınız sorunları anlatınız; kursun nasıl geliştirilebileceğine dair önerilerde bulununuz.",
+      "m": "Sayın BilgiYolu Öğrenci Hizmetleri Ekibi,\n\nE-postanız için teşekkür ederim. ‘Temel İspanyolca’ kursuyla ilgili görüşlerimi memnuniyetle paylaşmak isterim.\n\nÖncelikle öğretmenimizin anlatımı çok açıktı ve ders materyalleri oldukça faydalıydı. Haftalık konuşma pratikleri sayesinde kısa sürede temel diyalogları kurabilir hâle geldim. Ders notlarının her dersten sonra sisteme yüklenmesi de tekrar yapmamı kolaylaştırdı.\n\nNe yazık ki canlı derslerde sık sık bağlantı sorunu yaşadık. Bazı derslerde görüntü donduğu için konuyu takip edemedim. Ayrıca ödevlerime ancak iki hafta sonra geri bildirim aldım; bu da hatalarımı zamanında düzeltmemi zorlaştırdı.\n\nBu nedenle canlı dersler için daha güçlü bir platform kullanılmasını ve derslerin kaydının öğrencilerle paylaşılmasını öneriyorum. Ödevlere en geç üç gün içinde dönüş yapılması da öğrencilerin motivasyonunu artıracaktır. Ayrıca teknik bir sorun yaşandığında öğrencilerin hızlıca ulaşabileceği bir destek hattı oluşturulabilir.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nDeniz Kaya",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|öğrenci hizmetleri"
+       ],
+       [
+        "Yoqqan tomonlar",
+        "faydalı|açık|memnun|beğendim|sayesinde|başarılı"
+       ],
+       [
+        "Muammolar",
+        "sorun|kesil|don|geç|ne yazık ki|maalesef|zorlaş"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|kullanılmasını|paylaşılmasını|yapılması"
+       ],
+       [
+        "Rasmiy ohang",
+        "rica|umuyor|dikkate|teşekkür ederim|memnuniyetle"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Taʼlim haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Onlayn taʼlim yuzma-yuz taʼlim oʻrnini bosa oladimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Eğitimin geleceğini ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Çevrim içi eğitim, yüz yüze eğitimin yerini alabilir mi?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Ekran mı, sınıf mı?\n\nMerhaba arkadaşlar! Geçen yıl hem çevrim içi hem de yüz yüze kurslara katıldım, bu yüzden bu tartışmaya ben de katılmak istiyorum.\n\nBence çevrim içi eğitim çok değerli, ancak yüz yüze eğitimin yerini tamamen alamaz. Elbette çevrim içi derslerin önemli avantajları var. Örneğin küçük bir kasabada yaşayan biri, büyük şehirdeki en iyi öğretmenlerin derslerine evinden katılabiliyor. Ayrıca kayıtlı dersleri istediğimiz zaman tekrar izleyebiliyoruz; bu da çalışan insanlar için büyük bir kolaylık. Üstelik yol masrafı ve zaman kaybı da ortadan kalkıyor.\n\nÖte yandan öğrenme yalnızca bilgi almak değildir. Sınıfta arkadaşlarımızla tartışıyor, birlikte proje hazırlıyor ve öğretmenin yüz ifadesinden bile bir şeyler öğreniyoruz. Ekran başında ise dikkat çok kolay dağılıyor. Benim çevrim içi kursumda katılımcıların yarısı kameralarını hiç açmadı ve derse ilgileri giderek azaldı. Özellikle küçük çocukların sosyal becerilerini geliştirmesi için okul ortamı vazgeçilmezdir. Laboratuvar deneyleri, spor ve sanat dersleri de ekran başında aynı verimle yapılamaz.\n\nSonuç olarak en doğru yol, iki yöntemi akıllıca birleştirmektir. Teorik konular çevrim içi öğrenilebilir, uygulama ve tartışmalar ise sınıfta yapılabilir. Böylece hem esneklikten hem de birlikte öğrenmenin sıcaklığından vazgeçmemiş oluruz.\n\nSiz ne düşünüyorsunuz? Deneyimlerinizi yorumlarda paylaşır mısınız?",
+      "need": [
+       [
+        "Mavzu",
+        "çevrim içi|online|uzaktan|yüz yüze|sınıf"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|bu yüzden|için"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|sizce|yorum|paylaş|arkadaşlar"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Okulda en sevdiğiniz ders hangisiydi? Neden?",
+        "kw": "ders|sev|matematik|edebiyat|tarih|fizik|kimya|biyoloji|resim|müzik|öğretmen|çünkü|ilgi",
+        "m": "Okulda en sevdiğim ders biyolojiydi. Çünkü canlıların nasıl çalıştığını öğrenmek bana hep çok ilginç geliyordu. Ayrıca öğretmenimiz dersleri deneylerle anlatırdı; laboratuvarda mikroskopla hücreleri incelediğimiz günü hâlâ hatırlıyorum."
+       },
+       {
+        "q": "Hiç bir kursa katıldınız mı? Anlatır mısınız?",
+        "kw": "kurs|katıl|dil|bilgisayar|müzik|sürücü|öğren|ders|hafta|sertifika|faydalı",
+        "m": "Evet, geçen yıl üç ay boyunca bir bilgisayar kursuna katıldım. Haftada iki akşam derse gidiyordum. Kursta tablo hazırlamayı ve sunum yapmayı öğrendim. Bu beceriler şimdi işimde çok işime yarıyor, bu yüzden kursa katıldığıma çok memnunum."
+       },
+       {
+        "q": "Ders çalışırken nerede çalışmayı tercih edersiniz?",
+        "kw": "çalış|ev|oda|kütüphane|kafe|sessiz|masa|müzik|dikkat|tercih|rahat",
+        "m": "Ders çalışırken genellikle kütüphaneyi tercih ederim. Evde telefonum ve televizyon dikkatimi kolayca dağıtıyor. Kütüphane ise sessiz ve herkes çalıştığı için ben de daha çok motive oluyorum. Sınav dönemlerinde sabahtan akşama kadar orada kalıyorum."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "muzegezi",
+       "sinifders"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|müze|gezi|sınıf|ders|öğrenci|öğretmen|rehber|tahta|kitap|karşılaştır|farklı|ikinci|birinci",
+        "m": "Birinci resimde bir grup öğrenci bir müzeyi geziyor. Rehber onlara eski eserleri anlatıyor, öğrenciler de dikkatle dinleyip not alıyor. İkinci resimde ise öğrenciler sınıfta, sıralarında oturmuş kitaplarından ders çalışıyor. Birinci resimde öğrenme daha hareketli ve eğlenceli görünüyor, ikincisinde ise daha sessiz ve düzenli."
+       },
+       {
+        "q": "Sizce okul gezileri öğrenmeye katkı sağlar mı?",
+        "kw": "gezi|müze|öğren|katkı|görmek|deneyim|akılda|eğlenceli|bence|çünkü|hatırla",
+        "m": "Bence okul gezileri öğrenmeye çok katkı sağlar. Çünkü öğrenciler kitapta okudukları şeyleri kendi gözleriyle görünce daha iyi anlıyor ve daha uzun süre hatırlıyor. Örneğin ben tarih müzesine gittikten sonra o dönemi hiç unutmadım."
+       },
+       {
+        "q": "Okulda öğrendiklerimiz günlük hayatta ne kadar işimize yarar?",
+        "kw": "okul|öğren|günlük|hayat|işe yar|matematik|dil|okuma|düşün|beceri|bence|bazı",
+        "m": "Okulda öğrendiklerimizin bir kısmı günlük hayatta çok işimize yarar. Örneğin okuma, yazma ve temel matematik her gün kullandığımız beceriler. Ama bazı ayrıntılı bilgileri hiç kullanmıyoruz. Bence okul daha çok düşünmeyi ve problem çözmeyi öğretmeli."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "mezuniyet"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Mezuniyet sizin için ne anlama gelir?",
+         "Eğitim hayatınızda sizi en çok etkileyen kişi kimdi?",
+         "Gelecekte eğitiminizi nasıl sürdürmek istiyorsunuz?"
+        ],
+        "kw": "mezuniyet|mezun|diploma|tören|öğretmen|etkile|eğitim|üniversite|yüksek lisans|kurs|gelecek|hedef|emek|gurur|aile",
+        "m": "Resimde mezuniyet töreninde keplerini havaya atan, çok mutlu görünen öğrenciler var. Arkada aileleri onları alkışlıyor. Bence mezuniyet, yıllarca verilen emeğin karşılığıdır. Benim için mezuniyet, bir dönemin sona ermesi ama aynı zamanda yeni bir hayatın başlaması anlamına gelir. Lise mezuniyetimde hem çok gururluydum hem de biraz hüzünlüydüm, çünkü arkadaşlarımdan ayrılıyordum. Eğitim hayatımda beni en çok etkileyen kişi, lisedeki edebiyat öğretmenimdi. O bana sadece şiirleri değil, bir metni eleştirel bir gözle okumayı öğretti. Bana güvendiği için kendime de güvenmeye başladım. Gelecekte eğitimimi yurt dışında yüksek lisansla sürdürmek istiyorum. Ama öğrenmenin sadece okulla sınırlı olmadığını biliyorum; bu yüzden çalışırken de kurslara katılmayı ve yeni diller öğrenmeyi planlıyorum."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Ev ödevleri kaldırılmalı mı?»",
+        "pro": [
+         "Öğrencilere dinlenme ve hobiler için zaman kalır.",
+         "Aileyle geçirilen zaman artar.",
+         "Okuldaki öğrenme daha verimli hâle gelebilir."
+        ],
+        "con": [
+         "Konular tekrar edilmezse kolay unutulur.",
+         "Öğrenci düzenli çalışma alışkanlığı kazanamaz.",
+         "Öğretmen öğrencinin eksiklerini göremez."
+        ],
+        "kw": "ödev|kaldır|öğrenci|dinlen|hobi|aile|tekrar|unut|alışkanlık|sorumluluk|öğretmen|eksik|denge|bence|öte yandan",
+        "m": "Ev ödevlerinin kaldırılıp kaldırılmaması, eğitim dünyasında uzun süredir tartışılan bir konu. Ödevlerin kaldırılmasını savunanlar, öğrencilerin okuldan sonra dinlenmeye, spor yapmaya ve hobilerine zaman ayırmaya ihtiyacı olduğunu söylüyor. Gerçekten de saatlerce ödev yapan bir çocuk hem yoruluyor hem de aileyle vakit geçiremiyor. Üstelik bazı uzmanlar, okulda daha verimli dersler yapılırsa ödeve gerek kalmayacağını düşünüyor. Öte yandan ödevlerin önemli faydaları olduğunu da göz ardı edemeyiz. Derste öğrenilen bir konu tekrar edilmezse kısa sürede unutuluyor. Ödev aynı zamanda öğrenciye sorumluluk ve düzenli çalışma alışkanlığı kazandırıyor. Ayrıca öğretmen, ödevler sayesinde hangi öğrencinin hangi konuda zorlandığını görebiliyor. Bana göre ödevler tamamen kaldırılmamalı, ama miktarı ve niteliği değişmeli. Ezbere dayalı uzun ödevler yerine kısa, düşündüren ve günlük hayatla bağlantılı görevler verilmeli. Kısacası sorun ödevin kendisi değil, dengesiz ve anlamsız ödevlerdir."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "tr": "6. Bilet",
+   "uz": "6-bilet · Sunʼiy intellekt",
+   "l": {
+    "min": 40,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Geçen hafta telefonuma indirdim.",
+         "Genellikle yabancı dildeki makaleleri özetletmek için.",
+         "Uygulama tamamen ücretsiz."
+        ],
+        "a": 1,
+        "e": "Savol: «Bu yapay zekâ uygulamasını en çok ne için kullanıyorsun?» (bu ilovadan koʻproq nima uchun foydalanasan?) — maqsad: maqolalarni qisqartirish: B.",
+        "audio": {
+         "cast": {
+          "Ayşe": "f"
+         },
+         "lines": [
+          [
+           "Ayşe",
+           "Bu yapay zekâ uygulamasını en çok ne için kullanıyorsun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Her zaman başka kaynaklardan kontrol ederim.",
+         "Robot bana çok hızlı cevap verdi.",
+         "Evet, dün onunla uzun uzun konuştum."
+        ],
+        "a": 0,
+        "e": "Savol: «Sohbet robotunun verdiği bilgilere güveniyor musun?» (chat-botning maʼlumotlariga ishonasanmi?) — A: har doim boshqa manbalardan tekshiraman.",
+        "audio": {
+         "cast": {
+          "Can": "m"
+         },
+         "lines": [
+          [
+           "Can",
+           "Sohbet robotunun verdiği bilgilere güveniyor musun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Işıkları sesimle açıp kapatabiliyorum.",
+         "Elektrik faturamız epey düştü.",
+         "Geçen ay taşınır taşınmaz kurduk."
+        ],
+        "a": 2,
+        "e": "Savol: «Akıllı ev sisteminiz ne zaman kuruldu?» (aqlli uy tizimi qachon oʻrnatildi?) — vaqt: koʻchib kelishimiz bilan oʻtgan oy: C.",
+        "audio": {
+         "cast": {
+          "Oya": "f"
+         },
+         "lines": [
+          [
+           "Oya",
+           "Akıllı ev sisteminiz ne zaman kuruldu?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "İşime her sabah otobüsle gidiyorum.",
+         "Hiç sanmıyorum; o rutin işleri yapar, ben de yaratıcı işlere odaklanırım.",
+         "Yeni bir iş arıyorum ama henüz bulamadım."
+        ],
+        "a": 1,
+        "e": "Savol: «Sence yapay zekâ senin işini elinden alır mı?» (sunʼiy intellekt ishingni tortib oladimi?) — B: yoʻq, u bir xil ishlarni qiladi, men ijodiy ishga eʼtibor beraman.",
+        "audio": {
+         "cast": {
+          "Cem": "m"
+         },
+         "lines": [
+          [
+           "Cem",
+           "Sence yapay zekâ senin işini elinden alır mı?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Harita güncel değilmiş; yeni açılan köprüyü göstermiyordu.",
+         "Yolculuk üç saat sürdü.",
+         "Bir dahaki sefere trenle giderim."
+        ],
+        "a": 0,
+        "e": "Savol: «Navigasyon uygulaması seni neden yanlış yola soktu?» (navigator nega adashtirdi?) — sabab: xarita yangilanmagan: A.",
+        "audio": {
+         "cast": {
+          "Ece": "f"
+         },
+         "lines": [
+          [
+           "Ece",
+           "Navigasyon uygulaması seni neden yanlış yola soktu?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Programı kardeşim önerdi.",
+         "Denedim; çeviriler o kadar iyi ki ağzım açık kaldı.",
+         "Çeviri yapmak için sözlük kullanıyorum."
+        ],
+        "a": 1,
+        "e": "Savol: «Yeni çeviri programını denedin mi, nasıl buldun?» (yangi tarjima dasturini sinab koʻrdingmi?) — «ağzım açık kaldı» — hayratdan ogʻzim ochilib qoldi: B.",
+        "audio": {
+         "cast": {
+          "Tolga": "m"
+         },
+         "lines": [
+          [
+           "Tolga",
+           "Yeni çeviri programını denedin mi, nasıl buldun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Fotoğraf makinem çok eski.",
+         "Bu fotoğrafları tatilde çektik.",
+         "Hiç kimse; bir uygulama otomatik olarak düzenledi."
+        ],
+        "a": 2,
+        "e": "Savol: «Fotoğrafları kim düzenledi? Çok profesyonel görünüyor.» (suratlarni kim tahrir qildi?) — hech kim, ilova avtomatik: C. B suratga olinganini aytadi, tahrirni emas.",
+        "audio": {
+         "cast": {
+          "Gül": "f"
+         },
+         "lines": [
+          [
+           "Gül",
+           "Fotoğrafları kim düzenledi? Çok profesyonel görünüyor."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Çocuklarım ilkokula gidiyor.",
+         "Ekranımızı geçen yıl yeniledik.",
+         "Endişeleniyorum, bu yüzden günde bir saatle sınırladık."
+        ],
+        "a": 2,
+        "e": "Savol: «Çocuklarının ekran başında bu kadar vakit geçirmesinden endişelenmiyor musun?» (bolalaring ekran qarshisida koʻp vaqt oʻtkazishidan xavotir olmaysanmi?) — C: xavotirdaman, kuniga bir soat bilan cheklaganmiz.",
+        "audio": {
+         "cast": {
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Kaan",
+           "Çocuklarının ekran başında bu kadar vakit geçirmesinden endişelenmiyor musun?"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "d": "Kasalxonadagi sunʼiy intellekt tizimi haqidagi yangilikni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "audio": {
+       "cast": {
+        "Spiker": "f"
+       },
+       "lines": [
+        [
+         "Spiker",
+         "Şimdi sağlık haberlerine geçiyoruz."
+        ],
+        [
+         "Spiker",
+         "Şehrimizdeki devlet hastanesi, göğüs röntgenlerini inceleyen yapay zekâ destekli bir sistemi altı aydır deneme amaçlı kullanıyor."
+        ],
+        [
+         "Spiker",
+         "Sistem her röntgeni birkaç saniye içinde değerlendiriyor ve şüpheli bulguları doktorlar için işaretliyor."
+        ],
+        [
+         "Spiker",
+         "Hastane yöneticilerine göre bu sayede raporların hazırlanma süresi iki günden yarım güne indi."
+        ],
+        [
+         "Spiker",
+         "Ancak yetkililer, kesin kararı her zaman bir uzman doktorun verdiğinin altını çiziyor; sistem yalnızca yardımcı bir araç olarak kullanılıyor."
+        ],
+        [
+         "Spiker",
+         "Deneme süresince sistemin, doktorların ilk incelemede gözden kaçırdığı on iki erken evre vakayı fark ettiği bildirildi."
+        ],
+        [
+         "Spiker",
+         "Öte yandan sistem bazı sağlıklı hastalarda da yanlış alarm verdi; bu nedenle doktorlar her işareti tek tek kontrol ediyor."
+        ],
+        [
+         "Spiker",
+         "Hasta verilerinin gizliliği konusunda ise görüntülerin isimsiz hâle getirildiği ve hastane dışına çıkarılmadığı açıklandı."
+        ],
+        [
+         "Spiker",
+         "Sistemin önümüzdeki yıl ildeki üç hastanede daha kullanılması planlanıyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Sistem hastanede bir yıldan uzun süredir kullanılmaktadır.",
+        "a": 1,
+        "e": "Yanlış: tizim «altı aydır» — olti oydan beri sinovda."
+       },
+       {
+        "q": "Sistem sayesinde raporların hazırlanma süresi kısalmıştır.",
+        "a": 0,
+        "e": "Doğru: hisobot muddati ikki kundan yarim kunga tushgan."
+       },
+       {
+        "q": "Hastaya kesin tanıyı yapay zekâ sistemi koymaktadır.",
+        "a": 1,
+        "e": "Yanlış: «kesin kararı her zaman bir uzman doktor» beradi, tizim faqat yordamchi."
+       },
+       {
+        "q": "Sistem, doktorların ilk incelemede fark etmediği bazı vakaları tespit etmiştir.",
+        "a": 0,
+        "e": "Doğru: shifokorlar eʼtibordan qochirgan 12 ta erta bosqich holatini topgan."
+       },
+       {
+        "q": "Doktorlar, sistemin işaretlediği vakaları ayrıca kontrol etmektedir.",
+        "a": 0,
+        "e": "Doğru: yolgʻon signallar sababli shifokorlar har bir belgini birma-bir tekshiradi."
+       },
+       {
+        "q": "Sistemin gelecek yıl ülkedeki bütün hastanelerde kullanılması planlanmaktadır.",
+        "a": 1,
+        "e": "Yanlış: faqat viloyatdagi yana uchta kasalxonada."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Toʻrt kishining sunʼiy intellekt bilan bogʻliq tajribasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Yapay zekâ sayesinde kazanılan zaman",
+       "Makineye fazla güvenmenin bedeli",
+       "Yaratıcılıkta yeni bir ortak",
+       "Kişisel verilerin korunması kaygısı",
+       "Yapay zekânın dil öğrenmeye katkısı",
+       "Robotların fabrikalarda işçilerin yerini alması"
+      ],
+      "audio": {
+       "cast": {
+        "Leyla": "f",
+        "Burak": "m",
+        "Selma": "f",
+        "Emre": "m"
+       },
+       "lines": [
+        [
+         "Leyla",
+         "Geçen ay bir sunum hazırlarken istatistikleri bir sohbet robotundan aldım. Rakamlar o kadar ikna edici görünüyordu ki kontrol etmeye gerek duymadım. Toplantıda müdürümüz bir rakamın kaynağını sorunca cevap veremedim; sonradan o istatistiğin hiç var olmadığını öğrendim. O gün çok mahcup oldum. Artık yapay zekâdan aldığım her bilgiyi mutlaka güvenilir bir kaynaktan doğruluyorum."
+        ],
+        [
+         "Burak",
+         "Ben bir müzisyenim ve uzun süre yapay zekâya mesafeli durdum. Ama bir gün bir melodide tıkanıp kaldım. Uygulamadan bu melodiye farklı devamlar önermesini istedim. Önerilerin hiçbirini olduğu gibi kullanmadım, ama biri aklıma bambaşka bir fikir getirdi. Şimdi onu bir rakip değil, fikir alışverişi yaptığım bir çalışma arkadaşı gibi görüyorum."
+        ],
+        [
+         "Selma",
+         "Bir muhasebe bürosunda çalışıyorum. Eskiden faturaları tek tek bilgisayara girmek günde üç saatimi alırdı. Şirketimiz faturaları okuyup sisteme otomatik olarak işleyen bir program kullanmaya başladı. Ben de artık o saatleri müşterilerle görüşmeye ve onlara danışmanlık yapmaya ayırıyorum. İşim hem daha keyifli hem de daha verimli hâle geldi."
+        ],
+        [
+         "Emre",
+         "Akıllı saatim uykumu, nabzımı, hatta kaç adım attığımı kaydediyor. Bir gün bir sigorta şirketinden bana özel bir teklif geldi ve teklifte spor alışkanlıklarımdan söz ediliyordu. Bu bilgileri nereden öğrendiklerini düşününce tüylerim diken diken oldu. Uygulamanın gizlilik ayarlarını açtığımda verilerimin başka şirketlerle paylaşıldığını gördüm. Hemen paylaşımların hepsini kapattım."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "1. konuşmacı (Leyla)",
+        "a": 1,
+        "e": "Leyla chat-bot bergan statistikani tekshirmagan, u esa mavjud boʻlmagan ekan: B — mashinaga haddan tashqari ishonishning narxi."
+       },
+       {
+        "q": "2. konuşmacı (Burak)",
+        "a": 2,
+        "e": "Burak musiqachi: ilova takliflaridan yangi gʻoya olgan, uni ish hamkoridek koʻradi: C — ijodda yangi hamkor."
+       },
+       {
+        "q": "3. konuşmacı (Selma)",
+        "a": 0,
+        "e": "Selma kuniga uch soat schyotlarni kiritardi, endi dastur qiladi, u esa mijozlar bilan ishlaydi: A — tejalgan vaqt."
+       },
+       {
+        "q": "4. konuşmacı (Emre)",
+        "a": 3,
+        "e": "Emre aqlli soati maʼlumotlari boshqa kompaniyalarga uzatilganini koʻrgan: D — shaxsiy maʼlumotlar xavotiri. Ortiqcha: E va F."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "d": "Texnologiya yarmarkasidagi yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "map": {
+       "w": 370,
+       "h": 200,
+       "gate": {
+        "t": "Giriş Kapısı",
+        "x": 147,
+        "y": 182,
+        "w": 76,
+        "h": 16
+       },
+       "paths": [
+        [
+         185,
+         182,
+         185,
+         40
+        ],
+        [
+         30,
+         100,
+         340,
+         100
+        ]
+       ],
+       "named": [
+        {
+         "t": "Konferans Salonu",
+         "x": 130,
+         "y": 6,
+         "w": 110,
+         "h": 30,
+         "fs": 8
+        }
+       ],
+       "marks": [
+        {
+         "t": "Danışma",
+         "x": 185,
+         "y": 150,
+         "r": 15
+        }
+       ],
+       "boxes": [
+        {
+         "l": "A",
+         "x": 16,
+         "y": 10,
+         "w": 100,
+         "h": 40
+        },
+        {
+         "l": "B",
+         "x": 16,
+         "y": 56,
+         "w": 100,
+         "h": 36
+        },
+        {
+         "l": "C",
+         "x": 16,
+         "y": 112,
+         "w": 100,
+         "h": 64
+        },
+        {
+         "l": "D",
+         "x": 254,
+         "y": 10,
+         "w": 100,
+         "h": 40
+        },
+        {
+         "l": "E",
+         "x": 254,
+         "y": 56,
+         "w": 100,
+         "h": 36
+        },
+        {
+         "l": "F",
+         "x": 254,
+         "y": 112,
+         "w": 100,
+         "h": 64
+        },
+        {
+         "l": "G",
+         "x": 130,
+         "y": 50,
+         "w": 40,
+         "h": 40
+        },
+        {
+         "l": "H",
+         "x": 206,
+         "y": 112,
+         "w": 40,
+         "h": 40
+        }
+       ]
+      },
+      "audio": {
+       "cast": {
+        "Görevli": "m"
+       },
+       "lines": [
+        [
+         "Görevli",
+         "Teknoloji fuarına hoş geldiniz! Şu anda giriş kapısının hemen önündeki danışma masasındasınız. Ana koridorun sonunda gördüğünüz yer konferans salonu."
+        ],
+        [
+         "Görevli",
+         "Danışmanın hemen sağındaki küçük stant robotik alanı; orada öğrencilerin yaptığı robotları deneyebilirsiniz."
+        ],
+        [
+         "Görevli",
+         "Ana koridorda ilerleyip ilk kavşakta sola dönün; koridorun sonunda, sol tarafınızda kalan büyük salon akıllı ev teknolojilerine ayrıldı."
+        ],
+        [
+         "Görevli",
+         "Kavşaktan sağa dönüp koridorun sonuna kadar giderseniz, sağ tarafınızdaki büyük salonda oyun ve sanal gerçeklik alanını bulursunuz."
+        ],
+        [
+         "Görevli",
+         "Kavşaktan dümdüz devam edip konferans salonuna doğru yürürken hemen solunuzdaki küçük stant ise yapay zekâ girişimlerine ait."
+        ],
+        [
+         "Görevli",
+         "Son olarak sağlık teknolojileri, konferans salonunun sağında, fuarın sağ üst köşesindeki stantta. Saat on dörtte konferans salonunda yapay zekâ ve etik konulu bir panel var; kaçırmayın!"
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Robotik alanı",
+        "a": 7,
+        "e": "«Danışmanın hemen sağındaki küçük stant» — maʼlumot stolining darhol oʻng tomonida: H."
+       },
+       {
+        "q": "Akıllı ev teknolojileri",
+        "a": 2,
+        "e": "Chorrahada chapga (gʻarbga) burilib yoʻlak oxirigacha — chap tomondagi katta zal (janub): C."
+       },
+       {
+        "q": "Oyun ve sanal gerçeklik",
+        "a": 5,
+        "e": "Chorrahadan oʻngga (sharqqa) — yoʻlak oxirida oʻng tomondagi katta zal (janub): F."
+       },
+       {
+        "q": "Yapay zekâ girişimleri",
+        "a": 6,
+        "e": "Chorrahadan toʻgʻri konferensiya zaliga qarab yurganda darhol chapdagi kichik stend: G."
+       },
+       {
+        "q": "Sağlık teknolojileri",
+        "a": 3,
+        "e": "Konferensiya zalining oʻng tomonida, yarmarkaning oʻng yuqori burchagida: D. Ortiqcha: A, B, E."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Öğretmen ödevden neden şüphelenmiştir?",
+        "o": [
+         "Ödev teslim tarihinden sonra gönderildiği için",
+         "Bazı paragraflar öğrencinin üslubuna benzemediği için",
+         "Ödevde çok fazla dil bilgisi hatası olduğu için"
+        ],
+        "a": 1,
+        "e": "«Dil çok akıcı, ama bazı paragraflar senin üslubuna hiç benzemiyor»: B.",
+        "h": "1-suhbat · Uy vazifasida sunʼiy intellekt",
+        "audio": {
+         "cast": {
+          "Elif Hoca": "f",
+          "Kerem": "m"
+         },
+         "lines": [
+          [
+           "Elif Hoca",
+           "Kerem, ödevini okudum. Dil çok akıcı, ama bazı paragraflar senin üslubuna hiç benzemiyor. Yapay zekâ kullandın mı?"
+          ],
+          [
+           "Kerem",
+           "Açıkçası evet hocam. Ama metni ona yazdırmadım; önce kendim yazdım, sonra dil bilgisi hatalarımı düzeltmesini istedim. Galiba bazı cümleleri de baştan yazmış."
+          ],
+          [
+           "Elif Hoca",
+           "Yapay zekâ kullanmak yasak değil, ama bunu ödevin sonunda belirtmen gerekiyordu. Okulumuzun kuralı bu."
+          ],
+          [
+           "Kerem",
+           "Bilmiyordum, özür dilerim. Ne yapmamı istersiniz?"
+          ],
+          [
+           "Elif Hoca",
+           "Ödevi bu hafta sonuna kadar kendi cümlelerinle yeniden teslim et. Hangi aracı nasıl kullandığını da kısa bir notla açıkla. Sonra derste bana sözlü olarak da anlatırsın."
+          ],
+          [
+           "Kerem",
+           "Tamam hocam, teşekkür ederim."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Öğretmen öğrenciden ne istemektedir?",
+        "o": [
+         "Ödevi yeniden yazıp kullandığı aracı açıklamasını",
+         "Yapay zekâyı bir daha hiç kullanmamasını",
+         "Ödevi bir arkadaşıyla birlikte hazırlamasını"
+        ],
+        "a": 0,
+        "e": "«Kendi cümlelerinle yeniden teslim et… hangi aracı nasıl kullandığını açıkla»: A. Sunʼiy intellekt taqiqlanmagan."
+       },
+       {
+        "q": "Kadın, sanal asistandan neden şikâyetçidir?",
+        "o": [
+         "Asistanın şifresini kendisine sormadan değiştirmesi",
+         "Asistanın yanlış bakiye bilgisi vermesi",
+         "Asistanın sürekli aynı soruları sorup onu bir insana yönlendirmemesi"
+        ],
+        "a": 2,
+        "e": "«Sürekli aynı soruları soruyor, bir türlü bir insanla görüşemedim»: C.",
+        "h": "2-suhbat · Bank mijozlar xizmati",
+        "audio": {
+         "cast": {
+          "Görevli": "m",
+          "Ece": "f"
+         },
+         "lines": [
+          [
+           "Görevli",
+           "Akıllı Banka müşteri hizmetleri, buyurun."
+          ],
+          [
+           "Ece",
+           "Merhaba. Kartımdan bilmediğim bir ödeme çekilmiş. Yarım saattir sanal asistanınızla yazışıyorum, ama sürekli aynı soruları soruyor; bir türlü bir insanla görüşemedim."
+          ],
+          [
+           "Görevli",
+           "Yaşadığınız sorun için özür dileriz. Sanal asistanımız şifre ve bakiye gibi basit işlemler için tasarlandı; şüpheli işlemlerde sizi bize yönlendirmesi gerekiyordu. Durumu teknik ekibimize ileteceğim."
+          ],
+          [
+           "Ece",
+           "Teşekkür ederim. Peki o ödeme ne olacak?"
+          ],
+          [
+           "Görevli",
+           "Kartınızı güvenlik amacıyla şimdi geçici olarak kullanıma kapatıyorum. İtiraz kaydınızı da oluşturdum; inceleme on iş günü içinde sonuçlanacak. Yeni kartınız üç gün içinde adresinize gelecek."
+          ],
+          [
+           "Ece",
+           "Anladım. Umarım bir daha böyle bir şey yaşamam."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Görevli hangi işlemi hemen yapmıştır?",
+        "o": [
+         "Ödenen parayı müşteriye iade etmiştir.",
+         "Kartı geçici olarak kullanıma kapatmıştır.",
+         "Müşteriyi bankanın şubesine davet etmiştir."
+        ],
+        "a": 1,
+        "e": "«Kartınızı… şimdi geçici olarak kullanıma kapatıyorum»: B. Pul qaytarilmagan — eʼtiroz 10 ish kunida koʻriladi."
+       },
+       {
+        "q": "Murat Bey’e göre sürücüsüz araçların önündeki asıl engel nedir?",
+        "o": [
+         "Yazılımın beklenmedik durumları yorumlamakta zorlanması",
+         "Araçların çok pahalı olması",
+         "İnsanların bu araçlara binmek istememesi"
+        ],
+        "a": 0,
+        "e": "«Asıl sorun teknoloji değil, belirsiz durumlar» — bolaning yoʻlga chiqishi, politsiyaning qoʻl ishorasi: A.",
+        "h": "3-suhbat · Haydovchisiz avtomobillar",
+        "audio": {
+         "cast": {
+          "Sunucu": "f",
+          "Murat Bey": "m"
+         },
+         "lines": [
+          [
+           "Sunucu",
+           "Murat Bey, sürücüsüz otomobillerin şehir trafiğinde yaygınlaşması ne kadar zaman alacak?"
+          ],
+          [
+           "Murat Bey",
+           "Teknik olarak bu araçların büyük kısmı bugün de kendi kendine gidebiliyor. Ama asıl sorun teknoloji değil, belirsiz durumlar: bir çocuğun aniden yola fırlaması ya da bir trafik polisinin el işaretiyle yön göstermesi gibi."
+          ],
+          [
+           "Sunucu",
+           "Yani yazılım bu tür durumları henüz tam olarak yorumlayamıyor."
+          ],
+          [
+           "Murat Bey",
+           "Aynen öyle. Bir de hukuki boyut var: bir kaza olduğunda sorumlu kim olacak? Araç sahibi mi, üretici mi, yazılımı yapan şirket mi? Yasalar bu soruya henüz net bir cevap vermiyor."
+          ],
+          [
+           "Sunucu",
+           "Peki bu araçları ilk nerede göreceğiz?"
+          ],
+          [
+           "Murat Bey",
+           "Bence önce limanlar, havalimanları ve büyük depolar gibi kapalı alanlarda. Bu alanlarda yayalar az ve rotalar belli olduğu için risk çok daha düşük."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Murat Bey, sürücüsüz araçların ilk olarak nerelerde kullanılacağını düşünmektedir?",
+        "o": [
+         "Şehir merkezlerindeki kalabalık caddelerde",
+         "Okul servislerinde",
+         "Yayaların az, rotaların belli olduğu kapalı alanlarda"
+        ],
+        "a": 2,
+        "e": "Portlar, aeroportlar, omborlar — piyodalar kam, yoʻnalishlar maʼlum: C."
+       }
+      ]
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Sunʼiy intellektdagi xolislik muammosi haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "audio": {
+       "cast": {
+        "Mehmet Bey": "m"
+       },
+       "lines": [
+        [
+         "Mehmet Bey",
+         "Bugün yapay zekâ sistemlerinin belki de en az konuşulan ama en önemli sorunlarından birini ele alacağız: algoritmik ön yargı."
+        ],
+        [
+         "Mehmet Bey",
+         "Yaygın bir yanılgıya göre makineler tarafsızdır; çünkü duyguları yoktur ve yalnızca verilere dayanarak karar verirler."
+        ],
+        [
+         "Mehmet Bey",
+         "Oysa sorun tam da buradadır: makine öğrenmesi sistemleri geçmişte üretilmiş verilerden öğrenir ve bu veriler toplumdaki eşitsizlikleri de içinde taşır."
+        ],
+        [
+         "Mehmet Bey",
+         "Bir örnek vereyim. Bir şirket, iş başvurularını değerlendirmek için geçmiş on yılın işe alım kayıtlarıyla bir sistem eğitti. O dönemde teknik pozisyonlara çoğunlukla erkekler alındığı için sistem, kadın adayların özgeçmişlerini sistematik olarak daha düşük puanladı."
+        ],
+        [
+         "Mehmet Bey",
+         "Dikkat edin: kimse sisteme kadınları elemesini söylememişti; sistem bu örüntüyü verilerden kendiliğinden çıkardı."
+        ],
+        [
+         "Mehmet Bey",
+         "Şirket sorunu fark edince cinsiyet bilgisini verilerden sildi, ama bu da yetmedi; çünkü sistem bazı okulların ve kulüplerin isimlerinden cinsiyeti dolaylı olarak tahmin edebiliyordu."
+        ],
+        [
+         "Mehmet Bey",
+         "Bu durum bize önemli bir ders veriyor: ön yargıyı yalnızca bir değişkeni silerek ortadan kaldıramayız."
+        ],
+        [
+         "Mehmet Bey",
+         "Peki çözüm ne? Birincisi, eğitim verilerinin farklı toplumsal grupları dengeli biçimde temsil etmesi gerekir. İkincisi, sistemler kullanıma sunulmadan önce farklı gruplar için ayrı ayrı test edilmelidir."
+        ],
+        [
+         "Mehmet Bey",
+         "Üçüncüsü ve belki de en önemlisi, insan hayatını doğrudan etkileyen kararlarda son sözün bir insanda olması ve kararın gerekçesinin açıklanabilir olmasıdır."
+        ],
+        [
+         "Mehmet Bey",
+         "Unutmayalım ki algoritmalar bir aynadır; bize çoğu zaman kendi ön yargılarımızı daha büyük bir ölçekte gösterirler."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Konuşmacıya göre «makineler tarafsızdır» düşüncesi neden yanıltıcıdır?",
+        "o": [
+         "Makinelerin de insanlar gibi duyguları olduğu için",
+         "Sistemler, toplumsal eşitsizlikleri içeren geçmiş verilerden öğrendiği için",
+         "Makineler çok az veriyle çalıştığı için"
+        ],
+        "a": 1,
+        "e": "«Geçmişte üretilmiş verilerden öğrenir ve bu veriler toplumdaki eşitsizlikleri de içinde taşır»: B."
+       },
+       {
+        "q": "Örnekteki işe alım sistemi kadın adayları neden düşük puanlamıştır?",
+        "o": [
+         "Şirket yöneticileri sisteme böyle bir talimat verdiği için",
+         "Kadın adayların başvuruları eksik olduğu için",
+         "Geçmiş kayıtlarda teknik pozisyonlara çoğunlukla erkekler alınmış olduğu için"
+        ],
+        "a": 2,
+        "e": "Oʻtgan oʻn yilda texnik lavozimlarga asosan erkaklar olingan, tizim shu qolipni oʻrgangan: C. «Kimse sisteme… söylememişti» — A notoʻgʻri."
+       },
+       {
+        "q": "Cinsiyet bilgisinin verilerden silinmesi sorunu neden çözmemiştir?",
+        "o": [
+         "Sistem cinsiyeti başka bilgilerden dolaylı olarak tahmin edebildiği için",
+         "Silme işlemi teknik olarak imkânsız olduğu için",
+         "Adaylar cinsiyetlerini özgeçmişlerine yeniden eklediği için"
+        ],
+        "a": 0,
+        "e": "Tizim maktab va klub nomlaridan jinsni bilvosita taxmin qilgan: A."
+       },
+       {
+        "q": "Konuşmacının örnekten çıkardığı ders hangisidir?",
+        "o": [
+         "Yapay zekâ işe alımda hiçbir zaman kullanılmamalıdır.",
+         "Önyargı, tek bir değişkeni silmekle ortadan kalkmaz.",
+         "Teknik işlerde erkek adaylar daha başarılıdır."
+        ],
+        "a": 1,
+        "e": "«Önyargıyı yalnızca bir değişkeni silerek ortadan kaldıramayız»: B."
+       },
+       {
+        "q": "Aşağıdakilerden hangisi konuşmacının önerdiği çözümlerden biri değildir?",
+        "o": [
+         "Sistemlerin farklı gruplar için ayrı ayrı test edilmesi",
+         "Önemli kararlarda son sözün bir insanda olması",
+         "Yapay zekâ sistemlerinin tamamen yasaklanması"
+        ],
+        "a": 2,
+        "e": "Notiq muvozanatli maʼlumot, alohida sinov va soʻnggi soʻz insonda boʻlishini taklif qiladi; taqiqlashni emas: C."
+       },
+       {
+        "q": "Konuşmacı algoritmaları neden bir aynaya benzetmektedir?",
+        "o": [
+         "Toplumun ön yargılarını daha büyük bir ölçekte yansıttıkları için",
+         "Her kullanıcıya farklı sonuç verdikleri için",
+         "Kendi hatalarını kendileri düzelttikleri için"
+        ],
+        "a": 0,
+        "e": "«Bize çoğu zaman kendi ön yargılarımızı daha büyük bir ölçekte gösterirler»: A."
+       }
+      ]
+     }
+    ]
+   },
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "Akıllı Asistanlar Hayatımızda",
+      "text": "Birkaç yıl öncesine kadar bilim kurgu filmlerinde gördüğümüz sesli asistanlar, bugün pek çok evin (1) ___ bir parçası oldu. Mutfakta yemek yaparken tarif sormak, sabah alarmı kurmak ya da en sevdiğimiz şarkıyı çaldırmak için artık bir düğmeye (2) ___ bile gerek yok.\n\nBu asistanlar, söylediklerimizi anlamak için büyük miktarda veriyle (3) ___ yapay zekâ modellerini kullanıyor. Ne kadar çok kullanırsak alışkanlıklarımızı o kadar iyi öğreniyorlar. Örneğin her sabah aynı saatte haberleri dinleyen birine, bir süre sonra haber bültenini kendiliğinden önerebiliyorlar.\n\nAncak bu kolaylığın bir (4) ___ de var. Asistanların bizi duyabilmesi için sürekli dinleme modunda olması, pek çok kişide gizlilik kaygısı yaratıyor. Uzmanlar, ses kayıtlarının saklanıp saklanmadığını cihazın ayarlarından düzenli olarak (5) ___ öneriyor.\n\nYaşlılar ve görme engelliler için ise sesli asistanlar gerçek bir (6) ___ niteliği taşıyor. İlaç saatlerini hatırlatan, telefonla arama yapan ve gazete haberlerini okuyan bir asistan, onların hayatını önemli ölçüde kolaylaştırıyor.",
+      "o": [
+       "eğitilmiş",
+       "yardımcı",
+       "dokunmak",
+       "vazgeçilmez",
+       "kontrol etmeyi",
+       "eskimiş",
+       "bedeli",
+       "basmaya"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 3,
+        "e": "«Pek çok evin vazgeçilmez bir parçası» — koʻp uylarning ajralmas qismi."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 7,
+        "e": "«Bir düğmeye basmaya bile gerek yok» — «gerek yok» oldidan -maya shakli kerak: «basmaya». «Dokunmak» shakli mos emas."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 0,
+        "e": "«Büyük miktarda veriyle eğitilmiş yapay zekâ modelleri» — katta maʼlumot bilan oʻrgatilgan modellar."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 6,
+        "e": "«Bu kolaylığın bir bedeli de var» — bu qulaylikning narxi ham bor: keyin maxfiylik xavotiri."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 4,
+        "e": "«Düzenli olarak kontrol etmeyi öneriyor» — muntazam tekshirishni tavsiya qiladi."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 1,
+        "e": "«Gerçek bir yardımcı niteliği taşıyor» — haqiqiy yordamchi. Ortiqcha: «dokunmak», «eskimiş»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Bilgisayarım çöktü ve içinde tezimin tek kopyası vardı; ne yapacağımı bilmiyorum.",
+       "Gün boyu ekrana bakmaktan gözlerim ve zihnim yoruldu; birkaç gün her şeyden uzaklaşmak istiyorum.",
+       "Babam yetmiş yaşında; telefonla gelen sahte kampanya mesajlarına kanmasından korkuyoruz.",
+       "Yeni bir dizüstü bilgisayar almak istiyorum, ama hangi modelin bana uygun olduğunu bilmiyorum.",
+       "Muhasebeciyim, ama mesleğimi değiştirip yazılımcı olmak istiyorum; sıfırdan başlamam gerek.",
+       "Oğlum ve arkadaşları okulda bir robot yaptı; onu başka okulların robotlarıyla karşılaştırmak istiyorlar.",
+       "Akşamları evde değilken ısıtmayı ve ışıkları telefonumdan kontrol etmek istiyorum.",
+       "Kızım için çocuklara uygun, eğitici bir tablet oyunu arıyorum.",
+       "İki dil biliyorum; çevirmenliğin yapay zekâyla nasıl değiştiğini öğrenip bu alanda çalışmak istiyorum.",
+       "Yapay zekâyla verilen kararların adil olup olmadığını uzmanlardan dinlemek istiyorum."
+      ],
+      "qs": [
+       {
+        "q": "KODLAMA KAMPI — Hiç programlama bilmeyenler için on iki haftalık yoğun yazılım eğitimi. Hafta içi akşamları ve cumartesi günleri. Mezunlarımıza iş bulma desteği!",
+        "a": 4,
+        "e": "Dasturlashni bilmaydiganlar uchun 12 haftalik kurs — kasbini oʻzgartirmoqchi boʻlgan buxgalter: E."
+       },
+       {
+        "q": "YAŞLILAR İÇİN DİJİTAL OKURYAZARLIK — Akıllı telefon kullanmayı, görüntülü arama yapmayı ve dolandırıcılara karşı korunmayı öğrenin. 60 yaş üstüne ücretsiz.",
+        "a": 2,
+        "e": "Firibgarlardan himoyalanish, 60 yoshdan oshganlar — yolgʻon xabarlarga aldanishidan qoʻrqilgan 70 yoshli ota: C."
+       },
+       {
+        "q": "VERİ KURTARMA MERKEZİ — Bozulan diskler, silinen fotoğraflar, çalışmayan telefonlar. Verilerinizi kurtaramazsak ücret almıyoruz!",
+        "a": 0,
+        "e": "Maʼlumotni tiklash — kompyuteri buzilib, dissertatsiyasining yagona nusxasi qolib ketgan odam: A."
+       },
+       {
+        "q": "YAPAY ZEKÂ VE ETİK SÖYLEŞİSİ — Algoritmalar adil mi? Hukukçu ve mühendis konuklarımızla tartışıyoruz. Cuma 19.00, Kültür Merkezi. Katılım ücretsiz.",
+        "a": 9,
+        "e": "Algoritmlar adolatlimi — sunʼiy intellekt qarorlari haqida mutaxassislarni tinglamoqchi boʻlgan odam: J."
+       },
+       {
+        "q": "AKILLI EV KURULUMU — Işıklarınızı, ısıtmanızı ve güvenlik kameralarınızı tek uygulamadan yönetin. Ücretsiz keşif, aynı gün kurulum.",
+        "a": 6,
+        "e": "Chiroq va isitishni bitta ilovadan boshqarish — uyda boʻlmaganda telefondan boshqarmoqchi boʻlgan odam: G."
+       },
+       {
+        "q": "ÇEVİRİ ATÖLYESİ — Makine çevirisi editörlüğüne giriş: yapay zekânın yaptığı çevirileri nasıl kontrol eder ve düzeltiriz? Dil bilen herkese açık, sertifikalı.",
+        "a": 8,
+        "e": "Mashina tarjimasini tahrirlash — ikki til biladigan va tarjimonlikda ishlamoqchi boʻlgan odam: I."
+       },
+       {
+        "q": "ROBOTİK YARIŞMASI — Lise öğrencileri, kendi robotlarınızla şehir finaline katılın! Kayıtlar okul öğretmenleri aracılığıyla yapılır. Birincilere yurt dışı gezisi.",
+        "a": 5,
+        "e": "Robotlar musobaqasi — oʻz robotini boshqa maktablarnikiga solishtirmoqchi boʻlgan oʻquvchilar: F."
+       },
+       {
+        "q": "DİJİTAL DETOKS KAMPI — Telefonsuz, internetsiz üç gün: doğa yürüyüşleri, meditasyon ve el sanatları. Ekran yorgunluğuna son!",
+        "a": 1,
+        "e": "Telefon va internetsiz uch kun — ekrandan charchagan odam: B. Ortiqcha: D va H."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Yapay Zekâ Gündelik Hayatı Nasıl Değiştiriyor?",
+      "o": [
+       "Sağlıkta Erken Teşhis",
+       "Tarımda Akıllı Çözümler",
+       "Kişiselleştirilmiş Eğitim Deneyimi",
+       "Uzay Turizminin Geleceği",
+       "Ulaşımda Trafik Yönetimi",
+       "Sanatta İnsan ve Makine İş Birliği",
+       "Enerji Tüketiminin Akıllıca Yönetimi",
+       "Antik Çağda Otomatik Makineler"
+      ],
+      "qs": [
+       {
+        "q": "Radyoloji, yapay zekânın en hızlı geliştiği alanlardan biri. Binlerce röntgen ve tomografi görüntüsüyle eğitilen sistemler, bazı kanser türlerinin belirtilerini insan gözünün fark edemeyeceği kadar erken bir aşamada yakalayabiliyor. Bu sistemler doktorun yerini almıyor; ancak yoğun çalışan uzmanların dikkatini öncelikli vakalara yöneltmelerine yardım ediyor. Erken teşhisin tedavi başarısını doğrudan etkilediği düşünüldüğünde, bu katkı hayati önem taşıyor.",
+        "a": 0,
+        "e": "Rentgen, kasallik belgilarini erta aniqlash: A.",
+        "h": "I. paragraf"
+       },
+       {
+        "q": "Geniş arazilerde çalışan çiftçiler, artık tarlalarının her köşesini tek tek dolaşmak zorunda değil. Dronlarla çekilen görüntüleri analiz eden yazılımlar, hangi bölgede su eksikliği olduğunu ya da hastalık başladığını gösterebiliyor. Böylece gübre ve ilaç yalnızca ihtiyaç duyulan yere uygulanıyor. Bu yöntem hem maliyetleri düşürüyor hem de toprağın ve yeraltı sularının gereksiz kimyasallarla kirlenmesini önlüyor.",
+        "a": 1,
+        "e": "Fermerlar, dalalar, dronlar, oʻgʻit: B.",
+        "h": "II. paragraf"
+       },
+       {
+        "q": "Büyük şehirlerde trafik ışıkları çoğu zaman sabit bir programla çalışır; yol boş olsa bile sürücüler kırmızı ışıkta beklemek zorunda kalır. Yeni nesil sistemler ise kavşaklardaki kameralardan gelen verileri anlık olarak değerlendirerek ışık sürelerini araç yoğunluğuna göre ayarlıyor. Bazı şehirlerde yapılan denemelerde ortalama bekleme süresinin dörtte bir oranında azaldığı ve buna bağlı olarak egzoz emisyonlarının da düştüğü bildiriliyor.",
+        "a": 4,
+        "e": "Svetoforlar, chorrahalar, kutish vaqti: E.",
+        "h": "III. paragraf"
+       },
+       {
+        "q": "Her öğrencinin öğrenme hızı ve zorlandığı konular farklıdır. Yapay zekâ destekli eğitim platformları, öğrencinin cevaplarını analiz ederek ona uygun alıştırmalar ve açıklamalar sunuyor. Bir konuyu kavrayan öğrenci beklemeden ilerleyebilirken, zorlanan öğrenci farklı örneklerle desteklenebiliyor. Öğretmenler ise platformun hazırladığı raporlar sayesinde hangi öğrencinin bireysel ilgiye ihtiyaç duyduğunu kolayca görebiliyor.",
+        "a": 2,
+        "e": "Har bir oʻquvchiga mos mashqlar: C.",
+        "h": "IV. paragraf"
+       },
+       {
+        "q": "Bazı ressamlar ve besteciler yapay zekâyı bir tehdit olarak görse de, giderek artan sayıda sanatçı onu yaratıcı sürecin bir parçası hâline getiriyor. Bir besteci, yazılımın ürettiği yüzlerce melodi taslağı arasından seçim yapıp onları kendi üslubuyla işleyebiliyor. Burada makine sınırsız seçenek sunan bir yardımcı, insan ise anlam ve duygu katan asıl yaratıcı konumunda. Eleştirmenler ise bu eserlerde emeğin kime ait olduğu sorusunun hâlâ cevapsız olduğunu hatırlatıyor.",
+        "a": 5,
+        "e": "Rassomlar, bastakorlar, mashina — yordamchi, inson — asl ijodkor: F.",
+        "h": "V. paragraf"
+       },
+       {
+        "q": "Elektrik şebekelerinde en büyük sorunlardan biri, tüketimin gün içinde ani dalgalanmalar göstermesidir. Yapay zekâ sistemleri hava durumunu, tatil günlerini ve geçmiş tüketim verilerini birlikte değerlendirerek ertesi günün elektrik ihtiyacını büyük bir doğrulukla tahmin edebiliyor. Bu sayede santraller gereksiz yere çalıştırılmıyor; güneş ve rüzgâr enerjisinden elde edilen elektrik de daha verimli biçimde dağıtılıyor.",
+        "a": 6,
+        "e": "Elektr isteʼmolini oldindan bilish: G. Ortiqcha: D va H.",
+        "h": "VI. paragraf"
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Gerçek ile Sahtenin Sınırında",
+      "text": "Birkaç yıl öncesine kadar bir videoyu kanıt olarak gösterdiğimizde tartışma genellikle sona ererdi. Bugün ise durum değişti. «Derin sahte» olarak adlandırılan teknoloji sayesinde, bir kişinin yüzünü ve sesini taklit eden videolar birkaç saat içinde, üstelik çoğu zaman ücretsiz uygulamalarla üretilebiliyor.\n\nBu teknolojinin her kullanımı kötü niyetli değil. Sinema endüstrisi, yaşlı oyuncuları gençleştirmek ya da farklı dillerdeki dublajlarda dudak hareketlerini sese uydurmak için benzer yöntemlerden yararlanıyor. Bazı müzeler de tarihî kişilikleri «konuşturarak» ziyaretçilerin ilgisini çekmeye çalışıyor.\n\nNe var ki asıl tehlike, bu araçların aldatmak için kullanılması. Ünlü kişileri hiç söylemedikleri sözleri söylüyormuş gibi gösteren videolar sosyal medyada hızla yayılıyor. Araştırmalar, yanlış haberlerin doğru haberlere göre çok daha hızlı paylaşıldığını, yalanlamaların ise aynı kitleye çoğu zaman hiç ulaşmadığını ortaya koyuyor. Dolandırıcılar da bir şirket yöneticisinin sesini taklit ederek çalışanlardan para transferi yapmalarını isteyebiliyor.\n\nPeki sahte bir videoyu nasıl anlayabiliriz? Uzmanlar, göz kırpma sıklığındaki doğal olmayan değişiklikleri, yüz ile boyun arasındaki renk farklarını ve ses ile dudak hareketleri arasındaki küçük uyumsuzlukları dikkate almayı öneriyor. Ancak teknoloji geliştikçe bu ipuçları da giderek azalıyor. Bu nedenle en güvenilir yöntem, şaşırtıcı bir içerikle karşılaştığımızda önce kaynağını sorgulamak ve haberi güvenilir yayın kuruluşlarından doğrulamaktır. Bazı ülkeler, yapay zekâyla üretilen içeriklerin açıkça etiketlenmesini zorunlu kılan yasalar hazırlıyor.",
+      "qs": [
+       {
+        "q": "Metnin ilk paragrafında vurgulanan değişiklik nedir?",
+        "o": [
+         "Videoların artık kolayca taklit edilebildiği için kesin bir kanıt sayılamaması",
+         "Video çekmenin eskisinden daha pahalı hâle gelmesi",
+         "İnsanların artık video izlemeyi tercih etmemesi",
+         "Sosyal medyada video paylaşmanın yasaklanması"
+        ],
+        "a": 0,
+        "e": "Avval video dalil boʻlardi, endi yuz va ovozni bir necha soatda taqlid qilish mumkin: A."
+       },
+       {
+        "q": "Yazar, derin sahte teknolojisinin olumlu kullanımına örnek olarak neyi göstermektedir?",
+        "o": [
+         "Şirket yöneticilerinin seslerini taklit etmeyi",
+         "Filmlerde dublajı dudak hareketlerine uydurmayı",
+         "Ünlülerin sözlerini değiştirmeyi",
+         "Yanlış haberleri yalanlamayı"
+        ],
+        "a": 1,
+        "e": "Kino sanoati dublyajda lab harakatini ovozga moslaydi: B. A — firibgarlik misoli."
+       },
+       {
+        "q": "Metne göre yanlış haberlerle ilgili hangisi doğrudur?",
+        "o": [
+         "Yanlış haberler doğru haberlerden daha yavaş yayılır.",
+         "Yalanlamalar yanlış haberi gören herkese ulaşır.",
+         "Yanlış haberler daha hızlı yayılır, yalanlamalar ise çoğu zaman aynı kitleye ulaşmaz.",
+         "Yanlış haberler yalnızca ünlü kişileri etkiler."
+        ],
+        "a": 2,
+        "e": "«Yanlış haberler… çok daha hızlı paylaşıldığını, yalanlamaların ise aynı kitleye çoğu zaman hiç ulaşmadığını»: C."
+       },
+       {
+        "q": "Yazara göre sahte içeriklere karşı en güvenilir yöntem hangisidir?",
+        "o": [
+         "Videodaki göz kırpma sıklığını saymak",
+         "Yüz ile boyun arasındaki renk farkına bakmak",
+         "Videoyu birkaç kez izlemek",
+         "İçeriğin kaynağını sorgulayıp güvenilir kuruluşlardan doğrulamak"
+        ],
+        "a": 3,
+        "e": "Belgilar kamayib bormoqda, shuning uchun «en güvenilir yöntem… kaynağını sorgulamak ve… doğrulamaktır»: D."
+       },
+       {
+        "q": "Derin sahte videolar üretmek için her zaman pahalı programlar gerekir.",
+        "a": 1,
+        "e": "Yanlış: «çoğu zaman ücretsiz uygulamalarla» yaratiladi."
+       },
+       {
+        "q": "Bazı müzeler, tarihî kişileri konuşturmak için bu teknolojiden yararlanmaktadır.",
+        "a": 0,
+        "e": "Doğru: muzeylar tarixiy shaxslarni «gapirtiradi»."
+       },
+       {
+        "q": "Sahte videoların büyük bölümü siyasi amaçlarla üretilmektedir.",
+        "a": 2,
+        "e": "Verilmemiş: soxta videolarning qanday maqsadda koʻproq yaratilishi haqida foiz yoki maʼlumot yoʻq."
+       },
+       {
+        "q": "Teknoloji geliştikçe sahte videoları ayırt etmeyi sağlayan ipuçları azalmaktadır.",
+        "a": 0,
+        "e": "Doğru: «teknoloji geliştikçe bu ipuçları da giderek azalıyor»."
+       },
+       {
+        "q": "Bütün ülkeler, yapay zekâyla üretilen içeriklerin etiketlenmesini zorunlu hâle getirmiştir.",
+        "a": 1,
+        "e": "Yanlış: faqat «bazı ülkeler» qonun tayyorlayapti."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Yapay Zekâyı Yönetmek",
+      "text": "A) Yapay zekâ teknolojilerinin baş döndürücü bir hızla gelişmesi, hükümetleri zor bir ikilemle karşı karşıya bırakıyor. Erken ve katı bir düzenleme yeniliği boğabilir; geç kalınmış bir düzenleme ise toplumu, etkileri henüz tam anlaşılmamış sistemlerin insafına terk edebilir. Teknoloji tarihinde bu gerilimin pek çok örneği vardır, ancak hiçbirinde değişimin hızı bu denli yüksek olmamıştır.\n\nB) Bazı ülkelerin benimsediği risk temelli yaklaşım, yapay zekâ uygulamalarını yol açabilecekleri zararın büyüklüğüne göre sınıflandırmayı öneriyor. Buna göre bir film öneri sistemi ile kredi başvurularını değerlendiren ya da hastalara teşhis koyan bir sistem aynı kurallara tabi tutulmuyor. Yüksek riskli kabul edilen uygulamalar için şeffaflık, insan denetimi ve düzenli bağımsız denetimler zorunlu hâle getiriliyor.\n\nC) Eleştirmenler ise bu yaklaşımın uygulamada sanıldığı kadar kolay olmadığını vurguluyor. Aynı yazılım farklı bağlamlarda bambaşka riskler taşıyabiliyor: bir metin üretme aracı ödev hazırlamak için zararsız görünürken, sahte haber üretmek için kullanıldığında ciddi bir tehdit hâline geliyor. Ayrıca düzenlemelerin getirdiği yüksek uyum maliyetlerinin büyük şirketlere avantaj sağlayıp küçük girişimleri piyasadan silebileceği kaygısı dile getiriliyor.\n\nD) Sorunun bir başka boyutu, teknolojinin sınır tanımamasıdır. Bir ülkede yasaklanan bir uygulama, başka bir ülkedeki sunucular üzerinden kolayca erişilebilir durumda kalabiliyor. Bu nedenle pek çok uzman, iklim değişikliğiyle mücadelede olduğu gibi, yapay zekâ alanında da uluslararası iş birliği olmadan kalıcı bir çözüm bulunamayacağını savunuyor. Ancak ülkelerin ekonomik çıkarlarının farklılığı, ortak kurallar üzerinde uzlaşmayı güçleştiriyor.\n\nE) Belki de en önemli soru, düzenlemenin kimin sesini yansıtacağıdır. Teknik konuların karmaşıklığı, karar süreçlerinin büyük ölçüde mühendislerin ve şirket temsilcilerinin elinde kalmasına yol açabiliyor. Oysa yapay zekânın etkilerini en çok hissedecek olan öğretmenler, sağlık çalışanları, sanatçılar ve sıradan yurttaşlar da bu tartışmanın tarafıdır. Demokratik bir denetim, ancak toplumun farklı kesimlerinin sürece anlamlı biçimde katılmasıyla mümkün olabilir.",
+      "qs": [
+       {
+        "q": "Metnin ana fikri hangisidir?",
+        "o": [
+         "Yapay zekâ teknolojileri tamamen yasaklanmalıdır.",
+         "Yapay zekâyı düzenlemek; riskleri, uluslararası boyutu ve toplumsal katılımı birlikte gözeten dengeli bir yaklaşım gerektirir.",
+         "Düzenlemeler yalnızca büyük şirketleri ilgilendirir.",
+         "Risk temelli yaklaşım bütün sorunları çözmüştür."
+        ],
+        "a": 1,
+        "e": "Matn tartibga solishning qiyinligi, xavf yondashuvi, uning tanqidi, xalqaro va demokratik jihatlarini koʻrsatadi: B."
+       },
+       {
+        "q": "A paragrafına göre hükümetlerin karşı karşıya kaldığı ikilem nedir?",
+        "o": [
+         "Erken düzenlemenin yeniliği engelleyebilmesi, geç düzenlemenin ise toplumu korumasız bırakabilmesi",
+         "Yapay zekâya ve eğitime yapılacak yatırım arasında seçim yapmak",
+         "Yerli ve yabancı şirketler arasında tercih yapmak",
+         "Teknolojiyi geliştirecek yeterli mühendis bulamamak"
+        ],
+        "a": 0,
+        "e": "«Erken ve katı bir düzenleme yeniliği boğabilir; geç kalınmış bir düzenleme ise toplumu… terk edebilir»: A."
+       },
+       {
+        "q": "C paragrafına göre eleştirmenlerin kaygılarından biri hangisidir?",
+        "o": [
+         "Film öneri sistemlerinin yüksek riskli sayılması",
+         "Bağımsız denetimlerin gereksiz bulunması",
+         "Uyum maliyetlerinin küçük girişimleri piyasadan çıkarabilmesi",
+         "Metin üretme araçlarının her bağlamda zararsız olması"
+        ],
+        "a": 2,
+        "e": "«Yüksek uyum maliyetlerinin… küçük girişimleri piyasadan silebileceği kaygısı»: C."
+       },
+       {
+        "q": "Ulusal düzeyde konulan yasaklar, teknolojinin sınır ötesi doğası nedeniyle etkisiz kalabilmektedir.",
+        "a": 3,
+        "e": "D xatbosh — bir mamlakatda taqiqlangan ilova boshqa davlat serverlari orqali ochiladi."
+       },
+       {
+        "q": "Bir uygulamanın tabi olacağı kurallar, toplum için taşıdığı olası zararın derecesine göre belirlenmelidir.",
+        "a": 1,
+        "e": "B xatbosh — xavf darajasiga asoslangan yondashuv."
+       },
+       {
+        "q": "Karar süreçlerine yalnızca teknik uzmanların değil, teknolojiden etkilenen geniş kesimlerin de katılması gerekir.",
+        "a": 4,
+        "e": "E xatbosh — oʻqituvchilar, shifokorlar, sanʼatkorlar, oddiy fuqarolar. Ortiqcha: A va C."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Belediyenizden bir e-posta aldınız:\n\n«Değerli Hemşehrimiz Ali Demir,\n\nBelediyemizin geçen ay hizmete açtığı ‘Akıllı Belediye’ sanal asistanını kullandığınız için teşekkür ederiz. Asistanımız; su arızası bildirimi, vergi ödemesi ve etkinlik bilgisi gibi konularda yirmi dört saat hizmet veriyor.\n\nBazı vatandaşlarımız, asistanın sorularını anlamadığını ve kendilerini bir çalışana yönlendirmediğini belirtti. Sizin deneyiminiz nasıldı? Asistanın hangi yönlerini yararlı bulduğunuzu ve nelerin geliştirilmesi gerektiğini bizimle paylaşır mısınız?\n\nSaygılarımızla,\nBilgi İşlem Müdürlüğü»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Doʻstga xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Doʻstingiz Kerem’ga xat yozib, virtual yordamchidan foydalanish tajribangizni aytib bering: nimasi foydali boʻldi, nimasi yoqmadi (taxminan 50 soʻz).",
+      "tr": "Arkadaşınız Kerem’e bu sanal asistanı kullanma deneyiminizi anlatan bir mektup yazınız. Neleri yararlı bulduğunuzu ve neleri beğenmediğinizi belirtiniz.",
+      "m": "Merhaba Kerem! Belediyenin yeni sanal asistanını denedim. Gece yarısı su arızasını bildirmek çok kolaydı, vergimi de birkaç dakikada ödedim. Ama otoparkla ilgili bir soru sorduğumda beni hiç anlamadı ve bir çalışana da bağlamadı. Yine de basit işler için harika. Sen de bir dene, bence işine yarar. Görüşürüz!",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|kerem"
+       ],
+       [
+        "Foydali tomonlar",
+        "kolay|hızlı|yararlı|faydalı|harika|güzel|ödedim|bildirdim"
+       ],
+       [
+        "Yoqmagan tomonlar",
+        "ama|ancak|anlamadı|bağlamadı|sorun|beğenmedim|maalesef"
+       ],
+       [
+        "Maslahat yoki fikr",
+        "bence|dene|tavsiye|öner"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Axborot texnologiyalari boshqarmasiga rasmiy xat yozing: virtual yordamchining foydali tomonlarini, duch kelgan muammolaringizni aytib, uni yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "tr": "Bilgi İşlem Müdürlüğüne bir mektup yazınız. Asistanın yararlı bulduğunuz yönlerini ve karşılaştığınız sorunları anlatınız; asistanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
+      "m": "Sayın Bilgi İşlem Müdürlüğü,\n\nE-postanız için teşekkür ederim. ‘Akıllı Belediye’ sanal asistanıyla ilgili deneyimlerimi paylaşmak isterim.\n\nÖncelikle asistanın yirmi dört saat hizmet vermesi çok yararlı. Geçen hafta gece yarısı sokağımızdaki su arızasını birkaç dakika içinde bildirebildim. Vergi ödeme işlemi de oldukça hızlı ve anlaşılırdı. Ayrıca ödeme sonrasında makbuzun e-posta adresime hemen gönderilmesi çok pratikti.\n\nNe yazık ki daha ayrıntılı sorularda ciddi sorunlar yaşadım. Mahallemizdeki otopark düzenlemesiyle ilgili sorumu asistan üç kez yanlış anladı ve her seferinde aynı genel cevabı verdi. Üstelik beni bir çalışana yönlendirme seçeneği de sunmadı.\n\nBu nedenle asistanın anlayamadığı sorularda vatandaşları otomatik olarak bir belediye çalışanına bağlamasını öneriyorum. Ayrıca sık sorulan sorular listesinin güncellenmesi ve asistanın yaşlılar için sesli kullanım seçeneği sunması da faydalı olacaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nAli Demir",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|müdürlüğü"
+       ],
+       [
+        "Foydali tomonlar",
+        "yararlı|faydalı|hızlı|anlaşılır|kolay|bildirebildim"
+       ],
+       [
+        "Muammolar",
+        "sorun|yanlış anladı|ne yazık ki|maalesef|sunmadı|anlamadı"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|bağlamasını|güncellenmesi|sunması"
+       ],
+       [
+        "Rasmiy ohang",
+        "rica|umuyor|dikkate|teşekkür ederim"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Texnologiya haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Sunʼiy intellekt hayotimizni osonlashtiryaptimi yoki yangi muammolar keltirib chiqaryaptimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Teknolojiyi ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Yapay zekâ hayatımızı kolaylaştırıyor mu, yoksa yeni sorunlar mı yaratıyor?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Yardımcı mı, yeni bir dert mi?\n\nMerhaba arkadaşlar! Yapay zekâyı her gün işimde kullanan biri olarak bu konudaki düşüncelerimi paylaşmak istiyorum.\n\nBence yapay zekâ hayatımızı büyük ölçüde kolaylaştırıyor. Örneğin ben bir pazarlama şirketinde çalışıyorum ve eskiden saatlerimi alan rapor özetlerini artık birkaç dakikada hazırlayabiliyorum. Annem de telefonundaki çeviri uygulaması sayesinde yurt dışındaki torunuyla rahatça konuşabiliyor. Üstelik doktorlar bazı hastalıkları yapay zekâ desteğiyle çok daha erken teşhis edebiliyor. Navigasyon uygulamaları da trafikte kaybettiğimiz zamanı her gün azaltıyor.\n\nÖte yandan bu teknolojinin yarattığı sorunları da görmezden gelemeyiz. Sohbet robotları bazen tamamen uydurma bilgileri büyük bir özgüvenle sunabiliyor. Geçen ay bir arkadaşım ödevinde böyle bir bilgi kullandığı için düşük not aldı. Ayrıca kişisel verilerimizin nasıl toplandığı ve kimlerle paylaşıldığı da belirsiz. Bazı meslek gruplarının işini kaybetme korkusu da oldukça haklı bir kaygı. Özellikle çeviri ve müşteri hizmetleri gibi alanlarda bu değişim şimdiden hissediliyor.\n\nSonuç olarak yapay zekâ kendi başına ne iyi ne de kötü; her şey onu nasıl kullandığımıza bağlı. Bilgiyi kontrol etmeyi bilen bilinçli kullanıcılar ve adil yasalar olursa, faydaları zararlarından çok daha fazla olacaktır. Bu yüzden okullarda da yapay zekâ okuryazarlığı öğretilmeli.\n\nSiz ne düşünüyorsunuz? Yorumlarda deneyimlerinizi paylaşır mısınız?",
+      "need": [
+       [
+        "Mavzu",
+        "yapay zekâ|yapay zeka|teknoloji|robot"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|sayesinde|bu yüzden|için"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|sizce|yorum|paylaş|arkadaşlar"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Günlük hayatınızda hangi teknolojik cihazları kullanıyorsunuz?",
+        "kw": "telefon|bilgisayar|tablet|saat|televizyon|kulaklık|kullan|her gün|iş|ders|cihaz",
+        "m": "Günlük hayatımda en çok akıllı telefonumu kullanıyorum. Sabah alarmım, mesajlarım ve haritalarım hep telefonda. İşte ise bütün gün dizüstü bilgisayarla çalışıyorum. Akşamları da kulaklığımla müzik dinleyip bazen tablette film izliyorum."
+       },
+       {
+        "q": "Hiç bir yapay zekâ uygulaması kullandınız mı? Ne için?",
+        "kw": "yapay zekâ|yapay zeka|uygulama|kullan|çeviri|soru|özet|ödev|yardım|bilgi|sohbet",
+        "m": "Evet, bir sohbet uygulamasını sık sık kullanıyorum. Özellikle Türkçe yazdığım e-postalardaki hataları kontrol etmesi için ona başvuruyorum. Bazen de uzun makaleleri özetletiyorum. Ama verdiği bilgileri her zaman başka kaynaklardan kontrol ediyorum."
+       },
+       {
+        "q": "Telefonunuz olmadan bir gün geçirebilir misiniz?",
+        "kw": "telefon|gün|geçir|zor|bağımlı|internet|rahat|kitap|doğa|haber|aile",
+        "m": "Açıkçası bu benim için biraz zor olurdu, çünkü işim için sürekli mesajlaşmam gerekiyor. Ama geçen yaz köyde telefonsuz bir hafta sonu geçirdim. İlk saatler huzursuz oldum, sonra kitap okudum ve ailemle daha çok konuştum. Aslında çok iyi geldi."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "robotgarson",
+       "insangarson"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|robot|garson|kafe|restoran|müşteri|servis|insan|gülümse|tepsi|karşılaştır|farklı|birinci|ikinci",
+        "m": "Birinci resimde bir kafede müşterilere servis yapan bir robot görüyorum. Robotun üzerinde tepsiler var ve masaya doğru ilerliyor. İkinci resimde ise gülümseyen bir garson müşterilerle sohbet ederek kahvelerini getiriyor. Birinci resim daha modern ve ilginç görünüyor, ama ikinci resimdeki ortam bence daha sıcak ve samimi."
+       },
+       {
+        "q": "Sizce restoranlarda robot garsonlar insanların yerini almalı mı?",
+        "kw": "robot|garson|restoran|insan|yer|iş|sıcak|samimi|hızlı|maliyet|bence|çünkü",
+        "m": "Bence robot garsonlar insanların yerini tamamen almamalı. Robotlar yemeği hızlı taşıyabilir, ama bir garsonun gülümsemesi ve müşteriyle sohbeti restorana sıcaklık katıyor. Ayrıca pek çok insan bu işte çalışarak geçimini sağlıyor."
+       },
+       {
+        "q": "Teknoloji, insanların birbiriyle iletişimini nasıl etkiliyor?",
+        "kw": "teknoloji|iletişim|insan|mesaj|görüntülü|uzak|aile|yüz yüze|yalnız|sosyal medya|kolay",
+        "m": "Teknoloji iletişimi hem kolaylaştırıyor hem de zayıflatıyor. Uzaktaki ailemizle görüntülü konuşabiliyoruz, bu harika bir şey. Ama aynı masada oturan insanlar bile birbirleri yerine telefonlarına bakıyor. Bence yüz yüze iletişimin değerini unutmamalıyız."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "yzdoktor"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Yapay zekâ en çok hangi alanlarda insanlara yardımcı olabilir?",
+         "Sağlığınızla ilgili bir konuda bir doktora mı, yoksa bir yapay zekâ uygulamasına mı danışmayı tercih edersiniz? Neden?",
+         "Gelecekte yapay zekânın hayatımızı nasıl değiştireceğini düşünüyorsunuz?"
+        ],
+        "kw": "yapay zekâ|yapay zeka|doktor|röntgen|hastalık|teşhis|sağlık|eğitim|ulaşım|güven|gelecek|iş|danış|tercih",
+        "m": "Resimde bir doktor bilgisayar ekranında bir röntgen görüntüsünü inceliyor. Ekranda yapay zekânın işaretlediği bir bölge var; doktor da bu bölgeye dikkatle bakıyor. Bence yapay zekâ en çok sağlık, eğitim ve ulaşım alanlarında insanlara yardımcı olabilir. Örneğin hastalıkları erken teşhis edebilir ya da her öğrenciye kendi hızında öğrenme imkânı sunabilir. Sağlığımla ilgili bir konuda ise ben yine de bir doktora danışmayı tercih ederim. Yapay zekâ uygulamaları bilgi verebilir, ama beni muayene edemez ve sorumluluk alamaz. Ayrıca bir doktorun bana güven vermesi ve durumumu anlayışla açıklaması benim için çok önemli. Gelecekte yapay zekânın hayatımızın her alanına gireceğini düşünüyorum. Rutin işlerin çoğunu makineler yapacak, insanlar da daha yaratıcı işlere yönelecek. Ama bu değişimin adil olması için hepimizin bu teknolojiyi bilinçli kullanmayı öğrenmesi gerekiyor."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Okullarda yapay zekâ kullanımı serbest bırakılmalı mı?»",
+        "pro": [
+         "Öğrencilerin araştırma yapmasını hızlandırır.",
+         "Her öğrenciye kişisel destek sağlar.",
+         "Öğrencileri geleceğin iş dünyasına hazırlar."
+        ],
+        "con": [
+         "Öğrenciler düşünmeden hazır cevaplara yönelebilir.",
+         "Kopya ve intihal kolaylaşır.",
+         "Yanlış bilgiler sorgulanmadan kabul edilebilir."
+        ],
+        "kw": "yapay zekâ|yapay zeka|okul|öğrenci|öğretmen|serbest|yasak|kopya|intihal|düşün|araştırma|destek|gelecek|kural|bence|öte yandan",
+        "m": "Okullarda yapay zekâ kullanımının serbest bırakılıp bırakılmaması, bugün eğitimin en güncel tartışmalarından biri. Serbest bırakılmasını savunanlar, bu araçların öğrencilerin araştırma yapmasını büyük ölçüde hızlandırdığını söylüyor. Ayrıca yapay zekâ, kalabalık sınıflarda öğretmenin her öğrenciyle tek tek ilgilenemediği durumlarda kişisel bir öğretmen gibi destek olabiliyor. Gelecekte hemen her meslekte bu araçlar kullanılacağı için öğrencilerin onları okulda tanıması da önemli. Öte yandan ciddi riskler de var. Öğrenciler düşünmek yerine hazır cevaplara yönelebilir ve ödevlerini tamamen makineye yazdırabilir. Bu da kopya ve intihal sorununu büyütüyor. Üstelik yapay zekâ bazen yanlış bilgiler veriyor ve eleştirel düşünmeyi öğrenmemiş bir öğrenci bunları sorgulamadan kabul edebilir. Bana göre çözüm, yasaklamak ya da tamamen serbest bırakmak değil, açık kurallar koymaktır. Öğrenciler yapay zekâyı hangi amaçla kullandıklarını belirtmeli, öğretmenler de ezber yerine düşünmeyi ölçen ödevler vermeli. Kısacası yapay zekâyı bir kopya aracı değil, bir öğrenme ortağı hâline getirmek okulların elinde."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "tr": "7. Bilet",
+   "uz": "7-bilet · Zamonaviy kasblar",
+   "l": {
+    "min": 40,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Ofisimiz şehrin merkezinde.",
+         "Her gün yeni bir şey öğrenmek beni çok mutlu ediyor.",
+         "Geçen ay işe başladım."
+        ],
+        "a": 1,
+        "e": "Savol: «Yeni işinde en çok neyi seviyorsun?» (yangi ishingda nimani koʻproq yoqtirasan?) — har kuni yangi narsa oʻrganish: B.",
+        "audio": {
+         "cast": {
+          "Ayşe": "f"
+         },
+         "lines": [
+          [
+           "Ayşe",
+           "Yeni işinde en çok neyi seviyorsun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Trafikte kaybettiğim iki saati kendime ayırabiliyorum.",
+         "Evimiz iki katlı.",
+         "Haftada iki gün ofise gidiyorum."
+        ],
+        "a": 0,
+        "e": "Savol: «Neden evden çalışmayı tercih ediyorsun?» (nega uydan ishlashni afzal koʻrasan?) — sabab: tirbandlikda yoʻqotadigan ikki soat oʻzimga qoladi: A.",
+        "audio": {
+         "cast": {
+          "Can": "m"
+         },
+         "lines": [
+          [
+           "Can",
+           "Neden evden çalışmayı tercih ediyorsun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Mülakat yarın sabah onda.",
+         "Mülakata takım elbiseyle gittim.",
+         "Sorular zordu, ama kendimi iyi ifade ettiğimi düşünüyorum."
+        ],
+        "a": 2,
+        "e": "Savol: «Mülakat nasıl geçti?» (ish suhbati qanday oʻtdi?) — oʻtgan zamondagi baho: C. A kelajak haqida.",
+        "audio": {
+         "cast": {
+          "Oya": "f"
+         },
+         "lines": [
+          [
+           "Oya",
+           "Mülakat nasıl geçti?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Daha önce bir bankada çalışıyordum.",
+         "İşlerim tıkırında; artık düzenli müşterilerim var.",
+         "Serbest çalışanlar vergi ödemek zorunda."
+        ],
+        "a": 1,
+        "e": "Savol: «Serbest çalışmaya başladığından beri işlerin nasıl gidiyor?» — «işlerim tıkırında» — ishlarim joyida, yaxshi ketyapti: B.",
+        "audio": {
+         "cast": {
+          "Cem": "m"
+         },
+         "lines": [
+          [
+           "Cem",
+           "Serbest çalışmaya başladığından beri işlerin nasıl gidiyor?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Veri analizi alanında iş bulmamı sağladı.",
+         "Program altı ay sürdü.",
+         "Programın ücreti biraz yüksekti."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu sertifika programı sana ne kazandırdı?» (bu dastur senga nima berdi?) — natija: maʼlumotlar tahlili sohasida ish topdim: A.",
+        "audio": {
+         "cast": {
+          "Ece": "f"
+         },
+         "lines": [
+          [
+           "Ece",
+           "Bu sertifika programı sana ne kazandırdı?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Kararımı verdikten sonra çok rahatladım.",
+         "Üniversitede iki yıl okudum.",
+         "Birkaç farklı alanda staj yaptıktan sonra karar verdim."
+        ],
+        "a": 2,
+        "e": "Savol: «Hangi mesleği seçeceğine nasıl karar verdin?» (qaysi kasbni tanlashga qanday qaror qilding?) — usul: bir necha sohada amaliyot oʻtib: C.",
+        "audio": {
+         "cast": {
+          "Tolga": "m"
+         },
+         "lines": [
+          [
+           "Tolga",
+           "Hangi mesleği seçeceğine nasıl karar verdin?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Zam yılda bir kez yapılıyor.",
+         "Yıl sonundaki performans değerlendirmesini beklememi söyledi.",
+         "Yöneticim yeni bir proje başlattı."
+        ],
+        "a": 1,
+        "e": "Savol: «Yöneticin zam talebine ne cevap verdi?» (rahbaring maosh oshirish soʻroviga nima dedi?) — yil oxiridagi baholashni kutishimni aytdi: B.",
+        "audio": {
+         "cast": {
+          "Gül": "f"
+         },
+         "lines": [
+          [
+           "Gül",
+           "Yöneticin zam talebine ne cevap verdi?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "İş yerim evime çok yakın.",
+         "İşimi her zaman çok sevdim.",
+         "Bana daha iyi bir teklif geldi; kaçırmak istemedim."
+        ],
+        "a": 2,
+        "e": "Savol: «İşten ayrılmak için neden bu kadar acele ettin?» (ishdan ketishga nega shoshilding?) — yaxshiroq taklif kelgan, uni boy bermoqchi emasman: C.",
+        "audio": {
+         "cast": {
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Kaan",
+           "İşten ayrılmak için neden bu kadar acele ettin?"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "d": "Masofadan ishlash haqidagi tadqiqot yangiligini tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "audio": {
+       "cast": {
+        "Spiker": "f"
+       },
+       "lines": [
+        [
+         "Spiker",
+         "Bir insan kaynakları şirketinin yaptığı yeni bir araştırma, uzaktan çalışmanın çalışanlar üzerindeki etkilerini ortaya koydu."
+        ],
+        [
+         "Spiker",
+         "Araştırmaya farklı sektörlerden üç bin çalışan katıldı."
+        ],
+        [
+         "Spiker",
+         "Katılımcıların yüzde altmışı, haftanın bir bölümünü evde, bir bölümünü ofiste geçirdiği karma modeli en ideal çalışma biçimi olarak gördü. Tamamen evden çalışmak isteyenlerin oranı ise yüzde yirmi beşte kaldı."
+        ],
+        [
+         "Spiker",
+         "Uzaktan çalışanlar en büyük avantaj olarak yola harcanan zamanın ortadan kalkmasını gösterdi."
+        ],
+        [
+         "Spiker",
+         "Ancak her iki çalışandan biri, evden çalışırken iş ile özel hayat arasındaki sınırın bulanıklaştığını ve akşam saatlerinde de iş e-postalarına cevap verdiğini söyledi."
+        ],
+        [
+         "Spiker",
+         "Araştırmaya göre genç çalışanlar, mesleki gelişim açısından ofis ortamını daha faydalı buluyor; çünkü deneyimli meslektaşlarını izleyerek öğrenebiliyorlar."
+        ],
+        [
+         "Spiker",
+         "Yöneticilerin büyük çoğunluğu ise uzaktan çalışmanın verimliliği düşürmediğini, hatta bazı ekiplerde artırdığını belirtti."
+        ],
+        [
+         "Spiker",
+         "Araştırmacılar şirketlere, çalışanların mesai sonrasında iş iletişiminden uzak kalma hakkını güvence altına almalarını öneriyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Araştırmaya farklı sektörlerden binlerce çalışan katılmıştır.",
+        "a": 0,
+        "e": "Doğru: «farklı sektörlerden üç bin çalışan katıldı»."
+       },
+       {
+        "q": "Katılımcıların çoğunluğu karma çalışma modelini en ideal model olarak görmektedir.",
+        "a": 0,
+        "e": "Doğru: 60 foiz aralash modelni afzal koʻradi."
+       },
+       {
+        "q": "Tamamen evden çalışmak isteyenler katılımcıların yarısından fazladır.",
+        "a": 1,
+        "e": "Yanlış: ularning ulushi atigi 25 foiz."
+       },
+       {
+        "q": "Uzaktan çalışanların yarısı akşamları da iş e-postalarına cevap verdiğini söylemiştir.",
+        "a": 0,
+        "e": "Doğru: «her iki çalışandan biri… akşam saatlerinde de iş e-postalarına cevap verdiğini söyledi»."
+       },
+       {
+        "q": "Genç çalışanlar ofis ortamını mesleki gelişimleri için daha yararlı bulmaktadır.",
+        "a": 0,
+        "e": "Doğru: tajribali hamkasblarini kuzatib oʻrganishadi."
+       },
+       {
+        "q": "Yöneticilerin çoğuna göre uzaktan çalışma verimliliği belirgin biçimde azaltmıştır.",
+        "a": 1,
+        "e": "Yanlış: rahbarlar samaradorlik pasaymaganini, hatto oshganini aytgan."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Kasbini oʻzgartirgan toʻrt kishining hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Hobiyi mesleğe dönüştürmek",
+       "Yaşın yeni bir başlangıca engel olmaması",
+       "Teknolojinin bir mesleği ortadan kaldırması",
+       "Yüksek maaştan çok anlamlı bir iş",
+       "Yurt dışında çalışmanın zorlukları",
+       "Mesleki hayatta mentorluğun rolü"
+      ],
+      "audio": {
+       "cast": {
+        "Selma": "f",
+        "Burak": "m",
+        "Leyla": "f",
+        "Emre": "m"
+       },
+       "lines": [
+        [
+         "Selma",
+         "Kırk beş yaşında, yirmi yıllık muhasebecilik kariyerimi bırakıp yazılım öğrenmeye karar verdim. Çevremdeki herkes bu yaşta sıfırdan başlamanın çılgınlık olduğunu söyledi. Kursta sınıfın en yaşlısıydım, ama aynı zamanda en disiplinlisiydim. Bir yıl sonra bir finans şirketinde yazılımcı olarak işe başladım. Eski muhasebe bilgim de şimdi büyük bir avantaj oldu."
+        ],
+        [
+         "Burak",
+         "Çocukluğumdan beri fotoğraf çekmeyi severdim, ama bunu hep bir uğraş olarak gördüm. Bankadaki işimden arta kalan zamanlarda düğün ve doğum günü fotoğrafları çekmeye başladım. Talep o kadar arttı ki hafta sonları yetmez oldu. Sonunda bankadan istifa edip kendi stüdyomu açtım. Kazancım ilk yıl azaldı, ama artık sevdiğim şeyi yaparak para kazanıyorum."
+        ],
+        [
+         "Leyla",
+         "Büyük bir reklam ajansında çok iyi bir maaşla çalışıyordum. Ama her sabah işe giderken içimde bir boşluk vardı; ürettiğim şeylerin kimsenin hayatına dokunmadığını düşünüyordum. Şimdi bir dernekte engelli çocuklara yönelik projelerin iletişimini yönetiyorum. Maaşım neredeyse yarı yarıya düştü, ama akşamları eve döndüğümde kendimi çok daha huzurlu hissediyorum."
+        ],
+        [
+         "Emre",
+         "On beş yıl boyunca bir matbaada dizgici olarak çalıştım. Dijital baskı makineleri ve tasarım programları yaygınlaşınca işimizin büyük kısmı ortadan kalktı. Matbaamız önce küçüldü, sonra kapandı. Bir süre ne yapacağımı bilemedim. Sonunda belediyenin açtığı grafik tasarım kursuna katıldım ve şimdi bir tasarım bürosunda çalışıyorum."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "1. konuşmacı (Selma)",
+        "a": 1,
+        "e": "Selma 45 yoshida noldan dasturlashni oʻrgangan, hamma «aqldan ozganlik» degan: B — yosh yangi boshlanishga toʻsiq emas."
+       },
+       {
+        "q": "2. konuşmacı (Burak)",
+        "a": 0,
+        "e": "Burak bolalikdan yoqtirgan fotosuratini oʻz studiyasiga aylantirgan: A — sevimli mashgʻulotni kasbga aylantirish."
+       },
+       {
+        "q": "3. konuşmacı (Leyla)",
+        "a": 3,
+        "e": "Leyla yuqori maoshli ishni tashlab, nogiron bolalar loyihalarida ishlaydi, maoshi yarmiga tushgan, lekin xotirjam: D."
+       },
+       {
+        "q": "4. konuşmacı (Emre)",
+        "a": 2,
+        "e": "Emre bosmaxonada ishlagan, raqamli bosma va dasturlar uning ishini yoʻq qilgan: C. Ortiqcha: E va F."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "d": "Umumiy ish maydoni (kovorking) boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "map": {
+       "w": 370,
+       "h": 200,
+       "gate": {
+        "t": "Giriş",
+        "x": 20,
+        "y": 182,
+        "w": 60,
+        "h": 16
+       },
+       "paths": [
+        [
+         50,
+         182,
+         50,
+         110
+        ],
+        [
+         50,
+         110,
+         345,
+         110
+        ],
+        [
+         250,
+         110,
+         250,
+         18
+        ]
+       ],
+       "named": [
+        {
+         "t": "Resepsiyon",
+         "x": 70,
+         "y": 124,
+         "w": 70,
+         "h": 26,
+         "fs": 8
+        }
+       ],
+       "boxes": [
+        {
+         "l": "A",
+         "x": 10,
+         "y": 20,
+         "w": 84,
+         "h": 74
+        },
+        {
+         "l": "B",
+         "x": 104,
+         "y": 20,
+         "w": 88,
+         "h": 74
+        },
+        {
+         "l": "C",
+         "x": 270,
+         "y": 20,
+         "w": 90,
+         "h": 38
+        },
+        {
+         "l": "D",
+         "x": 270,
+         "y": 64,
+         "w": 90,
+         "h": 34
+        },
+        {
+         "l": "E",
+         "x": 200,
+         "y": 20,
+         "w": 40,
+         "h": 74
+        },
+        {
+         "l": "F",
+         "x": 160,
+         "y": 124,
+         "w": 80,
+         "h": 56
+        },
+        {
+         "l": "G",
+         "x": 256,
+         "y": 124,
+         "w": 46,
+         "h": 56
+        },
+        {
+         "l": "H",
+         "x": 310,
+         "y": 124,
+         "w": 52,
+         "h": 56
+        }
+       ]
+      },
+      "audio": {
+       "cast": {
+        "Selin Hanım": "f"
+       },
+       "lines": [
+        [
+         "Selin Hanım",
+         "Ortak çalışma alanımıza hoş geldiniz! Şimdi girişteyiz; önümüzdeki kısa koridordan yürüyerek ana koridora çıkacağız."
+        ],
+        [
+         "Selin Hanım",
+         "Ana koridora çıktığınızda tam karşınızdaki oda mutfak. Çay ve kahve herkese ücretsiz."
+        ],
+        [
+         "Selin Hanım",
+         "Ana koridorda sağa dönüp ilerlediğinizde sağınızda önce resepsiyonu göreceksiniz. Resepsiyonu geçtikten sonra sağ tarafınızdaki ilk oda sessiz çalışma odası; orada telefonla konuşmak yasak."
+        ],
+        [
+         "Selin Hanım",
+         "Yine sağa dönüp ilerlerken, mutfaktan sonra solunuza düşen büyük oda toplantı odamız. Rezervasyonu uygulamadan yapabilirsiniz."
+        ],
+        [
+         "Selin Hanım",
+         "Ana koridordaki kavşakta sola, yani yukarı doğru giden koridora girerseniz, sağınızdaki ikinci oda podcast stüdyosu."
+        ],
+        [
+         "Selin Hanım",
+         "Son olarak telefon kabinleri, ana koridorun en sonunda, sağ tarafta. Özel bir görüşme yapmanız gerekirse orayı kullanabilirsiniz."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Mutfak",
+        "a": 0,
+        "e": "Kirish yoʻlagidan asosiy yoʻlakka chiqqanda «tam karşınızdaki oda» — roppa-rosa qarshingizda: A."
+       },
+       {
+        "q": "Sessiz çalışma odası",
+        "a": 5,
+        "e": "Asosiy yoʻlakda oʻngga, resepsiyondan keyin oʻng tomondagi birinchi xona: F."
+       },
+       {
+        "q": "Toplantı odası",
+        "a": 1,
+        "e": "Oʻngga yurganda oshxonadan keyin chap tomondagi katta xona: B."
+       },
+       {
+        "q": "Podcast stüdyosu",
+        "a": 2,
+        "e": "Chorrahada chapga (yuqoriga) — oʻng tomondagi ikkinchi xona (birinchisi D): C."
+       },
+       {
+        "q": "Telefon kabinleri",
+        "a": 7,
+        "e": "Asosiy yoʻlakning eng oxirida, oʻng tomonda: H. Ortiqcha: D, E, G."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Jasur Bey bir şirkette çalışmak istemesinin nedeni olarak ne söylüyor?",
+        "o": [
+         "Serbest çalışırken yeterli para kazanamaması",
+         "Bir ekibin parçası olup deneyimli meslektaşlardan öğrenmek istemesi",
+         "Müşteri bulmakta zorlanması"
+        ],
+        "a": 1,
+        "e": "«Büyük projelerde bir ekibin parçası olmayı ve deneyimli meslektaşlardan öğrenmeyi özledim»: B.",
+        "h": "1-suhbat · Ish suhbati",
+        "audio": {
+         "cast": {
+          "Zehra Hanım": "f",
+          "Jasur": "m"
+         },
+         "lines": [
+          [
+           "Zehra Hanım",
+           "Jasur Bey, özgeçmişinizde iki yıl boyunca serbest çalıştığınızı görüyorum. Neden şimdi bir şirkette çalışmak istiyorsunuz?"
+          ],
+          [
+           "Jasur",
+           "Serbest çalışırken çok şey öğrendim, ama hep tek başımaydım. Büyük projelerde bir ekibin parçası olmayı ve deneyimli meslektaşlardan öğrenmeyi özledim."
+          ],
+          [
+           "Zehra Hanım",
+           "Anlıyorum. Bu pozisyonda zaman zaman yoğun teslim tarihleriyle çalışmak gerekiyor. Baskı altında nasıl çalışırsınız?"
+          ],
+          [
+           "Jasur",
+           "Açıkçası teslim tarihleri beni strese sokmuyor; serbest çalışırken aynı anda üç müşterinin işini yetiştirdiğim oldu. Önemli olan, işi küçük parçalara bölüp her gün takip etmek."
+          ],
+          [
+           "Zehra Hanım",
+           "Son olarak, maaş beklentiniz nedir?"
+          ],
+          [
+           "Jasur",
+           "Rakamdan önce şirketin eğitim imkânlarını öğrenmek isterim; benim için gelişim fırsatları en az maaş kadar önemli."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Maaş sorusuna verdiği cevaptan Jasur Bey hakkında ne anlaşılmaktadır?",
+        "o": [
+         "Yalnızca yüksek maaşla ilgilendiği",
+         "Maaş konusunda hiçbir beklentisi olmadığı",
+         "Gelişim fırsatlarına en az maaş kadar önem verdiği"
+        ],
+        "a": 2,
+        "e": "«Gelişim fırsatları en az maaş kadar önemli»: C. B notoʻgʻri — maoshni rad etmaydi, avval taʼlim imkoniyatlarini soʻraydi."
+       },
+       {
+        "q": "Defne’nin kafasının karışık olmasının nedeni nedir?",
+        "o": [
+         "Ailesinin beklentisiyle kendi ilgisinin farklı olması",
+         "Sınav sonuçlarının beklediğinden düşük olması",
+         "Hangi şehirde okuyacağına karar verememesi"
+        ],
+        "a": 0,
+        "e": "Oilasi muhandis boʻlishini istaydi, Defne esa rasm chizishni yaxshi koʻradi: A.",
+        "h": "2-suhbat · Kasb tanlash",
+        "audio": {
+         "cast": {
+          "Zeynep": "f",
+          "Defne": "f"
+         },
+         "lines": [
+          [
+           "Zeynep",
+           "Defne, testinin sonuçlarına baktım. Sayısal derslerin çok iyi, ama ilgi anketinde en yüksek puanı sanata vermişsin."
+          ],
+          [
+           "Defne",
+           "Evet, kafam bu yüzden karışık. Ailem mühendis olmamı istiyor, ben ise çizim yapmayı çok seviyorum."
+          ],
+          [
+           "Zeynep",
+           "Bunlar birbirinin alternatifi olmak zorunda değil. Kullanıcı deneyimi tasarımı diye bir alan var; hem teknolojiyi hem de görsel tasarımı bir araya getiriyor. Bu alanda çalışanlar, uygulamaların ve internet sitelerinin kolay kullanılmasını sağlıyor."
+          ],
+          [
+           "Defne",
+           "Hiç duymamıştım. Bu alanda iş bulmak zor mu?"
+          ],
+          [
+           "Zeynep",
+           "Şu an en çok aranan mesleklerden biri. Ama sana önerim şu: karar vermeden önce yaz tatilinde bir yazılım şirketinde iki haftalık bir gözlem stajı yap. İşi yakından görmek, testlerden çok daha fazlasını anlatır."
+          ],
+          [
+           "Defne",
+           "Harika bir fikir, hemen araştırmaya başlayacağım."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Danışmanın Defne’ye somut önerisi nedir?",
+        "o": [
+         "Hemen mühendislik bölümüne kaydolmak",
+         "Bir sanat kursuna yazılmak",
+         "Karar vermeden önce bir şirkette kısa bir gözlem stajı yapmak"
+        ],
+        "a": 2,
+        "e": "«Yaz tatilinde bir yazılım şirketinde iki haftalık bir gözlem stajı yap»: C."
+       },
+       {
+        "q": "Rustam Bey’in market zinciri örneği neyi açıklamaktadır?",
+        "o": [
+         "Veri biliminin şirketlere nasıl karar desteği sağladığını",
+         "Marketlerde çalışmanın zorluklarını",
+         "Mevsimlik ürünlerin fiyatlarının neden arttığını"
+        ],
+        "a": 0,
+        "e": "Qaysi mahsulotlar birga sotilishini tahlil qilish → peshtaxta va zaxiralar rejalashtiriladi: A.",
+        "h": "3-suhbat · Yangi kasblar",
+        "audio": {
+         "cast": {
+          "Sunucu": "f",
+          "Rustam": "m"
+         },
+         "lines": [
+          [
+           "Sunucu",
+           "Rustam Bey, veri bilimci olarak çalışıyorsunuz. Bu meslek on yıl önce neredeyse hiç bilinmiyordu. Tam olarak ne yapıyorsunuz?"
+          ],
+          [
+           "Rustam",
+           "Kısaca, şirketlerin topladığı büyük veri yığınlarından anlamlı sonuçlar çıkarıyorum. Örneğin bir market zinciri için hangi ürünlerin hangi mevsimde birlikte satıldığını analiz ediyorum; böylece raf düzeni ve stoklar buna göre planlanıyor."
+          ],
+          [
+           "Sunucu",
+           "Bu alanda çalışmak için mutlaka bilgisayar mühendisi olmak mı gerekiyor?"
+          ],
+          [
+           "Rustam",
+           "Hayır. Ben aslında istatistik okudum. Ekibimizde ekonomistler, hatta bir psikolog bile var. Programlama elbette şart, ama en önemli beceri doğru soruyu sorabilmek."
+          ],
+          [
+           "Sunucu",
+           "Gençlere ne tavsiye edersiniz?"
+          ],
+          [
+           "Rustam",
+           "Teknik araçlar çok hızlı değişiyor; bugün öğrendiğiniz program beş yıl sonra kullanılmayabilir. Bu yüzden belirli bir araca değil, öğrenmeyi öğrenmeye yatırım yapsınlar."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Rustam Bey gençlere ne tavsiye etmektedir?",
+        "o": [
+         "Belirli bir programlama aracında uzmanlaşmalarını",
+         "Öğrenmeyi öğrenmeye yatırım yapmalarını",
+         "Önce mutlaka istatistik okumalarını"
+        ],
+        "a": 1,
+        "e": "«Belirli bir araca değil, öğrenmeyi öğrenmeye yatırım yapsınlar»: B."
+       }
+      ]
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Texnologiya va bandlik haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "audio": {
+       "cast": {
+        "Murat Bey": "m"
+       },
+       "lines": [
+        [
+         "Murat Bey",
+         "Bugünkü dersimizin konusu, teknolojik değişimin istihdam üzerindeki etkisi."
+        ],
+        [
+         "Murat Bey",
+         "On dokuzuncu yüzyılın başında İngiltere’de bazı dokuma işçileri, işlerini ellerinden aldığını düşündükleri makineleri kırarak protesto etmişti. Benzer kaygılar bugün yapay zekâ için dile getiriliyor. Peki tarih bize ne söylüyor?"
+        ],
+        [
+         "Murat Bey",
+         "İktisatçıların yaratıcı yıkım olarak adlandırdığı süreçte, yeni teknolojiler bazı meslekleri ortadan kaldırırken daha önce hiç var olmayan meslekleri de doğurur."
+        ],
+        [
+         "Murat Bey",
+         "Örneğin otomobilin yaygınlaşmasıyla arabacılık mesleği neredeyse yok oldu; ama otomobil fabrikalarında, tamirhanelerde, yol yapımında ve turizmde milyonlarca yeni iş ortaya çıktı."
+        ],
+        [
+         "Murat Bey",
+         "Ancak bu geçiş hiçbir zaman sancısız olmamıştır. İşini kaybeden kişi ile yeni yaratılan işi alan kişi çoğu zaman aynı insan değildir. Kırk yaşındaki bir dizgicinin bir gecede yazılımcıya dönüşmesini beklemek gerçekçi değildir; bu yüzden geçiş dönemlerinde gelir eşitsizliği genellikle artar."
+        ],
+        [
+         "Murat Bey",
+         "Bugünkü dönüşümün öncekilerden önemli bir farkı var: önceki makineler ağırlıklı olarak kas gücünün yerini alırken, yapay zekâ ilk kez bilişsel görevleri de üstlenebiliyor."
+        ],
+        [
+         "Murat Bey",
+         "Araştırmalar, tümüyle otomasyona açık mesleklerin sanıldığından az olduğunu, ancak hemen her meslekte bazı görevlerin otomasyona açık olduğunu gösteriyor."
+        ],
+        [
+         "Murat Bey",
+         "Dolayısıyla meslekler tamamen yok olmaktan çok, içerik olarak dönüşecek. Bir radyoloğun işi ortadan kalkmayacak, ama görüntü taramaya ayırdığı zaman azalıp hastayla iletişime ayırdığı zaman artabilir."
+        ],
+        [
+         "Murat Bey",
+         "Bu tablo, eğitim politikaları için açık bir mesaj içeriyor: tek seferlik bir mesleki eğitim yerine, yetişkinlerin hayatları boyunca yeniden beceri kazanabileceği esnek sistemler kurulmalı."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Konuşmacı dokuma işçilerinin makineleri kırması örneğini neden vermektedir?",
+        "o": [
+         "Teknolojiye duyulan kaygının yeni olmadığını göstermek için",
+         "Makinelerin kalitesinin düşük olduğunu kanıtlamak için",
+         "İngiltere ekonomisinin çöktüğünü anlatmak için"
+        ],
+        "a": 0,
+        "e": "«Benzer kaygılar bugün yapay zekâ için dile getiriliyor» — xavotir yangi emas: A."
+       },
+       {
+        "q": "«Yaratıcı yıkım» kavramı neyi ifade etmektedir?",
+        "o": [
+         "Yeni teknolojilerin yalnızca iş kaybına yol açmasını",
+         "Teknolojinin bazı meslekleri yok ederken yenilerini doğurmasını",
+         "Fabrikaların işçiler tarafından tahrip edilmesini"
+        ],
+        "a": 1,
+        "e": "«Bazı meslekleri ortadan kaldırırken daha önce hiç var olmayan meslekleri de doğurur»: B."
+       },
+       {
+        "q": "Konuşmacıya göre geçiş dönemlerinde gelir eşitsizliğinin artmasının nedeni nedir?",
+        "o": [
+         "Yeni işlerin maaşlarının çok düşük olması",
+         "Devletlerin vergileri artırması",
+         "İşini kaybeden kişilerin yeni işlere hemen uyum sağlayamaması"
+        ],
+        "a": 2,
+        "e": "Ishini yoʻqotgan va yangi ishni olgan odam koʻpincha bir kishi emas, 40 yoshli dizgichi bir kechada dasturchi boʻlmaydi: C."
+       },
+       {
+        "q": "Bugünkü dönüşümü öncekilerden ayıran özellik nedir?",
+        "o": [
+         "Makinelerin ilk kez fabrikalarda kullanılması",
+         "Yapay zekânın bilişsel görevleri de üstlenebilmesi",
+         "Teknolojinin yalnızca hizmet sektörünü etkilemesi"
+        ],
+        "a": 1,
+        "e": "Oldingi mashinalar jismoniy kuch oʻrnini olgan, sunʼiy intellekt «ilk kez bilişsel görevleri de» bajara oladi: B."
+       },
+       {
+        "q": "Araştırmalara göre aşağıdakilerden hangisi doğrudur?",
+        "o": [
+         "Tümüyle otomasyona açık meslekler sanıldığından azdır; ama çoğu meslekte bazı görevler otomatikleşebilir.",
+         "Mesleklerin büyük çoğunluğu tamamen ortadan kalkacaktır.",
+         "Hiçbir meslekteki görevler otomasyondan etkilenmeyecektir."
+        ],
+        "a": 0,
+        "e": "«Tümüyle otomasyona açık mesleklerin sanıldığından az… hemen her meslekte bazı görevlerin otomasyona açık»: A."
+       },
+       {
+        "q": "Konuşmacı eğitim politikalarına ilişkin ne önermektedir?",
+        "o": [
+         "Mesleki eğitimin lise yıllarında tamamlanmasını",
+         "Yapay zekâ derslerinin bütün okullarda zorunlu olmasını",
+         "Yetişkinlerin hayat boyu yeniden beceri kazanabileceği esnek sistemler kurulmasını"
+        ],
+        "a": 2,
+        "e": "«Yetişkinlerin hayatları boyunca yeniden beceri kazanabileceği esnek sistemler kurulmalı»: C."
+       }
+      ]
+     }
+    ]
+   },
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "Evden Çalışmanın Altın Kuralları",
+      "text": "Son yıllarda milyonlarca insan, mutfak masasını bir anda bir (1) ___ dönüştürmek zorunda kaldı. Bugün uzaktan çalışma pek çok sektörde kalıcı hâle geldi; ancak evden verimli çalışmak sanıldığı kadar kolay değil.\n\nUzmanların ilk önerisi, evde yalnızca çalışmaya (2) ___ bir köşe oluşturmak. Yatakta dizüstü bilgisayarla çalışmak hem duruşumuzu bozuyor hem de beynimizin dinlenme ile çalışma alanlarını birbirinden ayırmasını zorlaştırıyor.\n\nİkinci kural, ofisteymiş gibi düzenli bir (3) ___ uymak. Sabah belirli bir saatte işe başlamak ve akşam bilgisayarı kapatmak, işin bütün güne yayılmasını önlüyor. Bazı çalışanlar, mesaiye başlamadan önce kısa bir yürüyüş yaparak «işe gitme» hissini (4) ___ çalışıyor.\n\nÜçüncü kural iletişimle ilgili. Ofiste bir arkadaşımızın masasına gidip sorabileceğimiz küçük bir soru, uzaktan çalışırken saatlerce (5) ___ bir yazışmaya dönüşebiliyor. Bu nedenle ekiplerin hangi konuda hangi kanalı kullanacağını önceden belirlemesi gerekiyor.\n\nSon olarak yalnızlık meselesini (6) ___ gerek. Haftada en az bir kez meslektaşlarla yüz yüze buluşmak ya da ortak çalışma alanlarında çalışmak, motivasyonu canlı tutmanın en etkili yollarından biri.",
+      "o": [
+       "süren",
+       "ofise",
+       "kapalı",
+       "unutmamak",
+       "programa",
+       "toplantıya",
+       "yaratmaya",
+       "ayrılmış"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 1,
+        "e": "«Mutfak masasını bir ofise dönüştürmek» — oshxona stolini ofisga aylantirish (-e kelishigi)."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 7,
+        "e": "«Yalnızca çalışmaya ayrılmış bir köşe» — faqat ishga ajratilgan burchak."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 4,
+        "e": "«Düzenli bir programa uymak» — muntazam jadvalga rioya qilish: «uymak» -e kelishigini talab qiladi."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 6,
+        "e": "«İşe gitme hissini yaratmaya çalışıyor» — ishga borish hissini yaratishga harakat qiladi."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 0,
+        "e": "«Saatlerce süren bir yazışma» — soatlab davom etadigan yozishma."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 3,
+        "e": "«Yalnızlık meselesini unutmamak gerek» — yolgʻizlik masalasini unutmaslik kerak. Ortiqcha: «kapalı», «toplantıya»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Otuz yıl bankacılık yaptım, şimdi emekliyim; birikimimi gençlere aktarmak istiyorum.",
+       "Kendi kafemi açmak istiyorum; işletme ruhsatı için neler yapmam gerektiğini öğrenmek istiyorum.",
+       "Yarın hayatımın ilk iş görüşmesi var; ne giyeceğimi bile bilmiyorum, sorulara hazırlanmam lazım.",
+       "Sosyal medya hesabımı çok iyi yönetiyorum; bu yeteneğimi evden yapabileceğim bir işe dönüştürmek istiyorum.",
+       "Evden çalışan bir çevirmenim; kendimi yalnız hissediyorum ve meslektaşlarımla tanışmak istiyorum.",
+       "Yurt dışında yüksek lisans yapmak için dil sınavına hazırlanıyorum.",
+       "On yıldır benzinli araç tamir ediyorum, ama müşterilerim artık elektrikli otomobillerle geliyor.",
+       "Üniversitede okurken hem para kazanmak hem de derslerime zaman ayırmak istiyorum.",
+       "Lisede son sınıftayım; ilgi alanlarıma uygun bir meslek seçmekte zorlanıyorum.",
+       "Makine mühendisliği ikinci sınıftayım; yazın gerçek bir projede deneyim kazanmak istiyorum."
+      ],
+      "qs": [
+       {
+        "q": "SOSYAL MEDYA UZMANI ARANIYOR — Genç ve dinamik ajansımız için içerik üretebilen, fotoğraf ve video düzenlemeyi bilen bir ekip arkadaşı arıyoruz. Tamamen uzaktan çalışma imkânı.",
+        "a": 3,
+        "e": "Ijtimoiy tarmoqlar, toʻliq masofadan — iqtidorini uydan qilinadigan ishga aylantirmoqchi boʻlgan odam: D."
+       },
+       {
+        "q": "YAZ STAJI PROGRAMI — Üniversite öğrencileri için mühendislik firmamızda sekiz haftalık ücretli staj. Başvurular nisan sonuna kadar.",
+        "a": 9,
+        "e": "Muhandislik firmasida yozgi amaliyot — mashinasozlik talabasi: J."
+       },
+       {
+        "q": "KARİYER DANIŞMANLIĞI — Hangi meslek size uygun? Kişilik ve ilgi testleriyle birlikte uzman danışmanlarla bire bir görüşme.",
+        "a": 8,
+        "e": "Qaysi kasb mos — kasb tanlashda qiynalayotgan bitiruvchi: I."
+       },
+       {
+        "q": "ELEKTRİKLİ ARAÇ TEKNİSYENLİĞİ KURSU — Otomotivin geleceğine hazır olun! Deneyimli oto tamircilerine özel altı aylık sertifika programı.",
+        "a": 6,
+        "e": "Tajribali avtomexaniklar uchun elektromobil kursi — benzinli mashina taʼmirlovchi usta: G."
+       },
+       {
+        "q": "ÖZGEÇMİŞ ATÖLYESİ — İş görüşmesinde kendinizi nasıl anlatırsınız? Özgeçmiş yazımı ve mülakat provası. Cumartesi, belediye gençlik merkezi.",
+        "a": 2,
+        "e": "Ish suhbatiga tayyorlov — ertaga birinchi suhbati boʻladigan odam: C."
+       },
+       {
+        "q": "SERBEST ÇALIŞANLAR BULUŞMASI — Tasarımcı, çevirmen, yazılımcı… Aylık buluşmamızda deneyimlerinizi paylaşın, yeni iş bağlantıları kurun.",
+        "a": 4,
+        "e": "Mustaqil ishlovchilar uchrashuvi — oʻzini yolgʻiz his qilayotgan tarjimon: E."
+       },
+       {
+        "q": "DANIŞMANLIK GÖNÜLLÜLERİ ARANIYOR — Mesleki deneyiminizi genç girişimcilerle paylaşın; haftada birkaç saatinizi ayırmanız yeterli.",
+        "a": 0,
+        "e": "Tajribani yosh tadbirkorlarga ulashish — tajribasini yoshlarga oʻtkazmoqchi boʻlgan nafaqadagi bankir: A."
+       },
+       {
+        "q": "YARI ZAMANLI KAFE ÇALIŞANI — Esnek çalışma saatleri, öğrencilere öncelik. Deneyim şartı yoktur.",
+        "a": 7,
+        "e": "Yarim stavka, moslashuvchan soatlar, talabalarga ustunlik — oʻqib turib pul topmoqchi boʻlgan talaba: H. Ortiqcha: B (kafe ochish — ruxsatnoma haqida) va F."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Geleceğin İş Dünyası",
+      "o": [
+       "Dört Günlük Çalışma Haftası Deneyleri",
+       "Yeşil Ekonominin Yeni Meslekleri",
+       "Ömür Boyu Tek Kariyer Döneminin Sonu",
+       "Antik Roma’da Lonca Sistemi",
+       "Platform Ekonomisi ve Güvencesiz Çalışma",
+       "Yaşlanan Nüfus ve Bakım Meslekleri",
+       "Dijital Göçebeler",
+       "Ofis Mobilyasında Moda Akımları"
+      ],
+      "qs": [
+       {
+        "q": "Dedelerimizin kuşağında bir insanın hayatı boyunca aynı kurumda, hatta aynı masada çalışması olağan bir durumdu. Bugünün gençleri ise meslek hayatları boyunca ortalama beş ila yedi kez iş, birkaç kez de meslek değiştirmeyi bekliyor. Bu değişim bir yandan özgürlük ve yeni deneyimler sunarken, öte yandan sürekli öğrenmeyi ve kendini yenilemeyi zorunlu kılıyor.",
+        "a": 2,
+        "e": "Bobolarimiz bir joyda ishlagan, bugungi yoshlar ish va kasbni bir necha bor oʻzgartiradi: C.",
+        "h": "I. paragraf"
+       },
+       {
+        "q": "Akıllı telefon uygulamaları aracılığıyla yemek taşıyan kuryeler ya da kısa süreli işler alan serbest çalışanlar, «platform ekonomisi» adı verilen yeni bir çalışma biçiminin parçası. Bu model esnek çalışma saatleri sunuyor; ancak çalışanların büyük kısmı sağlık sigortası, ücretli izin ve emeklilik gibi haklardan yoksun. Pek çok ülkede bu çalışanların işçi mi, yoksa bağımsız girişimci mi sayılacağı mahkemelerde tartışılıyor.",
+        "a": 4,
+        "e": "Kuryerlar, ilovalar orqali qisqa ishlar, sugʻurta va taʼtilsiz: E.",
+        "h": "II. paragraf"
+       },
+       {
+        "q": "İklim değişikliğiyle mücadele, ekonominin yapısını kökten değiştiriyor. Güneş paneli kurulumu, rüzgâr türbini bakımı, binaların enerji verimliliğini ölçen denetçilik ve atık yönetimi gibi alanlarda iş ilanları her yıl hızla artıyor. Uzmanlar, önümüzdeki on yılda çevre dostu teknolojilerle ilgili mesleklerin istihdamın en hızlı büyüyen kalemlerinden biri olacağını öngörüyor.",
+        "a": 1,
+        "e": "Quyosh panellari, shamol turbinalari, chiqindilarni boshqarish: B.",
+        "h": "III. paragraf"
+       },
+       {
+        "q": "Pek çok ülkede doğum oranları düşerken ortalama yaşam süresi uzuyor. Bu durum, yaşlı bakımı, fizyoterapi ve evde sağlık hizmeti gibi alanlarda büyük bir insan gücü ihtiyacı doğuruyor. Robotlar ve akıllı cihazlar bazı görevlerde yardımcı olsa da, bir yaşlının elini tutmak, onunla sohbet etmek ve duygusal destek sunmak gibi görevlerin uzun süre insanlara ait kalacağı düşünülüyor.",
+        "a": 5,
+        "e": "Tugʻilish kamayib, umr uzaymoqda — keksalarga parvarish kasblari: F.",
+        "h": "IV. paragraf"
+       },
+       {
+        "q": "Dizüstü bilgisayarı ve iyi bir internet bağlantısı olan bazı çalışanlar, artık belirli bir şehre bağlı kalmadan dünyayı dolaşarak çalışıyor. Birkaç ay deniz kenarındaki bir kasabada, birkaç ay başka bir ülkenin başkentinde yaşayan bu kişiler için bazı ülkeler özel vizeler çıkarmaya başladı. Ancak farklı saat dilimlerinde toplantılara katılmak ve sürekli yer değiştirmek, bu yaşam tarzının göründüğü kadar romantik olmadığını gösteriyor.",
+        "a": 6,
+        "e": "Dunyani kezib ishlaydigan xodimlar, maxsus vizalar: G.",
+        "h": "V. paragraf"
+       },
+       {
+        "q": "Bazı şirketler, maaşları düşürmeden haftalık çalışma süresini beş günden dört güne indirmeyi deniyor. Altı ay süren bir pilot uygulamada çalışanların stres düzeyinin belirgin biçimde azaldığı, verimliliğin ise korunduğu, hatta bazı ekiplerde arttığı gözlemlendi. Eleştirmenler ise bu modelin hastaneler ya da fabrikalar gibi kesintisiz hizmet gerektiren sektörlerde uygulanmasının kolay olmadığını hatırlatıyor.",
+        "a": 0,
+        "e": "Besh kunlikdan toʻrt kunlik ish haftasiga oʻtish tajribasi: A. Ortiqcha: D va H.",
+        "h": "VI. paragraf"
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Yumuşak Beceriler",
+      "text": "İş ilanlarına göz attığınızda, teknik bilgilerin yanında giderek daha sık rastlanan bazı ifadeler dikkat çekiyor: iletişim becerisi, ekip çalışmasına yatkınlık, problem çözme yeteneği… «Yumuşak beceriler» olarak adlandırılan bu özellikler, uzun yıllar boyunca diploma ve sertifikaların gölgesinde kalmıştı. Bugün ise pek çok işveren, işe alımda bunları teknik bilgi kadar, hatta ondan daha fazla önemsiyor.\n\nBunun başlıca nedeni, teknik bilgilerin hızla eskimesi. Bir yazılım dilini ya da bir muhasebe programını öğrenmek birkaç ay sürebilir; ancak öfkeli bir müşteriyi yatıştırmak, farklı görüşteki meslektaşlarla uzlaşmak ya da belirsiz bir durumda karar verebilmek yıllar içinde gelişen becerilerdir. İşverenler, teknik eksiklikleri eğitimle kapatabileceklerini, ancak kişilik özelliklerini değiştirmenin çok daha zor olduğunu düşünüyor.\n\nNe var ki yumuşak becerileri ölçmek kolay değil. Bir adayın özgeçmişine «iletişimi güçlüdür» diye yazması hiçbir şey kanıtlamıyor. Bu nedenle şirketler, adayları gerçek iş durumlarını canlandıran grup görevlerine katmaya, onlara geçmişte karşılaştıkları zorlukları ve bunları nasıl aştıklarını sormaya başladı. Bazı işverenler ise adayların gönüllü çalışmalarını ve takım sporlarındaki deneyimlerini de değerlendirmeye alıyor.\n\nİyi haber şu ki yumuşak beceriler doğuştan gelen yetenekler değildir; geliştirilebilirler. Uzmanlar bunun için kitaplardan çok deneyimin önemli olduğunu vurguluyor. Bir öğrenci kulübünde görev almak, yarı zamanlı bir işte müşterilerle çalışmak ya da bir topluluk önünde konuşma yapmak, insanı bu becerilere hazırlayan en etkili yollar arasında sayılıyor.",
+      "qs": [
+       {
+        "q": "Metne göre işverenlerin yumuşak becerilere daha çok önem vermesinin başlıca nedeni nedir?",
+        "o": [
+         "Diplomaların artık tamamen değersiz hâle gelmesi",
+         "Teknik bilgilerin hızla eskimesi ve kişilik özelliklerinin değiştirilmesinin zor olması",
+         "Adayların teknik sınavlarda başarısız olması",
+         "Yumuşak becerilerin kolayca ölçülebilmesi"
+        ],
+        "a": 1,
+        "e": "«Başlıca nedeni, teknik bilgilerin hızla eskimesi… kişilik özelliklerini değiştirmenin çok daha zor»: B."
+       },
+       {
+        "q": "Yazar, «iletişimi güçlüdür» ifadesini neden örnek olarak vermektedir?",
+        "o": [
+         "Özgeçmişe yazılan bir ifadenin tek başına kanıt olmadığını göstermek için",
+         "Adayların özgeçmişlerini kısa tutması gerektiğini anlatmak için",
+         "İletişim becerisinin en önemli beceri olduğunu vurgulamak için",
+         "İşverenlerin özgeçmişleri okumadığını eleştirmek için"
+        ],
+        "a": 0,
+        "e": "«…diye yazması hiçbir şey kanıtlamıyor» — yumshoq koʻnikmalarni oʻlchash qiyinligi: A."
+       },
+       {
+        "q": "Şirketlerin yumuşak becerileri ölçmek için kullandığı yöntemlerden biri hangisidir?",
+        "o": [
+         "Adaylara yazılı dil bilgisi sınavı yapmak",
+         "Adayların okul notlarını incelemek",
+         "Adaylara geçmişte karşılaştıkları zorlukları nasıl aştıklarını sormak",
+         "Adaylardan referans mektubu istemek"
+        ],
+        "a": 2,
+        "e": "Kompaniyalar guruh vazifalari beradi va «geçmişte karşılaştıkları zorlukları ve bunları nasıl aştıklarını» soʻraydi: C."
+       },
+       {
+        "q": "Son paragrafa göre yumuşak beceriler nasıl geliştirilebilir?",
+        "o": [
+         "Yalnızca bu konuda yazılmış kitapları okuyarak",
+         "Doğuştan geldikleri için geliştirilemezler",
+         "Teknik sertifika programlarına katılarak",
+         "Kulüp, iş ve topluluk önünde konuşma gibi gerçek deneyimler kazanarak"
+        ],
+        "a": 3,
+        "e": "«Kitaplardan çok deneyimin önemli» — klub, yarim stavka ish, ommaviy nutq: D."
+       },
+       {
+        "q": "Yumuşak beceriler uzun yıllar boyunca diploma ve sertifikalar kadar önemsenmemiştir.",
+        "a": 0,
+        "e": "Doğru: ular «diploma ve sertifikaların gölgesinde kalmıştı»."
+       },
+       {
+        "q": "Bir yazılım dilini öğrenmek, öfkeli bir müşteriyi yatıştırmayı öğrenmekten daha uzun sürer.",
+        "a": 1,
+        "e": "Yanlış: dasturlash tilini oʻrganish bir necha oy, mijozni tinchlantirish esa yillar davomida rivojlanadi."
+       },
+       {
+        "q": "Yumuşak becerilere önem veren şirketlerin çalışanları aynı işte daha uzun süre kalmaktadır.",
+        "a": 2,
+        "e": "Verilmemiş: xodimlarning ishda qancha qolishi haqida maʼlumot yoʻq."
+       },
+       {
+        "q": "Uzmanlara göre yumuşak beceriler doğuştan gelir ve sonradan değiştirilemez.",
+        "a": 1,
+        "e": "Yanlış: «doğuştan gelen yetenekler değildir; geliştirilebilirler»."
+       },
+       {
+        "q": "Gönüllü çalışmalar, bazı işverenler tarafından işe alım sürecinde dikkate alınmaktadır.",
+        "a": 0,
+        "e": "Doğru: «bazı işverenler… gönüllü çalışmalarını… değerlendirmeye alıyor»."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Girişimcilik Efsanesi ve Gerçekler",
+      "text": "A) Garajda doğan teknoloji devlerinin hikâyeleri, girişimciliği popüler kültürde neredeyse romantik bir maceraya dönüştürdü. Okulu bırakıp birkaç arkadaşıyla dünyayı değiştiren genç dâhi imgesi, sayısız filme, kitaba ve konferans konuşmasına ilham verdi. Ne var ki bu anlatı, istatistiklerin ortaya koyduğu çok daha sıradan bir gerçeği gölgede bırakıyor.\n\nB) Araştırmalar, yeni kurulan şirketlerin önemli bir bölümünün ilk beş yıl içinde kapandığını gösteriyor. Üstelik başarılı girişimcilerin ortalama yaşı, sanılanın aksine yirmili yaşlar değil, kırklı yaşların ortasıdır. Sektör deneyimi, geniş bir mesleki ilişki ağı ve belirli bir birikim, genç yaşın getirdiği enerjiden çok daha belirleyici görünüyor.\n\nC) Başarısızlığın kültürel algısı da ülkeden ülkeye büyük farklılık gösteriyor. Bazı toplumlarda batan bir şirket, kurucusu için silinmesi güç bir leke olarak görülürken, başka toplumlarda değerli bir öğrenme deneyimi olarak kabul ediliyor. Hatta bazı yatırımcılar, daha önce bir girişimi başarısızlıkla sonuçlanmış kurucuları, hatalarından ders çıkarmış oldukları gerekçesiyle tercih ediyor.\n\nD) Girişimcilik anlatısının bir başka eksik yanı, başarının bireysel dehaya indirgenmesidir. Oysa pek çok başarılı girişimin arkasında, kamu kaynaklarıyla desteklenen üniversite araştırmaları, devletin kurduğu altyapı ve uzun yıllar boyunca biriken kolektif bilgi bulunuyor. İnterneti ya da konum belirleme sistemlerini kullanan sayısız şirket, aslında kamu yatırımlarının meyvelerini topluyor.\n\nE) Bütün bunlar girişimciliğin değersiz olduğu anlamına gelmiyor. Aksine, yeni fikirlerin hayata geçirilmesi ekonomik dinamizmin vazgeçilmez bir koşulu. Ancak sağlıklı bir girişimcilik ekosistemi efsanelere değil; risk almayı makul kılan sosyal güvenlik ağlarına, erişilebilir finansmana ve başarısızlığı damgalamayan bir kültüre dayanmalıdır.",
+      "qs": [
+       {
+        "q": "Metnin ana fikri hangisidir?",
+        "o": [
+         "Girişimcilik, gençlerin mutlaka seçmesi gereken bir kariyer yoludur.",
+         "Girişimciliğin romantik efsanesi, gerçekte başarıyı belirleyen deneyimi, kamu desteğini ve kültürel koşulları gölgede bırakmaktadır.",
+         "Yeni kurulan şirketlerin hepsi ilk yıl içinde kapanır.",
+         "Girişimcilik ekonomik açıdan hiçbir değer taşımaz."
+        ],
+        "a": 1,
+        "e": "Matn afsonani (A) faktlar bilan solishtiradi (B, C, D) va xulosa qiladi (E): B. D notoʻgʻri — E xatboshida tadbirkorlik qadrli deyiladi."
+       },
+       {
+        "q": "B paragrafına göre başarılı girişimciler hakkında hangisi doğrudur?",
+        "o": [
+         "Çoğunlukla yirmili yaşlardadır.",
+         "Genellikle sektörde hiç deneyimleri yoktur.",
+         "Ortalama yaşları kırklı yaşların ortasıdır.",
+         "Hepsi okulunu yarıda bırakmıştır."
+        ],
+        "a": 2,
+        "e": "«Ortalama yaşı… yirmili yaşlar değil, kırklı yaşların ortasıdır»: C."
+       },
+       {
+        "q": "D paragrafında yazar internet ve konum belirleme sistemlerini neden örnek vermektedir?",
+        "o": [
+         "Bu teknolojilerin artık eskidiğini göstermek için",
+         "Bu sistemlerin kullanımının pahalı olduğunu belirtmek için",
+         "Yatırımcıların teknoloji şirketlerini tercih ettiğini anlatmak için",
+         "Girişimlerin başarısında kamu yatırımlarının payını vurgulamak için"
+        ],
+        "a": 3,
+        "e": "«Kamu yatırımlarının meyvelerini topluyor» — muvaffaqiyat faqat shaxsiy daho emas: D."
+       },
+       {
+        "q": "Bazı yatırımcılar, daha önce başarısız olmuş kurucuları deneyim kazandıkları için daha güvenilir bulmaktadır.",
+        "a": 2,
+        "e": "C xatbosh — muvaffaqiyatsizlikdan saboq olgan asoschilarni afzal koʻrishadi."
+       },
+       {
+        "q": "Popüler kültürdeki girişimci imgesi, gerçeklerden çok bir efsaneye dayanmaktadır.",
+        "a": 0,
+        "e": "A xatbosh — garajdan chiqqan yosh daho obrazi."
+       },
+       {
+        "q": "Girişimciliği teşvik etmenin yolu, risk almayı kolaylaştıran sosyal ve ekonomik güvencelerden geçer.",
+        "a": 4,
+        "e": "E xatbosh — ijtimoiy himoya tarmoqlari, moliyaga kirish. Ortiqcha: B va D."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Çalıştığınız şirketin insan kaynakları biriminden bir e-posta aldınız:\n\n«Değerli Çalışanımız Selin Arslan,\n\nŞirketimizde üç aydır uygulanan karma çalışma modelinin (haftada iki gün evden, üç gün ofisten çalışma) deneme süresi sona erdi.\n\nBazı çalışanlarımız evde verimli çalışamadığını, bazıları ise ofise gelmenin gereksiz olduğunu belirtti. Sizin deneyiminiz nasıldı? Modelin hangi yönlerini olumlu bulduğunuzu ve nelerin değiştirilmesi gerektiğini bizimle paylaşır mısınız?\n\nGörüşleriniz, yeni çalışma düzenimizi belirlerken dikkate alınacaktır.\n\nSaygılarımızla,\nİnsan Kaynakları Müdürlüğü»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Doʻstga xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Doʻstingiz Emre’ga xat yozib, aralash ish modeli haqidagi tajribangizni aytib bering: nimadan mamnunsiz va nima qiyin boʻldi (taxminan 50 soʻz).",
+      "tr": "Arkadaşınız Emre’ye karma çalışma modeliyle ilgili deneyiminizi anlatan bir mektup yazınız. Nelerden memnun kaldığınızı ve nelerin sizi zorladığını belirtiniz.",
+      "m": "Merhaba Emre! Nasılsın? Bizim şirkette üç aydır haftada iki gün evden çalışıyoruz. Trafiğe girmediğim için sabahları çok rahatım ve daha çok uyuyabiliyorum. Ama evde çocuklar varken dikkatimi toplamak zor oluyor, akşamları da e-postalara bakıyorum. Yine de bu düzenden memnunum. Sen nasıl çalışıyorsun? Bir gün buluşup konuşalım. Görüşürüz!",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|emre"
+       ],
+       [
+        "Mamnun boʻlgan tomonlar",
+        "memnun|rahat|güzel|seviyorum|kolay|iyi"
+       ],
+       [
+        "Qiyinchiliklar",
+        "ama|ancak|zor|sorun|yorucu|maalesef"
+       ],
+       [
+        "Doʻstga savol",
+        "sen nasıl|sen ne|senin|sence"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Kadrlar boʻlimiga rasmiy xat yozing: aralash modelning ijobiy tomonlarini, duch kelgan qiyinchiliklaringizni aytib, ish tartibini yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "tr": "İnsan Kaynakları Müdürlüğüne bir mektup yazınız. Karma modelin olumlu yönlerini ve karşılaştığınız zorlukları anlatınız; çalışma düzeninin nasıl iyileştirilebileceğine dair önerilerde bulununuz.",
+      "m": "Sayın İnsan Kaynakları Müdürlüğü,\n\nKarma çalışma modeliyle ilgili görüşlerimi sorduğunuz için teşekkür ederim.\n\nÖncelikle evden çalıştığım günlerde yola harcadığım iki saati kazanıyorum ve bu sayede raporlarımı çok daha dikkatli hazırlayabiliyorum. Ofiste geçirdiğim günler ise ekip arkadaşlarımla fikir alışverişi yapmak için oldukça verimli geçiyor. Ayrıca bu düzen sayesinde iş ve aile hayatımı daha dengeli bir şekilde planlayabiliyorum.\n\nBununla birlikte bazı zorluklar yaşadım. Ekibimizin her üyesi farklı günlerde ofise geldiği için bazen bütün haftayı kimseyle yüz yüze görüşmeden geçiriyorum. Ayrıca evden çalıştığım günlerde akşam saatlerinde de sık sık iş e-postaları alıyorum. Bu durum zaman zaman dinlenmemi zorlaştırıyor.\n\nBu nedenle her ekibin aynı günlerde ofise gelmesini öneriyorum. Böylece toplantılar ofis günlerinde toplanabilir. Bunun yanı sıra mesai saatleri dışında e-posta gönderilmemesi konusunda açık bir kural konulması çalışanların motivasyonunu artıracaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nSelin Arslan",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|müdürlüğü"
+       ],
+       [
+        "Ijobiy tomonlar",
+        "kazan|verimli|sayesinde|olumlu|memnun|dikkatli"
+       ],
+       [
+        "Qiyinchiliklar",
+        "zorluk|sorun|ne yazık ki|maalesef|bununla birlikte|ancak"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|gelmesini|konulması|gönderilmemesi"
+       ],
+       [
+        "Rasmiy ohang",
+        "rica|umuyor|dikkate|teşekkür ederim"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Martaba haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Yoshlar oʻz biznesini ochishi kerakmi yoki kompaniyada ishlashi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Kariyer konusunu ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Gençler kendi işini mi kurmalı, yoksa bir şirkette mi çalışmalı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Patron mu olmalı, çalışan mı?\n\nMerhaba arkadaşlar! İki yıl önce üniversiteden mezun olan biri olarak bu konuda kendi deneyimimi paylaşmak istiyorum.\n\nBence gençler kendi işini kurmadan önce birkaç yıl bir şirkette çalışmalı. Çünkü okulda öğrendiklerimiz iş hayatının ancak küçük bir kısmını oluşturuyor. Örneğin ben bir yazılım şirketinde çalışmaya başladığımda müşteriyle nasıl konuşulacağını, bütçenin nasıl yönetileceğini ve bir ekibin nasıl yönlendirileceğini deneyimli meslektaşlarımı izleyerek öğrendim. Ayrıca düzenli bir maaş, insanın birikim yapmasını ve geleceğini planlamasını kolaylaştırıyor. Bir hata yaptığınızda da bedelini tek başınıza ödemiyorsunuz.\n\nÖte yandan kendi işini kurmanın da büyük avantajları var. İnsan kendi fikrini hayata geçirdiğinde çok daha motive oluyor ve zamanını özgürce planlayabiliyor. Üniversiteden arkadaşım Deniz, mezun olur olmaz küçük bir tasarım stüdyosu açtı. İlk yıl çok zorlandı, ama şimdi beş kişiye iş veriyor. Üstelik genç yaşta risk almak daha kolay, çünkü bakmamız gereken bir aile ya da ödememiz gereken büyük borçlar genellikle henüz yok.\n\nSonuç olarak tek bir doğru cevap yok. Her şey kişinin karakterine, fikrine ve hazırlığına bağlı. Ama deneyim kazanmadan atılan adımın çok daha riskli olduğunu düşünüyorum. Önemli olan, hangi yolu seçersek seçelim öğrenmeyi bırakmamak.\n\nSiz ne düşünüyorsunuz? Kendi işini kuranlar deneyimlerini yorumlarda paylaşabilir mi?",
+      "need": [
+       [
+        "Mavzu",
+        "kendi işini|girişim|şirket|patron|çalışan"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|bu yüzden|için"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|sizce|yorum|paylaş|arkadaşlar"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Şu anda ne iş yapıyorsunuz ya da hangi mesleği yapmak istiyorsunuz?",
+        "kw": "iş|meslek|çalış|öğrenci|mühendis|öğretmen|doktor|yazılım|istiyorum|çünkü|şirket",
+        "m": "Şu anda üniversitenin son sınıfındayım ve bilgisayar mühendisliği okuyorum. Mezun olunca bir yazılım şirketinde mobil uygulama geliştirmek istiyorum. Çünkü insanların günlük hayatını kolaylaştıran bir şey üretmek bana çok anlamlı geliyor."
+       },
+       {
+        "q": "Çocukken ne olmak istiyordunuz?",
+        "kw": "çocuk|olmak|istiyordum|hayal|doktor|pilot|öğretmen|futbolcu|astronot|değişti|neden",
+        "m": "Çocukken astronot olmak istiyordum. Geceleri balkonda yıldızlara bakar, uzaya gittiğimi hayal ederdim. Büyüdükçe bu hayal değişti, ama bilime olan merakım hiç azalmadı. Belki de mühendisliği bu yüzden seçtim."
+       },
+       {
+        "q": "Hiç yarı zamanlı bir işte çalıştınız mı?",
+        "kw": "yarı zamanlı|çalış|kafe|mağaza|öğrenci|yaz|para|deneyim|öğren|müşteri",
+        "m": "Evet, lisedeyken yaz tatillerinde bir kafede garson olarak çalıştım. Hem kendi harçlığımı kazandım hem de müşterilerle iletişim kurmayı öğrendim. Zor günler de oldu, ama bu iş bana sorumluluk duygusu kazandırdı."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "evofis",
+       "acikofis"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|ev|ofis|bilgisayar|kedi|toplantı|çalış|kalabalık|yalnız|rahat|karşılaştır|farklı|birinci|ikinci",
+        "m": "Birinci resimde evinde dizüstü bilgisayarla çalışan bir kadın var. Rahat kıyafetleri giymiş, kucağında da bir kedi oturuyor. İkinci resimde ise kalabalık bir ofiste çalışanlar bir masanın etrafında toplantı yapıyor. Birinci resimdeki ortam daha sakin ve rahat görünüyor, ikincisi ise daha hareketli ve resmî."
+       },
+       {
+        "q": "Sizce evden çalışmanın en büyük avantajı ve dezavantajı nedir?",
+        "kw": "ev|çalış|avantaj|dezavantaj|yol|trafik|zaman|yalnız|dikkat|aile|sınır|bence",
+        "m": "Bence evden çalışmanın en büyük avantajı, yola zaman harcamamak. O zamanı ailemize ya da sporumuza ayırabiliyoruz. En büyük dezavantajı ise yalnızlık. Ayrıca evde iş ile özel hayat arasındaki sınırı korumak zor oluyor."
+       },
+       {
+        "q": "İnsanlar iş seçerken en çok neye dikkat etmeli?",
+        "kw": "iş|seç|maaş|mutlu|sev|gelişim|ortam|ekip|yöneticisi|yakın|dikkat|bence|önemli",
+        "m": "Bence insanlar iş seçerken önce o işi sevip sevmeyeceklerine dikkat etmeli. Maaş elbette önemli, ama sevmediğimiz bir işte uzun süre mutlu olamayız. Ayrıca kendimizi geliştirebileceğimiz bir ortam ve iyi bir ekip de çok önemli."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "akillisera"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Sizce gelecekte hangi meslekler daha önemli hâle gelecek?",
+         "Teknoloji sizin mesleğinizi ya da hayalinizdeki mesleği nasıl değiştirebilir?",
+         "Yeni bir meslek öğrenmeniz gerekseydi neler yapardınız?"
+        ],
+        "kw": "meslek|gelecek|teknoloji|sera|tarım|tablet|sensör|veri|yazılım|sağlık|bakım|çevre|değiş|öğren|kurs|staj",
+        "m": "Resimde bir serada elindeki tabletle bitkileri kontrol eden genç bir tarım teknisyeni görüyorum. Bitkilerin arasında sensörler var ve tablette sıcaklık ve nem bilgileri görünüyor. Bu resim bana tarımın bile ne kadar değiştiğini gösteriyor. Bence gelecekte veri analizi, yazılım ve yapay zekâyla ilgili mesleklerin yanında sağlık, yaşlı bakımı ve çevre dostu enerji alanları da çok önemli hâle gelecek. Benim hayalimdeki meslek öğretmenlik. Teknoloji bu mesleği de değiştiriyor; artık öğretmenler sadece ders anlatmıyor, dijital araçlarla her öğrenciye uygun materyaller hazırlıyor. Yine de bir öğretmenin öğrenciye verdiği güveni hiçbir makinenin veremeyeceğini düşünüyorum. Yeni bir meslek öğrenmem gerekseydi önce o alanda çalışan insanlarla konuşurdum. Sonra çevrim içi kurslara katılır, mümkünse kısa bir staj yapardım. Bence en önemli şey, merakımızı kaybetmeden öğrenmeye devam etmek."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Üniversite diploması iş bulmak için hâlâ gerekli mi?»",
+        "pro": [
+         "Düzenli ve derinlemesine bir bilgi birikimi sağlar.",
+         "Doktorluk, avukatlık gibi pek çok meslek için yasal bir zorunluluktur.",
+         "Geniş bir sosyal ve mesleki çevre kazandırır."
+        ],
+        "con": [
+         "Pek çok beceri kısa kurslarla da kazanılabilir.",
+         "Birçok şirket artık diplomaya değil, yeteneğe bakıyor.",
+         "Üniversite eğitimi uzun ve masraflıdır."
+        ],
+        "kw": "üniversite|diploma|iş|meslek|beceri|kurs|şirket|yetenek|doktor|avukat|deneyim|masraf|gerekli|bence|öte yandan",
+        "m": "Üniversite diplomasının iş bulmak için hâlâ gerekli olup olmadığı, özellikle gençler arasında sık tartışılan bir konu. Diplomayı savunanlar, üniversitenin düzenli ve derinlemesine bir bilgi birikimi sağladığını vurguluyor. Gerçekten de doktorluk, avukatlık ya da mühendislik gibi mesleklerde diploma yalnızca bir belge değil, yasal bir zorunluluk. Ayrıca üniversite yılları insana geniş bir sosyal ve mesleki çevre kazandırıyor; ilk iş fırsatları çoğu zaman bu çevreden geliyor. Öte yandan iş dünyası hızla değişiyor. Yazılım, tasarım ya da dijital pazarlama gibi alanlarda pek çok beceri birkaç aylık yoğun kurslarla da kazanılabiliyor. Bazı büyük şirketler artık adayların diplomasına değil, ortaya koyduğu projelere ve yeteneğe bakıyor. Üstelik dört yıllık bir eğitimin hem zaman hem de para açısından ciddi bir yük olduğunu unutmamak gerekiyor. Bana göre diplomanın değeri mesleğe göre değişiyor. Bazı alanlarda vazgeçilmez, bazılarında ise beceri ve deneyim çok daha belirleyici. Kısacası diploma tek başına yeterli değil; onu sürekli öğrenme ve gerçek deneyimle desteklemek gerekiyor."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "tr": "8. Bilet",
+   "uz": "8-bilet · Raqamli dunyo",
+   "l": {
+    "min": 40,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Şifrem çok uzun ve karmaşık.",
+         "Hatırlamıyorum, sanırım iki yıl önce.",
+         "Şifremi kimseyle paylaşmam."
+        ],
+        "a": 1,
+        "e": "Savol: «Şifreni en son ne zaman değiştirdin?» (parolingni oxirgi marta qachon oʻzgartirding?) — vaqt haqidagi javob: B.",
+        "audio": {
+         "cast": {
+          "Ayşe": "f"
+         },
+         "lines": [
+          [
+           "Ayşe",
+           "Şifreni en son ne zaman değiştirdin?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Evet, iki farklı haber sitesinden teyit ettim.",
+         "Haberi sabah okudum.",
+         "Bu haber çok ilgimi çekti."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu haberi paylaşmadan önce doğruluğunu kontrol ettin mi?» (ulashishdan oldin tekshirdingmi?) — A: ha, ikki saytdan tasdiqladim.",
+        "audio": {
+         "cast": {
+          "Can": "m"
+         },
+         "lines": [
+          [
+           "Can",
+           "Bu haberi paylaşmadan önce doğruluğunu kontrol ettin mi?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Hesaplarımı kapatmak çok kolaydı.",
+         "Hesaplarımı geçen ay kapattım.",
+         "Kendimi sürekli başkalarıyla kıyaslamaktan yorulmuştum."
+        ],
+        "a": 2,
+        "e": "Savol: «Neden sosyal medya hesaplarını kapattın?» (nega ijtimoiy tarmoqdagi hisoblaringni yopding?) — sabab: oʻzimni doim boshqalar bilan solishtirishdan charchadim: C.",
+        "audio": {
+         "cast": {
+          "Oya": "f"
+         },
+         "lines": [
+          [
+           "Oya",
+           "Neden sosyal medya hesaplarını kapattın?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Ayakkabıları geçen hafta sipariş ettim.",
+         "Fotoğraftakiyle aynı, numarası da tam oldu.",
+         "İnternetten alışveriş yapmayı severim."
+        ],
+        "a": 1,
+        "e": "Savol: «İnternetten aldığın ayakkabılar nasıl çıktı?» (internetdan olgan poyabzaling qanday chiqdi?) — natija: rasmdagidek, oʻlchami ham mos: B.",
+        "audio": {
+         "cast": {
+          "Cem": "m"
+         },
+         "lines": [
+          [
+           "Cem",
+           "İnternetten aldığın ayakkabılar nasıl çıktı?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Telefonum yeni bir model.",
+         "Mesaj sabah saat sekizde geldi.",
+         "Hayır, hemen sildim ve bankamı aradım."
+        ],
+        "a": 2,
+        "e": "Savol: «Telefonuna gelen o şüpheli bağlantıya tıkladın mı?» (shubhali havolani bosdingmi?) — C: yoʻq, darhol oʻchirdim.",
+        "audio": {
+         "cast": {
+          "Ece": "f"
+         },
+         "lines": [
+          [
+           "Ece",
+           "Telefonuna gelen o şüpheli bağlantıya tıkladın mı?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Evet, ekranın başından kalkmıyor; gözü başka bir şey görmüyor.",
+         "Kardeşim on iki yaşında.",
+         "Bilgisayarımız biraz yavaş."
+        ],
+        "a": 0,
+        "e": "Savol: «Kardeşin bütün gün bilgisayar oyunu mu oynuyor?» — «gözü başka bir şey görmüyor» — boshqa hech narsani koʻrmayapti: A.",
+        "audio": {
+         "cast": {
+          "Tolga": "m"
+         },
+         "lines": [
+          [
+           "Tolga",
+           "Kardeşin bütün gün bilgisayar oyunu mu oynuyor?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Dersler her gün saat dokuzda başlıyor.",
+         "Okulun kendi geliştirdiği bir uygulamayı kullanıyoruz.",
+         "Öğretmenimiz çok anlayışlı."
+        ],
+        "a": 1,
+        "e": "Savol: «Çevrim içi derslere katılmak için hangi programı kullanıyorsunuz?» (onlayn darslar uchun qaysi dastur?) — maktabning oʻz ilovasi: B.",
+        "audio": {
+         "cast": {
+          "Gül": "f"
+         },
+         "lines": [
+          [
+           "Gül",
+           "Çevrim içi derslere katılmak için hangi programı kullanıyorsunuz?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Fotoğraf çekmeyi çok severim.",
+         "Telefonumun kamerası çok iyi.",
+         "Kişisel hayatımın yabancılar tarafından görülmesini istemiyorum."
+        ],
+        "a": 2,
+        "e": "Savol: «Fotoğraflarını neden herkese açık paylaşmıyorsun?» (suratlaringni nega hammaga ochiq joylamaysan?) — sabab: shaxsiy hayotimni begonalar koʻrishini istamayman: C.",
+        "audio": {
+         "cast": {
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Kaan",
+           "Fotoğraflarını neden herkese açık paylaşmıyorsun?"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "d": "Maktablardagi yangi «raqamli savodxonlik» darsi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "audio": {
+       "cast": {
+        "Sunucu": "f"
+       },
+       "lines": [
+        [
+         "Sunucu",
+         "Şehrimizdeki ortaokullarda bu dönemden itibaren haftada bir saatlik dijital okuryazarlık dersi verilecek."
+        ],
+        [
+         "Sunucu",
+         "Dersin amacı, öğrencilerin internette karşılaştıkları bilgilerin doğruluğunu sorgulamayı öğrenmesi."
+        ],
+        [
+         "Sunucu",
+         "Programı hazırlayan uzmanlar, gençlerin büyük bölümünün bir içeriğin reklam mı, yoksa gerçek bir haber mi olduğunu ayırt edemediğini belirtiyor."
+        ],
+        [
+         "Sunucu",
+         "Derslerde öğrenciler, bir fotoğrafın gerçek olup olmadığını anlamak için görsel arama yapmayı ve bir haberi farklı kaynaklarla karşılaştırmayı öğrenecek."
+        ],
+        [
+         "Sunucu",
+         "Güçlü şifre oluşturmak ve kişisel bilgileri korumak da programın konuları arasında yer alıyor."
+        ],
+        [
+         "Sunucu",
+         "Dersi bilişim öğretmenleri değil, bu konuda özel bir eğitim alan sosyal bilgiler öğretmenleri verecek."
+        ],
+        [
+         "Sunucu",
+         "Program ilk yıl yirmi okulda deneme olarak uygulanacak; başarılı olursa bütün okullara yayılacak."
+        ],
+        [
+         "Sunucu",
+         "Velilere yönelik akşam seminerleri de planlanıyor; çünkü uzmanlara göre çocuklar internet alışkanlıklarını büyük ölçüde ailelerinden öğreniyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Dijital okuryazarlık dersi haftada iki saat olarak verilecektir.",
+        "a": 1,
+        "e": "Yanlış: «haftada bir saatlik» dars."
+       },
+       {
+        "q": "Uzmanlara göre gençlerin çoğu reklamı gerçek haberden ayırt etmekte zorlanmaktadır.",
+        "a": 0,
+        "e": "Doğru: yoshlarning katta qismi reklamani haqiqiy xabardan ajrata olmaydi."
+       },
+       {
+        "q": "Derslerde fotoğrafların gerçekliğini kontrol etme yöntemleri de öğretilecektir.",
+        "a": 0,
+        "e": "Doğru: rasmning haqiqiyligini bilish uchun tasvir boʻyicha qidiruv oʻrgatiladi."
+       },
+       {
+        "q": "Dersi bilişim öğretmenleri verecektir.",
+        "a": 1,
+        "e": "Yanlış: maxsus tayyorlangan ijtimoiy fanlar oʻqituvchilari beradi."
+       },
+       {
+        "q": "Program ilk yıl yalnızca yirmi okulda uygulanacaktır.",
+        "a": 0,
+        "e": "Doğru: birinchi yil 20 ta maktabda sinov tariqasida."
+       },
+       {
+        "q": "Velilere yönelik herhangi bir etkinlik planlanmamıştır.",
+        "a": 1,
+        "e": "Yanlış: ota-onalar uchun kechki seminarlar rejalashtirilgan."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Toʻrt kishining ijtimoiy tarmoqlar bilan bogʻliq tajribasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Sosyal medyanın küçük işletmelere kazandırdıkları",
+       "Uzaktaki aileyle bağ kurmanın yolu",
+       "Beğeni sayısına bağımlı hâle gelmek",
+       "Yanlış bilginin hızla yayılması",
+       "Çevrim içi zorbalığın etkileri",
+       "Sosyal medyada yeni bir dil öğrenmek"
+      ],
+      "audio": {
+       "cast": {
+        "Leyla": "f",
+        "Burak": "m",
+        "Selma": "f",
+        "Emre": "m"
+       },
+       "lines": [
+        [
+         "Leyla",
+         "Bir dönem paylaştığım her fotoğrafın kaç beğeni aldığını dakikada bir kontrol ediyordum. Beklediğim kadar beğeni gelmeyince bütün günüm kötü geçiyordu. Bir gün fark ettim ki fotoğraf çekmeyi sevdiğim için değil, başkalarının onayı için paylaşıyordum. Uygulamanın beğeni sayılarını gizleme ayarını açtım. Şimdi yalnızca gerçekten paylaşmak istediğim anları paylaşıyorum."
+        ],
+        [
+         "Burak",
+         "Annemle birlikte küçük bir zeytinyağı işletmesi yürütüyoruz. Eskiden ürünlerimizi yalnızca köyümüzün pazarında satabiliyorduk. Üç yıl önce bir sosyal medya hesabı açtık ve zeytin hasadından kısa videolar paylaşmaya başladık. Şimdi ülkenin dört bir yanından sipariş alıyoruz. Hiçbir reklam ajansıyla çalışmadan müşterilerimizle doğrudan bağ kurabiliyoruz."
+        ],
+        [
+         "Selma",
+         "Geçen kış mahalle grubumuzda, şehir suyunun zehirli olduğuna dair bir mesaj dolaştı. Komşularımın çoğu panikle marketlerdeki şişe suları tüketti. Ertesi gün belediye mesajın tamamen asılsız olduğunu açıkladı, ama açıklama ilk mesaj kadar ilgi görmedi. O günden beri bir mesajı iletmeden önce mutlaka resmî kaynaklardan kontrol ediyorum."
+        ],
+        [
+         "Emre",
+         "Ağabeyim on yıldır yurt dışında yaşıyor. Eskiden yalnızca bayramlarda telefonla kısa kısa konuşabiliyorduk. Şimdi aile grubumuzda her gün fotoğraflar ve sesli mesajlar paylaşıyoruz. Yeğenim yürümeye başladığında videosunu aynı gün izledik. Sosyal medyanın birçok kusuru var, ama benim için uzaktaki ailemle aramızdaki bir köprü."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "1. konuşmacı (Leyla)",
+        "a": 2,
+        "e": "Leyla har daqiqada «yoqtirishlar» sonini tekshirgan, kayfiyati ularga bogʻliq boʻlgan: C."
+       },
+       {
+        "q": "2. konuşmacı (Burak)",
+        "a": 0,
+        "e": "Burak zaytun moyi biznesi uchun sahifa ochib, butun mamlakatdan buyurtma oladi: A."
+       },
+       {
+        "q": "3. konuşmacı (Selma)",
+        "a": 3,
+        "e": "Mahalla guruhida «suv zaharli» degan yolgʻon xabar tarqalgan, rad etish kam eʼtibor olgan: D."
+       },
+       {
+        "q": "4. konuşmacı (Emre)",
+        "a": 1,
+        "e": "Akasi chet elda, endi oila guruhida har kuni bogʻlanishadi: B. Ortiqcha: E va F."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "d": "Fan va texnologiya muzeyidagi ekskursiyani tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "map": {
+       "w": 370,
+       "h": 200,
+       "gate": {
+        "t": "Giriş",
+        "x": 282,
+        "y": 182,
+        "w": 76,
+        "h": 16
+       },
+       "paths": [
+        [
+         320,
+         182,
+         320,
+         64
+        ],
+        [
+         320,
+         70,
+         16,
+         70
+        ],
+        [
+         320,
+         140,
+         16,
+         140
+        ]
+       ],
+       "marks": [
+        {
+         "t": "Bilet",
+         "x": 296,
+         "y": 162,
+         "r": 13
+        }
+       ],
+       "boxes": [
+        {
+         "l": "A",
+         "x": 20,
+         "y": 6,
+         "w": 180,
+         "h": 52
+        },
+        {
+         "l": "B",
+         "x": 210,
+         "y": 6,
+         "w": 80,
+         "h": 52
+        },
+        {
+         "l": "C",
+         "x": 20,
+         "y": 82,
+         "w": 80,
+         "h": 46
+        },
+        {
+         "l": "D",
+         "x": 110,
+         "y": 82,
+         "w": 80,
+         "h": 46
+        },
+        {
+         "l": "E",
+         "x": 200,
+         "y": 82,
+         "w": 90,
+         "h": 46
+        },
+        {
+         "l": "F",
+         "x": 20,
+         "y": 152,
+         "w": 120,
+         "h": 40
+        },
+        {
+         "l": "G",
+         "x": 150,
+         "y": 152,
+         "w": 110,
+         "h": 40
+        },
+        {
+         "l": "H",
+         "x": 334,
+         "y": 82,
+         "w": 30,
+         "h": 46
+        }
+       ]
+      },
+      "audio": {
+       "cast": {
+        "Rehber": "f"
+       },
+       "lines": [
+        [
+         "Rehber",
+         "Bilim ve Teknoloji Müzemize hoş geldiniz! Şu anda girişteyiz; biletlerinizi aldıysanız turumuza başlayabiliriz."
+        ],
+        [
+         "Rehber",
+         "Girişten düz ilerlerken sağ tarafınızda gördüğünüz küçük oda robotik atölyesi. Hafta sonları çocuklar burada kendi robotlarını yapıyor."
+        ],
+        [
+         "Rehber",
+         "Önünüze çıkan ilk koridordan sola döner dönmez solunuzdaki salon enerji salonu. Burada rüzgârın ve güneşin nasıl elektriğe dönüştüğünü görebilirsiniz."
+        ],
+        [
+         "Rehber",
+         "Aynı koridorda ilerlemeye devam ederseniz sağınızdaki ikinci oda insan vücuduna ayrılmış. Dev bir kalp modelinin içinden geçebilirsiniz."
+        ],
+        [
+         "Rehber",
+         "Ana koridora geri dönüp ikinci koridordan sola dönerseniz, döner dönmez sağınızdaki salonda optik illüzyonlar sergisi var."
+        ],
+        [
+         "Rehber",
+         "Son olarak ikinci koridorun sonuna kadar yürüyün; sağınızdaki en büyük salon uzay ve gezegenler salonu. Planetaryum gösterileri her saat başı başlıyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Robotik atölyesi",
+        "a": 7,
+        "e": "Kirishdan toʻgʻri yurganda oʻng tomondagi kichik xona: H."
+       },
+       {
+        "q": "Enerji salonu",
+        "a": 6,
+        "e": "Birinchi yoʻlakdan chapga (gʻarbga) burilganda darhol chapdagi zal (janubda): G."
+       },
+       {
+        "q": "İnsan vücudu",
+        "a": 3,
+        "e": "Birinchi yoʻlakda davom etsangiz oʻngdagi (shimoldagi) ikkinchi xona — birinchisi E: D."
+       },
+       {
+        "q": "Optik illüzyonlar",
+        "a": 1,
+        "e": "Ikkinchi yoʻlakdan chapga burilganda darhol oʻngdagi zal: B."
+       },
+       {
+        "q": "Uzay ve gezegenler",
+        "a": 0,
+        "e": "Ikkinchi yoʻlakning oxirida oʻngdagi eng katta zal: A. Ortiqcha: C, E, F."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Kadını arayan kişi ondan ne istemiştir?",
+        "o": [
+         "Bankaya gelip yeni bir kart almasını",
+         "Kartının arkasındaki üç haneli kodu söylemesini",
+         "Hesabındaki parayı başka bir hesaba aktarmasını"
+        ],
+        "a": 1,
+        "e": "«Kartımın arkasındaki üç haneli kodu söylememi istediler»: B.",
+        "h": "1-suhbat · Firibgar qoʻngʻirogʻi",
+        "audio": {
+         "cast": {
+          "Kerem": "m",
+          "Anne": "f"
+         },
+         "lines": [
+          [
+           "Kerem",
+           "Anne, sesin çok telaşlı geliyor. Ne oldu?"
+          ],
+          [
+           "Anne",
+           "Az önce bankadan aradılar. Hesabımda şüpheli bir işlem varmış; kartımın arkasındaki üç haneli kodu söylememi istediler."
+          ],
+          [
+           "Kerem",
+           "Söylemedin, değil mi? Bankalar telefonda asla böyle bir bilgi istemez."
+          ],
+          [
+           "Anne",
+           "Söylemedim, ama adam o kadar kibar ve bilgiliydi ki az kalsın inanıyordum. Adımı, soyadımı, hatta oturduğum mahalleyi bile biliyordu."
+          ],
+          [
+           "Kerem",
+           "Dolandırıcılar bu bilgileri sosyal medyadan kolayca toplayabiliyor. Şimdi telefonu kapat, kartının arkasındaki numaradan bankayı kendin ara ve durumu anlat."
+          ],
+          [
+           "Anne",
+           "Tamam oğlum, hemen arıyorum. İyi ki seni aramışım."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Kerem annesine ne yapmasını tavsiye etmektedir?",
+        "o": [
+         "Arayan kişiye geri dönüp bilgilerini doğrulamasını",
+         "Sosyal medya hesaplarını hemen kapatmasını",
+         "Bankayı kartın arkasındaki numaradan kendisinin aramasını"
+        ],
+        "a": 2,
+        "e": "«Kartının arkasındaki numaradan bankayı kendin ara»: C."
+       },
+       {
+        "q": "Doktora göre tableti bir anda tamamen yasaklamak neden doğru değildir?",
+        "o": [
+         "Genellikle istenen sonucun tersini doğurduğu için",
+         "Çocuğun derslerinde geri kalmasına neden olacağı için",
+         "Çocuğun arkadaşlarından uzaklaşmasına yol açacağı için"
+        ],
+        "a": 0,
+        "e": "«Bir anda tamamen yasaklamak genellikle ters tepiyor» — teskari natija beradi: A.",
+        "h": "2-suhbat · Bolaning ekran vaqti",
+        "audio": {
+         "cast": {
+          "Ayşe": "f",
+          "Doktor": "m"
+         },
+         "lines": [
+          [
+           "Ayşe",
+           "Doktor Bey, oğlum yedi yaşında ve tablet elinden düşmüyor. Elinden aldığımızda ağlama krizine giriyor."
+          ],
+          [
+           "Doktor",
+           "Bu yaşta günde bir saatten fazla ekran süresi önermiyoruz. Ama tableti bir anda tamamen yasaklamak genellikle ters tepiyor."
+          ],
+          [
+           "Ayşe",
+           "Peki ne yapmamızı önerirsiniz?"
+          ],
+          [
+           "Doktor",
+           "Önce birlikte kurallar koyun; örneğin yemekte ve yatmadan bir saat önce ekran yok. Ekran süresini ödül ya da ceza olarak kullanmayın. En önemlisi de onun yerine geçecek keyifli etkinlikler bulun: parkta top oynamak, birlikte resim yapmak gibi."
+          ],
+          [
+           "Ayşe",
+           "Açıkçası biz de akşamları hep telefonla meşgulüz."
+          ],
+          [
+           "Doktor",
+           "İşte asıl nokta bu. Çocuklar söylediklerimizden çok yaptıklarımızı taklit eder. Siz de akşamları telefonunuzu bir kenara bırakırsanız, onu ikna etmeniz çok daha kolay olur."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Doktorun vurguladığı «asıl nokta» nedir?",
+        "o": [
+         "Ekran süresinin ödül olarak kullanılması",
+         "Çocuğa daha pahalı oyuncaklar alınması",
+         "Ebeveynlerin kendi telefon kullanımıyla örnek olması"
+        ],
+        "a": 2,
+        "e": "«Çocuklar söylediklerimizden çok yaptıklarımızı taklit eder» — ota-ona oʻrnak boʻlishi: C. A notoʻgʻri — shifokor buning aksini aytadi."
+       },
+       {
+        "q": "Kaan Bey’e göre siber saldırıların çoğu nasıl başlamaktadır?",
+        "o": [
+         "Çok karmaşık yazılımlarla",
+         "İnsan hatalarıyla",
+         "Bilgisayarların çalınmasıyla"
+        ],
+        "a": 1,
+        "e": "«Saldırıların büyük bölümü karmaşık yazılımlarla değil, insan hatalarıyla başlıyor»: B.",
+        "h": "3-suhbat · Kiberxavfsizlik",
+        "audio": {
+         "cast": {
+          "Sunucu": "f",
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Sunucu",
+           "Kaan Bey, siber saldırıların çoğu nasıl gerçekleşiyor? Hepsi dâhi bilgisayar korsanlarının işi mi?"
+          ],
+          [
+           "Kaan",
+           "Aslında hayır. Saldırıların büyük bölümü karmaşık yazılımlarla değil, insan hatalarıyla başlıyor. Sahte bir e-postadaki bağlantıya tıklayan tek bir çalışan, bütün şirket ağının kapısını açabiliyor."
+          ],
+          [
+           "Sunucu",
+           "Bireyler kendilerini korumak için ne yapmalı?"
+          ],
+          [
+           "Kaan",
+           "Üç basit kural var. Birincisi, her hesap için farklı bir şifre kullanın. İkincisi, mümkün olan her yerde iki aşamalı doğrulamayı açın; yani şifrenin yanında telefonunuza gelen bir kodu da isteyin. Üçüncüsü, programlarınızı ve telefonunuzu güncel tutun; güncellemeler çoğu zaman güvenlik açıklarını kapatır."
+          ],
+          [
+           "Sunucu",
+           "Ücretsiz kablosuz ağlar hakkında ne düşünüyorsunuz?"
+          ],
+          [
+           "Kaan",
+           "Kafelerde ya da havalimanlarında haber okumak sorun değil; ama bu ağlarda banka işlemi yapmamanızı öneririm."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Kaan Bey ücretsiz kablosuz ağlarla ilgili ne önermektedir?",
+        "o": [
+         "Bu ağlara hiç bağlanılmamasını",
+         "Bu ağlarda yalnızca haber okunmasını ve hiçbir şey indirilmemesini",
+         "Bu ağlarda banka işlemi yapılmamasını"
+        ],
+        "a": 2,
+        "e": "«Haber okumak sorun değil; ama bu ağlarda banka işlemi yapmamanızı öneririm»: C."
+       }
+      ]
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "«Diqqat iqtisodiyoti» haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "audio": {
+       "cast": {
+        "Elif Hoca": "f"
+       },
+       "lines": [
+        [
+         "Elif Hoca",
+         "Bugün dijital çağın görünmez pazarını konuşacağız: dikkat ekonomisi."
+        ],
+        [
+         "Elif Hoca",
+         "Ücretsiz kullandığımız pek çok uygulamanın asıl ürünü aslında bizim dikkatimizdir; şirketler bu dikkati reklam verenlere satarak gelir elde eder. Bu nedenle uygulamaların temel hedefi, bizi ekranın başında olabildiğince uzun süre tutmaktır."
+        ],
+        [
+         "Elif Hoca",
+         "Tasarımcılar bunun için psikolojiden yararlanır. Örneğin sayfayı aşağı çekerek yenileme hareketi, kumar makinelerindeki kolu çekme hissine benzetilir: her yenilemede ne çıkacağını bilmemek, beynin ödül sistemini harekete geçirir."
+        ],
+        [
+         "Elif Hoca",
+         "Sonsuz kaydırma özelliği ise doğal durma noktalarını ortadan kaldırır. Bir gazetenin son sayfası ya da bir bölümün sonu eskiden bize burada durabilirsin diyordu; bugün ise içerik hiç bitmiyor."
+        ],
+        [
+         "Elif Hoca",
+         "Bildirimler de dikkatimizi parçalara böler. Araştırmalar, bir bildirimle bölünen bir işe yeniden tam olarak odaklanmanın ortalama yirmi dakika sürebildiğini gösteriyor."
+        ],
+        [
+         "Elif Hoca",
+         "Burada önemli bir ayrım yapmak gerekir: sorun teknolojinin kendisi değil, bizim yerimize karar veren tasarım tercihleridir. Nitekim bazı ülkelerde, çocuklara yönelik uygulamalarda sonsuz kaydırma ve otomatik oynatma gibi özelliklerin sınırlandırılması tartışılıyor."
+        ],
+        [
+         "Elif Hoca",
+         "Bireysel düzeyde ise bildirimleri kapatmak, telefonu yatak odasının dışında şarj etmek ve ekranı gri tonlara çevirmek gibi küçük adımların bile etkili olduğu görülüyor."
+        ],
+        [
+         "Elif Hoca",
+         "Son olarak şunu hatırlatmak isterim: dikkatimiz sınırlı bir kaynaktır ve onu neye verdiğimiz, aslında hayatımızı neye harcadığımızı belirler."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Konuşmacıya göre ücretsiz uygulamaların asıl ürünü nedir?",
+        "o": [
+         "Uygulamaların içinde satılan ürünler",
+         "Kullanıcıların dikkati",
+         "Kullanıcıların ödediği abonelik ücretleri"
+        ],
+        "a": 1,
+        "e": "«Asıl ürünü aslında bizim dikkatimizdir» — kompaniyalar uni reklamachilarga sotadi: B."
+       },
+       {
+        "q": "Sayfayı aşağı çekerek yenileme hareketi neden kumar makinesine benzetilmektedir?",
+        "o": [
+         "Her yenilemede ne çıkacağının belirsiz olması beynin ödül sistemini harekete geçirdiği için",
+         "Kullanıcılardan para istediği için",
+         "Yalnızca yetişkinler tarafından kullanıldığı için"
+        ],
+        "a": 0,
+        "e": "«Her yenilemede ne çıkacağını bilmemek, beynin ödül sistemini harekete geçirir»: A."
+       },
+       {
+        "q": "Sonsuz kaydırma özelliğinin etkisi nedir?",
+        "o": [
+         "Sayfaların daha hızlı yüklenmesini sağlar.",
+         "Kullanıcıların içerik bulmasını zorlaştırır.",
+         "Doğal durma noktalarını ortadan kaldırır."
+        ],
+        "a": 2,
+        "e": "«Doğal durma noktalarını ortadan kaldırır» — kontent hech tugamaydi: C."
+       },
+       {
+        "q": "Araştırmalara göre bildirimle bölünen bir işe yeniden odaklanmak ne kadar sürebilir?",
+        "o": [
+         "Birkaç saniye",
+         "Ortalama yirmi dakika",
+         "Yaklaşık iki saat"
+        ],
+        "a": 1,
+        "e": "«Ortalama yirmi dakika sürebildiğini»: B."
+       },
+       {
+        "q": "Konuşmacının yaptığı «önemli ayrım» hangisidir?",
+        "o": [
+         "Sorunun teknolojinin kendisinde değil, tasarım tercihlerinde olduğu",
+         "Çocukların yetişkinlerden daha az etkilendiği",
+         "Reklamların tamamen yasaklanması gerektiği"
+        ],
+        "a": 0,
+        "e": "«Sorun teknolojinin kendisi değil, bizim yerimize karar veren tasarım tercihleridir»: A."
+       },
+       {
+        "q": "Konuşmacının bireysel düzeyde önerdiği adımlardan biri hangisidir?",
+        "o": [
+         "Telefonu tamamen bırakmak",
+         "Daha hızlı bir telefon almak",
+         "Telefonu yatak odasının dışında şarj etmek"
+        ],
+        "a": 2,
+        "e": "Bildirishnomalarni oʻchirish, telefonni yotoqxonadan tashqarida quvvatlash, ekranni kulrang qilish: C."
+       }
+      ]
+     }
+    ]
+   },
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "Güçlü Bir Şifre Nasıl Oluşturulur?",
+      "text": "Hesaplarımızı korumanın ilk adımı güçlü bir şifre kullanmaktır. Ne var ki pek çok kişi hâlâ doğum tarihi ya da «123456» gibi kolayca (1) ___ şifreler seçiyor. Bilgisayar programları bu tür şifreleri saniyeler içinde çözebiliyor.\n\nUzmanlar, rastgele harf dizileri yerine birbiriyle ilgisiz birkaç kelimeden oluşan uzun bir ifade kullanmayı öneriyor. Örneğin «mavi bisiklet sabah çay içer» gibi bir ifadeyi (2) ___ kolaydır, ama kırmak çok zordur. Şifrenin uzunluğu, içerdiği özel karakterlerden daha (3) ___ bir rol oynar.\n\nBir diğer önemli kural, aynı şifreyi birden fazla hesapta kullanmamaktır. Bir sitede yaşanan veri sızıntısı, aynı şifreyle korunan bütün hesaplarınızı (4) ___ bırakabilir. Onlarca farklı şifreyi akılda tutmak elbette zor; bu yüzden şifre yöneticisi adı verilen uygulamalar giderek (5) ___ kazanıyor.\n\nSon olarak, şifre ne kadar güçlü olursa olsun, onu kimseyle paylaşmamak gerekir. Bankanızdan geldiğini (6) ___ bir mesajda şifreniz soruluyorsa, bunun bir dolandırıcılık girişimi olduğundan emin olabilirsiniz.",
+      "o": [
+       "savunmasız",
+       "iddia eden",
+       "unutulmuş",
+       "hatırlamak",
+       "tahmin edilebilen",
+       "korumalı",
+       "belirleyici",
+       "popülerlik"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 4,
+        "e": "«Kolayca tahmin edilebilen şifreler» — oson taxmin qilinadigan parollar (tugʻilgan sana, 123456)."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 3,
+        "e": "«Bir ifadeyi hatırlamak kolaydır, ama kırmak çok zordur» — eslab qolish oson, buzish qiyin."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 6,
+        "e": "«Daha belirleyici bir rol oynar» — uzunlik maxsus belgilardan koʻra hal qiluvchiroq."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 0,
+        "e": "«Bütün hesaplarınızı savunmasız bırakabilir» — barcha hisoblaringizni himoyasiz qoldirishi mumkin."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 7,
+        "e": "«Giderek popülerlik kazanıyor» — tobora ommalashmoqda."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 1,
+        "e": "«Bankanızdan geldiğini iddia eden bir mesaj» — bankdan kelganini daʼvo qiladigan xabar. Ortiqcha: «unutulmuş», «korumalı»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Muhasebe büromuzda geçen ay bir çalışanımız sahte bir faturaya tıkladı; bunun bir daha olmasını istemiyoruz.",
+       "Telefonumun ekranı kırıldı, ama garantisi hâlâ devam ediyor; yetkili servisi arıyorum.",
+       "Dedemin gençlik yıllarından kalma fotoğrafları solmaya başladı; onları kalıcı olarak saklamak istiyorum.",
+       "Hafta boyu ekran başındayım; hafta sonu doğada, telefonsuz birkaç saat geçirmek istiyorum.",
+       "Kızım ilk telefonunu aldı; hangi uygulamaları kullandığını nasıl takip edeceğimi bilmiyorum.",
+       "Yeni bir internet paketi almak istiyorum; en hızlı bağlantıyı sunan firmayı arıyorum.",
+       "Bilgisayarım son günlerde çok yavaşladı ve sürekli garip reklamlar açılıyor.",
+       "Evde ördüğüm atkı ve bereleri daha fazla kişiye ulaştırmak istiyorum.",
+       "Bütçem kısıtlı, ama üniversite için iyi bir dizüstü bilgisayara ihtiyacım var.",
+       "Arkadaşlarımla bir sohbet programı kaydetmek istiyoruz, ama evde çok fazla gürültü var."
+      ],
+      "qs": [
+       {
+        "q": "FOTOĞRAF ARŞİVİ DİJİTALLEŞTİRME — Eski aile fotoğraflarınızı ve videokasetlerinizi dijital ortama aktarıyoruz. Bulut depolama hediyeli!",
+        "a": 2,
+        "e": "Eski oilaviy suratlarni raqamlashtirish — bobosining rangi oʻchayotgan suratlari: C."
+       },
+       {
+        "q": "ÇOCUKLAR İÇİN GÜVENLİ İNTERNET SEMİNERİ — Ebeveynlere yönelik: çocuğunuzu çevrim içi tehlikelerden nasıl korursunuz? Ebeveyn denetimi ayarları uygulamalı olarak gösterilecek.",
+        "a": 4,
+        "e": "Ota-ona nazorati sozlamalari — qiziga birinchi telefon olgan ota-ona: E."
+       },
+       {
+        "q": "İKİNCİ EL ELEKTRONİK — Garantili yenilenmiş telefon ve bilgisayarlar, sıfırının yarı fiyatına. Eski cihazınızı getirin, indirim kazanın.",
+        "a": 8,
+        "e": "Yangisining yarim narxidagi kafolatli kompyuterlar — byudjeti cheklangan talaba: I."
+       },
+       {
+        "q": "E-TİCARET ATÖLYESİ — El yapımı ürünlerinizi internette nasıl satarsınız? Fotoğraf çekiminden kargo süreçlerine kadar her şey. Kadın girişimcilere ücretsiz.",
+        "a": 7,
+        "e": "Qoʻlda yasalgan mahsulotlarni internetda sotish — toʻqigan sharf va shapkalarini sotmoqchi boʻlgan ayol: H."
+       },
+       {
+        "q": "SİBER GÜVENLİK DANIŞMANLIĞI — Küçük işletmeler için: müşteri verilerinizi koruyun, çalışanlarınıza sahte e-postaları tanımayı öğretin.",
+        "a": 0,
+        "e": "Xodimlarga soxta xatlarni tanishni oʻrgatish — xodimi soxta schyotni bosgan buxgalteriya byurosi: A."
+       },
+       {
+        "q": "PODCAST STÜDYOSU KİRALIK — Ses yalıtımlı stüdyo, profesyonel mikrofonlar ve kurgu desteği. Saatlik kiralama, öğrencilere indirim.",
+        "a": 9,
+        "e": "Ovoz izolyatsiyali studiya — uyda shovqin koʻp, suhbat dasturi yozmoqchi boʻlgan doʻstlar: J."
+       },
+       {
+        "q": "DİJİTAL DETOKS YÜRÜYÜŞLERİ — Her pazar sabahı telefonlarımızı kasada bırakıp ormanda üç saat yürüyoruz. Katılım ücretsiz, kayıt gerekli.",
+        "a": 3,
+        "e": "Telefonsiz oʻrmonda sayr — hafta boʻyi ekranda oʻtirgan odam: D."
+       },
+       {
+        "q": "BİLGİSAYAR TAMİR SERVİSİ — Virüs temizliği, yavaşlayan bilgisayarlara bakım, ekran değişimi. Aynı gün teslim, eve servis imkânı.",
+        "a": 6,
+        "e": "Viruslarni tozalash, sekinlashgan kompyuter — reklamalar ochilayotgan sekin kompyuter: G. Ortiqcha: B (telefon, rasmiy servis) va F."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Dijital Dünyada Yaşamak",
+      "o": [
+       "Ekran Işığı ve Uyku Düzeni",
+       "Çevrim İçi Alışverişin Gizli Maliyetleri",
+       "Veri Merkezlerinin Çevresel Ayak İzi",
+       "Daktilonun İcadı",
+       "Kayıt Altındaki Hayatlar: Dijital Ayak İzi",
+       "Yaşlıların Dijital Dünyaya Katılımı",
+       "Video Oyunlarının Bilişsel Etkileri",
+       "Radyo Tiyatrosunun Altın Çağı"
+      ],
+      "qs": [
+       {
+        "q": "İnternette yaptığımız her arama, beğendiğimiz her paylaşım ve ziyaret ettiğimiz her site, arkamızda görünmez bir iz bırakır. Bu izler bir araya geldiğinde, ilgi alanlarımızdan alışveriş alışkanlıklarımıza kadar ayrıntılı bir profil oluşturur. Pek çok işveren, bir adayı işe almadan önce onun sosyal medya geçmişine göz atıyor. Yıllar önce düşünmeden yapılmış bir paylaşım, bugün bir iş fırsatını kaybetmeye yol açabiliyor.",
+        "a": 4,
+        "e": "Har bir qidiruv va ulashish iz qoldiradi, ish beruvchilar koʻrib chiqadi: E.",
+        "h": "I. paragraf"
+       },
+       {
+        "q": "Akşamları yatakta telefona bakmak pek çok kişinin alışkanlığı. Oysa ekranların yaydığı mavi ışık, beynimize hâlâ gündüz olduğu mesajını vererek uyku hormonunun salgılanmasını geciktiriyor. Üstelik okuduğumuz haberler ve gelen mesajlar zihnimizi uyarılmış hâlde tutuyor. Uzmanlar, yatmadan en az bir saat önce ekranları bırakmayı ve telefonu yatak odasının dışında tutmayı öneriyor.",
+        "a": 0,
+        "e": "Koʻk nur uyqu gormonini kechiktiradi: A.",
+        "h": "II. paragraf"
+       },
+       {
+        "q": "«Bulut» kelimesi, verilerimizin havada süzülen hafif bir şey olduğu izlenimini veriyor. Gerçekte ise fotoğraflarımız ve e-postalarımız, dev binalardaki binlerce sunucuda saklanıyor. Bu veri merkezleri hem çalışmak hem de soğutulmak için muazzam miktarda elektrik ve su tüketiyor. Bazı şirketler, merkezlerini soğuk iklimli bölgelere taşıyarak ya da yenilenebilir enerji kullanarak bu yükü azaltmaya çalışıyor.",
+        "a": 2,
+        "e": "Serverlar koʻp elektr va suv sarflaydi: C.",
+        "h": "III. paragraf"
+       },
+       {
+        "q": "Video oyunları uzun süre yalnızca zaman kaybı olarak görüldü. Ancak bazı araştırmalar, belirli oyun türlerinin görsel dikkat, uzamsal düşünme ve hızlı karar verme gibi becerileri geliştirebildiğini ortaya koyuyor. Cerrahlık eğitiminde bile simülasyon oyunlarından yararlanılıyor. Elbette bu olumlu etkiler, oyunların ölçülü oynanması ve uyku ile sosyal hayatın ihmal edilmemesi koşuluna bağlı.",
+        "a": 6,
+        "e": "Oʻyinlar diqqat, fazoviy fikrlash va tez qaror qabul qilishni rivojlantiradi: G.",
+        "h": "IV. paragraf"
+       },
+       {
+        "q": "Banka işlemlerinden hastane randevularına kadar pek çok hizmetin dijitalleşmesi, teknolojiyle büyümemiş yaşlıları zor durumda bırakabiliyor. Bu kuşağın bir kısmı, sırf uygulama kullanamadığı için hizmetlere erişmekte zorlanıyor. Bazı belediyeler, gençlerin gönüllü olarak yaşlılara akıllı telefon kullanmayı öğrettiği programlar başlattı. Bu programlar hem dijital uçurumu daraltıyor hem de kuşaklar arasında yeni bir bağ kuruyor.",
+        "a": 5,
+        "e": "Keksalar ilovalardan foydalana olmaydi, yoshlar ularga oʻrgatadi: F.",
+        "h": "V. paragraf"
+       },
+       {
+        "q": "İnternetten alışveriş zaman kazandırıyor ve çoğu zaman daha uygun fiyatlar sunuyor. Ama bu kolaylığın bir bedeli var. Tek tıkla verilen siparişler, ihtiyacımız olmayan ürünleri almamıza yol açabiliyor. Ücretsiz iade imkânı ise iade edilen milyonlarca ürünün taşınması nedeniyle ciddi bir karbon ayak izi yaratıyor; bazı ürünler iade edildikten sonra yeniden satılmak yerine imha ediliyor.",
+        "a": 1,
+        "e": "Keraksiz xaridlar, qaytarishning uglerod izi: B. Ortiqcha: D va H.",
+        "h": "VI. paragraf"
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Sosyal Medya ve Gençlerin Ruh Sağlığı",
+      "text": "Son on yılda gençlerin sosyal medyada geçirdiği süre hızla artarken, aynı dönemde kaygı ve depresyon belirtileri gösteren gençlerin oranında da bir yükseliş gözlemlendi. Bu eş zamanlılık, pek çok kişiyi sosyal medyanın gençlerin ruh sağlığına zarar verdiği sonucuna götürdü. Ancak bilim insanları, iki olgunun aynı anda yaşanmasının birinin diğerine neden olduğu anlamına gelmediğini hatırlatıyor.\n\nAraştırmaların sonuçları, sanıldığından daha karmaşık bir tablo çiziyor. Sosyal medyayı ölçülü kullanan gençlerin, hiç kullanmayanlara göre kendilerini daha az yalnız hissettiğini gösteren çalışmalar da var. Asıl belirleyici olan, ne kadar süre değil, nasıl kullanıldığı gibi görünüyor. Arkadaşlarıyla aktif olarak yazışan ve içerik üreten gençler genellikle olumlu etkiler bildirirken, başkalarının paylaşımlarını saatlerce pasif biçimde izleyenlerde kıskançlık ve yetersizlik duyguları daha sık görülüyor.\n\nÖzellikle görüntüye dayalı platformlar, filtrelerle kusursuzlaştırılmış bedenler ve hayatlar sunarak gençlerin kendilerini sürekli başkalarıyla kıyaslamasına yol açıyor. Ergenlik döneminde kimlik ve öz güven henüz gelişmekteyken bu kıyaslar daha derin izler bırakabiliyor.\n\nUzmanlar yasaklardan çok bilinçlendirmeyi öneriyor. Gençlerin, gördükleri görüntülerin çoğunun düzenlenmiş olduğunu fark etmesi, kendi kullanım alışkanlıklarını gözlemlemesi ve rahatsız edici hesapları takipten çıkarabilmesi önemli. Ailelere ise çocuklarıyla ekran süresinden çok, ekranda neler yaşadıklarını konuşmaları tavsiye ediliyor.",
+      "qs": [
+       {
+        "q": "Bilim insanlarına göre ilk paragrafta sözü edilen eş zamanlılık neyi kanıtlamaz?",
+        "o": [
+         "Gençlerin sosyal medyada daha çok vakit geçirdiğini",
+         "Sosyal medyanın gençlerdeki kaygı ve depresyonun nedeni olduğunu",
+         "Kaygı belirtilerinin arttığını",
+         "Araştırmaların son on yılda yapıldığını"
+        ],
+        "a": 1,
+        "e": "Ikki hodisaning bir vaqtda boʻlishi biri ikkinchisining sababi ekanini anglatmaydi: B."
+       },
+       {
+        "q": "Metne göre sosyal medyanın etkisini belirleyen asıl etken nedir?",
+        "o": [
+         "Kullanılan telefonun markası",
+         "Gençlerin yaşadığı şehir",
+         "Sosyal medyanın nasıl kullanıldığı",
+         "Günde kaç saat uyunduğu"
+        ],
+        "a": 2,
+        "e": "«Asıl belirleyici olan, ne kadar süre değil, nasıl kullanıldığı»: C."
+       },
+       {
+        "q": "Görüntüye dayalı platformların ergenler üzerindeki olumsuz etkisi neden daha derin olabilir?",
+        "o": [
+         "Ergenlik döneminde kimlik ve öz güvenin henüz gelişmekte olması",
+         "Ergenlerin bu platformları daha az kullanması",
+         "Bu platformların çok pahalı olması",
+         "Ergenlerin filtre kullanmayı bilmemesi"
+        ],
+        "a": 0,
+        "e": "«Kimlik ve öz güven henüz gelişmekteyken bu kıyaslar daha derin izler bırakabiliyor»: A."
+       },
+       {
+        "q": "Uzmanların ailelere tavsiyesi nedir?",
+        "o": [
+         "Çocuklarının telefonlarını tamamen yasaklamaları",
+         "Ekran süresini kesin saatlerle sınırlamaları",
+         "Çocuklarının sosyal medya hesaplarını kendilerinin yönetmesi",
+         "Çocuklarıyla ekranda neler yaşadıklarını konuşmaları"
+        ],
+        "a": 3,
+        "e": "«Ekran süresinden çok, ekranda neler yaşadıklarını konuşmaları»: D."
+       },
+       {
+        "q": "Bazı araştırmalara göre sosyal medyayı ölçülü kullanan gençler, hiç kullanmayanlara göre kendilerini daha az yalnız hissetmektedir.",
+        "a": 0,
+        "e": "Doğru: shunday tadqiqotlar ham bor."
+       },
+       {
+        "q": "Başkalarının paylaşımlarını pasif biçimde izlemek genellikle olumlu duygulara yol açar.",
+        "a": 1,
+        "e": "Yanlış: passiv kuzatuvchilarda hasad va yetishmovchilik hissi koʻproq."
+       },
+       {
+        "q": "Kızlar, sosyal medyanın olumsuz etkilerinden erkeklere göre daha çok etkilenmektedir.",
+        "a": 2,
+        "e": "Verilmemiş: matnda qiz va oʻgʻil bolalar solishtirilmagan."
+       },
+       {
+        "q": "Uzmanlar, gençlerin sosyal medya kullanımının yasalarla yasaklanmasını önermektedir.",
+        "a": 1,
+        "e": "Yanlış: «yasaklardan çok bilinçlendirmeyi öneriyor»."
+       },
+       {
+        "q": "Gençlerin, gördükleri görüntülerin çoğunun düzenlenmiş olduğunu fark etmesi önemli görülmektedir.",
+        "a": 0,
+        "e": "Doğru: oxirgi xatboshida aytilgan."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Gözetim Çağında Mahremiyet",
+      "text": "A) «Saklayacak bir şeyim yoksa korkacak bir şeyim de yok» cümlesi, mahremiyet tartışmalarında en sık duyulan savunmalardan biridir. Bu bakış açısına göre yalnızca yasa dışı işler yapanların gözetimden çekinmesi gerekir. Ne var ki bu argüman, mahremiyeti suç saklamakla eşitleyerek onun insan onuru ve özgürlükle olan derin bağını göz ardı eder.\n\nB) Mahremiyet, bireyin kendini kime, ne ölçüde ve hangi bağlamda açacağına kendisinin karar verebilmesidir. Bir doktorla paylaştığımız bilginin işverenimizin eline geçmesi, ortada hiçbir suç olmasa bile ciddi bir hak ihlalidir. Sorun bilginin kendisi değil, bağlamından koparılarak başka amaçlarla kullanılmasıdır.\n\nC) Dijital çağda gözetim, devletlerin tekelinde olmaktan çıktı. Ücretsiz hizmet sunan pek çok şirket, kullanıcıların davranışlarını kaydederek ayrıntılı profiller oluşturuyor ve bu profilleri reklamcılara satıyor. Kullanıcıların büyük bölümü, kimsenin okumadığı uzun kullanım koşullarını onaylayarak bu sürece farkında olmadan rıza gösteriyor.\n\nD) Gözetimin belki de en sinsi etkisi, davranışlarımızı farkında olmadan değiştirmesidir. İzlendiğini bilen insanlar, yasal olsa bile tartışmalı görüşlerini dile getirmekten kaçınmaya, merak ettikleri konuları araştırmaktan çekinmeye başlar. Bu «caydırıcı etki», demokratik toplumların can damarı olan özgür düşünce ortamını sessizce aşındırır.\n\nE) Bu nedenle mahremiyetin korunması yalnızca bireysel önlemlerle sağlanamaz. Verilerin toplanmasında açık ve anlaşılır rızayı zorunlu kılan, gereğinden fazla veri toplanmasını yasaklayan ve bağımsız kurumlarca denetlenen yasal düzenlemeler gerekir. Mahremiyeti bir lüks değil, temel bir hak olarak görmek, dijital çağın en önemli sınavlarından biridir.",
+      "qs": [
+       {
+        "q": "Yazar, A paragrafında «saklayacak bir şeyim yok» argümanını neden yetersiz bulmaktadır?",
+        "o": [
+         "Bu argüman yalnızca suçlular tarafından kullanıldığı için",
+         "Mahremiyeti suç saklamakla eşitleyip insan onuru ve özgürlükle bağını görmezden geldiği için",
+         "Gözetimin tamamen yasal olduğunu kabul ettiği için",
+         "Devletlerin gözetim yapmasını engellediği için"
+        ],
+        "a": 1,
+        "e": "«Mahremiyeti suç saklamakla eşitleyerek onun insan onuru ve özgürlükle olan derin bağını göz ardı eder»: B."
+       },
+       {
+        "q": "B paragrafına göre mahremiyet ihlalinde asıl sorun nedir?",
+        "o": [
+         "Bilginin tamamen gizli kalması",
+         "Doktorların hastalarına yeterli bilgi vermemesi",
+         "Bilginin bağlamından koparılıp başka amaçlarla kullanılması",
+         "İşverenlerin çalışanlarının sağlığıyla ilgilenmemesi"
+        ],
+        "a": 2,
+        "e": "«Sorun bilginin kendisi değil, bağlamından koparılarak başka amaçlarla kullanılmasıdır»: C."
+       },
+       {
+        "q": "D paragrafında sözü edilen «caydırıcı etki» nedir?",
+        "o": [
+         "İzlendiğini bilen insanların düşüncelerini ifade etmekten ve araştırma yapmaktan kaçınması",
+         "Cezaların suç oranını azaltması",
+         "Şirketlerin reklam gelirlerinin düşmesi",
+         "Kullanıcıların uygulamaları silmesi"
+        ],
+        "a": 0,
+        "e": "Kuzatilayotganini bilgan odamlar fikr bildirish va izlanishdan qochadi: A."
+       },
+       {
+        "q": "Kullanıcılar, okumadıkları uzun metinleri onaylayarak verilerinin toplanmasına bilmeden izin vermektedir.",
+        "a": 2,
+        "e": "C xatbosh — hech kim oʻqimaydigan foydalanish shartlari."
+       },
+       {
+        "q": "Mahremiyet, kişinin kendisiyle ilgili bilgiyi kiminle ve hangi koşulda paylaşacağına karar verme hakkıdır.",
+        "a": 1,
+        "e": "B xatbosh — maxfiylik taʼrifi."
+       },
+       {
+        "q": "Bireysel önlemler yetersiz kaldığından, veri toplamayı sınırlayan ve denetleyen yasalar gereklidir.",
+        "a": 4,
+        "e": "E xatbosh — qonuniy tartibga solish. Ortiqcha: A va D."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Alışveriş yaptığınız bir uygulamadan e-posta aldınız:\n\n«Değerli Müşterimiz Can Yıldız,\n\n‘ModaNet’ uygulamamız üzerinden verdiğiniz sipariş için teşekkür ederiz.\n\nSon güncellememizden sonra bazı müşterilerimiz uygulamanın yavaşladığını, ödeme sırasında hata aldığını ve izinleri olmadan reklam e-postaları gönderildiğini bildirdi. Siz uygulamayı kullanırken neler yaşadınız? Uygulamamızın beğendiğiniz yönlerini ve geliştirilmesini istediğiniz noktaları bizimle paylaşır mısınız?\n\nSaygılarımızla,\nModaNet Müşteri Deneyimi Ekibi»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Qarindoshga xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Xolangizning qizi (kuzeningiz) Aylin’ga xat yozib, bu ilova haqidagi tajribangizni aytib bering: nimasi yoqdi va qanday muammolar boʻldi (taxminan 50 soʻz).",
+      "tr": "Kuzeniniz Aylin’e bu uygulamayla ilgili deneyiminizi anlatan bir mektup yazınız. Neleri beğendiğinizi ve hangi sorunları yaşadığınızı belirtiniz.",
+      "m": "Selam Aylin! Geçen hafta ModaNet’ten bir mont aldım. Uygulamada çok fazla seçenek var ve fiyatlar gerçekten uygun. Ama ödeme yaparken iki kez hata aldım, sonra da bana sürekli reklam e-postaları gelmeye başladı. Yine de mont çok güzel çıktı. Sen de oradan alışveriş yaparsan ödeme sırasında dikkatli ol. Sevgiler!",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|aylin"
+       ],
+       [
+        "Yoqqan tomonlar",
+        "beğendim|uygun|güzel|seçenek|kolay|sevdim"
+       ],
+       [
+        "Muammolar",
+        "ama|ancak|hata|sorun|reklam|yavaş|maalesef"
+       ],
+       [
+        "Maslahat",
+        "dikkatli|bence|tavsiye|öner"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Mijozlar tajribasi jamoasiga rasmiy xat yozing: ilovaning yoqqan tomonlarini, duch kelgan muammolarni aytib (shaxsiy maʼlumotlar masalasini ham), yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "tr": "ModaNet Müşteri Deneyimi Ekibine bir mektup yazınız. Uygulamanın beğendiğiniz yönlerini ve yaşadığınız sorunları anlatınız; uygulamanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
+      "m": "Sayın ModaNet Müşteri Deneyimi Ekibi,\n\nE-postanız için teşekkür ederim. Uygulamanızla ilgili deneyimlerimi aşağıda paylaşıyorum.\n\nÖncelikle ürün çeşitliliği ve fiyatlarınız oldukça başarılı. Kargo takibinin anlık olarak yapılabilmesi de büyük bir kolaylık. Siparişim söz verilen tarihte ve özenle paketlenmiş olarak elime ulaştı.\n\nNe yazık ki son güncellemeden sonra uygulama belirgin biçimde yavaşladı. Ödeme sırasında iki kez hata aldım ve kartımdan para çekilip çekilmediğini anlamak için bankamı aramak zorunda kaldım. Daha da önemlisi, hiçbir onay vermememe rağmen her gün reklam e-postaları almaya başladım. Bu durum kişisel verilerimin nasıl kullanıldığı konusunda ciddi bir endişe yarattı.\n\nBu nedenle ödeme sisteminin acilen kontrol edilmesini ve reklam e-postaları için müşterilerden açık onay alınmasını öneriyorum. Ayrıca e-posta listesinden tek tıkla çıkılabilmesi ve güncellemelerin yayımlanmadan önce daha dikkatli test edilmesi de faydalı olacaktır. Böylece müşterilerinizin güveni de artacaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nCan Yıldız",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|ekibi"
+       ],
+       [
+        "Yoqqan tomonlar",
+        "başarılı|kolaylık|memnun|uygun|zamanında|beğendim"
+       ],
+       [
+        "Muammolar",
+        "ne yazık ki|maalesef|yavaş|hata|sorun|endişe"
+       ],
+       [
+        "Shaxsiy maʼlumotlar",
+        "kişisel veri|onay|izin|gizlilik|reklam e-posta"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|edilmesini|alınmasını"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Ijtimoiy tarmoqlar haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Bolalarning ijtimoiy tarmoqlardan foydalanishi uchun yosh chegarasi qoʻyilishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Sosyal medyayı ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Çocukların sosyal medya kullanımı için yaş sınırı getirilmeli mi?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Kaç yaşında sosyal medya?\n\nMerhaba arkadaşlar! İki çocuk annesi bir öğretmen olarak bu tartışmaya ben de katılmak istiyorum.\n\nBence çocukların sosyal medya kullanımı için mutlaka bir yaş sınırı olmalı ve bu sınır gerçekten uygulanmalı. Çünkü küçük yaştaki çocuklar, karşılaştıkları içeriklerin gerçek mi yoksa düzenlenmiş mi olduğunu ayırt edemiyor. Örneğin sınıfımdaki on yaşındaki bir öğrencim, filtreli fotoğraflardaki kusursuz yüzleri gerçek sanıp kendi görünüşünden utanmaya başlamıştı. Ayrıca çocuklar tanımadıkları kişilerle kolayca iletişim kurabiliyor; bu da onları dolandırıcılara ve zorbalığa karşı savunmasız bırakıyor. Üstelik saatlerce ekran başında kalmak, çocukların uykusunu, derslerini ve arkadaşlarıyla yüz yüze oyun oynama zamanını da azaltıyor.\n\nÖte yandan yasakların tek başına çözüm olmadığını da biliyorum. Çocuklar bir şekilde bu yasakları aşmanın yolunu buluyor; yaşlarını farklı yazarak hesap açabiliyorlar. Üstelik sosyal medya, doğru kullanıldığında çocukların ilgi alanlarını keşfetmesine ve uzaktaki akrabalarıyla iletişim kurmasına da yardımcı oluyor.\n\nSonuç olarak yaş sınırı gerekli, ama yeterli değil. Okullarda dijital okuryazarlık dersleri verilmeli, aileler de çocuklarıyla ekranda neler yaşadıklarını düzenli olarak konuşmalı. Teknoloji şirketleri de yaş doğrulama sistemlerini ciddiye almalı ve çocuklara yönelik hesaplarda sonsuz kaydırma gibi özellikleri kapatmalı.\n\nSiz ne düşünüyorsunuz? Çocuklarınız kaç yaşında sosyal medyaya başladı? Yorumlarda paylaşır mısınız?",
+      "need": [
+       [
+        "Mavzu",
+        "sosyal medya|yaş sınırı|çocuk"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|bu yüzden|için"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|sizce|yorum|paylaş|arkadaşlar"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Günde ortalama kaç saatinizi internette geçiriyorsunuz?",
+        "kw": "saat|internet|gün|telefon|iş|ders|sosyal medya|video|haber|fazla|azalt",
+        "m": "Günde ortalama dört saatimi internette geçiriyorum. Bunun iki saati işimle ilgili; e-postalara bakıyor ve araştırma yapıyorum. Akşamları da haber okuyup video izliyorum. Açıkçası bu süreyi biraz azaltmam gerektiğini düşünüyorum."
+       },
+       {
+        "q": "En çok hangi sosyal medya uygulamasını kullanıyorsunuz? Neden?",
+        "kw": "sosyal medya|uygulama|kullan|arkadaş|aile|fotoğraf|video|haber|mesaj|çünkü|takip",
+        "m": "En çok bir mesajlaşma uygulamasını kullanıyorum, çünkü ailem ve arkadaşlarımla orada iletişim kuruyorum. Fotoğraf paylaşılan uygulamalara ise daha az giriyorum. Bazen gereksiz yere vakit kaybettiğimi fark ettiğim için onlardan uzak durmaya çalışıyorum."
+       },
+       {
+        "q": "Hiç internetten alışveriş yaptınız mı? Deneyiminiz nasıldı?",
+        "kw": "internet|alışveriş|sipariş|kargo|ürün|ucuz|beden|iade|memnun|kolay|sorun",
+        "m": "Evet, sık sık internetten alışveriş yapıyorum. Genellikle kitap ve elektronik ürünler alıyorum, çünkü fiyatlar daha uygun. Bir kez aldığım ayakkabı küçük geldi ve iade etmek biraz uğraştırdı. Ama genel olarak memnunum."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "ailetelefon",
+       "ailesohbet"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|aile|yemek|masa|telefon|sohbet|gül|konuş|ekran|karşılaştır|farklı|birinci|ikinci",
+        "m": "İki resimde de akşam yemeği yiyen bir aile görüyorum. Birinci resimde aile üyelerinin hepsi telefonuna bakıyor; kimse birbiriyle konuşmuyor ve yemekler soğuyor. İkinci resimde ise masada telefon yok. Aile üyeleri gülerek sohbet ediyor ve birbirlerine bakıyor. Bence ikinci resimdeki aile çok daha mutlu görünüyor."
+       },
+       {
+        "q": "Sizce yemek masasında telefon kullanmak neden bir sorun olabilir?",
+        "kw": "telefon|masa|yemek|sohbet|aile|saygı|dikkat|iletişim|çocuk|örnek|bence|çünkü",
+        "m": "Bence yemek masası, ailenin bir araya gelip konuştuğu ender zamanlardan biri. Herkes telefonuna bakınca bu fırsat kayboluyor. Ayrıca karşımızdaki kişiyi dinlemediğimiz için ona saygısızlık yapmış oluyoruz. Çocuklar da bu davranışı bizden öğreniyor."
+       },
+       {
+        "q": "Teknolojinin aile ilişkilerine olumlu bir etkisi var mı?",
+        "kw": "teknoloji|aile|olumlu|uzak|görüntülü|fotoğraf|grup|iletişim|birlikte|film|evet|bence",
+        "m": "Evet, bence olumlu etkileri de var. Örneğin başka şehirdeki büyükannemle her hafta görüntülü konuşabiliyoruz. Aile grubumuzda fotoğraflar paylaşıyoruz. Bazen de ailece birlikte film izliyoruz. Önemli olan teknolojiyi ölçülü kullanmak."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "geceekran"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Sizce teknoloji bağımlılığının belirtileri nelerdir?",
+         "Hiç telefonunuzdan uzak kalmayı denediniz mi? Nasıl hissettiniz?",
+         "İnsanlar teknolojiyi daha sağlıklı kullanmak için neler yapabilir?"
+        ],
+        "kw": "telefon|gece|ekran|uyku|bağımlı|bildirim|yorgun|denedim|uzak|huzur|kapat|sınır|spor|kitap|sağlıklı",
+        "m": "Resimde gece karanlık bir odada yatağında uzanmış, telefonuna bakan bir genç görüyorum. Yüzü ekranın ışığıyla aydınlanmış ve oldukça yorgun görünüyor. Bence teknoloji bağımlılığının en belirgin belirtisi, telefon elimizde değilken huzursuz olmak. Uyandığımızda ilk iş olarak telefona bakmak, bildirim gelmediği hâlde ekranı sürekli kontrol etmek ve gece geç saatlere kadar uyuyamamak da önemli işaretler. Ben geçen yaz bir hafta sonunu tamamen telefonsuz geçirmeyi denedim. İlk birkaç saat çok zorlandım; sanki önemli bir şeyi kaçırıyormuşum gibi hissettim. Ama ikinci gün kendimi çok daha sakin hissettim, uzun zamandır okumadığım bir kitabı bitirdim. Bence insanlar teknolojiyi daha sağlıklı kullanmak için küçük adımlarla başlayabilir. Örneğin gereksiz bildirimleri kapatabilir, telefonu yatak odasının dışında şarj edebilir ve günün belirli saatlerini ekransız geçirebilirler. Bunun yerine spor yapmak ya da arkadaşlarla yüz yüze buluşmak çok daha iyi gelir."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Sosyal medya hesapları için kimlik doğrulaması zorunlu olmalı mı?»",
+        "pro": [
+         "Sahte hesapların ve dolandırıcılığın önüne geçer.",
+         "Çevrim içi zorbalık yapanlar daha kolay bulunur.",
+         "İnsanlar yazdıklarının sorumluluğunu daha çok üstlenir."
+        ],
+        "con": [
+         "Kişisel verilerin ele geçirilme riski artar.",
+         "İfade özgürlüğü kısıtlanabilir.",
+         "Anonim kalmaya ihtiyaç duyan kişilerin güvenliği tehlikeye girer."
+        ],
+        "kw": "kimlik|doğrulama|sosyal medya|sahte hesap|dolandırıcı|zorbalık|sorumluluk|veri|gizlilik|özgürlük|anonim|güvenlik|bence|öte yandan",
+        "m": "Sosyal medya hesapları için kimlik doğrulamasının zorunlu olup olmaması, güvenlik ile özgürlük arasındaki dengeyi sorgulayan önemli bir tartışma. Zorunlu doğrulamayı savunanlar, bunun sahte hesapların ve dolandırıcılığın önüne geçeceğini söylüyor. Gerçekten de bugün pek çok dolandırıcılık, gerçek kişileri taklit eden sahte profillerle yapılıyor. Ayrıca çevrim içi zorbalık yapan kişiler, kimliklerinin bilinmesi durumunda daha kolay bulunabilir ve insanlar yazdıklarının sorumluluğunu daha çok üstlenir. Öte yandan bu uygulamanın ciddi riskleri var. Milyonlarca kişinin kimlik bilgilerinin şirketlerin elinde toplanması, büyük veri sızıntılarına kapı açabilir. Üstelik kimliğini açıklamak zorunda kalan insanlar, eleştirel görüşlerini dile getirmekten çekinebilir; bu da ifade özgürlüğünü zayıflatır. Şiddet mağdurları gibi anonim kalmaya ihtiyaç duyan kişilerin güvenliği de tehlikeye girebilir. Bana göre tüm kullanıcılara zorunlu kimlik doğrulaması getirmek yerine daha dengeli çözümler aranmalı. Örneğin kimlik doğrulaması isteğe bağlı olabilir ve doğrulanmış hesaplar bir işaretle gösterilebilir. Kısacası amaç, güvenliği artırırken özgürlüğü feda etmemek olmalı."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "tr": "9. Bilet",
+   "uz": "9-bilet · Fan va innovatsiya",
+   "l": {
+    "min": 40,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Müze saat beşte kapanıyor.",
+         "Bilet fiyatları oldukça uygundu.",
+         "Dinozor iskeletlerinin olduğu salon beni büyüledi."
+        ],
+        "a": 2,
+        "e": "Savol: «Bu müzede en çok hangi bölümü beğendin?» (muzeyning qaysi qismi koʻproq yoqdi?) — dinozavr skeletlari zali: C.",
+        "audio": {
+         "cast": {
+          "Ayşe": "f"
+         },
+         "lines": [
+          [
+           "Ayşe",
+           "Bu müzede en çok hangi bölümü beğendin?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Teleskobu bir arkadaşımdan ödünç aldım.",
+         "Hava açık olursa bu gece balkonda kuracağım.",
+         "Yıldızları izlemeyi çok severim."
+        ],
+        "a": 1,
+        "e": "Savol: «Teleskobu ne zaman kurmayı planlıyorsun?» (teleskopni qachon oʻrnatmoqchisan?) — vaqt: havo ochiq boʻlsa, bu kecha: B.",
+        "audio": {
+         "cast": {
+          "Can": "m"
+         },
+         "lines": [
+          [
+           "Can",
+           "Teleskobu ne zaman kurmayı planlıyorsun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Çünkü hem temiz hem de köyümüzde bol bulunan bir kaynak.",
+         "Projemi geçen hafta teslim ettim.",
+         "Güneş panelleri oldukça pahalı."
+        ],
+        "a": 0,
+        "e": "Savol: «Projen için neden güneş enerjisini seçtin?» (nega quyosh energiyasini tanlading?) — sabab: toza va qishlogʻimizda koʻp: A.",
+        "audio": {
+         "cast": {
+          "Oya": "f"
+         },
+         "lines": [
+          [
+           "Oya",
+           "Projen için neden güneş enerjisini seçtin?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Deneye sabah erkenden başladık.",
+         "Sonuçları yarın hocamıza sunacağız.",
+         "Galiba karışımın sıcaklığını yanlış ölçtük."
+        ],
+        "a": 2,
+        "e": "Savol: «Deney neden beklediğiniz gibi sonuçlanmadı?» (tajriba nega kutilgandek chiqmadi?) — sabab: aralashmaning haroratini notoʻgʻri oʻlchagan boʻlsak kerak: C.",
+        "audio": {
+         "cast": {
+          "Cem": "m"
+         },
+         "lines": [
+          [
+           "Cem",
+           "Deney neden beklediğiniz gibi sonuçlanmadı?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Üniversitede okuyan üç genç kız.",
+         "Uygulama tamamen ücretsiz.",
+         "Geçen yıl piyasaya çıktı."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu uygulamayı kim geliştirdi?» (bu ilovani kim yaratdi?) — «kim» savoliga javob: universitetda oʻqiydigan uch qiz: A.",
+        "audio": {
+         "cast": {
+          "Ece": "f"
+         },
+         "lines": [
+          [
+           "Ece",
+           "Bu uygulamayı kim geliştirdi?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Dün akşam sinemaya gittim.",
+         "Bayılırım, özellikle uzay yolculuğunu anlatanlara.",
+         "Film iki saat sürdü."
+        ],
+        "a": 1,
+        "e": "Savol: «Bilim kurgu filmlerinden hoşlanır mısın?» (ilmiy fantastika filmlarini yoqtirasanmi?) — «bayılırım» — juda yoqtiraman: B.",
+        "audio": {
+         "cast": {
+          "Tolga": "m"
+         },
+         "lines": [
+          [
+           "Tolga",
+           "Bilim kurgu filmlerinden hoşlanır mısın?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Mühendislik zor bir bölüm.",
+         "Sınav haziranda yapılacak.",
+         "Evet, hem de ilk tercihini kazandı."
+        ],
+        "a": 2,
+        "e": "Savol: «Kardeşin mühendislik bölümünü kazandı mı?» (ukang muhandislikka kirdimi?) — C: ha, birinchi tanloviga kirdi.",
+        "audio": {
+         "cast": {
+          "Gül": "f"
+         },
+         "lines": [
+          [
+           "Gül",
+           "Kardeşin mühendislik bölümünü kazandı mı?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Tam üç ayımızı aldı.",
+         "Robotu okulun bilim fuarında sergileyeceğiz.",
+         "Parçaları internetten sipariş ettik."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu robotu yapmak ne kadar sürdü?» (robotni yasash qancha vaqt oldi?) — «tam üç ayımızı aldı» — roppa-rosa uch oy: A.",
+        "audio": {
+         "cast": {
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Kaan",
+           "Bu robotu yapmak ne kadar sürdü?"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "d": "«Yosh ixtirochilar» tanlovi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "audio": {
+       "cast": {
+        "Spiker": "m"
+       },
+       "lines": [
+        [
+         "Spiker",
+         "Bu yıl dördüncüsü düzenlenen Genç Mucitler Yarışması’nın sonuçları dün akşam açıklandı."
+        ],
+        [
+         "Spiker",
+         "Yarışmaya on dört ile on sekiz yaş arasındaki öğrencilerden tam iki bin üç yüz proje başvurdu."
+        ],
+        [
+         "Spiker",
+         "Birinciliği, Kars’ta yaşayan iki lise öğrencisinin geliştirdiği akıllı bir sulama sistemi kazandı."
+        ],
+        [
+         "Spiker",
+         "Toprağın nemini ölçen bu sistem, bitkilere yalnızca ihtiyaç duydukları kadar su vererek suyun neredeyse yarısından tasarruf sağlıyor."
+        ],
+        [
+         "Spiker",
+         "Öğrenciler sistemi, dedelerinin tarlasında her yaz yaşanan kuraklık sorununu çözmek için tasarladıklarını söylüyor."
+        ],
+        [
+         "Spiker",
+         "İkinciliği ise görme engelli bireyleri yoldaki engellere karşı titreşimle uyaran bir baston aldı."
+        ],
+        [
+         "Spiker",
+         "Jüri başkanı, projelerin büyük bölümünün yerel sorunlardan yola çıkmasının çok sevindirici olduğunu belirtti."
+        ],
+        [
+         "Spiker",
+         "Dereceye giren öğrencilere burs verilecek; ayrıca projelerini geliştirmek için bir yıl boyunca üniversite laboratuvarlarından ücretsiz yararlanabilecekler."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Yarışma bu yıl dördüncü kez düzenlenmiştir.",
+        "a": 0,
+        "e": "Doğru: «bu yıl dördüncüsü düzenlenen»."
+       },
+       {
+        "q": "Yarışmaya üniversite öğrencileri de katılabilmektedir.",
+        "a": 1,
+        "e": "Yanlış: faqat 14–18 yoshli oʻquvchilar."
+       },
+       {
+        "q": "Birinci olan sistem, bitkilere her gün aynı miktarda su vermektedir.",
+        "a": 1,
+        "e": "Yanlış: tuproq namligini oʻlchab, faqat kerakli miqdorda suv beradi."
+       },
+       {
+        "q": "Birinci olan öğrenciler, fikirlerini kendi ailelerinin yaşadığı bir sorundan almıştır.",
+        "a": 0,
+        "e": "Doğru: bobolarining dalasidagi qurgʻoqchilik."
+       },
+       {
+        "q": "İkinci olan proje, işitme engelli bireyler için tasarlanmıştır.",
+        "a": 1,
+        "e": "Yanlış: koʻrishida nuqsoni bor (görme engelli) odamlar uchun hassa."
+       },
+       {
+        "q": "Dereceye giren öğrenciler üniversite laboratuvarlarını bir yıl ücretsiz kullanabilecektir.",
+        "a": 0,
+        "e": "Doğru: bir yil davomida bepul."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Toʻrt kishining fan va texnologiya bilan bogʻliq hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Hasta takibini kolaylaştıran bir buluş",
+       "Bir icadın beklenmedik zararları",
+       "Bilimin çocukluk merakıyla başlaması",
+       "Laboratuvardaki bir başarısızlıktan çıkan ders",
+       "Bilim insanlarının düşük maaşları",
+       "Bir uygulamanın tarım işini dönüştürmesi"
+      ],
+      "audio": {
+       "cast": {
+        "Zeynep": "f",
+        "Murat Bey": "m",
+        "Defne": "f",
+        "Tolga": "m"
+       },
+       "lines": [
+        [
+         "Zeynep",
+         "Doktora tezim için tam sekiz ay boyunca aynı deneyi tekrarladım ve her seferinde beklediğimin tersi bir sonuç aldım. Neredeyse pes edecektim. Sonunda kullandığım cihazın yanlış ayarlandığını fark ettim; ama asıl önemli olan, bu süreçte varsayımlarımı sorgulamayı öğrenmemdi. Artık bir sonuç beni şaşırttığında hemen kendimi değil, önce yöntemimi kontrol ediyorum."
+        ],
+        [
+         "Murat Bey",
+         "Kırk yıldır domates yetiştiriyorum. Eskiden bir hastalığı ancak yapraklar sararınca fark ederdim, o zaman da iş işten geçmiş olurdu. Oğlum telefonuma bir uygulama yükledi; yaprağın fotoğrafını çekiyorum, uygulama hastalığı daha başlamadan tanıyor ve ne yapmam gerektiğini söylüyor. Bu yıl hem ilaç kullanımını azalttım hem de rekor bir hasat elde ettim."
+        ],
+        [
+         "Defne",
+         "Kalp hastalarının bulunduğu bir serviste hemşireyim. Eskiden geceleri her iki saatte bir odaları dolaşıp hastaların nabzını tek tek ölçerdik ve onları uykularından uyandırırdık. Şimdi hastaların bileğindeki küçük bir cihaz, verileri sürekli olarak bizim ekranlarımıza gönderiyor. Bir sorun olduğunda alarm çalıyor; hem hastalar rahat uyuyor hem de biz çok daha hızlı müdahale edebiliyoruz."
+        ],
+        [
+         "Tolga",
+         "Sekiz yaşındayken dedemin eski radyosunu, içinden sesin nereden geldiğini bulmak için tornavidayla açmıştım. Radyo bir daha hiç çalmadı, ama dedem bana kızmak yerine her parçanın ne işe yaradığını anlattı. Bugün bir fizik öğretmeniyim ve öğrencilerim bir şeyi kurcaladığında aynı şeyi yapıyorum; çünkü bilimin bir sorudan doğduğuna inanıyorum."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "1. konuşmacı (Zeynep)",
+        "a": 3,
+        "e": "Sakkiz oy tajriba muvaffaqiyatsiz chiqqan, lekin oʻz taxminlarini tekshirishni oʻrgangan: D."
+       },
+       {
+        "q": "2. konuşmacı (Murat Bey)",
+        "a": 5,
+        "e": "Pomidor kasalligini barg suratidan aniqlaydigan ilova — dehqonchilik oʻzgargan: F."
+       },
+       {
+        "q": "3. konuşmacı (Defne)",
+        "a": 0,
+        "e": "Bilakdagi qurilma bemorlar maʼlumotini doim ekranga yuboradi: A."
+       },
+       {
+        "q": "4. konuşmacı (Tolga)",
+        "a": 2,
+        "e": "Bolaligida radioni ochib koʻrgan, bugun oʻquvchilarining qiziqishini qoʻllab-quvvatlaydi: C. Ortiqcha: B va E."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "d": "Texnoparkdagi ekskursiyani tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "map": {
+       "w": 370,
+       "h": 200,
+       "gate": {
+        "t": "Giriş",
+        "x": 147,
+        "y": 2,
+        "w": 76,
+        "h": 16
+       },
+       "paths": [
+        [
+         185,
+         18,
+         185,
+         194
+        ],
+        [
+         185,
+         60,
+         358,
+         60
+        ],
+        [
+         185,
+         150,
+         12,
+         150
+        ]
+       ],
+       "marks": [
+        {
+         "t": "Bilgi",
+         "x": 207,
+         "y": 34,
+         "r": 12
+        }
+       ],
+       "boxes": [
+        {
+         "l": "A",
+         "x": 20,
+         "y": 22,
+         "w": 150,
+         "h": 48
+        },
+        {
+         "l": "B",
+         "x": 20,
+         "y": 82,
+         "w": 70,
+         "h": 54
+        },
+        {
+         "l": "C",
+         "x": 100,
+         "y": 82,
+         "w": 70,
+         "h": 54
+        },
+        {
+         "l": "D",
+         "x": 234,
+         "y": 6,
+         "w": 122,
+         "h": 44
+        },
+        {
+         "l": "E",
+         "x": 200,
+         "y": 72,
+         "w": 70,
+         "h": 50
+        },
+        {
+         "l": "F",
+         "x": 282,
+         "y": 72,
+         "w": 74,
+         "h": 50
+        },
+        {
+         "l": "G",
+         "x": 20,
+         "y": 162,
+         "w": 150,
+         "h": 30
+        },
+        {
+         "l": "H",
+         "x": 200,
+         "y": 136,
+         "w": 70,
+         "h": 56
+        }
+       ]
+      },
+      "audio": {
+       "cast": {
+        "Murat Bey": "m"
+       },
+       "lines": [
+        [
+         "Murat Bey",
+         "Teknoparkımıza hoş geldiniz! Şu anda kuzeydeki ana girişteyiz. Ana yol buradan güneye doğru uzanıyor; sorularınız olursa hemen yanımızdaki bilgi noktasına uğrayabilirsiniz."
+        ],
+        [
+         "Murat Bey",
+         "Ana yoldan güneye yürümeye başlar başlamaz sağınızda gördüğünüz uzun bina yapay zekâ laboratuvarı. Burada konuşmayı anlayan programlar geliştiriliyor."
+        ],
+        [
+         "Murat Bey",
+         "Şimdi ilk soldan doğuya dönüyoruz. Döner dönmez sağınızdaki bina girişimcilik merkezi; genç şirketler ilk ofislerini burada kuruyor."
+        ],
+        [
+         "Murat Bey",
+         "Bu yolun sonuna kadar yürüyün. Yolun bittiği yerde sağınızda kalan bina biyoteknoloji laboratuvarı."
+        ],
+        [
+         "Murat Bey",
+         "Ana yola dönüp güneye devam edelim ve ilk sağdan batıya dönelim. Döner dönmez sağınızdaki bina 3D baskı atölyesi."
+        ],
+        [
+         "Murat Bey",
+         "Son olarak ana yola geri dönün ve sonuna kadar yürüyün. Yolun bittiği yerde solunuzdaki bina uzay simülasyon merkezi; orada kendinizi bir astronot gibi hissedeceksiniz."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Yapay zekâ laboratuvarı",
+        "a": 0,
+        "e": "Kirishdan janubga yura boshlaganda oʻngdagi (gʻarbdagi) uzun bino: A."
+       },
+       {
+        "q": "Girişimcilik merkezi",
+        "a": 4,
+        "e": "Birinchi chapdan (sharqqa) burilganda darhol oʻngdagi (janubdagi) bino: E."
+       },
+       {
+        "q": "Biyoteknoloji laboratuvarı",
+        "a": 5,
+        "e": "Shu yoʻlning oxirida oʻngdagi bino: F. D — chapda (shimolda)."
+       },
+       {
+        "q": "3D baskı atölyesi",
+        "a": 2,
+        "e": "Birinchi oʻngdan (gʻarbga) burilganda darhol oʻngdagi (shimoldagi) bino: C."
+       },
+       {
+        "q": "Uzay simülasyon merkezi",
+        "a": 7,
+        "e": "Asosiy yoʻlning oxirida chapdagi (sharqdagi) bino: H. Ortiqcha: B, D, G."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Burak Bey’in uygulaması ne işe yaramaktadır?",
+        "o": [
+         "Hastanelerdeki işitme cihazlarını onarır.",
+         "İşitme cihazlarını daha ucuza satar.",
+         "Sıradan bir telefonla işitme testi yapılmasını sağlar."
+        ],
+        "a": 2,
+        "e": "«Sıradan bir telefon ve kulaklıkla on dakikada işitme testi yapılmasını sağlıyor»: C.",
+        "h": "1-suhbat · Investorga taqdimot",
+        "audio": {
+         "cast": {
+          "Selma": "f",
+          "Burak": "m"
+         },
+         "lines": [
+          [
+           "Selma",
+           "Burak Bey, beş dakikanız var. Uygulamanızı kısaca anlatır mısınız?"
+          ],
+          [
+           "Burak",
+           "Tabii. Pek çok insan işitme kaybı yaşadığı hâlde bunu yıllarca fark etmiyor. Bizim uygulamamız, sıradan bir telefon ve kulaklıkla on dakikada işitme testi yapılmasını sağlıyor."
+          ],
+          [
+           "Selma",
+           "Fikir ilginç. Ama beni asıl düşündüren şu: bir telefon testi, hastanedeki cihazlar kadar güvenilir olabilir mi?"
+          ],
+          [
+           "Burak",
+           "Haklı bir soru. Üç hastanede beş yüz kişiyle karşılaştırmalı bir çalışma yaptık; sonuçlarımız yüzde doksan oranında hastane ölçümleriyle örtüştü. Elbette uygulama teşhis koymuyor; yalnızca risk taşıyan kişileri doktora yönlendiriyor."
+          ],
+          [
+           "Selma",
+           "Peki nasıl para kazanacaksınız?"
+          ],
+          [
+           "Burak",
+           "Uygulama bireyler için ücretsiz olacak. Geliri, çalışanlarına düzenli test yaptırmak isteyen fabrikalardan elde edeceğiz."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Selma Hanım’ı asıl düşündüren nedir?",
+        "o": [
+         "Telefon testinin hastane cihazları kadar güvenilir olup olmadığı",
+         "Uygulamanın kaç dilde kullanılabileceği",
+         "Burak Bey’in daha önce bir şirket kurup kurmadığı"
+        ],
+        "a": 0,
+        "e": "«Bir telefon testi, hastanedeki cihazlar kadar güvenilir olabilir mi?»: A."
+       },
+       {
+        "q": "Kerem neden balkondan izlemeyi önermemektedir?",
+        "o": [
+         "Balkonda yeterince yer olmadığı için",
+         "Şehir ışıkları yüzünden meteorların çoğu görünmeyeceği için",
+         "Gece yarısından sonra balkonun çok soğuk olacağı için"
+        ],
+        "a": 1,
+        "e": "«Şehir ışıkları gökyüzünü çok aydınlatıyor; balkondan ancak en parlak birkaçını görürüz»: B.",
+        "h": "2-suhbat · Meteor yomgʻiri",
+        "audio": {
+         "cast": {
+          "Defne": "f",
+          "Kerem": "m"
+         },
+         "lines": [
+          [
+           "Defne",
+           "Kerem, bu gece meteor yağmuru varmış. Saat kaçta izlemeliyiz?"
+          ],
+          [
+           "Kerem",
+           "Gece yarısından sonra, özellikle sabaha karşı ikiyle dört arası en iyi zaman. O saatlerde neredeyse dakikada bir meteor görebiliriz."
+          ],
+          [
+           "Defne",
+           "Balkondan izlesek olmaz mı? Şehrin dışına çıkmak zor."
+          ],
+          [
+           "Kerem",
+           "Şehir ışıkları gökyüzünü çok aydınlatıyor; balkondan ancak en parlak birkaçını görürüz. Babamın arabasıyla yarım saatlik mesafedeki tepeye gidelim."
+          ],
+          [
+           "Defne",
+           "Teleskobumu da getireyim mi?"
+          ],
+          [
+           "Kerem",
+           "Gerek yok; aslında teleskop işimizi zorlaştırır, çünkü gökyüzünün çok dar bir bölümünü gösterir. Meteorlar her yerde belirebildiği için en iyisi çıplak gözle izlemek. Sen battaniye ve sıcak bir şeyler getir yeter; tepede gece çok soğuk oluyor."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Kerem’e göre teleskop neden gereksizdir?",
+        "o": [
+         "Teleskop çok ağır olduğu için",
+         "Meteorlar her yerde belirebildiği için teleskobun dar görüş alanı işe yaramaz",
+         "Teleskobun gece kullanılamadığı için"
+        ],
+        "a": 1,
+        "e": "«Gökyüzünün çok dar bir bölümünü gösterir. Meteorlar her yerde belirebildiği için en iyisi çıplak gözle»: B."
+       },
+       {
+        "q": "Mehmet Bey’e göre vatandaş bilimi nedir?",
+        "o": [
+         "Gönüllülerin veri toplayarak bilimsel araştırmalara katkıda bulunması",
+         "Bilim insanlarının halka ücretsiz ders vermesi",
+         "Devletin bilimsel araştırmaları denetlemesi"
+        ],
+        "a": 0,
+        "e": "«Bilim insanı olmayan gönüllülerin bilimsel araştırmalara veri toplayarak katkıda bulunmasıdır»: A.",
+        "h": "3-suhbat · Fuqarolar ilmi",
+        "audio": {
+         "cast": {
+          "Sunucu": "f",
+          "Mehmet Bey": "m"
+         },
+         "lines": [
+          [
+           "Sunucu",
+           "Mehmet Bey, son zamanlarda sık duyduğumuz «vatandaş bilimi» kavramı ne anlama geliyor?"
+          ],
+          [
+           "Mehmet Bey",
+           "Bilim insanı olmayan gönüllülerin bilimsel araştırmalara veri toplayarak katkıda bulunmasıdır. Örneğin bizim kuş sayımı projemizde binlerce gönüllü, gördükleri kuşların fotoğraflarını bir uygulamaya yüklüyor."
+          ],
+          [
+           "Sunucu",
+           "Peki uzman olmayan insanların topladığı verilere güvenebilir misiniz?"
+          ],
+          [
+           "Mehmet Bey",
+           "Tek tek bakarsanız elbette hatalar oluyor. Ama aynı kuş türü yüzlerce farklı kişi tarafından kaydedildiğinde hatalar birbirini dengeliyor. Ayrıca şüpheli kayıtları uzmanlarımız tek tek kontrol ediyor."
+          ],
+          [
+           "Sunucu",
+           "Bu veriler ne işe yarıyor?"
+          ],
+          [
+           "Mehmet Bey",
+           "Hiçbir araştırma ekibinin tek başına inceleyemeyeceği kadar geniş bir alanı kapsıyor. Böylece göç yollarının iklim değişikliğiyle nasıl kaydığını izleyebiliyoruz. Güzel bir yan etkisi de var: katılımcılar doğayı çok daha dikkatli gözlemlemeye başlıyor."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Gönüllülerin hataları nasıl telafi edilmektedir?",
+        "o": [
+         "Gönüllülere ücretli eğitim verilerek",
+         "Uygulama hatalı fotoğrafları otomatik olarak sildiği için",
+         "Aynı tür çok sayıda kişi tarafından kaydedilip şüpheli kayıtlar uzmanlarca kontrol edildiği için"
+        ],
+        "a": 2,
+        "e": "Koʻp kishi bir turni qayd etganda xatolar bir-birini muvozanatlaydi, shubhali yozuvlarni mutaxassislar tekshiradi: C."
+       }
+      ]
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Tasodifiy kashfiyotlar haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "audio": {
+       "cast": {
+        "Zehra Hanım": "f"
+       },
+       "lines": [
+        [
+         "Zehra Hanım",
+         "Bugün bilim tarihinin belki de en çok sevilen hikâyelerini konuşacağız: tesadüfen yapılan keşifleri."
+        ],
+        [
+         "Zehra Hanım",
+         "1928 yılında Alexander Fleming, tatilden döndüğünde laboratuvarındaki bakteri kaplarından birinde küf ürediğini fark etti. Küfün çevresindeki bakteriler ölmüştü. Bu basit gözlem, ilk antibiyotik olan penisilinin keşfine yol açtı."
+        ],
+        [
+         "Zehra Hanım",
+         "Benzer bir hikâye yapışkan not kâğıtlarına aittir. Güçlü bir yapıştırıcı geliştirmeye çalışan bir kimyager, tam tersine çok zayıf bir yapıştırıcı elde etti. Bu başarısız ürün, yıllar sonra bir meslektaşının aklına gelen fikirle dünyanın en çok kullanılan ofis malzemelerinden biri oldu."
+        ],
+        [
+         "Zehra Hanım",
+         "Ancak bu hikâyeleri yalnızca şans olarak görmek büyük bir yanılgı olur. Fleming’den önce de pek çok araştırmacının kaplarında küf ürediği biliniyor; onlar ise bu kapları kirlenmiş sayıp çöpe attı."
+        ],
+        [
+         "Zehra Hanım",
+         "Louis Pasteur’ün ünlü sözünü hatırlayalım: şans yalnızca hazırlıklı zihinlerden yanadır. Bir tesadüfü keşfe dönüştüren, beklenmedik olanı fark edecek bilgi birikimi ve onu ciddiye alacak meraktır."
+        ],
+        [
+         "Zehra Hanım",
+         "Bu durum, bugünkü bilim politikaları için de önemli bir ders içeriyor. Yalnızca kısa sürede somut sonuç vaat eden projelere destek vermek, keşfedilmeyi bekleyen tesadüflere yer bırakmıyor."
+        ],
+        [
+         "Zehra Hanım",
+         "Bu yüzden pek çok bilim insanı, sonucu önceden bilinmeyen temel araştırmaların da desteklenmesi gerektiğini savunuyor; çünkü bilimin en büyük sıçramaları çoğu zaman kimsenin aramadığı yerlerden geliyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Fleming’in penisilini keşfetmesine yol açan gözlem nedir?",
+        "o": [
+         "Küfün çevresindeki bakterilerin ölmüş olması",
+         "Bakterilerin soğukta daha hızlı üremesi",
+         "Tatilde okuduğu bir makale"
+        ],
+        "a": 0,
+        "e": "«Küfün çevresindeki bakteriler ölmüştü»: A."
+       },
+       {
+        "q": "Yapışkan not kâğıdı hikâyesindeki kimyager aslında ne yapmaya çalışıyordu?",
+        "o": [
+         "Yeni bir kâğıt türü üretmeye",
+         "Ofis malzemeleri satmaya",
+         "Güçlü bir yapıştırıcı geliştirmeye"
+        ],
+        "a": 2,
+        "e": "«Güçlü bir yapıştırıcı geliştirmeye çalışan bir kimyager»: C."
+       },
+       {
+        "q": "Konuşmacıya göre Fleming’i kendisinden önceki araştırmacılardan ayıran nedir?",
+        "o": [
+         "Daha pahalı bir laboratuvarda çalışması",
+         "Beklenmedik olanı ciddiye alıp incelemesi",
+         "Daha çok bakteri kabı kullanması"
+        ],
+        "a": 1,
+        "e": "Boshqalar idishlarni «ifloslangan» deb tashlab yuborgan, Fleming esa kutilmagan narsani jiddiy qabul qilgan: B."
+       },
+       {
+        "q": "Pasteur’ün sözüyle anlatılmak istenen nedir?",
+        "o": [
+         "Bilimde başarının tamamen şansa bağlı olduğu",
+         "Bilim insanlarının tatile çıkmaması gerektiği",
+         "Tesadüfleri fark etmek için bilgi birikimi ve merak gerektiği"
+        ],
+        "a": 2,
+        "e": "«Şans yalnızca hazırlıklı zihinlerden yanadır»: C."
+       },
+       {
+        "q": "Konuşmacı günümüz bilim politikalarını neden eleştirmektedir?",
+        "o": [
+         "Yalnızca kısa sürede somut sonuç vaat eden projeleri desteklediği için",
+         "Bilim insanlarına çok fazla özgürlük tanıdığı için",
+         "Temel araştırmalara gereğinden fazla bütçe ayırdığı için"
+        ],
+        "a": 0,
+        "e": "«Yalnızca kısa sürede somut sonuç vaat eden projelere destek vermek…»: A."
+       },
+       {
+        "q": "Konuşmacının vardığı sonuç hangisidir?",
+        "o": [
+         "Tesadüfi keşiflerin artık mümkün olmadığı",
+         "Sonucu önceden bilinmeyen temel araştırmaların da desteklenmesi gerektiği",
+         "Bütün araştırmaların özel şirketlerce yapılması gerektiği"
+        ],
+        "a": 1,
+        "e": "«Sonucu önceden bilinmeyen temel araştırmaların da desteklenmesi gerektiğini savunuyor»: B."
+       }
+      ]
+     }
+    ]
+   },
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "3D Yazıcılar: Evdeki Küçük Fabrika",
+      "text": "Bir zamanlar yalnızca bilim kurgu filmlerinde gördüğümüz 3D yazıcılar, bugün okullarda, hastanelerde hatta evlerde (1) ___ bir hâle geldi. Bu cihazlar, bilgisayarda tasarlanan bir nesneyi plastik ya da metal gibi malzemeleri katman katman üst üste koyarak üretiyor.\n\nTeknolojinin en heyecan verici kullanım alanlarından biri tıp. Hastanın vücut ölçülerine tam olarak (2) ___ protezler artık birkaç gün içinde ve çok daha düşük bir maliyetle üretilebiliyor. Bazı cerrahlar ise zor bir ameliyattan önce hastanın organının bir modelini basarak ameliyatı (3) ___ planlayabiliyor.\n\n3D yazıcılar, üretimin (4) ___ yollarını da değiştiriyor. Bir yedek parçayı fabrikadan sipariş edip haftalarca beklemek yerine, onu ihtiyaç duyulan yerde basmak mümkün. Bu, özellikle ulaşımın zor olduğu bölgeler için büyük bir avantaj.\n\nYine de bu teknolojinin bazı (5) ___ var. Evde kullanılan yazıcıların çoğu plastikle çalışıyor ve hatalı baskılar ciddi miktarda atık oluşturuyor. Ayrıca telif hakkıyla korunan tasarımların izinsiz kopyalanması da yeni hukuki (6) ___ yol açıyor.",
+      "o": [
+       "önceden",
+       "sınırlılıkları",
+       "yaygın",
+       "pahalı",
+       "tartışmalara",
+       "uyan",
+       "kalıcı",
+       "geleneksel"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 2,
+        "e": "«Evlerde yaygın bir hâle geldi» — uylarda keng tarqaldi."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 5,
+        "e": "«Vücut ölçülerine tam olarak uyan protezler» — oʻlchamiga aniq mos keladigan protezlar."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 0,
+        "e": "«Ameliyatı önceden planlayabiliyor» — operatsiyani oldindan rejalashtira oladi."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 7,
+        "e": "«Üretimin geleneksel yollarını da değiştiriyor» — anʼanaviy ishlab chiqarish yoʻllarini oʻzgartirmoqda."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 1,
+        "e": "«Bazı sınırlılıkları var» — ayrim cheklovlari bor."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 4,
+        "e": "«Yeni hukuki tartışmalara yol açıyor» — yangi huquqiy bahslarga sabab boʻlmoqda. Ortiqcha: «pahalı», «kalıcı»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Kızım uzaya çok meraklı; ona yıldızları gösterebileceğimiz bir etkinlik arıyorum.",
+       "Kurduğum küçük teknoloji şirketi için yatırımcılarla tanışmak istiyorum.",
+       "Emekli bir öğretmenim; boş zamanımda bilimsel bir projeye evden gönüllü olarak katkıda bulunmak istiyorum.",
+       "Oğlum on yaşında ve robotlara bayılıyor; ona kodlama öğretecek bir kurs arıyorum.",
+       "Üniversitede biyoloji okuyorum ve yaz tatilinde bir laboratuvarda staj yapmak istiyorum.",
+       "Bir buluş yaptım ve patent başvurusunda bulunmak istiyorum, ama süreci hiç bilmiyorum.",
+       "Elektrik faturamı düşürmek için evimin çatısına güneş paneli taktırmak istiyorum.",
+       "Bilimsel konuları anlamakta zorlanıyorum; onları sade bir dille anlatan bir yayın arıyorum.",
+       "Kardeşimin okulundaki bilim fuarı için deney malzemeleri almam gerekiyor.",
+       "Arkadaşlarımla hafta sonu bulmaca çözüp akıl oyunları oynayabileceğimiz bir yer arıyoruz."
+      ],
+      "qs": [
+       {
+        "q": "KÜÇÜK MÜHENDİSLER ATÖLYESİ — 8–12 yaş arası çocuklara robot yapımı ve temel kodlama eğitimi. Hafta sonu grupları, malzemeler bizden.",
+        "a": 3,
+        "e": "8–12 yoshli bolalarga robot va kodlash — robotlarni yaxshi koʻradigan oʻn yoshli oʻgʻil: D."
+       },
+       {
+        "q": "MERAK DERGİSİ — Bilimin en yeni gelişmeleri, karmaşık terimler olmadan, herkesin anlayabileceği bir dille. Yıllık abonelikte üç sayı hediye.",
+        "a": 7,
+        "e": "Murakkab atamalarsiz, sodda tildagi jurnal: H."
+       },
+       {
+        "q": "GÖKYÜZÜ GECELERİ — Her ayın ilk cumartesisi şehir dışındaki gözlemevimizde teleskopla gezegen ve yıldız gözlemi. Aileler ve çocuklar için uygundur.",
+        "a": 0,
+        "e": "Teleskop bilan yulduz kuzatish, oilalar uchun — koinotga qiziquvchi qiz: A."
+       },
+       {
+        "q": "AKIL KAFE — Yüzlerce kutu oyunu, zekâ bulmacaları ve kaçış odası. Hafta sonları gece yarısına kadar açığız.",
+        "a": 9,
+        "e": "Stol oʻyinlari va boshqotirmalar: J."
+       },
+       {
+        "q": "FİKİR KORUMA DANIŞMANLIĞI — Buluşunuzu nasıl korursunuz? Patent ve marka başvurularında yanınızdayız; ilk görüşme ücretsiz.",
+        "a": 5,
+        "e": "Patent arizasi boʻyicha maslahat: F."
+       },
+       {
+        "q": "GİRİŞİMCİ BULUŞMALARI — Ayda bir akşam genç şirketler projelerini yatırımcılara sunuyor. Başvurular internet sitemizden.",
+        "a": 1,
+        "e": "Yosh kompaniyalar investorlarga taqdimot qiladi: B."
+       },
+       {
+        "q": "BİLİM MALZEMELERİ DÜKKÂNI — Mikroskoptan deney tüplerine, okul projeleri için ihtiyacınız olan her şey. Öğrencilere yüzde yirmi indirim.",
+        "a": 8,
+        "e": "Maktab loyihalari uchun tajriba jihozlari: I."
+       },
+       {
+        "q": "GÖNÜLLÜ ARŞİV PROJESİ — Yüz yıllık hava durumu kayıtlarını dijital ortama aktarıyoruz; iklim araştırmalarına evinizden katkıda bulunun. Yaş ve deneyim şartı yok.",
+        "a": 2,
+        "e": "Uydan turib iqlim tadqiqotiga koʻngilli yordam — nafaqadagi oʻqituvchi: C. Ortiqcha: E (laboratoriyada amaliyot) va G (quyosh paneli)."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Bilim Gündelik Hayatımızda",
+      "o": [
+       "Mutfaktaki Bilim: Pişirmenin Kimyası",
+       "Gökyüzündeki Görünmez Yardımcılar",
+       "Uykunun Beyin İçin Önemi",
+       "Aşıların Kısa Tarihi",
+       "Doğadan İlham Alan Tasarımlar",
+       "Bir Mucize Malzemenin Bugünkü Sorunları",
+       "Antik Çağda Astronomi",
+       "Dünyanın En Uzun Köprüleri"
+      ],
+      "qs": [
+       {
+        "q": "Yüzyıllar önce çiçek hastalığı her yıl yüz binlerce insanın ölümüne yol açıyordu. 18. yüzyılın sonunda bir İngiliz doktor, inek çiçeği geçiren sağmalcıların bu hastalığa yakalanmadığını fark etti ve ilk aşıyı geliştirdi. Sonraki yıllarda kuduz, çocuk felci ve kızamık gibi pek çok hastalığa karşı aşılar üretildi. Bugün çiçek hastalığı yeryüzünden tamamen silinmiş durumda.",
+        "a": 3,
+        "e": "Chechakka qarshi birinchi emlashdan bugungacha: D.",
+        "h": "I. paragraf"
+       },
+       {
+        "q": "Telefonumuzdaki harita uygulaması yolumuzu bulurken ya da hava durumu sunucusu yarının yağmurunu haber verirken, arka planda dünyanın çevresinde dönen yüzlerce uydu çalışıyor. Bu uydular konum bilgisinden televizyon yayınlarına, orman yangınlarının izlenmesinden tarımsal planlamaya kadar pek çok alanda hayatımızı kolaylaştırıyor; ancak çoğu zaman varlıklarını fark etmiyoruz bile.",
+        "a": 1,
+        "e": "Sunʼiy yoʻldoshlar hayotni yengillashtiradi, lekin koʻzga koʻrinmaydi: B.",
+        "h": "II. paragraf"
+       },
+       {
+        "q": "20. yüzyılın başında ucuz, hafif ve dayanıklı olduğu için büyük bir heyecanla karşılanan plastik, kısa sürede hayatımızın her alanına girdi. Ne var ki onu bu kadar kullanışlı yapan dayanıklılığı, bugün en büyük sorunu hâline geldi: doğada yüzlerce yıl yok olmayan plastik atıklar okyanuslarda birikiyor ve küçük parçacıklar hâlinde besin zincirine karışıyor.",
+        "a": 5,
+        "e": "Bir paytlar moʻjiza boʻlgan plastik bugun muammo: F.",
+        "h": "III. paragraf"
+       },
+       {
+        "q": "Bir dilim ekmeği kızarttığımızda ya da bir et parçasını pişirdiğimizde ortaya çıkan o güzel kahverengi renk ve iştah açıcı koku, şekerlerle proteinler arasındaki kimyasal bir tepkimenin sonucudur. Yumurtanın pişince katılaşması, mayanın hamuru kabartması ya da limonun sütü kesmesi de birer kimya deneyidir. Kısacası her aşçı, farkında olmasa da küçük bir laboratuvarda çalışır.",
+        "a": 0,
+        "e": "Pishirish — kimyoviy reaksiyalar: A.",
+        "h": "IV. paragraf"
+       },
+       {
+        "q": "Japonya’daki hızlı trenler tünellerden çıkarken yüksek bir gürültü yapıyordu. Mühendisler sorunu, suya neredeyse hiç sıçratmadan dalan yalıçapkını kuşunun gagasını taklit ederek çözdü. Benzer şekilde, bazı bitki tohumlarının giysilere yapışmasından esinlenerek cırt cırt bant icat edildi. Doğanın milyonlarca yılda geliştirdiği çözümler, mühendisler için tükenmez bir ilham kaynağı.",
+        "a": 4,
+        "e": "Qushning tumshugʻi va urugʻlardan ilhomlangan ixtirolar: E.",
+        "h": "V. paragraf"
+       },
+       {
+        "q": "Uyurken beynimiz dinlenmiyor; aksine gün boyunca öğrendiklerimizi düzenleyip kalıcı hâle getiriyor. Araştırmalar, sınavdan önceki gece uykusuz kalan öğrencilerin öğrendiklerinin önemli bir bölümünü hatırlayamadığını gösteriyor. Üstelik uyku sırasında beyin, gün içinde biriken zararlı maddelerden de temizleniyor.",
+        "a": 2,
+        "e": "Uyqu paytida miya oʻrganilganini mustahkamlaydi: C. Ortiqcha: G va H.",
+        "h": "VI. paragraf"
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Bilimde Tekrarlanabilirlik Sorunu",
+      "text": "Bilimin en temel ilkelerinden biri, bir araştırmanın sonuçlarının başka araştırmacılar tarafından aynı yöntemlerle tekrarlandığında da elde edilebilmesidir. Bir bulgu ancak bu şekilde doğrulandığında bilimsel bilgi olarak kabul edilir. Ne var ki son yıllarda yapılan büyük çaplı çalışmalar, özellikle psikoloji ve tıp alanında yayımlanmış pek çok araştırmanın sonuçlarının tekrarlanamadığını ortaya koydu. Bu durum bilim dünyasında «tekrarlanabilirlik krizi» olarak adlandırılıyor.\n\nSorunun birkaç nedeni var. Bilimsel dergiler, şaşırtıcı ve olumlu sonuçlar içeren makaleleri yayımlamaya daha isteklidir; bir yöntemin işe yaramadığını gösteren çalışmalar ise çoğu zaman çekmecelerde kalır. Akademik kariyeri büyük ölçüde yayın sayısına bağlı olan araştırmacılar da bu nedenle dikkat çekici sonuçlar elde etme baskısı hisseder. Az sayıda katılımcıyla yapılan çalışmalar ise tesadüfi sonuçları gerçek bir etki gibi gösterebilir.\n\nÖnemle belirtmek gerekir ki bu kriz, bilimin güvenilmez olduğu anlamına gelmez. Aksine, hataların başka bilim insanları tarafından fark edilmesi, bilimin kendini düzelten bir sistem olduğunu gösterir. Nitekim bilim dünyası bu soruna karşı önlemler almaya başladı. Bazı dergiler, araştırmacıların çalışmaya başlamadan önce yöntemlerini ve hipotezlerini kaydettirmesini istiyor; böylece sonuç ne olursa olsun makale yayımlanabiliyor. Araştırma verilerinin herkese açık paylaşılması da giderek yaygınlaşıyor.\n\nUzmanlar, medyanın da bu konuda sorumluluk taşıdığını hatırlatıyor. Tek bir araştırmaya dayanan «Kahve ömrü uzatıyor» ya da «Çikolata zayıflatıyor» gibi haber başlıkları, sonraki çalışmalarla çürütüldüğünde bilime duyulan güveni zedeleyebiliyor.",
+      "qs": [
+       {
+        "q": "Metne göre bir bulgu ne zaman bilimsel bilgi olarak kabul edilir?",
+        "o": [
+         "Başka araştırmacılar aynı yöntemle tekrarladığında da aynı sonuç elde edilirse",
+         "Ünlü bir dergide yayımlandığında",
+         "Çok sayıda bilim insanı tarafından okunduğunda",
+         "Medyada geniş yer bulduğunda"
+        ],
+        "a": 0,
+        "e": "«Bir bulgu ancak bu şekilde doğrulandığında bilimsel bilgi olarak kabul edilir»: A."
+       },
+       {
+        "q": "Aşağıdakilerden hangisi metinde krizin nedenleri arasında sayılmamıştır?",
+        "o": [
+         "Dergilerin şaşırtıcı sonuçları tercih etmesi",
+         "Araştırmacıların hissettiği yayın baskısı",
+         "Az katılımcıyla yapılan çalışmalar",
+         "Laboratuvar cihazlarının eski olması"
+        ],
+        "a": 3,
+        "e": "Eski jihozlar haqida matnda gap yoʻq: D."
+       },
+       {
+        "q": "Yazara göre tekrarlanabilirlik krizi neyi göstermektedir?",
+        "o": [
+         "Bilimin tamamen güvenilmez olduğunu",
+         "Psikolojinin bir bilim olmadığını",
+         "Bilimin kendi hatalarını düzeltebilen bir sistem olduğunu",
+         "Dergilerin artık makale yayımlamaması gerektiğini"
+        ],
+        "a": 2,
+        "e": "«Bilimin kendini düzelten bir sistem olduğunu gösterir»: C."
+       },
+       {
+        "q": "Bazı dergilerin aldığı önlem nedir?",
+        "o": [
+         "Yalnızca olumlu sonuçları yayımlamak",
+         "Araştırmacılardan yöntem ve hipotezlerini çalışmadan önce kaydettirmelerini istemek",
+         "Az katılımcılı çalışmaları ödüllendirmek",
+         "Araştırma verilerini gizli tutmak"
+        ],
+        "a": 1,
+        "e": "«Çalışmaya başlamadan önce yöntemlerini ve hipotezlerini kaydettirmesini istiyor»: B."
+       },
+       {
+        "q": "Tekrarlanamayan araştırmalara özellikle psikoloji ve tıp alanında rastlanmıştır.",
+        "a": 0,
+        "e": "Doğru: birinchi xatboshida aytilgan."
+       },
+       {
+        "q": "Bir yöntemin işe yaramadığını gösteren çalışmalar genellikle daha az yayımlanır.",
+        "a": 0,
+        "e": "Doğru: «çoğu zaman çekmecelerde kalır»."
+       },
+       {
+        "q": "Az katılımcıyla yapılan çalışmalar daha güvenilir sonuçlar verir.",
+        "a": 1,
+        "e": "Yanlış: tasodifiy natijani haqiqiy taʼsir kabi koʻrsatishi mumkin."
+       },
+       {
+        "q": "Tekrarlanabilirlik krizini ilk kez bir gazeteci fark etmiştir.",
+        "a": 2,
+        "e": "Verilmemiş: krizni kim birinchi payqagani aytilmagan."
+       },
+       {
+        "q": "Uzmanlara göre medyanın, bilime duyulan güven üzerinde hiçbir etkisi yoktur.",
+        "a": 1,
+        "e": "Yanlış: tekshirilmagan sarlavhalar ishonchga putur yetkazadi."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Açık Bilim: Bilginin Duvarlarını Yıkmak",
+      "text": "A) Kamu kaynaklarıyla finanse edilen araştırmaların sonuçları, çoğu zaman yalnızca yüksek abonelik ücretleri ödeyen kurumların erişebildiği dergilerde yayımlanır. Böylece vergileriyle bu araştırmaları destekleyen yurttaşlar, ortaya çıkan bilgiye ulaşmak için bir kez daha ödeme yapmak zorunda kalır. Açık bilim hareketi, bu çelişkiye bir tepki olarak doğdu.\n\nB) Açık bilim yalnızca makalelere ücretsiz erişimden ibaret değildir. Araştırmada kullanılan ham verilerin, analiz yöntemlerinin ve hatta başarısız deneylerin de paylaşılmasını savunur. Bu sayede başka araştırmacılar sonuçları denetleyebilir, aynı veriyi farklı sorular için kullanabilir ve aynı deneyi gereksiz yere tekrarlamaktan kurtulur.\n\nC) Açıklığın somut yararları, özellikle salgın dönemlerinde belirgin biçimde görüldü. Bir virüsün genetik dizilimi birkaç gün içinde dünyanın dört bir yanındaki laboratuvarlarla paylaşıldığında, teşhis testleri ve tedavi çalışmaları eşi görülmemiş bir hızla başladı. Bilginin serbestçe dolaşması, bilim insanları arasında rekabet yerine iş birliğini öne çıkardı.\n\nD) Yine de açık bilimin önünde ciddi engeller bulunuyor. Makaleleri ücretsiz erişime açmanın maliyeti çoğu zaman yazarlara yükleniyor; bu da kaynakları kısıtlı ülkelerdeki araştırmacıları dezavantajlı duruma düşürüyor. Ayrıca hasta bilgileri gibi hassas verilerin paylaşılması, kişisel mahremiyetin korunması açısından dikkatli düzenlemeler gerektiriyor.\n\nE) Belki de en büyük engel, akademik dünyanın ödül sisteminde yatıyor. Araştırmacılar hâlâ büyük ölçüde saygın dergilerde yayımladıkları makalelerle değerlendiriliyor; veri paylaşmak ya da başkalarının çalışmalarını tekrarlamak ise kariyerlerine pek katkı sağlamıyor. Açık bilimin gerçek anlamda yaygınlaşması, bilim insanlarının nasıl değerlendirildiğine dair köklü bir değişimi gerektiriyor.",
+      "qs": [
+       {
+        "q": "A paragrafında sözü edilen «çelişki» nedir?",
+        "o": [
+         "Bilim insanlarının makalelerini yayımlamak istememesi",
+         "Dergilerin çok az makale kabul etmesi",
+         "Araştırmaları vergileriyle destekleyen yurttaşların sonuçlara ulaşmak için yeniden ödeme yapması",
+         "Kamu kaynaklarının yalnızca özel şirketlere ayrılması"
+        ],
+        "a": 2,
+        "e": "Soliq toʻlab tadqiqotni moliyalagan fuqaro natijani oʻqish uchun yana pul toʻlaydi: C."
+       },
+       {
+        "q": "B paragrafına göre ham verilerin paylaşılmasının yararlarından biri hangisidir?",
+        "o": [
+         "Başka araştırmacıların sonuçları denetleyebilmesi",
+         "Makalelerin daha kısa yazılması",
+         "Deneylerin daha pahalıya mal olması",
+         "Dergilerin abonelik ücretlerini artırması"
+        ],
+        "a": 0,
+        "e": "«Başka araştırmacılar sonuçları denetleyebilir»: A."
+       },
+       {
+        "q": "Yazara göre açık bilimin yaygınlaşması için en çok neye ihtiyaç vardır?",
+        "o": [
+         "Daha fazla dergi kurulmasına",
+         "Hassas verilerin tamamen gizli tutulmasına",
+         "Laboratuvar sayısının artırılmasına",
+         "Bilim insanlarını değerlendirme biçiminin köklü olarak değişmesine"
+        ],
+        "a": 3,
+        "e": "«Bilim insanlarının nasıl değerlendirildiğine dair köklü bir değişimi gerektiriyor»: D."
+       },
+       {
+        "q": "Ücretsiz yayın masraflarının yazarlara yüklenmesi, kaynakları kısıtlı ülkelerdeki bilim insanlarını zor durumda bırakmaktadır.",
+        "a": 3,
+        "e": "D xatbosh — toʻsiqlar."
+       },
+       {
+        "q": "Başarısız deneylerin de paylaşılması, aynı deneylerin boşuna tekrarlanmasını önler.",
+        "a": 1,
+        "e": "B xatbosh — ochiq ilmning mazmuni."
+       },
+       {
+        "q": "Veri paylaşmanın akademik kariyere katkısı sınırlı kalmaktadır.",
+        "a": 4,
+        "e": "E xatbosh — mukofot tizimi. Ortiqcha: A va C."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Katıldığınız bir etkinliğin düzenleyicilerinden e-posta aldınız:\n\n«Değerli Ziyaretçimiz,\n\nGeçen hafta sonu düzenlediğimiz ‘Bilim Şenliği’ne katıldığınız için teşekkür ederiz.\n\nBu yıl şenliğimizi ilk kez açık havada, şehir parkında düzenledik. Bazı ziyaretçilerimiz atölyelerin çok kalabalık olduğunu, bazı deney gösterilerinin ise iyi duyulmadığını bildirdi. Siz şenlikte neler yaşadınız? Hangi etkinlikleri beğendiniz, gelecek yıl neleri değiştirmemizi istersiniz?\n\nSaygılarımızla,\nŞehir Bilim Merkezi Etkinlik Ekibi»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Doʻstga xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Doʻstingiz Deniz’ga xat yozib, «Bilim Şenliği»da nimalar boʻlganini, nima yoqqanini aytib bering va keyingi yili birga borishni taklif qiling (taxminan 50 soʻz).",
+      "tr": "Arkadaşınız Deniz’e bir mektup yazınız. Bilim Şenliği’nde neler yaşadığınızı ve neleri beğendiğinizi anlatınız; gelecek yıl birlikte gitmeyi öneriniz.",
+      "m": "Merhaba Deniz! Geçen hafta sonu şehir parkındaki Bilim Şenliği’ne gittim. Robot atölyesine katıldım ve kendi elimle küçük bir robot yaptım. En çok gökyüzü gösterisini beğendim. Ama atölyeler çok kalabalıktı, bu yüzden biraz sırada bekledim. Gelecek yıl birlikte gidelim mi? Eminim sen de benim gibi çok eğlenirsin. Biletler de ucuzdu. Görüşmek üzere!",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|deniz"
+       ],
+       [
+        "Nima boʻldi",
+        "gittim|katıldım|yaptım|izledim|gördüm"
+       ],
+       [
+        "Yoqqan narsa",
+        "beğendim|sevdim|güzel|eğlenceli|harika"
+       ],
+       [
+        "Taklif",
+        "birlikte|gidelim|gelir misin|ister misin|beraber"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Bilim markazining tadbirlar jamoasiga rasmiy xat yozing: qaysi tadbirlar yoqqanini, qanday muammolar boʻlganini aytib, keyingi yil uchun takliflar bering (120–150 soʻz).",
+      "tr": "Şehir Bilim Merkezi Etkinlik Ekibine bir mektup yazınız. Beğendiğiniz etkinlikleri ve yaşadığınız sorunları anlatınız; gelecek yıl için önerilerde bulununuz.",
+      "m": "Sayın Şehir Bilim Merkezi Etkinlik Ekibi,\n\nE-postanız için teşekkür ederim. Bilim Şenliği’ne on yaşındaki oğlumla birlikte katıldık ve genel olarak çok memnun kaldık.\n\nÖzellikle robot atölyesi ve akşamki gökyüzü gözlemi harikaydı. Gönüllü üniversite öğrencilerinin her soruyu sabırla cevaplaması da oğlumun bilime olan ilgisini artırdı. Oğlum eve döndüğünde kendi deneylerini yapmak istediğini söyledi.\n\nBununla birlikte bazı sorunlar yaşadık. Robot atölyesine girebilmek için bir saatten fazla sırada bekledik. Ayrıca kimya gösterisinde ses sistemi yetersizdi; arka sıralarda oturanlar hiçbir şey duyamadı. Parkta dinlenmek için oturacak gölge bir yer de yoktu.\n\nGelecek yıl atölyeler için internetten saatli kayıt sistemi kurulmasını öneriyorum. Gösteriler için daha güçlü hoparlörler kullanılabilir ve dinlenme alanlarına tente kurulabilir. Böylece hem bekleme süreleri kısalacak hem de ziyaretçiler etkinliklerden çok daha fazla yararlanacaktır.\n\nŞenliğin her yıl düzenlenmesini dilerim.\n\nSaygılarımla,\nCan Yıldız",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|ekibi"
+       ],
+       [
+        "Yoqqan tadbirlar",
+        "harika|memnun|beğendim|başarılı|ilgi"
+       ],
+       [
+        "Muammolar",
+        "ne yazık ki|maalesef|bununla birlikte|sorun|bekledik|yetersiz|kalabalık"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|kurulabilir|kullanılabilir"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Fan haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Davlatlar koinot tadqiqotlariga katta pul ajratishi kerakmi yoki bu mablagʻ Yerdagi muammolarga sarflanishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Bilimi ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Devletler uzay araştırmalarına büyük bütçeler ayırmalı mı, yoksa bu kaynaklar dünyadaki sorunlara mı harcanmalı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Uzaya harcanan para boşa mı gidiyor?\n\nMerhaba arkadaşlar! Bir fizik öğretmeni olarak bu konuda ben de fikrimi paylaşmak istiyorum.\n\nİlk bakışta, dünyada hâlâ açlık ve yoksulluk varken uzaya milyarlarca harcamak yanlış görünebilir. Bu parayla okullar, hastaneler ve temiz su kaynakları yapılabileceğini düşünenleri anlıyorum. Ayrıca uzay projeleri çoğu zaman yıllarca sürüyor, çok pahalıya mal oluyor ve sonuçları belirsiz olabiliyor.\n\nAncak bence uzay araştırmaları dünyadaki sorunlardan ayrı değil, aksine onların çözümüne katkı sağlıyor. Örneğin hava durumu tahminleri, orman yangınlarının erken tespiti ve tarımda ürün takibi, uydular sayesinde mümkün oluyor. Kuraklık yaşayan bir bölgedeki çiftçi, uydudan gelen verilerle ne zaman ekim yapacağına karar verebiliyor. Üstelik su arıtma sistemlerinden hafif protezlere kadar pek çok buluş, ilk olarak uzay çalışmaları için geliştirildi.\n\nBunun yanında uzay araştırmaları gençlere ilham veriyor. Pek çok öğrencim, bir roket fırlatışını izledikten sonra fiziğe ilgi duymaya başladı ve mühendis olmaya karar verdi. Bu merak, bir ülkenin geleceği için en değerli yatırımlardan biri.\n\nSonuç olarak, uzay bütçesini tamamen kesmek yerine onu akıllıca kullanmak gerektiğini düşünüyorum. Öncelik, insanların günlük hayatına doğrudan katkı sağlayan projelere verilmeli.\n\nSiz ne düşünüyorsunuz? Uzaya yatırım yapmak sizce bir lüks mü, yoksa bir ihtiyaç mı? Yorumlarda buluşalım!",
+      "need": [
+       [
+        "Mavzu",
+        "uzay|bütçe|araştırma"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|sayesinde|bu yüzden|nedeniyle"
+       ],
+       [
+        "Ikkinchi tomon",
+        "ilk bakışta|öte yandan|buna karşın|ancak|bununla birlikte|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|sizce|yorum|arkadaşlar"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Okulda en sevdiğiniz fen dersi hangisiydi? Neden?",
+        "kw": "fizik|kimya|biyoloji|ders|deney|öğretmen|sevdim|çünkü|laboratuvar|ilginç",
+        "m": "Okulda en sevdiğim ders biyolojiydi. Çünkü canlıların nasıl yaşadığını öğrenmek bana çok ilginç geliyordu. Öğretmenimiz bizi sık sık laboratuvara götürür, mikroskopla yaprakları incelerdik. O günlerden beri doğaya daha dikkatli bakıyorum."
+       },
+       {
+        "q": "Sizce hayatınızı en çok kolaylaştıran icat hangisi?",
+        "kw": "icat|telefon|internet|buzdolabı|çamaşır makinesi|araba|kolaylaştır|zaman|bence|çünkü",
+        "m": "Bence hayatımı en çok kolaylaştıran icat çamaşır makinesi. Annemin anlattığına göre eskiden çamaşırları elle yıkamak bütün bir günü alıyormuş. Şimdi ben bu zamanı kitap okumaya ya da ailemle vakit geçirmeye ayırabiliyorum."
+       },
+       {
+        "q": "Hiç bir bilim müzesini ya da bilim fuarını ziyaret ettiniz mi? Anlatır mısınız?",
+        "kw": "müze|fuar|ziyaret|gittim|gördüm|deney|robot|uzay|çocuk|ilginç|beğendim",
+        "m": "Evet, geçen yıl yeğenimle birlikte bir bilim müzesine gittik. Orada kendi elimizle deneyler yaptık ve kocaman bir dinozor iskeleti gördük. En çok planetaryum gösterisini beğendim; sanki gerçekten uzaydaymışım gibi hissettim."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "labdeney",
+       "dogagozlem"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|laboratuvar|deney|doğa|çocuk|büyüteç|böcek|tüp|önlük|karşılaştır|farklı|birinci|ikinci",
+        "m": "İki resimde de bilimle ilgilenen çocuklar görüyorum. Birinci resimde beyaz önlüklü ve gözlüklü öğrenciler bir laboratuvarda deney yapıyor; ellerinde renkli sıvılarla dolu tüpler var. İkinci resimde ise bir çocuk bahçede elindeki büyüteçle bir yaprağın üzerindeki böceği inceliyor. Birinci resimdeki ortam daha düzenli ve resmî, ikincisi ise daha özgür ve doğal görünüyor."
+       },
+       {
+        "q": "Sizce çocuklar bilimi en iyi nerede öğrenir?",
+        "kw": "çocuk|bilim|öğren|doğa|laboratuvar|deney|merak|gözlem|dokun|bence|çünkü",
+        "m": "Bence çocuklar bilimi en iyi doğada öğrenir. Çünkü orada her şeye dokunabilir, gözlem yapabilir ve kendi sorularını sorabilirler. Merak, bilimin başlangıcıdır. Ama laboratuvar da önemli; çünkü orada bir deneyin nasıl yapılacağını öğrenirler."
+       },
+       {
+        "q": "Okullarda fen dersleri nasıl daha ilgi çekici hâle getirilebilir?",
+        "kw": "okul|fen|ders|deney|gezi|proje|video|soru|uygulama|öğrenci|bence|daha",
+        "m": "Bence fen derslerinde daha çok deney yapılmalı. Öğrenciler yalnızca kitaptan okumak yerine bir şeyi kendi elleriyle denemeli. Ayrıca müzelere ve fabrikalara geziler düzenlenebilir. Öğrencilerin kendi projelerini hazırlaması da derse ilgiyi artırır."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "mucit"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Sizce iyi bir mucidin hangi özellikleri olmalı?",
+         "Çocukken bir şey icat etmeyi ya da yapmayı denediniz mi?",
+         "Gençleri bilim ve teknolojiye yönlendirmek için neler yapılabilir?"
+        ],
+        "kw": "mucit|icat|robot|merak|sabır|hata|dene|çocukken|yaptım|atölye|okul|destek|proje|genç|ilham",
+        "m": "Resimde evinin garajını küçük bir atölyeye dönüştürmüş genç bir kız görüyorum. Masasında kablolar, aletler ve yarım kalmış bir robot var; gözlerinde büyük bir heyecan ve merak okunuyor. Bence iyi bir mucidin en önemli özelliği meraktır. Etrafındaki sorunları fark etmeli ve onlara çözüm aramalı. Bunun yanında sabırlı olmalı, çünkü bir buluş ilk denemede nadiren başarılı olur. Hatalardan korkmamak ve onlardan bir şeyler öğrenmek de çok önemli. Ben çocukken karton kutulardan ve eski oyuncak parçalarından bir araba yapmayı denemiştim. Arabam hiç çalışmadı, ama onu yaparken çok şey öğrendim ve babam bana her parçanın ne işe yaradığını anlattı. Bence gençleri bilime yönlendirmek için okullarda daha çok uygulamalı atölye olmalı. Bilim fuarları ve yarışmalar da onlara kendilerini gösterme fırsatı verir. Ayrıca başarılı bilim insanlarının hikâyeleri gençlere ilham verebilir. En önemlisi de ailelerin, çocuklarının sorularını sabırla cevaplaması ve meraklarını desteklemesi."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Genetiği değiştirilmiş gıdaların üretimi ve satışı serbest bırakılmalı mı?»",
+        "pro": [
+         "Kuraklığa ve hastalıklara dayanıklı ürünler açlıkla mücadeleye katkı sağlar.",
+         "Daha az ilaç kullanımı gerektirerek doğayı korur.",
+         "Besin değeri artırılmış ürünler sağlığa yararlı olabilir."
+        ],
+        "con": [
+         "Uzun vadeli sağlık etkileri henüz tam olarak bilinmiyor.",
+         "Biyolojik çeşitliliği azaltabilir.",
+         "Tohum üretimi birkaç büyük şirketin tekeline girebilir."
+        ],
+        "kw": "genetik|gıda|ürün|kuraklık|açlık|ilaç|sağlık|risk|çeşitlilik|şirket|tohum|denetim|etiket|bence|öte yandan",
+        "m": "Genetiği değiştirilmiş gıdalar, bilimin sunduğu fırsatlarla taşıdığı riskler arasındaki dengeyi sorgulatan tartışmalı bir konu. Bu ürünlerin serbest bırakılmasını savunanlar, kuraklığa ve hastalıklara dayanıklı bitkilerin açlıkla mücadelede büyük bir rol oynayabileceğini söylüyor. Gerçekten de iklim değişikliği nedeniyle pek çok bölgede hasat azalırken, daha az suyla yetişebilen ürünler hayati önem taşıyabilir. Ayrıca zararlılara dayanıklı bitkiler daha az tarım ilacı gerektirdiği için doğanın korunmasına da katkı sağlayabilir. Öte yandan karşı çıkanların kaygıları da göz ardı edilemez. Bu ürünlerin insan sağlığı üzerindeki uzun vadeli etkileri henüz tam olarak bilinmiyor. Tek tip ürünlerin yaygınlaşması biyolojik çeşitliliği azaltabilir. Belki de en önemlisi, patentli tohumların birkaç büyük şirketin elinde toplanması, küçük çiftçileri bu şirketlere bağımlı hâle getirebilir. Bana göre bu ürünleri tamamen yasaklamak da tamamen serbest bırakmak da doğru değil. Her ürün bağımsız bilim insanlarınca ayrı ayrı test edilmeli, tüketicilerin bilinçli seçim yapabilmesi için ürünler açıkça etiketlenmeli. Kısacası bilimden korkmak yerine, onu sıkı bir denetimle kullanmak gerekiyor."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "tr": "10. Bilet",
+   "uz": "10-bilet · Aqlli shahar",
+   "l": {
+    "min": 40,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Çünkü metro hem daha hızlı hem de daha ucuz.",
+         "Arabamı geçen yıl aldım.",
+         "İş yerim şehir merkezinde."
+        ],
+        "a": 0,
+        "e": "Savol: «Neden artık işe arabayla gitmiyorsun?» (nega endi ishga mashinada bormaysan?) — sabab: metro tezroq va arzonroq: A.",
+        "audio": {
+         "cast": {
+          "Ayşe": "f"
+         },
+         "lines": [
+          [
+           "Ayşe",
+           "Neden artık işe arabayla gitmiyorsun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Dolap dedemden kaldı.",
+         "Odam oldukça küçük.",
+         "Hayır, boyayıp balkonda kullanacağım."
+        ],
+        "a": 2,
+        "e": "Savol: «Bu eski dolabı atacak mısın?» (bu eski shkafni tashlab yuborasanmi?) — C: yoʻq, boʻyab, balkonda ishlataman.",
+        "audio": {
+         "cast": {
+          "Can": "m"
+         },
+         "lines": [
+          [
+           "Can",
+           "Bu eski dolabı atacak mısın?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Plastikleri ayrı topluyoruz.",
+         "Apartmanın girişinde, asansörün yanında.",
+         "Her salı toplanıyor."
+        ],
+        "a": 1,
+        "e": "Savol: «Geri dönüşüm kutuları nerede?» (qayta ishlash qutilari qayerda?) — joy: kirish yoʻlagida, lift yonida: B.",
+        "audio": {
+         "cast": {
+          "Oya": "f"
+         },
+         "lines": [
+          [
+           "Oya",
+           "Geri dönüşüm kutuları nerede?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Evet, ama önce mahallemize şarj istasyonu kurulmasını bekliyorum.",
+         "Arabalar çok hızlı gidiyor.",
+         "Ehliyetimi on yıl önce aldım."
+        ],
+        "a": 0,
+        "e": "Savol: «Elektrikli araba almayı düşünüyor musun?» — A: ha, lekin avval mahallamizga quvvatlash shoxobchasi qurilishini kutyapman.",
+        "audio": {
+         "cast": {
+          "Cem": "m"
+         },
+         "lines": [
+          [
+           "Cem",
+           "Elektrikli araba almayı düşünüyor musun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Domates salatasını çok severim.",
+         "Oldu, hem de marketten aldıklarımızdan çok daha lezzetli.",
+         "Tohumları ilkbaharda ektim."
+        ],
+        "a": 1,
+        "e": "Savol: «Bahçede yetiştirdiğin domatesler oldu mu?» (bogʻda oʻstirgan pomidoring pishdimi?) — B: pishdi, doʻkondagidan ancha mazali.",
+        "audio": {
+         "cast": {
+          "Ece": "f"
+         },
+         "lines": [
+          [
+           "Ece",
+           "Bahçede yetiştirdiğin domatesler oldu mu?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Faturayı internetten ödedim.",
+         "Fatura her ayın beşinde geliyor.",
+         "Bütün lambaları tasarruflu ampullerle değiştirdik."
+        ],
+        "a": 2,
+        "e": "Savol: «Bu ay elektrik faturası neden bu kadar düşük geldi?» (bu oy elektr hisobi nega bunchalik kam?) — sabab: barcha lampalarni tejamkor lampochkalarga almashtirdik: C.",
+        "audio": {
+         "cast": {
+          "Tolga": "m"
+         },
+         "lines": [
+          [
+           "Tolga",
+           "Bu ay elektrik faturası neden bu kadar düşük geldi?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Pazar her cumartesi kuruluyor.",
+         "Çantamı annem dikti.",
+         "Plastik poşet kullanmak istemiyorum."
+        ],
+        "a": 2,
+        "e": "Savol: «Pazara giderken neden yanına bez çanta alıyorsun?» (bozorga nega mato sumka olib ketasan?) — sabab: plastik paket ishlatmoqchi emasman: C.",
+        "audio": {
+         "cast": {
+          "Gül": "f"
+         },
+         "lines": [
+          [
+           "Gül",
+           "Pazara giderken neden yanına bez çanta alıyorsun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Harika, her yere yürüyerek gidebiliyorum.",
+         "Geçen ay taşındık.",
+         "Mahallenin adını hatırlamıyorum."
+        ],
+        "a": 0,
+        "e": "Savol: «Yeni mahallen yaşamak için nasıl?» (yangi mahallang yashash uchun qanday?) — A: ajoyib, hamma joyga piyoda bora olaman.",
+        "audio": {
+         "cast": {
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Kaan",
+           "Yeni mahallen yaşamak için nasıl?"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "d": "Shahardagi velosiped ijarasi tizimi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "audio": {
+       "cast": {
+        "Sunucu": "f"
+       },
+       "lines": [
+        [
+         "Sunucu",
+         "Belediyemizin geçen bahar başlattığı bisiklet paylaşım sistemi, ilk yılını geride bıraktı."
+        ],
+        [
+         "Sunucu",
+         "Şehrin farklı noktalarındaki altmış istasyonda toplam bin iki yüz bisiklet bulunuyor; bunların üçte biri elektrikli."
+        ],
+        [
+         "Sunucu",
+         "Kullanıcılar, telefonlarındaki uygulamayla istedikleri istasyondan bir bisiklet alıp başka bir istasyona bırakabiliyor."
+        ],
+        [
+         "Sunucu",
+         "İlk yarım saat ücretsiz; sonraki her yarım saat için küçük bir ücret alınıyor. Öğrenciler ve altmış beş yaş üstündekiler ise yüzde elli indirimden yararlanıyor."
+        ],
+        [
+         "Sunucu",
+         "Belediyenin açıkladığı verilere göre sistem bir yılda yaklaşık dokuz yüz bin kez kullanıldı. Kullanıcıların çoğu bisikleti işe ya da okula gitmek için tercih ediyor."
+        ],
+        [
+         "Sunucu",
+         "Yetkililer, en büyük sorunun bazı mahallelerde bisiklet yolu bulunmaması olduğunu belirtiyor; bu yüzden gelecek yıl kırk kilometrelik yeni bisiklet yolu yapılacak."
+        ],
+        [
+         "Sunucu",
+         "Kış aylarında ise kullanımın yarı yarıya düştüğü görüldü."
+        ],
+        [
+         "Sunucu",
+         "Belediye, yeni istasyonlar kurmadan önce mevcut istasyonların kullanımını ayrıntılı olarak inceleyeceğini açıkladı."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Bisiklet paylaşım sistemi yaklaşık bir yıl önce başlatılmıştır.",
+        "a": 0,
+        "e": "Doğru: «ilk yılını geride bıraktı»."
+       },
+       {
+        "q": "Sistemdeki bisikletlerin hepsi elektriklidir.",
+        "a": 1,
+        "e": "Yanlış: faqat uchdan biri elektrli."
+       },
+       {
+        "q": "Bisiklet, alındığı istasyondan farklı bir istasyona bırakılabilir.",
+        "a": 0,
+        "e": "Doğru: istalgan boshqa stansiyaga."
+       },
+       {
+        "q": "Öğrenciler bisikletleri indirimli kullanabilmektedir.",
+        "a": 0,
+        "e": "Doğru: talabalar va 65 yoshdan kattalarga 50% chegirma."
+       },
+       {
+        "q": "Kullanıcıların çoğu bisikleti yalnızca hafta sonları gezmek için kullanmaktadır.",
+        "a": 1,
+        "e": "Yanlış: koʻpchilik ishga yoki oʻqishga borish uchun."
+       },
+       {
+        "q": "Belediye gelecek ay hemen yeni istasyonlar kuracaktır.",
+        "a": 1,
+        "e": "Yanlış: avval mavjud stansiyalardan foydalanishni oʻrganadi."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Toʻrt kishining hayot tarzidagi oʻzgarishlar haqidagi hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "o": [
+       "Toplu taşımanın eksiklikleri",
+       "Onarmanın keyfini yeniden keşfetmek",
+       "Mahallede başlayan bir paylaşım",
+       "Organik gıdaların yüksek fiyatı",
+       "Az eşyayla yaşamanın getirdiği özgürlük",
+       "Evde enerji tasarrufu için teknoloji"
+      ],
+      "audio": {
+       "cast": {
+        "Selma": "f",
+        "Emre": "m",
+        "Ece": "f",
+        "Can": "m"
+       },
+       "lines": [
+        [
+         "Selma",
+         "Eskiden bir şey bozulduğunda hiç düşünmeden yenisini alırdım. Geçen yıl tost makinem bozulunca bir arkadaşım beni mahalledeki tamir kafeye götürdü. Gönüllü bir usta, makineyi benimle birlikte açtı ve yalnızca bir kablonun koptuğunu gösterdi. On dakikada tamir ettik. Şimdi her ay oraya gidiyorum; bir şeyi kendi ellerimle onarmanın verdiği mutluluğu hiçbir alışveriş vermiyor."
+        ],
+        [
+         "Emre",
+         "Üç yıl önce iş için küçük bir daireye taşınmak zorunda kaldım ve eşyalarımın yarısından fazlasını bağışladım. Başta çok zorlandım, ama zamanla fark ettim ki o eşyaların çoğunu yıllardır kullanmıyormuşum. Şimdi evi temizlemek on dakika sürüyor, para biriktirebiliyorum ve hafta sonlarımı alışveriş merkezlerinde değil, doğada geçiriyorum. Kendimi hiç bu kadar hafif hissetmemiştim."
+        ],
+        [
+         "Ece",
+         "Apartmanımızda herkesin evinde bir matkap vardı, ama hepsi yılda belki bir kez kullanılıyordu. Ben de komşulara bir mesaj grubu kurmayı önerdim. Artık matkaptan merdivene, çadırdan dikiş makinesine kadar her şeyi birbirimizden ödünç alıyoruz. En güzeli de yıllardır selamlaşmadığımız komşularla dost olmamız oldu."
+        ],
+        [
+         "Can",
+         "Kışın ısınma faturalarımız çok yüksek geliyordu. Geçen sonbahar evimize akıllı bir termostat taktırdık. Telefonla kontrol edebiliyorum; evde kimse yokken ısıyı otomatik olarak düşürüyor, biz eve dönmeden yarım saat önce de odaları ısıtıyor. Ayrıca prizlere taktığımız küçük cihazlar, hangi aletin ne kadar elektrik harcadığını gösteriyor. Bu kış faturamız neredeyse üçte bir azaldı."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "1. konuşmacı (Selma)",
+        "a": 1,
+        "e": "Buzilgan tost pechini taʼmirlash kafesida tuzatib, taʼmirlash zavqini topgan: B."
+       },
+       {
+        "q": "2. konuşmacı (Emre)",
+        "a": 4,
+        "e": "Buyumlarining yarmidan koʻpini tarqatib, oʻzini yengil his qiladi: E."
+       },
+       {
+        "q": "3. konuşmacı (Ece)",
+        "a": 2,
+        "e": "Qoʻshnilar guruhi — parma, narvon, chodirni bir-biridan qarzga olishadi: C."
+       },
+       {
+        "q": "4. konuşmacı (Can)",
+        "a": 5,
+        "e": "Aqlli termostat va rozetka qurilmalari hisobni kamaytirgan: F. Ortiqcha: A va D."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "d": "«Yashil mahalla» boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "map": {
+       "w": 370,
+       "h": 200,
+       "gate": {
+        "t": "Giriş",
+        "x": 282,
+        "y": 2,
+        "w": 76,
+        "h": 16
+       },
+       "paths": [
+        [
+         320,
+         18,
+         320,
+         120
+        ],
+        [
+         320,
+         120,
+         12,
+         120
+        ],
+        [
+         160,
+         120,
+         160,
+         12
+        ],
+        [
+         160,
+         120,
+         160,
+         194
+        ]
+       ],
+       "marks": [
+        {
+         "t": "Durak",
+         "x": 346,
+         "y": 118,
+         "r": 13
+        }
+       ],
+       "boxes": [
+        {
+         "l": "A",
+         "x": 334,
+         "y": 24,
+         "w": 30,
+         "h": 80
+        },
+        {
+         "l": "B",
+         "x": 236,
+         "y": 24,
+         "w": 70,
+         "h": 82
+        },
+        {
+         "l": "C",
+         "x": 20,
+         "y": 14,
+         "w": 126,
+         "h": 44
+        },
+        {
+         "l": "D",
+         "x": 20,
+         "y": 66,
+         "w": 126,
+         "h": 40
+        },
+        {
+         "l": "E",
+         "x": 176,
+         "y": 134,
+         "w": 130,
+         "h": 58
+        },
+        {
+         "l": "F",
+         "x": 20,
+         "y": 134,
+         "w": 126,
+         "h": 58
+        },
+        {
+         "l": "G",
+         "x": 334,
+         "y": 140,
+         "w": 30,
+         "h": 52
+        },
+        {
+         "l": "H",
+         "x": 176,
+         "y": 24,
+         "w": 48,
+         "h": 82
+        }
+       ]
+      },
+      "audio": {
+       "cast": {
+        "Selin Hanım": "f"
+       },
+       "lines": [
+        [
+         "Selin Hanım",
+         "Yeşil Mahalle’ye hoş geldiniz! Şu anda kuzeydoğudaki girişteyiz. Buradan güneye doğru yürüyerek turumuza başlayacağız."
+        ],
+        [
+         "Selin Hanım",
+         "Güneye yürürken sağınızda gördüğünüz bina geri dönüşüm merkezi. Mahallede toplanan bütün atıklar burada ayrıştırılıyor."
+        ],
+        [
+         "Selin Hanım",
+         "Yol batıya döndüğünde, köşede solunuzda kalan geniş alan topluluk bahçesi. Mahalle sakinleri burada birlikte sebze yetiştiriyor."
+        ],
+        [
+         "Selin Hanım",
+         "Batıya devam edip kavşağa geldiğimizde kuzeye, yani sağa dönüyoruz. Döner dönmez sağınızdaki dar bina elektrikli araç şarj istasyonu."
+        ],
+        [
+         "Selin Hanım",
+         "Bu yolun sonuna kadar yürüyün; yolun bittiği yerde solunuzdaki bina enerji müzesi."
+        ],
+        [
+         "Selin Hanım",
+         "Son olarak kavşağa geri dönüp güneye devam edin. Döner dönmez sağınızdaki bina paylaşım kütüphanesi; burada kitapların yanında matkap ve merdiven gibi aletler de ödünç alınabiliyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Geri dönüşüm merkezi",
+        "a": 1,
+        "e": "Kirishdan janubga yurganda oʻngdagi (gʻarbdagi) bino: B. A — chapda."
+       },
+       {
+        "q": "Topluluk bahçesi",
+        "a": 4,
+        "e": "Yoʻl gʻarbga burilganda burchakda chapdagi (janubdagi) maydon: E."
+       },
+       {
+        "q": "Şarj istasyonu",
+        "a": 7,
+        "e": "Chorrahadan shimolga (oʻngga) burilganda darhol oʻngdagi tor bino: H."
+       },
+       {
+        "q": "Enerji müzesi",
+        "a": 2,
+        "e": "Shu yoʻlning oxirida chapdagi (gʻarbdagi) bino: C. D — undan oldin."
+       },
+       {
+        "q": "Paylaşım kütüphanesi",
+        "a": 5,
+        "e": "Chorrahadan janubga burilganda darhol oʻngdagi (gʻarbdagi) bino: F. Ortiqcha: A, D, G."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Güneş panellerinin maliyeti nasıl karşılanacaktır?",
+        "o": [
+         "Tamamı apartman sakinleri tarafından tek seferde",
+         "Yarısı belediye tarafından, kalanı taksitle",
+         "Tamamı bir enerji şirketi tarafından"
+        ],
+        "a": 1,
+        "e": "«Belediye yarısını karşılıyor, kalanını da on iki ay taksitle ödeyeceğiz»: B.",
+        "h": "1-suhbat · Uy-joy yigʻilishi",
+        "audio": {
+         "cast": {
+          "Leyla": "f",
+          "Burak": "m"
+         },
+         "lines": [
+          [
+           "Leyla",
+           "Burak Bey, dünkü toplantıya gelemediniz; size alınan kararları anlatayım. Çatıya güneş panelleri kurulmasına oy çokluğuyla karar verdik."
+          ],
+          [
+           "Burak",
+           "Maliyeti ne kadar olacak? Açıkçası bu aralar bütçem biraz sıkışık."
+          ],
+          [
+           "Leyla",
+           "Merak etmeyin. Belediye yarısını karşılıyor, kalanını da on iki ay taksitle ödeyeceğiz. Hesaplarımıza göre ortak alanların elektrik faturası neredeyse sıfırlanacak; yani paneller kendini dört yılda amorti edecek."
+          ],
+          [
+           "Burak",
+           "Güzel haber. Peki bodrumdaki o eski kazan ne olacak?"
+          ],
+          [
+           "Leyla",
+           "Onu da konuştuk. Kazanı değiştirmek yerine önce binanın dış cephesine yalıtım yapılmasına karar verdik; çünkü ısının büyük kısmı duvarlardan kaçıyor."
+          ],
+          [
+           "Burak",
+           "Mantıklı. Bir önerim var: bahçeye bisiklet park yeri de yapılabilir mi? Artık işe bisikletle gidiyorum."
+          ],
+          [
+           "Leyla",
+           "Çok iyi fikir. Bir sonraki toplantıda gündeme alalım."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Yönetim, kazanı değiştirmek yerine neye karar vermiştir?",
+        "o": [
+         "Yeni bir doğal gaz hattı çekilmesine",
+         "Bisiklet park yeri yapılmasına",
+         "Dış cepheye yalıtım yapılmasına"
+        ],
+        "a": 2,
+        "e": "«Önce binanın dış cephesine yalıtım yapılmasına karar verdik»: C. B — Burakning taklifi, hali qaror emas."
+       },
+       {
+        "q": "Oya’nın sözünü ettiği uygulama ne işe yaramaktadır?",
+        "o": [
+         "Satılamayan yiyeceklerin gün sonunda ucuza satılmasını sağlar.",
+         "Evdeki yiyeceklerin son kullanma tarihini hatırlatır.",
+         "Yemek tarifleri önerir."
+        ],
+        "a": 0,
+        "e": "«Gün sonunda satamadıkları yiyecekleri yarı fiyatına bu uygulamadan satıyormuş»: A.",
+        "h": "2-suhbat · Oziq-ovqat isrofi",
+        "audio": {
+         "cast": {
+          "Oya": "f",
+          "Cem": "m"
+         },
+         "lines": [
+          [
+           "Oya",
+           "Cem, bu ekmekleri yine mi atıyorsun? Geçen hafta da yarım tencere yemek çöpe gitti."
+          ],
+          [
+           "Cem",
+           "Ne yapayım, bozulmuşlar. Ama haklısın, hep ihtiyacımızdan fazlasını alıyoruz."
+          ],
+          [
+           "Oya",
+           "Bir arkadaşım bir uygulamadan bahsetti. Fırınlar ve restoranlar gün sonunda satamadıkları yiyecekleri yarı fiyatına bu uygulamadan satıyormuş."
+          ],
+          [
+           "Cem",
+           "Güzel fikir, ama asıl sorun bizim alışkanlıklarımız. Markete aç karnına gidip ne görürsek alıyoruz; plan diye bir şey yok."
+          ],
+          [
+           "Oya",
+           "O zaman şöyle yapalım: haftalık bir yemek planı hazırlayıp markete listeyle gidelim. Artan yemekleri de dondurucuya koyarız."
+          ],
+          [
+           "Cem",
+           "Anlaştık. Ekmekleri de dilimleyip dondururuz, her sabah ihtiyacımız kadarını çıkarırız."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Cem’e göre asıl sorun nedir?",
+        "o": [
+         "Fırınlardaki ekmeklerin pahalı olması",
+         "Dondurucularının çok küçük olması",
+         "Plansız ve gereğinden fazla alışveriş yapmaları"
+        ],
+        "a": 2,
+        "e": "«Asıl sorun bizim alışkanlıklarımız… plan diye bir şey yok»: C."
+       },
+       {
+        "q": "Kaan Bey’e göre akıllı şehir nedir?",
+        "o": [
+         "Her sokağında kamera bulunan şehir",
+         "Verileri kullanarak yaşayanların hayatını kolaylaştıran şehir",
+         "En yeni teknolojilere en çok parayı harcayan şehir"
+        ],
+        "a": 1,
+        "e": "«Verileri kullanarak yaşayanların hayatını kolaylaştıran şehirdir»: B.",
+        "h": "3-suhbat · Aqlli shahar nima?",
+        "audio": {
+         "cast": {
+          "Sunucu": "f",
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Sunucu",
+           "Kaan Bey, «akıllı şehir» deyince çoğumuzun aklına sensörler ve kameralar geliyor. Sizce akıllı şehir tam olarak nedir?"
+          ],
+          [
+           "Kaan",
+           "Bence teknoloji yalnızca bir araç. Akıllı şehir, verileri kullanarak yaşayanların hayatını kolaylaştıran şehirdir. Örneğin trafik ışıkları kavşaktaki araç yoğunluğuna göre kendini ayarladığında hem bekleme süresi hem de hava kirliliği azalıyor."
+          ],
+          [
+           "Sunucu",
+           "Peki bu kadar veri toplanması mahremiyet açısından endişe verici değil mi?"
+          ],
+          [
+           "Kaan",
+           "Kesinlikle haklı bir endişe. Bu yüzden verilerin kişiyi tanımlamayacak şekilde, yani anonim olarak toplanması ve vatandaşların neyin, neden toplandığını bilmesi gerekiyor."
+          ],
+          [
+           "Sunucu",
+           "Sizce şehirler en çok neye yatırım yapmalı?"
+          ],
+          [
+           "Kaan",
+           "Pahalı teknolojilerden önce iyi bir toplu taşımaya, güvenli bisiklet yollarına ve yürünebilir mahallelere. Bana göre gerçekten akıllı bir şehir, insanların arabaya ihtiyaç duymadığı şehirdir."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Kaan Bey’e göre şehirler öncelikle neye yatırım yapmalıdır?",
+        "o": [
+         "Toplu taşımaya, bisiklet yollarına ve yürünebilir mahallelere",
+         "Daha geniş otoyollara",
+         "Yeni sensörlere ve kameralara"
+        ],
+        "a": 0,
+        "e": "«Pahalı teknolojilerden önce iyi bir toplu taşımaya, güvenli bisiklet yollarına ve yürünebilir mahallelere»: A."
+       }
+      ]
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Aylanma iqtisodiyot haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "audio": {
+       "cast": {
+        "Selin Hanım": "f"
+       },
+       "lines": [
+        [
+         "Selin Hanım",
+         "Bugün ekonomimizin dayandığı temel modeli sorgulayacağız: al, üret, kullan ve at."
+        ],
+        [
+         "Selin Hanım",
+         "Sanayi devriminden bu yana ekonomi doğrusal bir çizgide işliyor. Doğadan hammadde alıyor, ürünler üretiyor, onları kısa bir süre kullanıyor ve sonra atıyoruz. Bu model, kaynakların sınırsız olduğu varsayımına dayanıyordu."
+        ],
+        [
+         "Selin Hanım",
+         "Oysa dünya nüfusu sekiz milyarı aşmışken bu varsayımın geçersiz olduğu açık. Döngüsel ekonomi tam da bu noktada farklı bir yol öneriyor: atık kavramını daha tasarım aşamasında ortadan kaldırmak."
+        ],
+        [
+         "Selin Hanım",
+         "Bu yaklaşımda ürünler en baştan onarılabilir, parçalarına ayrılabilir ve yeniden kullanılabilir biçimde tasarlanır. Örneğin bazı telefon üreticileri, bataryası ve ekranı kullanıcı tarafından kolayca değiştirilebilen modeller geliştiriyor."
+        ],
+        [
+         "Selin Hanım",
+         "Burada sık yapılan bir yanılgıya dikkat çekmek isterim: döngüsel ekonomi, geri dönüşümle aynı şey değildir. Geri dönüşüm, zincirin en sonunda yer alan ve çoğu zaman enerji kaybına yol açan son çaredir. Asıl hedef, ürünlerin ömrünü uzatmak ve onları olabildiğince uzun süre kullanımda tutmaktır."
+        ],
+        [
+         "Selin Hanım",
+         "Yeni iş modelleri de bu dönüşümü destekliyor. Bazı şirketler artık ürünü satmak yerine hizmet olarak kiralıyor; örneğin bir binaya lamba değil, ışık satıyorlar. Böylece ürünü dayanıklı yapmak şirketin kendi çıkarına oluyor."
+        ],
+        [
+         "Selin Hanım",
+         "Elbette bu geçiş kolay değil. Onarım hakkını güvence altına alan yasalar, ikinci el ürünlere duyulan güvenin artması ve tüketici alışkanlıklarının değişmesi gerekiyor."
+        ],
+        [
+         "Selin Hanım",
+         "Son olarak şunu vurgulamak isterim: döngüsel ekonomi bir fedakârlık değil, kaynakları daha akıllıca kullanmanın bir yoludur."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Konuşmacıya göre doğrusal ekonomi modeli hangi varsayıma dayanıyordu?",
+        "o": [
+         "Nüfusun azalacağı",
+         "Ürünlerin onarılabileceği",
+         "Kaynakların sınırsız olduğu"
+        ],
+        "a": 2,
+        "e": "«Kaynakların sınırsız olduğu varsayımına dayanıyordu»: C."
+       },
+       {
+        "q": "Döngüsel ekonominin temel önerisi nedir?",
+        "o": [
+         "Daha fazla fabrika kurmak",
+         "Atık kavramını tasarım aşamasında ortadan kaldırmak",
+         "Bütün ürünleri geri dönüştürmek"
+        ],
+        "a": 1,
+        "e": "«Atık kavramını daha tasarım aşamasında ortadan kaldırmak»: B. C — maʼruzachi buni asosiy maqsad emas deydi."
+       },
+       {
+        "q": "Telefon üreticileri örneği neyi göstermektedir?",
+        "o": [
+         "Ürünlerin onarılabilir biçimde tasarlanabileceğini",
+         "Telefonların giderek ucuzladığını",
+         "Bataryaların çevreye zarar vermediğini"
+        ],
+        "a": 0,
+        "e": "Batareya va ekranni foydalanuvchi oʻzi almashtira oladi: A."
+       },
+       {
+        "q": "Konuşmacı geri dönüşümü nasıl tanımlamaktadır?",
+        "o": [
+         "Döngüsel ekonominin asıl hedefi",
+         "Enerji tasarrufu sağlayan en iyi yöntem",
+         "Zincirin sonunda yer alan son çare"
+        ],
+        "a": 2,
+        "e": "«Zincirin en sonunda yer alan… son çaredir»: C."
+       },
+       {
+        "q": "«Lamba değil, ışık satmak» örneğinde şirket için ne değişmektedir?",
+        "o": [
+         "Ürünü daha sık yenilemek kârlı hâle gelir.",
+         "Ürünü dayanıklı yapmak şirketin kendi çıkarına olur.",
+         "Şirket elektrik üretmeye başlar."
+        ],
+        "a": 1,
+        "e": "«Ürünü dayanıklı yapmak şirketin kendi çıkarına oluyor»: B."
+       },
+       {
+        "q": "Konuşmacıya göre bu geçişin önündeki zorluklardan biri hangisidir?",
+        "o": [
+         "Onarım hakkını güvence altına alan yasalara ihtiyaç duyulması",
+         "Teknolojinin henüz yeterli olmaması",
+         "Şirketlerin bu modelle hiç ilgilenmemesi"
+        ],
+        "a": 0,
+        "e": "«Onarım hakkını güvence altına alan yasalar… gerekiyor»: A."
+       }
+      ]
+     }
+    ]
+   },
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "title": "Kent Bostanları",
+      "text": "Büyük şehirlerde yaşayanların çoğu, yediği sebzenin nerede ve nasıl yetiştiğini bilmiyor. Son yıllarda (1) ___ kent bostanları, bu kopukluğu gidermeyi amaçlıyor. Boş arsalar, okul bahçeleri hatta apartman çatıları, mahalle sakinlerinin birlikte sebze yetiştirdiği yeşil alanlara dönüşüyor.\n\nKent bostanlarının yararları yalnızca taze sebzeyle (2) ___ . Uzmanlara göre toprakla uğraşmak stresi azaltıyor ve ruh sağlığını olumlu yönde etkiliyor. Çocuklar ise bir tohumun nasıl filizlendiğini kendi gözleriyle görerek doğayı daha iyi (3) ___ .\n\nBostanlar, mahalle sakinlerini bir araya getiren birer buluşma noktası da oluyor. Yıllardır aynı apartmanda oturup birbirini tanımayan komşular, burada tecrübelerini (4) ___ ve ürünlerini paylaşıyor.\n\nBununla birlikte bostan kurmak her zaman kolay değil. Şehir toprağı bazen ağır metallerle (5) ___ olabiliyor; bu yüzden ekim yapmadan önce toprağın test edilmesi gerekiyor. Ayrıca bostanların uzun ömürlü olması, gönüllülerin düzenli olarak (6) ___ bağlı.",
+      "o": [
+       "yaygınlaşan",
+       "aktarıyor",
+       "çalışmasına",
+       "tanıyor",
+       "pahalı",
+       "kuraklık",
+       "sınırlı değil",
+       "kirlenmiş"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 0,
+        "e": "«Son yıllarda yaygınlaşan kent bostanları» — soʻnggi yillarda keng tarqalgan shahar polizlari."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 6,
+        "e": "«Yalnızca taze sebzeyle sınırlı değil» — faqat yangi sabzavot bilan cheklanmaydi."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 3,
+        "e": "«Doğayı daha iyi tanıyor» — tabiatni yaxshiroq taniydi."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 1,
+        "e": "«Tecrübelerini aktarıyor» — tajribasini oʻrtoqlashadi."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 7,
+        "e": "«Ağır metallerle kirlenmiş olabiliyor» — ogʻir metallar bilan ifloslangan boʻlishi mumkin."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 2,
+        "e": "«Gönüllülerin düzenli olarak çalışmasına bağlı» — koʻngillilarning muntazam ishlashiga bogʻliq. Ortiqcha: «pahalı», «kuraklık»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "o": [
+       "Eski kıyafetlerimi atmak istemiyorum; onları başka kıyafetlerle değiştirebileceğim bir yer arıyorum.",
+       "Bozulan elektrikli süpürgemi yenisini almadan önce tamir ettirmek istiyorum.",
+       "Evime ısı yalıtımı yaptırıp kış aylarındaki doğal gaz faturamı düşürmek istiyorum.",
+       "Şehir dışında, doğanın içinde bir ev satın almak istiyorum.",
+       "Balkonumda kendi sebzelerimi yetiştirmek istiyorum, ama nereden başlayacağımı bilmiyorum.",
+       "Mutfak atıklarımı çöpe atmak yerine gübreye dönüştürmek istiyorum.",
+       "İşe her gün arabayla gidiyorum; aynı güzergâhı kullanan biriyle yolculuğu paylaşmak istiyorum.",
+       "Çocuğumun okulunda çevre bilinci üzerine bir etkinlik düzenlemek için konuşmacı arıyorum.",
+       "Kullanmadığım eski telefonumu satmak istiyorum.",
+       "Hafta sonu ailemle birlikte sahildeki çöpleri toplamak gibi gönüllü bir işe katılmak istiyoruz."
+      ],
+      "qs": [
+       {
+        "q": "YOL ARKADAŞI — Aynı yöne giden sürücü ve yolcuları buluşturuyoruz. Yakıt masrafını paylaşın, trafiği azaltın. Uygulamamızı hemen indirin.",
+        "a": 6,
+        "e": "Bir yoʻnalishdagi haydovchi va yoʻlovchilarni topishtiradi — har kuni mashinada ishga boradigan odam: G."
+       },
+       {
+        "q": "TAKAS PAZARI — Her ayın son pazarı belediye meydanında. Giymediğiniz kıyafetleri getirin, beğendiklerinizle değiştirin. Para geçmez!",
+        "a": 0,
+        "e": "Kiyimlarni almashish bozori: A."
+       },
+       {
+        "q": "MAVİ KIYI GÖNÜLLÜLERİ — Bu cumartesi sabah dokuzda sahil temizliğindeyiz. Eldiven ve torbalar bizden; her yaştan gönüllüye kapımız açık.",
+        "a": 9,
+        "e": "Sohilni tozalash, har yoshdagi koʻngillilar — oila bilan: J."
+       },
+       {
+        "q": "SAKSIDA SEBZE KURSU — Küçük alanlarda domates, biber ve yeşillik yetiştirmenin püf noktaları. Tohum ve toprak hediyeli, iki haftalık akşam kursu.",
+        "a": 4,
+        "e": "Kichik joyda sabzavot oʻstirish — balkonda: E."
+       },
+       {
+        "q": "ENERJİ DOSTU EVLER — Dış cephe ve çatı yalıtımında uzman ekip. Ücretsiz keşif; ısınma giderlerinizi yüzde kırka kadar azaltın.",
+        "a": 2,
+        "e": "Tashqi devor va tom izolyatsiyasi: C."
+       },
+       {
+        "q": "YEŞİL ELÇİLER — Okullara ve derneklere ücretsiz çevre semineri veriyoruz. Geri dönüşüm, su tasarrufu ve iklim değişikliği konularında eğlenceli sunumlar.",
+        "a": 7,
+        "e": "Maktablarga bepul ekologik seminar: H."
+       },
+       {
+        "q": "TAMİR KAFE — Her perşembe akşamı gönüllü ustalarımızla bozuk ev aletlerinizi birlikte onarıyoruz. Çayımız da bizden!",
+        "a": 1,
+        "e": "Buzilgan uy jihozlarini taʼmirlash — changyutgich: B."
+       },
+       {
+        "q": "KOMPOST ATÖLYESİ — Sebze ve meyve kabuklarından evde kompost yapmayı öğrenin. Katılımcılara küçük bir kompost kutusu hediye.",
+        "a": 5,
+        "e": "Oshxona chiqindisidan oʻgʻit: F. Ortiqcha: D (shahar tashqarisidagi uy) va I (eski telefon)."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "title": "Geleceğin Şehirleri",
+      "o": [
+       "Yağmur Suyunu Toplayan Binalar",
+       "Şehirlerin Isı Adaları",
+       "Arabasız Sokakların Dönüşümü",
+       "Gece Işıklarının Görünmez Zararı",
+       "Atık Isıyla Isınan Mahalleler",
+       "Akıllı Sayaçlarla Bilinçli Tüketim",
+       "Gökdelenlerin Mimari Tarihi",
+       "Kırsaldan Kente Göçün Nedenleri"
+      ],
+      "qs": [
+       {
+        "q": "Bazı Avrupa şehirleri merkezdeki sokakları araç trafiğine kapatma kararı aldığında esnaf büyük bir tepki gösterdi; müşterilerinin azalacağından korkuyorlardı. Oysa birkaç yıl içinde tam tersi oldu. Yayaların rahatça dolaşabildiği bu sokaklarda kafeler ve dükkânlar daha çok ziyaretçi ağırlamaya başladı, gürültü ve hava kirliliği azaldı. Bugün bu sokaklar şehrin en canlı yerleri arasında.",
+        "a": 2,
+        "e": "Mashinalar uchun yopilgan koʻchalar jonlandi: C.",
+        "h": "I. paragraf"
+       },
+       {
+        "q": "Kurak bölgelerdeki bazı yeni binalar, çatılarına düşen yağmur suyunu depolarda biriktiriyor. Bu su, bahçe sulamasında ve tuvaletlerde kullanılarak şebeke suyuna olan ihtiyacı önemli ölçüde azaltıyor. Ani sağanaklarda ise sokakları su basmasının önüne geçiyor.",
+        "a": 0,
+        "e": "Tomga tushgan yomgʻir suvi yigʻiladi: A.",
+        "h": "II. paragraf"
+       },
+       {
+        "q": "Fabrikalar ve veri merkezleri çalışırken büyük miktarda ısı üretir ve bu ısı genellikle havaya verilerek boşa harcanır. İskandinav ülkelerindeki bazı şehirler ise bu atık ısıyı borularla evlere taşıyarak binlerce haneyi ısıtıyor. Böylece hem enerji tasarrufu sağlanıyor hem de karbon salımı azalıyor.",
+        "a": 4,
+        "e": "Zavod va serverlarning ortiqcha issiqligi uylarni isitadi: E.",
+        "h": "III. paragraf"
+       },
+       {
+        "q": "Yaz aylarında şehir merkezleri, çevredeki kırsal alanlardan birkaç derece daha sıcak olabiliyor. Bunun başlıca nedeni, güneş ışığını emip geceleri yeniden yayan beton ve asfalt yüzeyler. Uzmanlar, daha fazla ağaç dikilmesini, çatıların açık renge boyanmasını ve yeşil çatıların yaygınlaştırılmasını öneriyor.",
+        "a": 1,
+        "e": "Shahar markazi qishloqdan bir necha daraja issiqroq: B.",
+        "h": "IV. paragraf"
+       },
+       {
+        "q": "Eskiden elektrik ve su tüketimimizi ancak ay sonunda gelen faturayla öğrenebiliyorduk. Akıllı sayaçlar ise tüketimi anlık olarak telefonumuza gönderiyor. Hangi cihazın ne kadar enerji harcadığını gören aileler, araştırmalara göre tüketimlerini kendiliğinden yüzde on civarında azaltıyor.",
+        "a": 5,
+        "e": "Aqlli hisoblagichlar isteʼmolni darhol koʻrsatadi: F.",
+        "h": "V. paragraf"
+       },
+       {
+        "q": "Geceleri ışıl ışıl aydınlatılan şehirler göz alıcı görünse de aşırı ışık, doğadaki pek çok canlının yaşamını olumsuz etkiliyor. Göçmen kuşlar yönlerini şaşırıyor, deniz kaplumbağası yavruları denize değil, şehrin ışıklarına doğru yürüyor. İnsanlarda ise uyku düzeni bozuluyor. Bu nedenle bazı şehirler sokak lambalarını aşağıya doğru yönlendiriyor ve gece yarısından sonra ışıkları kısıyor.",
+        "a": 3,
+        "e": "Tungi yorugʻlik qushlar, toshbaqalar va odamlarga zarar: D. Ortiqcha: G va H.",
+        "h": "VI. paragraf"
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "B2",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "title": "Hızlı Modanın Gerçek Bedeli",
+      "text": "Bir zamanlar giyim mağazaları yılda iki koleksiyon çıkarırdı: biri yaz, biri kış için. Bugün ise bazı büyük markalar her hafta yeni ürünler sunuyor. «Hızlı moda» adı verilen bu model, son moda kıyafetleri çok düşük fiyatlarla satarak tüketicileri sık sık alışveriş yapmaya teşvik ediyor. Araştırmalara göre bugün bir kişi, yirmi yıl öncesine göre yaklaşık iki kat fazla giysi satın alıyor; ama her birini neredeyse yarı yarıya daha kısa süre giyiyor.\n\nBu modelin çevresel bedeli oldukça ağır. Tek bir pamuklu tişörtün üretimi için binlerce litre su gerekiyor. Kumaşların boyanması sırasında kullanılan kimyasallar ise pek çok ülkede doğrudan nehirlere karışıyor. Sentetik kumaşlar yıkandıkça suya minik plastik lifler bırakıyor ve bu lifler sonunda okyanuslara ulaşıyor. Üstelik satılan giysilerin önemli bir bölümü birkaç yıl içinde çöp sahalarına gidiyor.\n\nHızlı modanın insani boyutu da göz ardı edilmemeli. Düşük fiyatların arkasında, çoğu zaman uzun saatler boyunca düşük ücretlerle ve güvencesiz koşullarda çalışan işçiler bulunuyor.\n\nSon yıllarda bu duruma tepki olarak «yavaş moda» anlayışı yaygınlaşıyor. Bu anlayışı benimseyenler daha az ama daha kaliteli giysi almayı, eskiyen kıyafetlerini onarmayı ve ikinci el ürünleri tercih etmeyi öneriyor. Uzmanlara göre en sürdürülebilir giysi, zaten dolabımızda bulunan giysidir.",
+      "qs": [
+       {
+        "q": "Metne göre hızlı moda modelinin temel özelliği nedir?",
+        "o": [
+         "Yılda yalnızca iki koleksiyon çıkarması",
+         "Yalnızca kaliteli kumaşlar kullanması",
+         "Ürünlerini yalnızca internetten satması",
+         "Sık sık yeni ürünleri düşük fiyatlarla sunması"
+        ],
+        "a": 3,
+        "e": "Har hafta yangi mahsulot, juda past narx: D."
+       },
+       {
+        "q": "Araştırmalara göre bugün insanlar giysilerini nasıl kullanmaktadır?",
+        "o": [
+         "Daha az giysi alıp daha uzun süre giyiyorlar.",
+         "Giysilerini genellikle onarıyorlar.",
+         "Daha çok giysi alıyor, ama her birini daha kısa süre giyiyorlar.",
+         "Yalnızca ikinci el giysi alıyorlar."
+        ],
+        "a": 2,
+        "e": "«İki kat fazla giysi satın alıyor; ama her birini neredeyse yarı yarıya daha kısa süre giyiyor»: C."
+       },
+       {
+        "q": "Aşağıdakilerden hangisi metinde hızlı modanın çevresel zararları arasında sayılmamıştır?",
+        "o": [
+         "Mağazaların çok fazla elektrik tüketmesi",
+         "Pamuk üretiminde çok su harcanması",
+         "Boya kimyasallarının nehirlere karışması",
+         "Sentetik liflerin okyanuslara ulaşması"
+        ],
+        "a": 0,
+        "e": "Doʻkonlarning elektr sarfi haqida gap yoʻq: A."
+       },
+       {
+        "q": "Uzmanlara göre en sürdürülebilir giysi hangisidir?",
+        "o": [
+         "Organik pamuktan yapılmış yeni bir giysi",
+         "İkinci el mağazasından alınan bir giysi",
+         "Geri dönüştürülmüş kumaştan üretilen bir giysi",
+         "Hâlihazırda dolabımızda bulunan bir giysi"
+        ],
+        "a": 3,
+        "e": "«En sürdürülebilir giysi, zaten dolabımızda bulunan giysidir»: D."
+       },
+       {
+        "q": "Giyim mağazaları eskiden de her hafta yeni ürünler sunardı.",
+        "a": 1,
+        "e": "Yanlış: avval yiliga ikki kolleksiya."
+       },
+       {
+        "q": "Tek bir pamuklu tişörtün üretimi için büyük miktarda su kullanılmaktadır.",
+        "a": 0,
+        "e": "Doğru: minglab litr suv."
+       },
+       {
+        "q": "Hızlı moda ürünlerinin çoğu Asya ülkelerinde üretilmektedir.",
+        "a": 2,
+        "e": "Verilmemiş: qayerda ishlab chiqarilishi aytilmagan."
+       },
+       {
+        "q": "Düşük fiyatlı giysilerin üretiminde çalışanların koşulları çoğu zaman ağırdır.",
+        "a": 0,
+        "e": "Doğru: uzoq soatlar, past maosh, kafolatsiz sharoit."
+       },
+       {
+        "q": "Yavaş moda anlayışı, daha çok sayıda ama daha ucuz giysi almayı önerir.",
+        "a": 1,
+        "e": "Yanlış: kamroq, lekin sifatliroq kiyim."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "title": "Yeşil Şehir, Adil Şehir",
+      "text": "A) Dünya nüfusunun yarısından fazlası bugün şehirlerde yaşıyor ve bu oranın yüzyılın ortasına kadar üçte ikiye ulaşması bekleniyor. Küresel enerji tüketiminin ve karbon salımının büyük bölümünden sorumlu olan şehirler, iklim krizinin hem başlıca nedeni hem de çözümün anahtarı konumunda.\n\nB) Bu nedenle pek çok şehir yönetimi iddialı yeşil dönüşüm planları açıklıyor: geniş parklar, bisiklet yolları, enerji verimli binalar. Ne var ki bu projeler beklenmedik bir yan etkiye yol açabiliyor. Yeşillendirilen mahallelerde konut fiyatları ve kiralar hızla yükseliyor; o mahallenin eski, çoğu zaman dar gelirli sakinleri başka semtlere taşınmak zorunda kalıyor. Araştırmacılar bu olguya «yeşil soylulaştırma» adını veriyor.\n\nC) Ortaya çıkan tablo ironik: çevre kirliliğinden ve sıcak hava dalgalarından en çok etkilenen kesimler, iyileştirme yapıldığında o iyileştirmeden en az yararlanabilenler oluyor. Sürdürülebilirlik, yalnızca çevreyi değil adaleti de gözeten bir anlayışla ele alınmadığında, var olan eşitsizlikleri derinleştirebilir.\n\nD) Bazı şehirler bu sorunu aşmak için farklı yollar deniyor. Yeşil alanları tek bir gösterişli park yerine, şehrin dört bir yanına dağılmış küçük cep parkları biçiminde planlıyorlar. Kira artışlarını sınırlayan düzenlemelerle ve belediyeye ait uygun fiyatlı konutlarla eski sakinlerin mahallelerinde kalmasını sağlamaya çalışıyorlar.\n\nE) Uzmanlar, en kalıcı çözümün planlamaya mahalle sakinlerinin baştan katılması olduğunu vurguluyor. Yukarıdan dayatılan projeler yerine, ihtiyaçları en iyi bilen insanların söz sahibi olduğu süreçler hem daha adil hem de daha uzun ömürlü sonuçlar doğuruyor. Kısacası geleceğin şehri yalnızca yeşil değil, herkes için yaşanabilir olmalı.",
+      "qs": [
+       {
+        "q": "A paragrafına göre şehirler neden iklim krizinde kilit bir konumdadır?",
+        "o": [
+         "Nüfusun azalmakta olduğu yerler oldukları için",
+         "Hem enerji tüketimi ve karbon salımının büyük bölümünden sorumlu hem de çözümün anahtarı oldukları için",
+         "Kırsal alanlardan daha serin oldukları için",
+         "Yeşil alanları en çok olan yerler oldukları için"
+        ],
+        "a": 1,
+        "e": "«İklim krizinin hem başlıca nedeni hem de çözümün anahtarı»: B."
+       },
+       {
+        "q": "«Yeşil soylulaştırma» nedir?",
+        "o": [
+         "Şehirlerdeki parkların özel şirketlere satılması",
+         "Zengin mahallelerin daha çok ağaçlandırılması",
+         "Bisiklet yollarının yalnızca şehir merkezinde yapılması",
+         "Yeşillendirilen mahallelerde fiyatlar yükselince eski sakinlerin taşınmak zorunda kalması"
+        ],
+        "a": 3,
+        "e": "Yashillashtirilgan mahallada ijara oshib, eski aholi koʻchib ketishga majbur boʻladi: D."
+       },
+       {
+        "q": "Yazara göre geleceğin şehri nasıl olmalıdır?",
+        "o": [
+         "Yalnızca yeşil değil, herkes için yaşanabilir",
+         "Mümkün olduğunca büyük parklara sahip",
+         "Tamamen arabasız",
+         "Yalnızca yeni binalardan oluşan"
+        ],
+        "a": 0,
+        "e": "«Yalnızca yeşil değil, herkes için yaşanabilir olmalı»: A."
+       },
+       {
+        "q": "Kirlilikten en çok zarar görenler, iyileştirmelerden en az yararlananlar olabilmektedir.",
+        "a": 2,
+        "e": "C xatbosh — kinoyali manzara."
+       },
+       {
+        "q": "Şehirler, dünyadaki karbon salımının büyük kısmından sorumludur.",
+        "a": 0,
+        "e": "A xatbosh — shaharlar va karbon chiqindisi."
+       },
+       {
+        "q": "Kararların mahalle sakinleriyle birlikte alınması daha adil ve kalıcı sonuçlar doğurur.",
+        "a": 4,
+        "e": "E xatbosh. Ortiqcha: B va D."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Belediyeden bir e-posta aldınız:\n\n«Sayın Mahalle Sakinimiz,\n\nGeçen ay mahallenizde ‘Akıllı Atık’ uygulamasını başlattık. Sokaklara doluluk oranını ölçen akıllı konteynerler yerleştirildi; atıklar artık yalnızca konteynerler dolduğunda toplanıyor. Ayrıca geri dönüşüm için ayrı kutular kondu.\n\nBazı sakinlerimiz konteynerlerin evlerine uzak olduğunu, bazıları da geri dönüşüm kutularının nasıl kullanılacağını bilmediğini bildirdi. Siz bu değişikliği nasıl buldunuz? Hangi yönlerini beğendiniz, neleri geliştirmemizi istersiniz?\n\nSaygılarımızla,\nBelediye Temizlik İşleri Müdürlüğü»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Doʻstga xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "E-pochtani oʻqing. Boshqa shaharda yashaydigan doʻstingiz Ezgi’ga xat yozib, mahallangizdagi bu yangilik haqida aytib bering: nima oʻzgardi, sizga yoqdimi yoki yoʻqmi (taxminan 50 soʻz).",
+      "tr": "Başka bir şehirde yaşayan arkadaşınız Ezgi’ye bir mektup yazınız. Mahallenizdeki bu yeniliği anlatınız: neler değişti, beğendiniz mi, beğenmediniz mi?",
+      "m": "Selam Ezgi! Mahallemizde yeni bir uygulama başladı. Sokaklara akıllı çöp konteynerleri kondu; çöpler artık yalnızca konteynerler dolunca toplanıyor. Geri dönüşüm kutuları da var. Bu çok hoşuma gitti, sokaklar daha temiz. Ama en yakın konteyner evimize biraz uzak. Senin şehrinde de böyle bir şey var mı? Görüşmek üzere!",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|ezgi"
+       ],
+       [
+        "Nima oʻzgardi",
+        "konteyner|geri dönüşüm|çöp|uygulama|kutu"
+       ],
+       [
+        "Fikringiz",
+        "beğendim|hoşuma gitti|güzel|temiz|memnun|ama|maalesef|uzak"
+       ],
+       [
+        "Savol",
+        "var mı|sen|senin"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Hokimiyatning tozalik boʻlimiga rasmiy xat yozing: yangi tizimning yoqqan tomonlarini, duch kelgan muammolarni aytib, yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "tr": "Belediye Temizlik İşleri Müdürlüğüne bir mektup yazınız. Yeni uygulamanın beğendiğiniz yönlerini ve yaşadığınız sorunları anlatınız; uygulamanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
+      "m": "Sayın Belediye Temizlik İşleri Müdürlüğü,\n\nE-postanız için teşekkür ederim. Mahallemizde başlatılan ‘Akıllı Atık’ uygulamasıyla ilgili görüşlerimi paylaşmak istiyorum.\n\nÖncelikle uygulamanın genel olarak başarılı olduğunu düşünüyorum. Konteynerler artık taşmadığı için sokaklarımız çok daha temiz ve kötü koku sorunu büyük ölçüde ortadan kalktı. Çöp kamyonlarının daha az gelmesi de gürültüyü azalttı.\n\nNe yazık ki bazı sorunlar da var. Bizim sokağımızdaki konteyner kaldırıldı ve en yakını şimdi yaklaşık üç yüz metre uzakta. Bu durum özellikle yaşlı komşularımız için büyük bir zorluk. Ayrıca geri dönüşüm kutularının üzerinde hangi atığın nereye atılacağını gösteren bir açıklama bulunmuyor; bu yüzden pek çok kişi atıkları yanlış kutuya atıyor.\n\nBu nedenle konteyner sayısının artırılmasını ve kutuların üzerine resimli açıklamalar konmasını öneriyorum. Mahallede kısa bir bilgilendirme toplantısı da düzenlenebilir.\n\nİlginiz için şimdiden teşekkür ederim.\n\nSaygılarımla,\nCan Yıldız",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|müdürlüğü"
+       ],
+       [
+        "Yoqqan tomonlar",
+        "başarılı|temiz|memnun|azalttı|olumlu|beğendim"
+       ],
+       [
+        "Muammolar",
+        "ne yazık ki|maalesef|sorun|uzak|zorluk|yanlış"
+       ],
+       [
+        "Takliflar",
+        "öner|rica|olmalı|gerek|artırılmasını|düzenlenebilir"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Shahar hayoti haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Shahar markazlarida shaxsiy avtomobildan foydalanish taqiqlanishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "tr": "Şehir hayatını ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Şehir merkezlerinde özel araç kullanımı yasaklanmalı mı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Şehir merkezi kimin için?\n\nMerhaba arkadaşlar! Her gün şehir merkezinde çalışan biri olarak bu konudaki düşüncelerimi paylaşmak istiyorum.\n\nBence şehir merkezlerinde özel araç kullanımı büyük ölçüde sınırlandırılmalı. Çünkü merkezdeki trafik hem zamanımızı hem de sağlığımızı tüketiyor. Örneğin benim işe gitmem arabayla kırk dakika sürüyordu, metroyla ise yalnızca on beş dakika sürüyor. Ayrıca egzoz gazları hava kirliliğinin en önemli nedenlerinden biri; bu kirlilik özellikle çocukların ve yaşlıların sağlığını tehdit ediyor. Arabasız sokaklar, yayalar ve bisikletliler için çok daha güvenli. Avrupa’daki bazı şehirlerde arabaya kapatılan sokaklarda dükkânların daha çok müşteri kazandığı da biliniyor.\n\nÖte yandan tam bir yasağın bazı insanları zor durumda bırakacağını da kabul etmeliyiz. Engelli bireyler, yaşlılar ve küçük çocuklu aileler için araba bazen bir lüks değil, bir ihtiyaç. Merkezde dükkânı olan esnafın da mallarını taşıyabilmesi gerekiyor. Üstelik toplu taşıması yetersiz olan bir şehirde yasak, insanları işe gitmekte zorlanır hâle getirebilir.\n\nSonuç olarak, yasaktan önce güçlü bir toplu taşıma sistemi kurulmalı. Engelliler, acil durum araçları ve belirli saatlerde mal taşıyan araçlar için istisnalar tanınmalı. Böylece şehir merkezleri gerçekten herkesin keyifle yaşadığı yerler hâline gelebilir.\n\nSiz ne düşünüyorsunuz? Kendi şehrinizde arabasız bir merkez hayal edebiliyor musunuz? Yorumlarda paylaşın!",
+      "need": [
+       [
+        "Mavzu",
+        "araç|araba|şehir merkezi|trafik"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"
+       ],
+       [
+        "Dalil va misol",
+        "örneğin|mesela|çünkü|nedeniyle|bu yüzden|için"
+       ],
+       [
+        "Ikkinchi tomon",
+        "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz ne düşünüyorsunuz|sizce|yorum|arkadaşlar"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "qs": [
+       {
+        "q": "Yaşadığınız şehirde en çok neyi seviyorsunuz?",
+        "kw": "şehir|sev|park|tarih|insan|deniz|yemek|sokak|çünkü|hareketli|sakin",
+        "m": "Yaşadığım şehirde en çok tarihî sokaklarını seviyorum. Hafta sonları eski mahallelerde yürüyüş yapıyor, küçük kafelerde çay içiyorum. İnsanlar da çok misafirperver. Ama trafik bazen beni gerçekten yoruyor."
+       },
+       {
+        "q": "Evinizde çevreyi korumak için neler yapıyorsunuz?",
+        "kw": "çevre|geri dönüşüm|ayır|su|elektrik|tasarruf|plastik|poşet|kapat|lamba",
+        "m": "Evde atıkları ayrı ayrı topluyoruz; plastikleri, kâğıtları ve camları farklı kutulara atıyoruz. Odadan çıkarken lambaları kapatıyor, dişlerimi fırçalarken suyu açık bırakmıyorum. Markete de her zaman bez çantayla gidiyorum."
+       },
+       {
+        "q": "İşe ya da okula genellikle nasıl gidiyorsunuz?",
+        "kw": "otobüs|metro|araba|bisiklet|yürü|dakika|trafik|ucuz|hızlı|genellikle",
+        "m": "Genellikle metroyla gidiyorum, çünkü hem hızlı hem de ucuz. Yolculuk yaklaşık yirmi dakika sürüyor ve bu sürede kitap okuyorum. Hava güzel olduğunda ise bisikletle gitmeyi tercih ediyorum."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "trafiksikisik",
+       "bisikletyolu"
+      ],
+      "lv": "B1",
+      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|trafik|araba|kalabalık|bisiklet|yol|ağaç|gürültü|duman|karşılaştır|farklı|birinci|ikinci",
+        "m": "Birinci resimde trafikte sıkışıp kalmış onlarca araba görüyorum. Hava gri ve dumanlı, sürücüler sinirli görünüyor. İkinci resimde ise ağaçlarla çevrili geniş bir bisiklet yolu var. İnsanlar bisikletle rahatça ilerliyor, bazıları da yürüyor. Birinci resim stresli ve gürültülü bir şehri, ikincisi ise sakin ve sağlıklı bir şehri gösteriyor."
+       },
+       {
+        "q": "Sizce şehirlerde trafik sorunu nasıl çözülebilir?",
+        "kw": "trafik|toplu taşıma|metro|otobüs|bisiklet|yol|ucuz|paylaş|çözüm|bence|daha",
+        "m": "Bence en önemli çözüm toplu taşımayı geliştirmek. Metro ve otobüsler daha sık, daha ucuz ve daha temiz olursa insanlar arabalarını evde bırakır. Ayrıca güvenli bisiklet yolları yapılmalı. Aynı yöne giden insanlar arabalarını paylaşabilir."
+       },
+       {
+        "q": "Büyük bir şehirde mi, yoksa küçük bir kasabada mı yaşamayı tercih edersiniz? Neden?",
+        "kw": "şehir|kasaba|tercih|sakin|iş|imkân|sessiz|doğa|kalabalık|çünkü|bence",
+        "m": "Ben şimdilik büyük bir şehirde yaşamayı tercih ediyorum, çünkü iş ve eğitim imkânları daha fazla. Tiyatroya, sinemaya gitmek de kolay. Ama emekli olduğumda doğanın içinde, sakin bir kasabada yaşamak isterim."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "plastiksahil"
+      ],
+      "lv": "B2",
+      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Sizce plastik kirliliğinin en önemli nedenleri neler?",
+         "Siz günlük hayatınızda plastik kullanımını azaltmak için neler yapıyorsunuz?",
+         "Bu sorunun çözümünde devletlerin ve bireylerin sorumluluğu nedir?"
+        ],
+        "kw": "plastik|sahil|deniz|şişe|poşet|çöp|tek kullanımlık|bez çanta|matara|geri dönüşüm|devlet|yasa|birey|sorumluluk|gönüllü",
+        "m": "Resimde plastik şişelerle, poşetlerle ve ambalajlarla dolu bir sahil görüyorum. Birkaç gönüllü eldivenlerle çöpleri topluyor; bir martı da çöplerin arasında yiyecek arıyor. Bu manzara gerçekten çok üzücü. Bence plastik kirliliğinin en önemli nedeni tek kullanımlık ürünler. Bir şişe suyu birkaç dakikada içiyoruz, ama o şişe doğada yüzlerce yıl kalıyor. Ayrıca geri dönüşüm sistemlerinin yetersiz olması ve insanların çöplerini doğaya bırakması da sorunu büyütüyor. Ben günlük hayatımda plastik kullanımını azaltmak için birkaç şey yapıyorum. Her zaman yanımda bir matara taşıyorum ve markete bez çantayla gidiyorum. Kahve aldığımda kendi bardağımı kullanıyorum. Bence bu sorunun çözümünde hem devletlere hem de bireylere görev düşüyor. Devletler tek kullanımlık plastikleri yasalarla sınırlandırmalı ve geri dönüşümü kolaylaştırmalı. Üreticiler de daha az ambalaj kullanmaya teşvik edilmeli. Bireyler ise alışkanlıklarını değiştirmeli ve çocuklarına doğayı korumayı öğretmeli. Sonuçta deniz hepimizin."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "qs": [
+       {
+        "q": "«Çevreyi kirleten ürünlere ek vergi getirilmeli mi?»",
+        "pro": [
+         "İnsanları çevre dostu ürünlere yönlendirir.",
+         "Toplanan vergi çevre projelerine harcanabilir.",
+         "Kirletenin bedel ödemesi adil bir ilkedir."
+        ],
+        "con": [
+         "Fiyatların artması en çok dar gelirli aileleri etkiler.",
+         "Şirketler ek maliyeti doğrudan tüketiciye yansıtır.",
+         "Vergi tek başına alışkanlıkları değiştirmeye yetmeyebilir."
+        ],
+        "kw": "vergi|çevre|kirlet|fiyat|ürün|tüketici|dar gelirli|adil|teşvik|alternatif|şirket|alışkanlık|bence|öte yandan",
+        "m": "Çevreyi kirleten ürünlere ek vergi getirilmesi, ekonomi ile çevre arasındaki dengeyi sorgulayan önemli bir tartışma. Bu fikri savunanlar, verginin insanları çevre dostu ürünlere yönlendireceğini söylüyor. Gerçekten de bazı ülkelerde plastik poşetlere küçük bir ücret konduğunda poşet kullanımının kısa sürede büyük ölçüde azaldığı görüldü. Ayrıca toplanan vergiler, geri dönüşüm tesisleri ya da toplu taşıma gibi çevre projelerine harcanabilir. Kirletenin bedel ödemesi de bana göre son derece adil bir ilke. Öte yandan bu uygulamanın sosyal bir maliyeti olduğunu da göz ardı edemeyiz. Fiyatların artması en çok dar gelirli aileleri etkiler; çünkü onlar daha pahalı alternatifleri satın alamayabilir. Şirketler de ek maliyeti çoğu zaman doğrudan tüketiciye yansıtır. Üstelik çevre dostu bir alternatif yoksa, vergi yalnızca hayatı pahalılaştırır ama alışkanlıkları değiştirmez. Bence ek vergi doğru bir araç, ama tek başına yeterli değil. Vergiden elde edilen gelirin bir bölümü dar gelirli ailelere destek olarak geri verilmeli ve aynı zamanda uygun fiyatlı alternatifler teşvik edilmeli. Kısacası amaç insanları cezalandırmak değil, onlara daha iyi seçenekler sunmak olmalı."
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 };
