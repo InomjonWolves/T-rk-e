@@ -1,4 +1,4 @@
-// Plans (js/premium.js, 2026-12-08): the Deneme sınavı is paid — Pro (tickets 1–4) and Max (all 20, 5–20 listed «tez
+// Plans (js/premium.js, 2026-12-08): the Deneme sınavı is paid — Pro (tickets 1–5) and Max (all 20, 5–20 listed «tez
 // orada»); the one free try is ticket 1's listening, and the offer opens in place of the reading section; the admin grants
 // a plan; the bot's payment steps, receipts with the code, and the admin's /ok passed back
 const { test, before, after } = require("node:test");
@@ -33,7 +33,7 @@ test("plans: the offer with Pro and Max; the free listening of ticket 1, then th
   const code = await page.evaluate(() => premCode("u1"));
   assert.match(code, /^[A-Z2-9]{6}$/);
   const txt = await page.textContent("#sheet .prem-sheet");
-  assert.match(txt, /29 000/); assert.match(txt, /99 000/); assert.match(txt, /20 ta bilet/);
+  assert.match(txt, /49 000/); assert.match(txt, /99 000/); assert.match(txt, /20 ta bilet/);
   assert.match(await page.textContent("#sheet .prem-code"), new RegExp(code));
   assert.equal(await page.getAttribute('#sheet [data-act="prem-pay"]', "href"), `https://t.me/TurkceYolBot?start=prem_${code}_pro`);
   await page.click('#sheet [data-act="prem-plan"][data-p="max"]');
@@ -75,7 +75,7 @@ test("plans: the offer with Pro and Max; the free listening of ticket 1, then th
   await page.close();
 });
 
-test("plans: the admin grants Pro or Max; a change of plan keeps what is left, by price; Pro opens tickets 1–4", async () => {
+test("plans: the admin grants Pro or Max; a change of plan keeps what is left, by price; Pro opens tickets 1–5", async () => {
   let { page, errors } = await openFb(browser, "#admin", { user: { uid: "adm", displayName: "Admin", email: "a@x.uz" }, seed: { "admins/adm": { on: true }, "premreq/u2": { c: "ABC234", p: "max", n: "Vali", e: "v@x.uz", at: "TS" } } });
   await page.waitForSelector(".prem-req");
   assert.match(await page.textContent(".prem-req"), /ABC234.*Max.*Vali/);
@@ -88,16 +88,16 @@ test("plans: the admin grants Pro or Max; a change of plan keeps what is left, b
   assert.ok(left > 29.9 && left <= 30, `${left} days`);
   // Pro with 20 days left → Max: 30 days + 20 × 29/99; Max again: 30 more from its end
   const d = await page.evaluate(() => { const n = 1e12, D = 864e5; return [(premUntilNew(n + 20 * D, "pro", "max", n) - n) / D, (premUntilNew(n + 5 * D, "max", "max", n) - n) / D, (premUntilNew(n - D, "pro", "max", n) - n) / D]; });
-  assert.ok(Math.abs(d[0] - (30 + 20 * 29 / 99)) < 0.01, String(d[0]));
+  assert.ok(Math.abs(d[0] - (30 + 20 * 49 / 99)) < 0.01, String(d[0]));
   assert.deepEqual(d.slice(1), [35, 30]);
   assert.deepEqual(errors, []);
   await page.close();
-  // The learner with the first premium ("m1" = Pro): tickets 1–4 open, 5–20 not; the full test starts
+  // The learner with the first premium ("m1" = Pro): tickets 1–5 open, 6–20 not; the full test starts
   ({ page, errors } = await openFb(browser, "#mock", { user: U, seed: { "prem/u1": { until: { __ts: Date.now() + 5 * 864e5 }, plan: "m1" } } }));
   await page.waitForSelector(".prem-on");
   assert.match(await page.textContent(".prem-on"), /Pro faol/);
-  assert.equal(await page.locator(".mk-card.locked").count(), 6, "Pro: tickets 5–10 stay locked (Max)");
-  assert.deepEqual(await page.evaluate(() => [mkCan("b4"), mkCan("b5")]), [true, false]);
+  assert.equal(await page.locator(".mk-card.locked").count(), 5, "Pro: tickets 6–10 stay locked (Max)");
+  assert.deepEqual(await page.evaluate(() => [mkCan("b5"), mkCan("b6")]), [true, false]);
   await quiet(page);
   await page.click('.mk-start [data-act="mk-start"][data-s="all"]');
   await page.waitForSelector(".mk-intro");
@@ -112,7 +112,7 @@ test("bot: the plan's payment steps; a receipt with its code to the admin; the a
   const now = Date.now(), msg = (o) => ({ message: Object.assign({ message_id: 5, date: now / 1000, chat: { id: 42, type: "private" }, from: { first_name: "Ali", username: "ali" } }, o) });
   let r = bot.handle(msg({ text: "/start prem_ABC234" }), now);
   assert.equal(r.method, "sendMessage");
-  assert.match(r.text, /Pro/); assert.match(r.text, /29 000 soʻm/); assert.match(r.text, /8600 0000 0000 0000/); assert.match(r.text, /ABC234/);
+  assert.match(r.text, /Pro/); assert.match(r.text, /49 000 soʻm/); assert.match(r.text, /8600 0000 0000 0000/); assert.match(r.text, /ABC234/);
   assert.equal(r.also.chat_id, 777);
   assert.match(r.also.text, /ABC234 · Pro.*Ali @ali\n#chat42/);
   r = bot.handle(msg({ text: "/start prem_ABC234_max" }), now);

@@ -1,7 +1,7 @@
 /* Türkçe Yoʻl — Premium (2026-12-08): the Deneme sınavı is paid, the course stays free. One of the app's scripts (js/,
    loaded in order by index.html).
 
-   Two plans for 30 days (PLANS): Pro 29 000 soʻm — tickets 1–4; Max 99 000 soʻm — all 20 (5–20 are listed locked, «tez
+   Two plans for 30 days (PLANS): Pro 49 000 soʻm — tickets 1–5; Max 99 000 soʻm — all 20 (the ones not out yet are listed locked, «tez
    orada», and added one by one). Until payments are automatic (Payme/Click, Play Billing), the learner pays by card
    through the Telegram bot: the pay button writes premreq/{uid} = {c: payment code, p: plan, n: name, e: e-mail} and opens
    t.me/TurkceYolBot?start=prem_<code>_<plan>; the bot gives the card and the steps, forwards the receipt to the admin with
@@ -14,19 +14,19 @@
    The Android app shows no outside payment (Google Play's payments policy: digital goods sold in an app go through Play
    Billing — that is the next step); a plan bought on the site opens there too. */
 const PREM_DAYS = 30, PREM_BOT = "https://t.me/TurkceYolBot", PREM_FREE = "b1", MK_TOTAL = 20;
-/* Two plans (2026-12-08): Pro — tickets 1–4 and everything around them; Max — all 20 tickets (5–20 come one by one, each
+/* Two plans (2026-12-08): Pro — tickets 1–5 and everything around them; Max — all 20 tickets and every feature (11–20 come one by one, each
    opens for Max the day it is added). `n` — the highest ticket number the plan opens (ticket ids are b1, b2…). */
 const PLANS = {
-  pro: { name: "Pro", price: "29 000 soʻm", sum: 29000, n: 4, tag: "Boshlash uchun", plus: [
-    "1–4-biletlar: toʻliq sinov haqiqiy vaqt va tartib bilan",
+  pro: { name: "Pro", price: "49 000 soʻm", sum: 49000, n: 5, tag: "Boshlash uchun", plus: [
+    "1–5-biletlar: toʻliq sinov haqiqiy vaqt va tartib bilan",
     "AI imtihonchi: yozish va gapirishga CEFR boʻyicha baho, xatolar roʻyxati va tuzatilgan matn",
     "Qoʻlda yozganingizni rasmga olib tekshirtirish",
     "0–75 ball, daraja va QR kodli sinov sertifikati (PDF)",
     "Har bir savolga izoh va «Xatolar ustida ishlash»",
     "Natijalar tarixi va oʻsish grafigi, boʻlimlarni alohida mashq qilish"] },
   max: { name: "Max", price: "99 000 soʻm", sum: 99000, n: 20, tag: "20 ta bilet", plus: [
-    "Pro tarifidagi hamma imkoniyat",
-    "20 ta bilet: 1–4 hozir, 5–20 navbat bilan qoʻshiladi",
+    "Barcha imkoniyatlar: Pro dagi hammasi va keyin qoʻshiladiganlari",
+    "20 ta bilet: 1–10 hozir, 11–20 navbat bilan qoʻshiladi",
     "Har yangi bilet chiqishi bilan darhol ochiladi",
     "Har biletni qayta-qayta topshirib, oʻsishingizni kuzatish",
     "Toʻlov va savollar boʻyicha Telegramda birinchi navbatda yordam"] }
@@ -103,7 +103,7 @@ function premBody(id, o) {
       <p class="prem-lead">Oʻqish, yozish va gapirish boʻlimlarini topshirib, umumiy ball va sinov sertifikatini olish uchun tarif tanlang.</p>`
     : `<span class="prem-ico">${ICON.crown}</span>
       <h2>${o.soon ? `${o.soon}-bilet tez orada` : `Deneme sınavı · Premium`}</h2>
-      <p class="prem-lead">${o.soon ? "5–20-biletlar navbat bilan qoʻshiladi va Max tarifida har biri chiqishi bilan ochiladi." : "Kurs, lugʻat va mashqlar doim bepul. Toʻliq imtihon, AI imtihonchi va sertifikat — tarif bilan."}</p>`;
+      <p class="prem-lead">${o.soon ? "Yangi biletlar navbat bilan qoʻshiladi va Max tarifida har biri chiqishi bilan ochiladi." : "Kurs, lugʻat va mashqlar doim bepul. Toʻliq imtihon, AI imtihonchi va sertifikat — tarif bilan."}</p>`;
   const req = PREM_REQ && PREM_REQ.c ? `<p class="prem-wait">${ICON.clock}Soʻrovingiz yuborilgan${PREM_REQ.p ? ` (${(PLANS[PREM_REQ.p] || PLANS.pro).name})` : ""} — chekni botga yuboring va tasdiqlanishini kuting.</p>` : "";
   return `${head}
     <div class="prem-plans" role="radiogroup" aria-label="Tarif">${premPlanCard("pro", cur)}${premPlanCard("max", cur)}</div>

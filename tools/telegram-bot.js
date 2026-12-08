@@ -40,8 +40,8 @@ const channel = { text: "📢 Kanal", url: CHANNEL };
    app's #admin page and answers that summary in the bot: /ok → the learner hears the plan is open, /no <why> → that the
    payment was not found, any other text → passed on. A learner's reply to the payment message (or /savol <text>) reaches
    the admin the same way. */
-const PLANS = { pro: { name: "Pro", price: "29 000 soʻm", what: "1–4-biletlar, AI imtihonchi, 0–75 ball va sinov sertifikati" },
-  max: { name: "Max", price: "99 000 soʻm", what: "20 ta bilet (1–4 hozir, 5–20 navbat bilan), Pro tarifidagi hamma imkoniyat" } };
+const PLANS = { pro: { name: "Pro", price: "49 000 soʻm", what: "1–5-biletlar, AI imtihonchi, 0–75 ball va sinov sertifikati" },
+  max: { name: "Max", price: "99 000 soʻm", what: "20 ta bilet (1–10 hozir, 11–20 navbat bilan) va barcha imkoniyatlar" } };
 const CODE_RE = /(?:^|[^A-Za-z0-9])([A-HJ-NP-Z2-9]{6})(?![A-Za-z0-9])/;
 function premInfo(code, plan) {
   const card = process.env.PAY_CARD, name = process.env.PAY_NAME, p = PLANS[plan] || PLANS.pro;
