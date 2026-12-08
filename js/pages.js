@@ -268,7 +268,7 @@ function lugRow(p) {
     ${pctRing(n ? k / n : 0)}</a>`;
 }
 function viewLugat() {
-  const lvs = ["A1", "A2", "B1", "B2", "C1"], packs = lugLevel(LUG_LV);
+  const lvs = ["EX", "A1", "A2", "B1", "B2", "C1"], packs = lugLevel(LUG_LV), ex = LUG_LV === "EX";
   const total = ALL.length, learned = learnedCount(), kc = CATS.find(c => c.id === "k" + LUG_LV);
   const kw = kc ? ALL.filter(w => kc.ids.includes(UNITS[w.unit].id)) : [];
   return `${topbar()}
@@ -277,15 +277,17 @@ function viewLugat() {
   <div id="search-results">${searchResults()}</div>
   <div id="units-block" class="stack" ${Q ? "hidden" : ""}>
     <p class="sub">Soʻzlar darajalar boʻyicha: avval A1 darslari, keyin mavzuli toʻplamlar. Jami oʻrganilgan: <b>${learned}/${total}</b></p>
-    <div class="chips">${lvs.map(l => `<button class="chip" data-act="lug-lv" data-l="${l}" aria-pressed="${l === LUG_LV}">${l}<small style="font-weight:600;margin-left:4px">${new Set(lugLevel(l).flatMap(p => LWORDS[p.id].map(w => w.tr))).size}</small></button>`).join("")}</div>
+    <div class="chips">${lvs.map(l => `<button class="chip" data-act="lug-lv" data-l="${l}" aria-pressed="${l === LUG_LV}">${l === "EX" ? "Imtihon" : l}<small style="font-weight:600;margin-left:4px">${new Set(lugLevel(l).flatMap(p => LWORDS[p.id].map(w => w.tr))).size}</small></button>`).join("")}</div>
     ${LUG_LV === "A1" ? `<div class="section-head"><h2>1. Boshlangʻich darslar</h2><span class="tag violet-t">36 dars</span></div>
     <div style="display:flex;flex-direction:column;gap:10px">${unitsList()}</div>` : ""}
-    <div class="section-head"><h2>${LUG_LV === "A1" ? "2. " : ""}Mavzuli toʻplamlar · ${LUG_LV}</h2><span class="tag sky-t">${packs.length} mavzu</span></div>
+    ${ex ? `<p class="notice">Deneme sınavı biletlaridagi mavzular: yoʻl tushuntirish, xat iboralari, atrof-muhit, sayohat, sogʻliq, taʼlim, munozara, sanʼat, iqtisod va fan. Imtihondan oldin shu soʻzlarni yodlab oling.</p>` : ""}
+    <div class="section-head"><h2>${LUG_LV === "A1" ? "2. " : ""}${ex ? "Imtihon lugʻati" : "Mavzuli toʻplamlar · " + LUG_LV}</h2><span class="tag sky-t">${packs.length} mavzu</span></div>
     <div class="list">${packs.map(lugRow).join("")}</div>
     ${kc ? `<button class="unit glass" data-act="modes" data-u="cat:${kc.id}" data-title="${esc(kc.uz)}">
       <span class="art teal"><span style="font-size:13px">${LUG_LV}</span></span>
       <span class="unit-body"><span class="unit-title">Kurs lugʻati · ${LUG_LV}</span><span class="unit-sub">${kw.length} ta soʻz · ${LUG_LV} kurs boʻlimlaridagi barcha soʻzlar</span></span>
       ${pctRing(kw.length ? kw.filter(w => known(w) >= 2).length / kw.length : 0)}</button>` : ""}
+    ${ex ? `<button class="btn btn-grad btn-block" data-act="modes" data-u="ex" data-title="Imtihon lugʻati">${ICON.cards}Barcha imtihon soʻzlarini mashq qilish</button>` : ""}
     <button class="btn btn-ghost btn-block" data-act="modes" data-u="all" data-title="Barcha soʻzlar">${ICON.globe}Barcha soʻzlardan erkin mashq</button>
   </div>`;
 }
@@ -497,6 +499,7 @@ function viewPractice() {
   ${recsCard()}
 
   <div class="lrows glass">
+    ${lrow('href="#prep"', "trophy", "teal", "Imtihon yoʻli", "Deneme sınavining har bir qismi uchun dars va mashq")}
     ${lrow('href="#gx"', "cap", "violet", "Qoidalar mashqi", `${gxDoneCount()}/${GX_CODES.length} mavzu · keyingisi: ${esc((gxTopic(gxNext()) || {}).uz || gxNext())}`)}
     ${lrow('data-act="start" data-mode="morf"', "spark", "teal", "Qoʻshimchalar mashqi", "Soʻzga toʻgʻri qoʻshimcha qoʻshish")}
     ${lrow('data-act="modes-all"', "list", "sky", "Boshqa mashq turlari", "Kartochka, test, diktant, talaffuz…")}

@@ -12,7 +12,7 @@ async function collect() {
   const browser = await launch();
   try {
     const { page } = await openApp(browser, "#home", { noSample: true }); // the tests' old sample mock is not the site's
-    await page.evaluate(() => Promise.all([loadCourse(), loadOq(), loadPlb(), loadHk(), loadMock()]));
+    await page.evaluate(() => Promise.all([loadCourse(), loadOq(), loadPlb(), loadHk(), loadMock(), loadPrep()]));
     const r = await page.evaluate(() => {
       const out = [], seen = new Set(), groups = [];
       const add = (t, v = "a", max = 600) => {
@@ -69,6 +69,21 @@ async function collect() {
         groups.push(q); sm.push(m);
       });
       groups.push(...sm);
+      // «Imtihon yoʻli» (tayyorlov.js): its listening in the speakers' own voices, the phrases, the speaking questions
+      // read by the examiner and the model answers in the candidate's voice
+      PREP.units.forEach(u => {
+        u.ph.forEach(p => add(p[0]));
+        u.steps.forEach((st, si) => {
+          [[st.au, `pr:${u.id}:${si}`]].concat((st.qs || []).map((q, qi) => [q.au, `pr:${u.id}:${si}:${qi}`])).forEach(([au, id]) => {
+            if (!au) return;
+            const g = { id, lines: [] };
+            au.forEach(([who, tr]) => say(g, who, tr, 1500)); // the lecture is long
+            groups.push(g);
+          });
+          if (st.k === "speak") { const g = { id: `pr:${u.id}:${si}:s`, lines: [] }; st.qs.forEach(q => { say(g, MK_VOICE, q.q); if (q.m) say(g, "Aday", q.m, 1800); }); groups.push(g); }
+          if (st.k === "write" && st.m) { const g = { id: `pr:${u.id}:${si}:w`, lines: [] }; say(g, "Aday", st.m, 1800); groups.push(g); }
+        });
+      });
       // Placement test: listening comprehension sentences from its own bank
       Object.values(PLB).forEach(b => (b.l || []).forEach(x => add(x.t)));
       // Listening/speaking items built at run time from the course (dialog lines, oral answers)
@@ -78,8 +93,8 @@ async function collect() {
     });
     // The mock exams' listening first (the app's strongest part, played once in the real exam), then the stories
     // (unshift above keeps them in reverse: the story order of the file), then the rest
-    const mk = r.groups.filter(g => g.id.startsWith("mk:")), hk = r.groups.filter(g => g.id.startsWith("hk:")).reverse(), rest = r.groups.filter(g => !/^(mk|hk):/.test(g.id));
-    r.out.groups = mk.concat(hk, rest);
+    const mk = r.groups.filter(g => g.id.startsWith("mk:")), pr = r.groups.filter(g => g.id.startsWith("pr:")), hk = r.groups.filter(g => g.id.startsWith("hk:")).reverse(), rest = r.groups.filter(g => !/^(mk|pr|hk):/.test(g.id));
+    r.out.groups = mk.concat(pr, hk, rest);
     return r.out;
   } finally { await browser.close(); }
 }

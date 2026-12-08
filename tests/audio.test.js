@@ -83,10 +83,10 @@ test("audio: the text list covers every word, dialogs and readings; site config 
   const a = list.filter(x => x[0] === "a"), b = list.filter(x => x[0] === "b"), p = list.filter(x => x[0].startsWith("p:"));
   assert.ok(a.length > 3500, `${a.length} texts`);
   assert.ok(b.length > 50, "second dialog voice");
-  // Every dialog and story line in its character's voice, and the conversations in order (the mock exams' listening, then the stories) for one request each
+  // Every dialog and story line in its character's voice, and the conversations in order (the mock exams' listening, «Imtihon yoʻli», then the stories) for one request each
   assert.ok(p.length > 500 && p.some(x => x[0] === "p:Dilnoza") && p.some(x => x[0] === "p:_"), `${p.length} character lines`);
   const firstHk = list.groups.findIndex(g => g.id.startsWith("hk:"));
-  assert.ok(list.groups.length > 40 && list.groups[0].id.startsWith("mk:") && firstHk > 0 && list.groups.slice(0, firstHk).every(g => g.id.startsWith("mk:")) && list.groups.every(g => g.lines.length && g.lines.every(([w, t]) => p.some(x => x[0] === "p:" + w && x[1] === t))));
+  assert.ok(list.groups.length > 40 && list.groups[0].id.startsWith("mk:") && firstHk > 0 && list.groups.slice(0, firstHk).every(g => /^(mk|pr):/.test(g.id)) && list.groups.findIndex(g => g.id.startsWith("pr:")) > list.groups.findIndex(g => g.id.startsWith("mk:")) && list.groups.every(g => g.lines.length && g.lines.every(([w, t]) => p.some(x => x[0] === "p:" + w && x[1] === t))));
   // The mock exams' spoken parts (2026-12-06): the examiner reads the sound check and every speaking question (a picture
   // task's three questions too) in a recorded voice, the model answers in the candidate's; the tests' sample is not the site's
   const vc = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "tools", "audio-voice.json"), "utf8")).cast;

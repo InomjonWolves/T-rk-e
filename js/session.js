@@ -52,6 +52,8 @@ function routeNow() {
   else if (h.startsWith("cert-")) { html = viewCert(h.slice(5)); tab = "home"; }
   else if (h === "mock") { html = viewMockList(); tab = "home"; if (!mkReady()) after = () => loadMock().then(route, () => toast("Sinov yuklanmadi. Internetni tekshiring")); }
   else if (/^mock-[a-z0-9]+$/.test(h)) { html = viewMock(h.slice(5)); tab = "home"; if (!mkReady()) after = () => loadMock().then(route, () => toast("Sinov yuklanmadi. Internetni tekshiring")); }
+  else if (h === "prep") { html = viewPrepList(); tab = "lessons"; if (!prReady()) after = () => loadPrep().then(route, () => toast("Darslar yuklanmadi. Internetni tekshiring")); }
+  else if (/^prep-[a-z0-9]+$/.test(h)) { html = viewPrep(h.slice(5)); tab = "lessons"; if (!prReady()) after = () => loadPrep().then(route, () => toast("Darslar yuklanmadi. Internetni tekshiring")); }
   else if (h === "hikoya") { html = viewHikoyalar(); tab = "practice"; if (!hkReady()) after = () => loadHk().then(route, () => toast("Hikoyalar yuklanmadi. Internetni tekshiring")); }
   else if (/^hikoya-[a-z0-9]+$/.test(h)) { html = viewHikoya(h.slice(7)); tab = "practice"; if (!hkReady()) after = () => loadHk().then(route, () => toast("Hikoyalar yuklanmadi. Internetni tekshiring")); }
   else if (/^oqish-[a-z0-9]+$/.test(h)) { html = viewOqText(h.slice(6)); tab = "practice"; if (!oqReady()) after = () => loadOq().then(route, () => toast("Matnlar yuklanmadi. Internetni tekshiring")); }
@@ -84,6 +86,8 @@ function pickPool(u) {
   if (u === "all") return ALL.slice();
   if (String(u).startsWith("k:")) return (KWORDS[u.slice(2)] || []).slice();
   if (String(u).startsWith("l:")) return (LWORDS[u.slice(2)] || []).slice();
+  // Every exam word pack (the Deneme topics, lugat.js «ex»): one word once
+  if (u === "ex") return [...new Map(LPACKS.filter(p => p.ex).flatMap(p => LWORDS[p.id]).map(w => [fold(w.tr), w])).values()];
   if (String(u).startsWith("cat:")) { const c = CATS.find(c => c.id === u.slice(4)); return ALL.filter(w => c.ids.includes(UNITS[w.unit].id)); }
   return ALL.filter(w => w.unit === +u);
 }

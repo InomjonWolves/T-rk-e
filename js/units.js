@@ -205,6 +205,7 @@ function viewCourse() {
   const total = COURSE.units.length, done = kDoneCount();
   return `${topbar()}
   ${learnTabs("course")}
+  ${prepCard()}
   ${kHero(done, total)}
   ${S.place || done ? "" : `<a class="pcard glass" href="#placement" style="color:inherit;text-decoration:none;padding:14px 16px">
     <div class="pcard-head"><b>${ICON.target}Darajani aniqlash testi</b>${ICON.chev}</div>

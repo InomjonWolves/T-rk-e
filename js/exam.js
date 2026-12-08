@@ -297,7 +297,7 @@ function mkHomeHub() {
         <a class="link" href="#mock">Natijalar</a>
       </div>
     </div>
-    ${nfix ? `<div class="mk-hub-links"><a class="link" href="#mock-fix">${ICON.target}Xatolar ustida ishlash · ${nfix}</a></div>` : ""}
+    <div class="mk-hub-links"><a class="link" href="#prep">${ICON.book}Imtihonga tayyorlov — 17 bepul dars</a>${nfix ? `<a class="link" href="#mock-fix">${ICON.target}Xatolar ustida ishlash · ${nfix}</a>` : ""}</div>
   </section>`;
 }
 // Premium: tests without "free" open with a subscription or a book code — until it is switched on, every test is open

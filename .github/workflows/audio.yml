@@ -20,6 +20,7 @@ on:
       - "oqish.js"
       - "placement.js"
       - "hikoya.js"
+      - "tayyorlov.js"
       - "mock.js"
   workflow_dispatch:
   # Every day after the free tier's daily reset (midnight Pacific time)

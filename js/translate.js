@@ -259,6 +259,7 @@ LPACKS.forEach(p => {
     else list.push(w.uz === uzz ? w : { tr: w.tr, uz: uzz, note: "", unit: w.unit });
   });
 });
-const lugLevel = lv => LPACKS.filter(p => p.lv === lv);
+// "EX" — the exam word packs (Deneme topics); they belong to their CEFR level too
+const lugLevel = lv => LPACKS.filter(p => lv === "EX" ? p.ex : p.lv === lv);
 const lugKnown = id => LWORDS[id].filter(w => known(w) >= 2).length;
 const lugAllWords = () => { const m = new Map(); LPACKS.forEach(p => LWORDS[p.id].forEach(w => m.set(w.tr, w))); return [...m.values()]; };

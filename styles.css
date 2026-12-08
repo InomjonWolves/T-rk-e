@@ -2948,3 +2948,61 @@ html[data-mkfs="2"] .view[data-v="mock"] :is(.mk-text, .mk-qt, .mk-opts .opt, .m
 .mk-sw svg { width: 16px; height: 16px; }
 .mk-sw b { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .mk-q.flash, .mk-cond.on .mk-cond-ico svg, .mk-aust.on svg { animation: none; } .mk-meter::before { transition: none; } }
+
+/* ---------- «Imtihon yoʻli» (2026-12-08): a lesson for every part of the Deneme sınavı (js/prep.js) ---------- */
+.pr-card { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; color: inherit; text-decoration: none; border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); }
+.pr-card-ico { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--teal-soft); color: var(--teal-ink); }
+.pr-card-ico svg { width: 24px; height: 24px; }
+.pr-card-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pr-card-txt b { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.pr-card-txt small { font-size: 13px; line-height: 1.35; color: var(--muted); }
+.pr-card > svg, .pr-mock > svg:last-child { width: 18px; height: 18px; color: var(--muted); }
+.lrow.glass { border-radius: 18px; }
+.pr-sec .section-head h2 { display: flex; align-items: center; gap: 8px; }
+.pr-sec-ico { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; flex: none; }
+.pr-sec-ico svg { width: 17px; height: 17px; }
+.pr-mock { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 14px; margin-top: 10px; border-radius: 16px; color: inherit; text-decoration: none; background: var(--orange-soft); }
+.pr-mock > svg:first-child { width: 22px; height: 22px; color: var(--orange-ink); }
+.pr-mock span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pr-mock small { color: var(--ink-2); font-size: 13px; }
+.pr-how summary { cursor: pointer; list-style: none; display: flex; align-items: center; min-height: 44px; }
+.pr-how summary b { display: inline-flex; align-items: center; gap: 8px; }
+.pr-how summary b svg { width: 18px; height: 18px; color: var(--accent-ink); }
+.pr-tips { margin: 6px 0 2px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); line-height: 1.5; }
+.pr-ph { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pr-step { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+.pr-d { margin: 0; font-weight: 700; line-height: 1.45; }
+.pr-tr { margin: 0; color: var(--ink-2); font-style: italic; line-height: 1.5; }
+.pr-play { align-self: flex-start; }
+.pr-play.playing { box-shadow: 0 0 0 2px var(--accent); }
+.pr-tx { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; line-height: 1.6; max-height: 420px; overflow: auto; }
+.pr-tx p { margin: 0 0 10px; }
+.pr-tx p:last-child { margin: 0; }
+.pr-gap { color: var(--accent-ink); white-space: nowrap; }
+.pr-opts { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 6px; line-height: 1.45; color: var(--ink-2); }
+.pr-q { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.pr-q.ok .pr-e { color: var(--green-ink); }
+.pr-q.no .pr-e { color: var(--pink-ink); }
+.pr-qt { margin: 0; font-weight: 700; line-height: 1.45; }
+.pr-ops { display: flex; flex-direction: column; gap: 8px; }
+.pr-ops.letters { flex-direction: row; flex-wrap: wrap; }
+.pr-ops.letters .opt { width: 48px; min-height: 44px; justify-content: center; padding: 0; }
+.pr-e { margin: 0; font-size: 14px; line-height: 1.45; }
+.pr-e svg { width: 15px; height: 15px; vertical-align: -2px; }
+.pr-in, .pr-write { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface-solid); border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; }
+.pr-in { min-height: 44px; }
+.pr-write { resize: vertical; line-height: 1.5; }
+.pr-wres { display: flex; flex-direction: column; gap: 8px; }
+.pr-sq { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.pr-sq-q { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pr-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; }
+.pr-pc ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); line-height: 1.4; }
+.pr-mic { align-self: flex-start; }
+.pr-mic.on { box-shadow: 0 0 0 3px var(--pink); }
+.pr-heard, .pr-sres { margin: 0; line-height: 1.45; }
+.pr-res { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.pr-res .cat { width: 96px; height: 96px; }
+.pr-res h3 { margin: 0; }
+.pr-res-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.pr-res .pr-mock { width: 100%; text-align: left; }
+@media (max-width: 360px) { .pr-pc { grid-template-columns: 1fr; } }
