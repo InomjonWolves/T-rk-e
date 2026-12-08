@@ -279,7 +279,7 @@ function mkPick(which) {
 /* The home page's first block: the full mock exam (always strict); one section on its own starts from #mock (2026-12-01:
    the four skill tiles left the home page — the Deneme card lists the same sections). Works before mock.js is loaded:
    counts and times come from MOCK_INFO, the scores from S.mk */
-const MOCK_INFO = { l: [35, 55, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
+const MOCK_INFO = { l: [35, 40, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
 function mkBest(sec) { let b = null; Object.entries(S.mk || {}).filter(([id]) => !mkGone(id)).map(e => e[1]).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
 function mkHomeHub() {
   // Compact (2026-12-04): the sections on one line, the button and the results link in one row — the plan fits the first screen too
@@ -419,7 +419,9 @@ function mkRunHTML(t) {
   if (MK.phase === "intro") {
     const parts = sec === "w" ? t.w.tasks : t[sec].parts, n = mkSecCount(t, sec);
     const rec = sec === "l" && t.l.parts.every(p => p.audio && p.audio.once);
-    const st = MK.strict, tl = t.l || {}, rules = { l: rec ? `Tinglash imtihondagidek bitta yozuvda: har bir matn unda ikki marta aytiladi, oldidan savollarni oʻqish uchun vaqt beriladi. ${st ? "Yozuv boshlangach toʻxtamaydi va qaytarilmaydi; " : "Mashqda har bir qismni ikki marta tinglash mumkin; "}${tl.extra ? `jami ${tl.min} + ${tl.extra} daqiqa.` : ""}` : st ? `Audio boshlanganda oʻzi ketma-ket ijro etiladi: har bir yozuv ${MK_PLAYS} marta, toʻxtatish va qaytarish yoʻq. ${tl.extra ? `${tl.min} daqiqa tinglash va ${tl.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollar orasida bemalol oʻtishingiz mumkin.` : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. ${tl.extra ? `${tl.min} daqiqa tinglash va ${tl.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollarni audio boshlanishidan oldin oʻqib oling.`, r: (st ? "Vaqt sinovdan chiqib ketsangiz ham yuradi. " : "") + "Qismlar orasida bemalol oʻtishingiz mumkin; javobni boʻlim yakunlanguncha oʻzgartirsa boʻladi. Katta ekranda matn chapda, savollar oʻngda.", w: "Matnni klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki oq qogʻozga qoʻlda yozib, rasmini yuklang (AI imtihonchi bilan)" : "") + ". Soʻz va belgi soni pastda koʻrinib turadi." + (st ? " Vaqt sinovdan chiqib ketsangiz ham yuradi." : ""), s: "Har bir savol oʻqib eshittiriladi, keyin tayyorlanish va gapirish vaqti oʻzi boshlanadi: mikrofon oʻzi yoqiladi va oʻzi oʻchadi." + (st ? " Toʻxtatib, oʻtkazib yoki qayta javob berib boʻlmaydi." : " Mashqda «Tayyorman» va «Tugatdim» tugmalari bor.") }[sec];
+    // The examiner is chosen here for the whole run: the writing and speaking that come later start by themselves
+    const aiSec = MK.secs.slice(MK.si).find(s => s === "w" || s === "s"), aiQ = !!aiSec && S.aiOk === undefined && mkAiUser() && mkAiURL();
+    const st = MK.strict, tl = t.l || {}, rules = { l: rec ? `Tinglash imtihondagidek bitta yozuvda: har bir matn unda ikki marta aytiladi, oldidan savollarni oʻqish uchun vaqt beriladi. ${st ? "Yozuv boshlangach toʻxtamaydi va qaytarilmaydi; " : "Mashqda har bir qismni ikki marta tinglash mumkin; "}${tl.extra ? `jami ${tl.min} + ${tl.extra} daqiqa.` : `jami ${tl.min} daqiqa.`}` : st ? `Audio boshlanganda oʻzi ketma-ket ijro etiladi: har bir yozuv ${MK_PLAYS} marta, toʻxtatish va qaytarish yoʻq. ${tl.extra ? `${tl.min} daqiqa tinglash va ${tl.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollar orasida bemalol oʻtishingiz mumkin.` : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. ${tl.extra ? `${tl.min} daqiqa tinglash va ${tl.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollarni audio boshlanishidan oldin oʻqib oling.`, r: (st ? "Vaqt sinovdan chiqib ketsangiz ham yuradi. " : "") + "Qismlar orasida bemalol oʻtishingiz mumkin; javobni boʻlim yakunlanguncha oʻzgartirsa boʻladi. Katta ekranda matn chapda, savollar oʻngda.", w: "Matnni klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki oq qogʻozga qoʻlda yozib, rasmini yuklang (AI imtihonchi bilan)" : "") + ". Soʻz va belgi soni pastda koʻrinib turadi." + (st ? " Vaqt sinovdan chiqib ketsangiz ham yuradi." : ""), s: "Har bir savol oʻqib eshittiriladi, keyin tayyorlanish va gapirish vaqti oʻzi boshlanadi: mikrofon oʻzi yoqiladi va oʻzi oʻchadi." + (st ? " Toʻxtatib, oʻtkazib yoki qayta javob berib boʻlmaydi." : " Mashqda «Tayyorman» va «Tugatdim» tugmalari bor.") }[sec];
     return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Deneme sınavı</a></div>
     ${mkRoad()}
     ${mkSecDone()}
@@ -430,14 +432,16 @@ function mkRunHTML(t) {
       <p><b>${parts.length} qism · ${n} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daqiqa</b></p>
       <ul class="mk-parts-list">${parts.map(p => `<li>${esc(p.t)}</li>`).join("")}</ul>
       <p class="muted">${rules}</p>
+      ${MK.si + 1 < MK.secs.length ? `<p class="muted mk-next">Vaqt tugagach (yoki boʻlimni oʻzingiz yakunlasangiz) keyingi boʻlim oʻzi boshlanadi — uning vaqti ham darhol yuradi.</p>` : ""}
       ${MK.si === 0 ? `<p class="muted mk-once">Sinovni yarmida tark etsangiz, javoblar saqlanmaydi — keyingi safar sinov boshidan boshlanadi.</p>` : ""}
       ${MK.strict ? `<span class="tag pink-t">Qatʼiy rejim</span>` : ""}
-      ${sec === "l" ? mkSoundCheck() : sec === "s" && (canListen() || mkRecAble()) ? mkMicCheck() : ""}
-      ${S.aiOk === undefined && mkAiUser() && mkAiURL() && (sec === "w" || sec === "s") ? "" : mkAiIntro(sec)}
+      ${sec === "l" ? mkSoundCheck() : ""}
+      ${MK.secs.slice(MK.si).includes("s") && (canListen() || mkRecAble()) ? mkMicCheck() : ""}
+      ${aiQ ? "" : mkAiIntro(aiSec)}
       ${sec === "s" && canListen() && mkRecAble() && !(mkAiCan() && S.aiOk === true) ? `<button class="set-row mk-recsw" data-act="mk-rec" role="switch" aria-checked="${mkRecWanted()}"><span><b>Ovozimni yozib olish</b><small>Javobingizni keyin qayta eshitasiz${mkRecRisk() ? ". Baʼzi telefonlarda yozish paytida nutqni tanish ishlamasligi mumkin" : ""}</small></span><span class="switch"></span></button>` : ""}
       ${sec === "s" && !canListen() && !(mkAiCan() && S.aiOk !== false && mkRecAble()) ? `<div class="notice"><b>Bu brauzerda mikrofon ishlamaydi.</b> Gapirish boʻlimini Chrome (yoki ilovamiz) orqali topshiring. Hozir uni oʻtkazib yuborishingiz mumkin.</div>
         <button class="btn btn-ghost btn-block" data-act="mk-skip">Gapirish boʻlimini oʻtkazib yuborish</button>` :
-        S.aiOk === undefined && mkAiUser() && mkAiURL() && (sec === "w" || sec === "s") ? mkAiAsk(sec) :
+        aiQ ? mkAiAsk(aiSec) :
         `<button class="btn btn-grad btn-block" data-act="mk-go">${ICON.clock}Boshlash</button>`}
     </div>`;
   }
@@ -1364,7 +1368,14 @@ function mkEnd() {
     skillTime(sec, MK.used[sec] || 0);
     const a = xpAward(MK_KIND[sec], { acc: sc.p, key: `mk|${MK.id}|${sec}`, sk: sec });
     MK.xp[sec] = a.xp;
-    if (MK.si + 1 < MK.secs.length) { MK.si++; MK.phase = "intro"; MK.pi = 0; }
+    // The next section starts at once, its clock with it (2026-12-08: no intro page, no start button between sections);
+    // only speaking with no way to hear the learner stops at its intro (it offers to skip)
+    if (MK.si + 1 < MK.secs.length) {
+      MK.si++; MK.pi = 0;
+      const nx = MK.secs[MK.si];
+      if (nx !== "s" || canListen() || (mkAiCan() && S.aiOk === true && mkRecAble())) { toast(`${mkSk(sec).uz} yakunlandi · ${mkSk(nx).uz} boshlandi`); mkBegin(); return; }
+      MK.phase = "intro";
+    }
     else mkDone(t);
     mkSave(); mkRender(true);
   };

@@ -25,11 +25,11 @@ test("mock: four sections, valid answers, explanations, speakers with voices, ta
   for (const t of MOCK.tests) {
     assert.match(t.id, /^[a-z0-9]+$/);
     assert.ok(t.tr && t.uz);
-    // The multilevel exam's frame: listening 45 minutes, reading 60, writing 60 (three tasks), 35 questions each.
+    // The multilevel exam's frame: listening 40 minutes, reading 60, writing 60 (three tasks), 35 questions each.
     // A test may come section by section (the rest later): only a draft or a test with some sections lacks one
     assert.ok(t.l || t.r || t.w || t.s, t.id);
     if (!t.draft && t.id === "1") assert.ok(t.l && t.r && t.w && t.s, "the sample test is whole");
-    if (t.l) assert.equal(t.l.min, 45, t.id);
+    if (t.l) assert.equal(t.l.min, 40, t.id);
     if (t.r) assert.equal(t.r.min, 60, t.id);
     if (t.w) assert.deepEqual([t.w.min, t.w.tasks.length], [60, 3], t.id);
     for (const sec of ["l", "r"]) {
@@ -98,7 +98,9 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.click(".mk-dn-go");
   await page.waitForSelector(".mk-intro");
   assert.match(await page.textContent(".mk-intro"), /Tinglash/);
-  assert.match(await page.textContent(".mk-intro"), /har bir yozuv 2 marta, toʻxtatish va qaytarish yoʻq\. 45 daqiqa tinglash va 10 daqiqa/);
+  assert.match(await page.textContent(".mk-intro"), /har bir yozuv 2 marta, toʻxtatish va qaytarish yoʻq\./);
+  assert.match(await page.textContent(".mk-next"), /keyingi boʻlim oʻzi boshlanadi/);
+  assert.equal(await page.locator('.mk-intro [data-act="mk-test-mic"]').count(), 1, "the microphone check for the speaking to come");
   assert.equal(await page.locator(".mk-road .mk-rs").count(), 4);
   assert.equal(await page.locator(".mk-road .mk-rs.now").count(), 1);
   assert.equal(await page.locator('.mk-intro [data-act="mk-test-sound"]').count(), 1, "the sound check before listening");
@@ -113,7 +115,7 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.waitForSelector(".mk-bar #mk-time");
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("mk-run")), true);
   assert.equal(await page.isVisible(".nav"), false);
-  assert.match(await page.textContent("#mk-time"), /^(55:00|54:5\d)$/);
+  assert.match(await page.textContent("#mk-time"), /^(40:00|39:5\d)$/);
   await page.waitForSelector(".mk-cond");
   assert.equal(await page.locator('[data-act="mk-play"]').count(), 0, "no play buttons in the stream");
   await page.waitForFunction(() => MK.cond && MK.cond.done, null, { timeout: 20000 });
@@ -140,46 +142,41 @@ test("mock: the full test from the home page — always strict, sections in orde
   assert.equal(await page.textContent("#mk-cnt"), "2", "the bar counts typed answers too");
   // Everything right; the clock running out ends the section
   await page.evaluate(allRight("l"));
+  // …and reading starts by itself, its clock running: no intro, no start button
   await page.evaluate(() => { MK.dl = Date.now() + 1200; });
-  await page.waitForSelector(".mk-intro", { timeout: 5000 });
+  await page.waitForFunction(() => MK.si === 1 && MK.phase === "run", null, { timeout: 5000 });
   await calm(page);
-  assert.match(await page.textContent(".mk-intro"), /Oʻqish/);
   assert.equal(await page.evaluate(() => MK.score.l.v), 75);
-  assert.match(await page.textContent(".mk-secdone"), /Tinglash yakunlandi: 75\/75 · C1/);
-  assert.equal(await page.locator(".mk-road .mk-rs.done").count(), 1);
+  assert.equal(await page.locator(".mk-intro, [data-act=mk-go]").count(), 0);
+  await page.waitForSelector(".mk-bar #mk-time");
+  assert.match(await page.textContent("#mk-time"), /^(60:00|59:5\d)$/);
+  assert.match(await page.textContent("#toast"), /Tinglash yakunlandi · Oʻqish boshlandi/);
   // Reading: some wrong — the end asks once when answers are missing
-  await page.click('[data-act="mk-go"]');
-  await page.waitForSelector(".mk-bar");
   await page.evaluate(allRight("r"));
   await page.evaluate(() => { const x = mkQs(mkTest("1"), "r").find(q => q.k === "3.0"); delete MK.ans.r["0.0"]; delete MK.ans.r["0.1"]; MK.ans.r["3.0"] = (x.q.a + 1) % x.q.o.length; MK.pi = 4; mkRender(); });
   await page.click('[data-act="mk-end"]');
   assert.match(await page.textContent('[data-act="mk-end"]'), /2 ta savol javobsiz/);
   await page.click('[data-act="mk-end"]');
-  await page.waitForSelector(".mk-write, .mk-intro");
+  await page.waitForSelector(".mk-write");
   await calm(page);
   const r = await page.evaluate(() => Object.assign({ want: CEFR.receptive(MK.score.r.ok.map(o => +o), mkBetas(mkTest("1"), "r")) }, MK.score.r));
   assert.equal(r.n - r.right, 3);
   assert.deepEqual([r.v, r.th, r.z], [r.want.v, r.want.th, r.want.th], "Rasch: θ on the questions' difficulties, Z with μ 0 and σ 1");
-  // Writing: the live word count, then the check
-  await page.click('[data-act="mk-go"]');
-  await page.waitForSelector(".mk-write");
+  // Writing: started by itself; the live word count, then the check
   assert.match(await page.textContent(".mk-privacy"), /telefon raqami/);
   await page.fill(".mk-write", GOOD["1.1"]);
   assert.match(await page.textContent("#mk-wc-1-1"), /^\d+ soʻz$/);
   assert.equal(await page.textContent("#mk-cc-1-1"), String(GOOD["1.1"].length), "characters counted too");
   assert.equal(await page.evaluate(() => document.querySelector("#mk-wc-1-1").classList.contains("ok")), true);
   await page.evaluate(g => { MK.ans.w["1.2"] = g["1.2"]; MK.ans.w["2"] = g["2"]; MK.pi = 2; mkRender(); }, GOOD);
+  await page.evaluate(s => { MK_READ_MS = 0; let n = 0; window.__say = () => (n++ ? "" : s); }, SPOKEN);
   await page.click('[data-act="mk-end"]');
-  await page.waitForSelector(".mk-intro");
+  await page.waitForSelector(".mk-speak");
   await calm(page);
   const w = await page.evaluate(() => MK.score.w);
   assert.ok(w.items.every(s => s >= 50), `writing ${w.items}`);
   assert.equal(w.v, await page.evaluate(raw => CEFR.writing18to75(raw), w.raw), "three tasks' 0–18 → 0–75");
-  // Speaking: every turn by itself — the question read, preparation, the microphone on and off; no buttons in the exam
-  await page.evaluate(s => { MK_READ_MS = 0; let n = 0; window.__say = () => (n++ ? "" : s); }, SPOKEN);
-  assert.equal(await page.locator('.mk-intro [data-act="mk-test-mic"]').count(), 1, "the microphone check before speaking");
-  await page.click('[data-act="mk-go"]');
-  await page.waitForSelector(".mk-speak");
+  // Speaking: started by itself; every turn by itself — the question read, preparation, the microphone on and off; no buttons
   await page.waitForFunction(() => MK.sp.st === "prep", null, { timeout: 5000 });
   assert.equal(await page.locator('[data-act="mk-sp-talk"], [data-act="mk-sp-stop"], [data-act="mk-sp-again"]').count(), 0);
   await page.evaluate(() => { MK.sp.until = Date.now(); });
@@ -387,6 +384,7 @@ test("mock: history and its chart, the change since last time, the mistakes dril
   await page.click('[data-act="mk-start"][data-s="all"]');
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-bar");
+  await page.evaluate(s => { MK_READ_MS = 0; let n = 0; window.__say = () => (n++ ? "" : s); }, SPOKEN);
   const wrong = await page.evaluate(() => {
     const t = mkTest("1"), bad = [];
     ["l", "r"].forEach(s => mkQs(t, s).forEach((x, i) => { const miss = i === 2 || (s === "r" && i < 2); if (miss) bad.push(`1|${s}|${x.k}`);
@@ -395,10 +393,8 @@ test("mock: history and its chart, the change since last time, the mistakes dril
     ["l", "r", "w"].forEach(s => { MK.si = MK.secs.indexOf(s); MK.phase = "run"; mkEnd(); });
     return bad;
   });
-  await page.waitForFunction(() => MK.si === 3 && MK.phase === "intro");
+  await page.waitForFunction(() => MK.si === 3 && MK.phase === "run");
   await calm(page);
-  await page.evaluate(s => { MK_READ_MS = 0; let n = 0; window.__say = () => (n++ ? "" : s); }, SPOKEN);
-  await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-speak");
   await page.waitForFunction(() => MK.sp.st === "prep", null, { timeout: 5000 });
   await page.evaluate(() => { MK.sp.until = Date.now(); });
@@ -764,7 +760,7 @@ test("mock: a test that comes section by section — test 10's listening (one re
   await page.click('[data-act="mk-go"]');
   await page.waitForFunction(() => MK.cond && MK.cond.done, null, { timeout: 15000 });
   // One recording for the whole section: ONE play from its first second to its last, nothing heard twice (2026-12-05)
-  assert.deepEqual(await page.evaluate(() => mkCondItems(mkTest("b1")).map(it => [it.key, it.au.from, it.au.to, MK.plays[it.key]])), [["lall", 0, 1852.9, 1]]);
+  assert.deepEqual(await page.evaluate(() => mkCondItems(mkTest("b1")).map(it => [it.key, it.au.from, it.au.to, MK.plays[it.key]])), [["lall", 0, 1843.4, 1]]);
   // True / false: two options in a row; matching: the letter given twice is marked
   await page.evaluate(() => { MK.pi = 1; mkRender(); });
   assert.equal(await page.locator(".mk-q >> nth=0 >> .mk-opts.row .opt").count(), 2);

@@ -51,8 +51,7 @@ var MOCK = {
    "uz": "1-bilet",
    "free": true,
    "l": {
-    "min": 45,
-    "extra": 10,
+    "min": 40,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -505,7 +504,7 @@ var MOCK = {
        "media": "mock-10-dinleme",
        "from": 1408.7,
        "once": true,
-       "to": 1852.9
+       "to": 1843.4
       },
       "d": "Endüstri mühendisliği (sanoat muhandisligi) haqidagi matnni tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
@@ -1107,8 +1106,7 @@ var MOCK = {
    "uz": "2-bilet",
    "free": true,
    "l": {
-    "min": 45,
-    "extra": 10,
+    "min": 40,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -1626,7 +1624,7 @@ var MOCK = {
       "audio": {
        "media": "2-mock",
        "from": 1508,
-       "to": 2142.5,
+       "to": 2137.2,
        "once": true
       }
      }
@@ -2170,8 +2168,7 @@ var MOCK = {
    "uz": "3-bilet",
    "free": true,
    "l": {
-    "min": 45,
-    "extra": 10,
+    "min": 40,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -2678,7 +2675,7 @@ var MOCK = {
       "audio": {
        "media": "3-mock",
        "from": 1337.7,
-       "to": 1732.7,
+       "to": 1726.8,
        "once": true
       }
      }
@@ -3222,8 +3219,7 @@ var MOCK = {
    "uz": "4-bilet",
    "free": true,
    "l": {
-    "min": 45,
-    "extra": 10,
+    "min": 40,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -3714,7 +3710,7 @@ var MOCK = {
       "audio": {
        "media": "4-mock",
        "from": 1664.6,
-       "to": 2017.2,
+       "to": 2011.5,
        "once": true
       }
      }
