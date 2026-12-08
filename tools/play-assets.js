@@ -14,9 +14,9 @@ async function mockDemo() {
   await loadMock(); await loadMorph();
   window.AI_URL = "https://ai.invalid/api/ai"; USER = { uid: "demo" };
   auth = { currentUser: { uid: "demo", emailVerified: true, providerData: [{ providerId: "google.com" }], getIdToken: async () => "t" } };
-  S.aiOk = true; S.mkh = { [(Date.now() - 9 * 864e5).toString(36)]: { t: "1", v: 41, s: { l: 47, r: 43, w: 36, s: 38 }, f: 1, x: 1 } };
-  mkStart("1", "all");
-  const t = mkTest("1");
+  S.aiOk = true; S.mkh = { [(Date.now() - 9 * 864e5).toString(36)]: { t: "b5", v: 41, s: { l: 47, r: 43, w: 36, s: 38 }, f: 1, x: 1 } };
+  mkStart("b5", "all");
+  const t = mkTest("b5");
   ["l", "r"].forEach(sec => mkQs(t, sec).forEach((x, i) => {
     const ok = i % 5 !== 3, o = x.q.o || x.p.o;
     MK.ans[sec][x.k] = mkKind(x) === "gap" ? (ok ? x.q.a.split(" / ")[0] : "bilmiyorum") : ok ? x.q.a : (x.q.a + 1) % o.length;

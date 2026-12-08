@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, "promo");
 
 const shot = name => SHOTS.find(s => s[0] === name);
 const SCREENS = {
-  home: shot("01-imtihon"), path: shot("04-yol"), quiz: shot("05-mashq"), word: shot("07-soz"),
+  home: shot("01-imtihon"), res: shot("02-natija"), ai: shot("03-ai"), path: shot("04-yol"), quiz: shot("05-mashq"), word: shot("07-soz"),
   lenta: ["lenta", "", "#lenta", async () => { await new Promise(r => setTimeout(r, 600)); }, 500]
 };
 const SITE = "turkceyol.web.app", BOT = "@TurkceYolBot";
@@ -74,14 +74,14 @@ const BANNERS = [
   ["01-asosiy", 1280, 720, s => `
     <div style="position:absolute;left:72px;top:64px;width:640px;display:flex;flex-direction:column;gap:24px">
       ${brand(30)}
-      <h1 style="font-size:66px">Turk tilini oʻzbek tilida <span class="hl">bepul</span> oʻrganing</h1>
-      <p style="font-size:27px;max-width:600px">A1 dan C1 gacha kurs, lenta, hikoyalar, gapirish va tinglash mashqlari — kuniga 10 daqiqa.</p>
-      <div class="chips" style="font-size:21px"><span>100% bepul</span><span>Reklamasiz</span><span>A1 → C1</span></div>
+      <h1 style="font-size:62px">Turk tilidan <span class="hl">CEFR imtihoniga</span> tayyorlaning</h1>
+      <p style="font-size:27px;max-width:600px">AI imtihonchi, 10 ta toʻliq Deneme sınavı, 0–75 ball va sinov sertifikati. Kurs, lugʻat va mashqlar — bepul.</p>
+      <div class="chips" style="font-size:21px"><span>AI imtihonchi</span><span>10 ta sinov</span><span>A1 → C1</span></div>
       <div style="display:flex;align-items:center;gap:26px;margin-top:6px"><span class="cta" style="font-size:28px">${SITE}</span><span class="tg" style="font-size:24px">${ICO.send}${BOT}</span></div>
     </div>
-    ${phone(s.lenta, "right:60px;top:70px;width:262px;transform:rotate(7deg)")}
-    ${phone(s.home, "right:262px;top:40px;width:282px;transform:rotate(-5deg)")}
-    <div class="sun" style="right:430px;bottom:-40px;width:250px;height:250px">${cat("wave")}</div>`],
+    ${phone(s.ai, "right:60px;top:70px;width:262px;transform:rotate(7deg)")}
+    ${phone(s.res, "right:262px;top:40px;width:282px;transform:rotate(-5deg)")}
+    <div class="sun" style="right:300px;bottom:-70px;width:240px;height:240px">${cat("wave")}</div>`],
   // 1080×1080: what is inside
   ["02-imkoniyatlar", 1080, 1080, () => `
     <div style="position:absolute;inset:70px 70px auto;display:flex;flex-direction:column;gap:20px">
@@ -122,16 +122,16 @@ const BANNERS = [
   ["04-story", 1080, 1920, s => `
     <div style="position:absolute;inset:250px 80px auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
       ${brand(34)}
-      <h1 style="font-size:84px">Turk tili — <span class="hl">oʻzbek tilida</span></h1>
-      <p style="font-size:32px">Bepul, reklamasiz, kuniga 10 daqiqa</p>
+      <h1 style="font-size:80px">CEFR imtihoniga — <span class="hl">ishonch bilan</span></h1>
+      <p style="font-size:32px">AI imtihonchi · 10 ta Deneme sınavı · bepul kurs</p>
     </div>
-    ${phone(s.path, "left:40px;top:610px;width:320px;transform:rotate(-9deg)")}
-    ${phone(s.word, "right:40px;top:610px;width:320px;transform:rotate(9deg)")}
-    ${phone(s.quiz, "left:360px;top:550px;width:360px")}
+    ${phone(s.ai, "left:40px;top:610px;width:320px;transform:rotate(-9deg)")}
+    ${phone(s.path, "right:40px;top:610px;width:320px;transform:rotate(9deg)")}
+    ${phone(s.res, "left:360px;top:550px;width:360px")}
     <ul class="ticks" style="position:absolute;left:90px;top:1275px;width:620px;font-size:31px">
-      <li><i>${ICO.check}</i>Kurs: A1 dan C1 gacha</li>
-      <li><i>${ICO.check}</i>Gapirish va tinglash mashqlari</li>
-      <li><i>${ICO.check}</i>Lenta va hikoyalar</li>
+      <li><i>${ICO.check}</i>0–75 ball va CEFR darajasi</li>
+      <li><i>${ICO.check}</i>Yozish va gapirishga AI bahosi</li>
+      <li><i>${ICO.check}</i>Kurs A1–C1 — bepul</li>
     </ul>
     <div class="sun" style="right:60px;top:1170px;width:270px;height:270px">${cat("wave")}</div>
     <div style="position:absolute;left:0;right:0;bottom:280px;display:flex;flex-direction:column;align-items:center;gap:22px">
