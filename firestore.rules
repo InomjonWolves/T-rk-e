@@ -192,6 +192,19 @@ service cloud.firestore {
     }
     // Doʻstlik taklifi: B taklif havolasini ochib A ni doʻst qilsa, invites/{A}/from/{B} ga oʻz ismini yozadi.
     // A uni oʻqib, B ni ham doʻst qiladi va yozuvni oʻchiradi. Har kim faqat oʻz nomidan yozadi.
+    // Taklif: B doʻstlik havolasini qabul qilganda bir marta yozadi (kim taklif qilgani); oʻzgartirib boʻlmaydi.
+    // Server (tools/referral.js) sanaydi va refstat/{A} ga yozadi; 5 ta yangi oʻquvchi = 1 oy Pro (prem/{A})
+    match /refs/{uid} {
+      allow read: if okUser() && (request.auth.uid == uid || resource.data.by == request.auth.uid);
+      allow create: if okUser() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['by', 'at'])
+        && request.resource.data.by is string && request.resource.data.by.size() > 0 && request.resource.data.by.size() <= 128
+        && request.resource.data.by != uid && request.resource.data.at == request.time;
+      allow delete: if okUser() && request.auth.uid == uid;
+    }
+    match /refstat/{uid} {
+      allow read: if okUser() && request.auth.uid == uid;
+    }
     match /invites/{owner}/from/{uid} {
       allow read, delete: if okUser() && request.auth.uid == owner;
       allow create, update: if okUser() && request.auth.uid == uid && uid != owner

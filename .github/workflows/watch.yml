@@ -4,7 +4,7 @@ name: Xato ogohlantirishi (Telegram)
 
 on:
   workflow_run:
-    workflows: ["Testlar", "Firebase Hosting", "Audio", "Ilova (Capacitor)", "Telegram", "Telegram bot (Vercel)", "Liga natijalari", "Kunlik hisobot (Telegram)"]
+    workflows: ["Testlar", "Firebase Hosting", "Audio", "Ilova (Capacitor)", "Telegram", "Telegram bot (Vercel)", "Liga natijalari", "Takliflar (5 doʻst = 1 oy Pro)", "Kunlik hisobot (Telegram)"]
     types: [completed]
 
 permissions:

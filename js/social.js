@@ -234,6 +234,8 @@ async function frAdd(uid, quiet) {
   try { await db.collection("invites").doc(uid).collection("from").doc(USER.uid).set({ name: frMyName(), at: firebase.firestore.FieldValue.serverTimestamp() }); }
   catch (e) { toast(e && e.code === "permission-denied" ? "Ruxsat yoʻq: Firestore qoidalari yangilanmagan boʻlishi mumkin" : "Internet aloqasini tekshiring"); return; }
   L.push(uid);
+  // The first link a new learner accepts is the referral (5 of them = a month of Pro for the friend: tools/referral.js)
+  if (!S.ref) db.collection("refs").doc(USER.uid).set({ by: uid, at: firebase.firestore.FieldValue.serverTimestamp() }).then(() => { S.ref = uid; save(); }).catch(() => {});
   let bonus = 0;
   if (!S.frIn) { S.frIn = uid; bonus = FR_JOIN_XP; addXPBonus(bonus); }
   save();
@@ -265,7 +267,8 @@ function frRemove(uid) {
 function frInviteBox() {
   return `<div class="glass pad fr-invite">
     <b>${ICON.users}Doʻstlarni taklif qiling</b>
-    <p class="muted">Havolani yuboring: doʻstingiz uni ochib qoʻshilsa, ikkalangiz bir-biringizni reytingda koʻrasiz. Har bir yangi doʻst uchun +${FR_XP} XP${(S.frB || 0) >= FR_BONUS_MAX ? " (bonus chegarasi toʻldi)" : ""}.</p>
+    <p class="muted">Havolani yuboring: doʻstingiz uni ochib qoʻshilsa, ikkalangiz bir-biringizni reytingda koʻrasiz. Har bir yangi doʻst uchun +${FR_XP} XP${(S.frB || 0) >= FR_BONUS_MAX ? " (bonus chegarasi toʻldi)" : ""}. Havolangiz orqali kelib mashq boshlagan har ${REF_N} doʻst uchun — 1 oy Pro bepul.</p>
+    ${refProgress()}
     <code class="fr-link">${esc(frLink())}</code>
     <div class="fr-actions"><button class="btn btn-grad" data-act="fr-share">${ICON.heart}Taklif yuborish</button><button class="btn btn-ghost" data-act="fr-copy">${ICON.copy}Nusxalash</button></div>
   </div>`;

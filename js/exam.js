@@ -1656,6 +1656,7 @@ function mkResultHTML(t) {
   ${many ? `<section class="section"><div class="section-head"><h2>Boʻlimlar</h2></div><div class="glass pad mk-srows">${MK.secs.map(row).join("")}</div></section>` : ""}
   ${weak ? `<section class="section"><div class="section-head"><h2>Keyingi qadam</h2></div><div class="lrows glass">${lrow(tips[weak][0], k(weak).ico, k(weak).c, `${k(weak).uz}ni kuchaytiring: ${tips[weak][1]}`, tips[weak][2])}</div></section>` : ""}
   ${nfix ? `<a class="glass pad mk-fixgo" href="#mock-fix"><span class="mk-entry-ico">${ICON.target}</span><span><b>Xatolar ustida ishlash</b><small>${nfix} ta savol: izohi bilan qayta yechib chiqing</small></span>${ICON.chev}</a>` : ""}
+  ${refCard()}
   <section class="section"><div class="section-head"><h2>Javoblar tahlili</h2></div>${MK.secs.map(s => mkReviewHTML(t, s)).join("")}</section>
   <div class="fr-actions mk-again"><a class="btn btn-ghost" href="#mock">Barcha sinovlar</a><button class="btn btn-grad" data-act="mk-again">Qayta topshirish</button></div>
   <p class="muted mk-note">${MK.secs.some(s => (MK.score[s] || {}).ai) ? "Yozish va gapirishni AI imtihonchi (Google Gemini) imtihon mezonlari boʻyicha baholadi. Ball — taxminiy: haqiqiy imtihonda ikki imtihonchi baholaydi." : "Yozish va gapirish balli avtomatik va taxminiy: u hajm, topshiriq talablari, bogʻlovchilar va imloni koʻradi, fikrning mazmunini emas."}</p>`;

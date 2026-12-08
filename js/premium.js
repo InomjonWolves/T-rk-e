@@ -32,6 +32,19 @@ const PLANS = {
     "Toʻlov va savollar boʻyicha Telegramda birinchi navbatda yordam"] }
 };
 const PREM_PRICE = PLANS.pro.price;
+/* Referrals: refstat/{uid} = { r — friends who came by my link, n — of them started learning, paid } (tools/referral.js
+   writes it every 6 hours and gives the Pro month itself). The card asks at the end of a task (refCard) */
+const REF_N = 5;
+let REFS = null;
+const refLeft = () => { const n = (REFS && REFS.n) || 0; return [n % REF_N, n]; };
+function refProgress() {
+  const [k, n] = refLeft(), r = (REFS && REFS.r) || 0;
+  return `<div class="ref-prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${REF_N}" aria-valuenow="${k}" aria-label="Taklif qilingan doʻstlar"><i style="width:${k / REF_N * 100}%"></i></div><small>${k}/${REF_N} doʻst${r > n ? ` · yana ${r - n} tasi mashq boshlashi kutilmoqda` : ""}${REFS && REFS.paid ? ` · ${REFS.paid} oy Pro olingan` : ""}</small></div>`;
+}
+function refCard() {
+  if (typeof USER === "undefined" || !USER || !db) return "";
+  return `<div class="glass pad ref-card"><span class="ref-ico">${ICON.users}</span><div class="ref-txt"><b>${REF_N} doʻst = 1 oy Pro</b><small>Havolangiz orqali kelgan doʻstlar mashq boshlasa, Pro tarifi sizga bepul.</small>${refProgress()}</div><button class="btn btn-grad ref-go" data-act="fr-share">${ICON.heart}Taklif qilish</button></div>`;
+}
 let PREM = null, PREM_REQ = null, ADMIN_PREM = null, PREM_O = {}, PREM_SEL = "pro";
 const mkPremOn = () => !!(window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey) && window.PREMIUM !== false;
 const premKey = () => "ty-prem:" + (typeof USER !== "undefined" && USER ? USER.uid : "");
@@ -74,6 +87,7 @@ async function premLoad() {
     PREM_REQ = r.exists ? r.data() : null;
     try { localStorage.setItem(premKey(), PREM.until + "|" + PREM.plan); } catch (e) {}
   } catch (e) {}
+  try { const s = await db.collection("refstat").doc(USER.uid).get(); REFS = s.exists ? s.data() : null; } catch (e) {}
 }
 /* Every way into the exam goes through here. Without a plan the one free try is ticket 1's listening section — it runs as
    the start of the full test, and the offer opens when the reading section would begin (mkEnd) */
@@ -107,6 +121,7 @@ function premBody(id, o) {
   const req = PREM_REQ && PREM_REQ.c ? `<p class="prem-wait">${ICON.clock}Soʻrovingiz yuborilgan${PREM_REQ.p ? ` (${(PLANS[PREM_REQ.p] || PLANS.pro).name})` : ""} — chekni botga yuboring va tasdiqlanishini kuting.</p>` : "";
   return `${head}
     <div class="prem-plans" role="radiogroup" aria-label="Tarif">${premPlanCard("pro", cur)}${premPlanCard("max", cur)}</div>
+    ${refCard()}
     ${until && until < Date.now() ? `<p class="notice">Tarifingiz ${premDate(until)} da tugagan. Davom etish uchun yana toʻlang.</p>` : ""}
     ${premTrial() && !a ? `<button class="btn btn-soft btn-block" data-act="mk-start" data-id="${PREM_FREE}" data-s="all">${ICON.ear}1-biletning tinglash boʻlimini bepul sinab koʻrish</button>` : ""}
     ${IS_NATIVE ? `<p class="notice">Ilova ichida tariflar Google Play orqali tez orada sotiladi. Tarif hisobingizda faol boʻlsa, u shu yerda ham ochiladi.</p>` : `<a class="btn btn-grad btn-block" data-act="prem-pay" href="${PREM_BOT}?start=prem_${code}_${PREM_SEL}" target="_blank" rel="noopener">${ICON.chat}${sel.name} · ${sel.price} — toʻlash</a>

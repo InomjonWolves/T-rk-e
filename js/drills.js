@@ -691,6 +691,7 @@ function renderResult() {
     </div>
     ${xpWhy(SES.award) ? `<p class="xp-why">${esc(xpWhy(SES.award))}</p>` : ""}
     ${(() => { const nx = recs().find(x => x.mode !== SES.mode && !(x.id === "due" && SES.mode === "review")); return nx ? `<button class="rec-row rec-next glass" data-act="rec" data-id="${nx.id}"><span class="ico ${nx.c}-t">${ICON[nx.ico] || ICON.star}</span><span class="rec-txt"><small>Keyingi qadam</small><b>${esc(nx.t)}</b></span>${ICON.chev}</button>` : ""; })()}
+    ${refCard()}
     ${dqMini()}
     <p class="muted">Takrorlash navbatida: ${dueWords().length} ta · Xatolar daftarida: ${mistakeWords().length} ta</p>
     ${SES.topicDone ? `<div class="tags" style="justify-content:center"><span class="tag green-t">${ICON.check}${esc(SES.topicDone)} mavzusi tugallandi</span></div>` : ""}

@@ -1,0 +1,33 @@
+name: Takliflar (5 doʻst = 1 oy Pro)
+
+# Har 6 soatda: doʻstlik havolasi orqali kelib, mashq qila boshlagan doʻstlarni sanaydi (tools/referral.js → refstat/{uid});
+# har 5 tasi uchun taklif qilgan odamga 30 kun Pro (prem/{uid}). Kalit: PUSH_SERVICE_ACCOUNT — boʻlmasa hech narsa qilinmaydi.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SA: ${{ secrets.PUSH_SERVICE_ACCOUNT }}
+    steps:
+      - name: Kalit tekshiruvi
+        if: env.SA == ''
+        run: echo "PUSH_SERVICE_ACCOUNT sozlanmagan — takliflar hisoblanmaydi."
+      - uses: actions/checkout@v5
+        if: env.SA != ''
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-node@v5
+        if: env.SA != ''
+        with:
+          node-version: 22
+      - name: Takliflarni hisoblash
+        if: env.SA != ''
+        run: node tools/referral.js

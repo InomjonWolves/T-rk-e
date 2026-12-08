@@ -345,6 +345,7 @@ async function deleteAccount(btn) {
     await db.collection("avatars").doc(u.uid).delete().catch(() => {});
     await db.collection("stats").doc(u.uid).delete().catch(() => {});
     await db.collection("push").doc(u.uid).delete().catch(() => {});
+    await db.collection("refs").doc(u.uid).delete().catch(() => {});
     await db.collection("invites").doc(u.uid).collection("from").get().then(q => Promise.all(q.docs.map(d => d.ref.delete()))).catch(() => {});
     await grpWipe(u.uid).catch(() => {});
     try { localStorage.removeItem("ty-photo:" + u.uid); } catch (e) {}

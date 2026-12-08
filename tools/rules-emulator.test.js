@@ -247,3 +247,21 @@ test("premium: only an admin grants it, the owner reads it; a learner sends one 
   await assertFails(getDocs(collection(me, "premreq")));
   await assertSucceeds(deleteDoc(doc(adm, "premreq/u1")));
 });
+
+test("referrals: a learner writes once who brought him, nobody changes it; the inviter reads his friends' notes and his count", async () => {
+  const me = as("u1", "emailOk"), a = as("ua", "emailOk");
+  const ref = (o = {}) => Object.assign({ by: "ua", at: serverTimestamp() }, o);
+  await assertFails(setDoc(doc(me, "refs/u1"), ref({ by: "u1" })), "not oneself");
+  await assertFails(setDoc(doc(me, "refs/u2"), ref()), "only one's own note");
+  await assertFails(setDoc(doc(me, "refs/u1"), ref({ x: 1 })));
+  await assertFails(setDoc(doc(as("u3", "emailNo"), "refs/u3"), ref()));
+  await assertSucceeds(setDoc(doc(me, "refs/u1"), ref()));
+  await assertFails(setDoc(doc(me, "refs/u1"), ref({ by: "ub" })), "once written, it stays");
+  await assertSucceeds(getDoc(doc(a, "refs/u1")));
+  await assertFails(getDoc(doc(as("ub", "emailOk"), "refs/u1")));
+  await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), "refstat/ua"), { r: 1, n: 1, paid: 0 }); });
+  await assertSucceeds(getDoc(doc(a, "refstat/ua")));
+  await assertFails(getDoc(doc(me, "refstat/ua")));
+  await assertFails(setDoc(doc(a, "refstat/ua"), { r: 9, n: 9, paid: 0 }), "only the server counts");
+  await assertSucceeds(deleteDoc(doc(me, "refs/u1")), "the account deletion removes it");
+});
