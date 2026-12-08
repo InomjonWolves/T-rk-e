@@ -40,6 +40,7 @@
 048gq8c8ilv Puck
 04cffcegaoi Alnilam
 04co88t1tf5 Laomedeia
+04gq37py7so Gacrux
 04ivm9eo0ih Leda
 04ospgucfd8 Leda
 04yg92xarv3 Kore
@@ -55,6 +56,7 @@
 05v8wc8pqxv Leda
 05xd20qipck Achird
 05ya5fzr6zw Zephyr
+05yl36nly97 Gacrux
 062hq3d0g8c Puck
 06cscahenkn Achird
 06d56mm7b36 Leda
@@ -98,6 +100,7 @@
 0ab12scnda2 Puck
 0ablakqmwln Alnilam
 0abml2wx7y4 Alnilam
+0ad978kf7sa Gacrux
 0adwts56sbn Kore
 0alptsd68c5 Laomedeia
 0aw1nrbfyqw Puck
@@ -153,6 +156,7 @@
 0g3e52ncx5d Zephyr
 0g3u2oyjvmz Puck
 0g8mg8ihleh Algenib
+0g8ozcj0l8u Sadaltager
 0ga4tc08cb6 Alnilam
 0gccdi5xjwm Laomedeia
 0gd8cb8alfq Kore
@@ -279,6 +283,7 @@
 0r90poxs4wc Kore
 0rai4rrr4y3 Achird
 0rc8youw8b0 Zephyr
+0rcmu68h09g Sadaltager
 0remwpxhaks Laomedeia
 0rfcfhypukz Enceladus
 0rk6qr1kx86 Achird
@@ -293,6 +298,7 @@
 0sdr5x3ovjf Achird
 0si5zzrjyl4 Leda
 0sj28birgxz Zephyr
+0skx77sle6v Gacrux
 0sm8hwp4k94 Puck
 0sqkuz546ws Achird
 0sv8eay5iz9 Schedar
@@ -340,6 +346,7 @@
 0xkc92t22sy Laomedeia
 0xsjsjuigdy Kore
 0xw1zvo1o31 Zephyr
+0xzat9hv608 Gacrux
 0y3md4k3m00 Laomedeia
 0y3ota1gfr0 Achird
 0y7yifyf7k7 Kore
@@ -419,6 +426,7 @@
 15tlwpc76xh Zephyr
 15wku8e40ea Kore
 15x91es7r92 Achird
+15x9rt53qca Sadachbia
 163u992cztv Puck
 169a5enksf6 Leda
 16b5srh8y87 Erinome
@@ -461,6 +469,7 @@
 1az20c5zrh4 Puck
 1b8je3xvq5f Kore
 1bh14eccd01 Leda
+1bokon3ltuq Sadachbia
 1brr9uf259a Alnilam
 1bt8ixg5b19 Leda
 1c1hl6o8itb Kore
@@ -530,6 +539,7 @@
 1k2x2m2du0i Alnilam
 1k5v200yeyu Kore
 1k6iv4q3zdy Aoede
+1k7uwvkacnh Gacrux
 1kaxn1ebaww Erinome
 1kg6ohc06xi Kore
 1kgvk0idy89 Zephyr
@@ -549,6 +559,7 @@
 1lczya9h8i5 Achird
 1ld6j3oi3fb Leda
 1lllvomslcj Sulafat
+1ln7bgwf532 Charon
 1lo3vxww95i Kore
 1lr6ypl15cs Achird
 1lttjp5f0kt Aoede
@@ -567,6 +578,7 @@
 1n3evhsevyw Zephyr
 1n6xbhjqygw Leda
 1nbv4u64mt3 Zephyr
+1nk7pob4ty8 Zubenelgenubi
 1nohyaim5s0 Puck
 1npj4280a1u Leda
 1nqwodsjmms Leda
@@ -814,6 +826,7 @@
 2cq31ltota0 Puck
 2d67io7jvqj Zephyr
 2da28reigxl Orus
+2dafc1zu9p4 Laomedeia
 2dck71it5ha Erinome
 2dek96jx4sk Leda
 2dgv1uc2ium Laomedeia
