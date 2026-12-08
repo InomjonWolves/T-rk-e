@@ -367,21 +367,37 @@ const ktHeard = (q, r) => `<span lang="tr">«${esc(r.text)}»</span> <span class
    already right (SR_EARLY) ends listening at once instead of after the browser's silence timeout; if listening ends
    without a final result (stopped by hand, some phones), the last words heard still count; a watchdog stops a
    recognizer that never ends. */
-const SR_EARLY = 0.95, SR_MAX_MS = 12000;
+/* The first tap must work (2026-12-08): (1) right after a sound (the word read aloud as the exercise opens) the start
+   waits SR_QUIET ms — phones drop a recognizer started while the audio is still letting go; (2) a recognizer that ends
+   without having opened the microphone at all (no audiostart/sound/result — the permission prompt, a busy audio
+   device) starts once more by itself, its error kept quiet; a stop by the learner is never retried */
+const SR_EARLY = 0.95, SR_MAX_MS = 12000, SR_QUIET = 450, SR_RETRY = /^(aborted|audio-capture|)$/;
 function srStart(r, opts) {
-  let alts = null, part = "", fin = false, dog = 0;
-  const finish = list => { if (fin) return; fin = true; clearTimeout(dog); opts.end(list && list.length ? list : null); };
+  let alts = null, part = "", fin = false, dog = 0, live = false, tries = 0, err = "", stopped = false, wait = 0;
+  const finish = list => { if (fin) return; fin = true; clearTimeout(dog); clearTimeout(wait); opts.end(list && list.length ? list : null); };
+  const stop0 = r.stop && r.stop.bind(r), abort0 = r.abort && r.abort.bind(r);
+  r.stop = () => { stopped = true; if (!live && !alts && !part) { clearTimeout(wait); finish(null); } try { stop0(); } catch (e) {} };
+  r.abort = () => { stopped = true; try { abort0(); } catch (e) {} };
+  r.onaudiostart = r.onsoundstart = r.onspeechstart = () => { live = true; };
   r.onresult = ev => {
+    live = true;
     const res = ev.results[ev.results.length - 1], list = [...res].map(a => a.transcript).filter(Boolean);
     if (!list.length) return;
     if (opts.heard) opts.heard(list[0]);
     if (res.isFinal) alts = list; else part = list[0];
-    if (opts.early && opts.early(list[0]) >= SR_EARLY) { alts = list; try { r.abort(); } catch (e) {} finish(list); }
+    if (opts.early && opts.early(list[0]) >= SR_EARLY) { alts = list; try { abort0(); } catch (e) {} finish(list); }
   };
-  r.onerror = ev => { if (opts.error) opts.error(ev.error); };
-  r.onend = () => finish(alts || (part ? [part] : null));
-  r.start();
-  dog = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(() => finish(alts || (part ? [part] : null)), 1500); }, SR_MAX_MS);
+  r.onerror = ev => { err = ev.error || ""; };
+  r.onend = () => {
+    if (fin) return;
+    if (!live && !stopped && tries < 1 && SR_RETRY.test(err)) { tries++; err = ""; wait = setTimeout(go, 300); return; }
+    if (err && opts.error) opts.error(err);
+    finish(alts || (part ? [part] : null));
+  };
+  const go = () => { if (fin || stopped) return; try { r.start(); } catch (e) { if (opts.error) opts.error("aborted"); finish(null); } };
+  const gap = SR_QUIET - (Date.now() - (typeof SND_T === "number" ? SND_T : 0));
+  if (gap > 0) wait = setTimeout(go, gap); else go();
+  dog = setTimeout(() => { try { stop0(); } catch (e) {} setTimeout(() => finish(alts || (part ? [part] : null)), 1500); }, SR_MAX_MS + Math.max(0, gap));
   return () => fin;
 }
 function micCapture(q, btn, done) {

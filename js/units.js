@@ -166,7 +166,7 @@ function speakSeq(lines, done, o = {}) {
         const v = ttsVoice(alt); if (v) u.voice = v;
         // Only one Turkish voice: tell the speakers apart by pitch
         if (alt && trVoices().length < 2) u.pitch = 1.35;
-        u.onend = () => { if (run === SEQ_N) later(); };
+        u.onend = () => { sndNow(); if (run === SEQ_N) later(); };
         speechSynthesis.speak(u);
       } catch (e) {}
     };

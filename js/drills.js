@@ -208,6 +208,7 @@ const NSR_ERR = m => /speech input|no match/i.test(m) ? "no-speech" : /network|s
 class NativeSR {
   constructor() { this.lang = "tr-TR"; this.maxAlternatives = 5; this.onresult = this.onerror = this.onend = null; this._p = nativePlugin("SpeechRecognition"); }
   start() {
+    this._end = false; this._stop = false;
     const p = this._p, fire = (f, ev) => { try { if (f) f(ev); } catch (e) {} };
     const end = () => { if (this._end) return; this._end = true; fire(this.onend, {}); };
     (async () => {
@@ -218,7 +219,12 @@ class NativeSR {
         if (perm.speechRecognition !== "granted") perm = await p.requestPermissions().catch(() => ({}));
         if (perm.speechRecognition !== "granted") { fire(this.onerror, { error: "not-allowed" }); return end(); }
         if (this._stop) return end();
-        const r = await p.start({ language: this.lang, maxResults: this.maxAlternatives, partialResults: false, popup: false });
+        const t0 = Date.now();
+        let r;
+        // A start that fails at once never opened the microphone (srStart then tries once more); a later end did listen
+        try { r = await p.start({ language: this.lang, maxResults: this.maxAlternatives, partialResults: false, popup: false }); }
+        catch (e) { if (Date.now() - t0 > 1200) fire(this.onaudiostart, {}); throw e; }
+        fire(this.onaudiostart, {});
         const m = (r && r.matches) || [];
         if (m.length) { const res = m.map(t => ({ transcript: t })); res.isFinal = true; fire(this.onresult, { results: [res] }); }
         else fire(this.onerror, { error: "no-speech" });

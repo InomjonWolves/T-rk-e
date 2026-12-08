@@ -226,8 +226,12 @@ function audioWarm(texts) {
   next(); next();
 }
 const hasRec = (text, v = "a") => !!AUDIO_SET && AUDIO_SET.has(audioKey(text, v));
+/* SND_T — when a sound last played or stopped. The microphone waits a moment after it (srStart): on phones speech
+   recognition started right after playback is often dropped at once — the first tap seemed to do nothing */
+let SND_T = 0;
+const sndNow = () => { SND_T = Date.now(); };
 function audioEl() {
-  if (!AEL && window.Audio) { AEL = new Audio(); AEL.preload = "auto"; }
+  if (!AEL && window.Audio) { AEL = new Audio(); AEL.preload = "auto"; if (AEL.addEventListener) ["playing", "pause", "ended"].forEach(e => AEL.addEventListener(e, sndNow)); }
   return AEL;
 }
 // iPhone: the element must first play inside a tap; after that it can play from timers and callbacks too
@@ -253,11 +257,15 @@ function nttsStop() { NTTS_N++; const t = ntts(); if (t) try { const r = t.stop(
 function nttsSay(text, rate, done, pitch) {
   const t = ntts(); if (!t) return false;
   const n = ++NTTS_N;
-  const end = () => { if (n === NTTS_N && done) done(); };
+  const end = () => { sndNow(); if (n === NTTS_N && done) done(); };
+  sndNow();
   try { t.speak({ text, lang: "tr-TR", rate: Math.min(2, Math.max(0.3, rate)), pitch: pitch || 1, volume: 1, queueStrategy: 0 }).then(end, end); } catch (e) { end(); }
   return true;
 }
-function ttsCancel() { audioStop(); nttsStop(); try { speechSynthesis.cancel(); } catch (e) {} }
+function ttsCancel() {
+  try { if ((AEL && !AEL.paused) || (window.speechSynthesis && speechSynthesis.speaking)) sndNow(); } catch (e) {}
+  audioStop(); nttsStop(); try { speechSynthesis.cancel(); } catch (e) {}
+}
 // Plays the recording of text; false if there is none (then the caller uses the device voice).
 // If the file cannot load (offline, not cached), fallback() runs instead — the device voice.
 // v: a voice ("a", "b", "p:<speaker>") or a list of them — the first one recorded plays
@@ -337,6 +345,7 @@ function speak(text, btn, rate) {
       const v = ttsVoice();
       if (v) u.voice = v;
       if (btn) u.onend = u.onerror = off;
+      u.addEventListener("end", sndNow);
       speechSynthesis.speak(u);
     } catch (e) { off(); toast("Ovozni ijro etib boʻlmadi"); }
   };
@@ -402,8 +411,6 @@ function topbar() {
   return `<header class="top">
     <div class="brand"><span>Türkçe Yoʻl</span></div>
     <div class="top-actions">
-      <a class="icon-btn" href="#translate" aria-label="Aqlli tarjimon">${ICON.translate}</a>
-      <button class="icon-btn" data-act="go" data-to="lugat" data-focus="search" aria-label="Soʻz qidirish">${ICON.search}</button>
       <a class="top-av" href="#profile" aria-label="Profil: ${lvlOf(S.xp)}-daraja, ${FRAMES[myFrame() - 1].uz} ramka">${avatarHTML(MYPHOTO, USER ? USER.uid : "me", "", { n: myFrame(), sm: true, lv: lvlOf(S.xp) })}</a>
     </div>
   </header>`;

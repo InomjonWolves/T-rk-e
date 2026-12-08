@@ -289,3 +289,31 @@ test("server leagues: the app takes the server's result over its own count", asy
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+// 2026-12-08: every leaderboard shows only the top 10; a learner below them sees their own place in a row of its own
+test("leaderboards: only the top 10, and my own place below them", async () => {
+  const seed = {};
+  for (let k = 1; k <= 15; k++) seed[`league/o${k}`] = { name: `Oquvchi${k}`, xp: 1000 * k, wxp: 100 * k, week: "", day: "", dxp: 0, lg: 1, streak: 1 };
+  seed["league/u1"] = { name: "Ali", xp: 50, wxp: 5, lg: 1 };
+  const { page, errors } = await openFb(browser, "#home", { user: { uid: "u1", displayName: "Ali", email: "a@x.uz" }, seed });
+  await page.evaluate(() => { S.onb = 1; S.xp = 150; S.pub = true; save(); RANK_CACHE = {}; RANK_TAB = "all"; location.hash = "#rank"; });
+  await page.waitForSelector(".podium");
+  await closeCelebrate(page);
+  const all = await page.evaluate(() => ({ pod: document.querySelectorAll(".podium .pod").length, rows: [...document.querySelectorAll("#rank-body .words:not(.rank-mine) .rank-row .n")].map(e => e.textContent), mine: (document.querySelector(".rank-mine .rank-row .n") || {}).textContent, text: document.getElementById("rank-body").textContent }));
+  assert.equal(all.pod, 3);
+  assert.deepEqual(all.rows, ["4", "5", "6", "7", "8", "9", "10"], "no one after the 10th");
+  assert.equal(all.mine, "16");
+  assert.match(all.text, /Siz 16-oʻrindasiz/);
+  assert.doesNotMatch(all.text, /Oquvchi5\b/, "the 11th–15th are not shown");
+  // Friends: the same — 12 friends ahead of me, 10 shown, then me
+  await page.evaluate(() => { S.fr = Array.from({ length: 12 }, (_, i) => "o" + (i + 4)); Object.keys(__db).filter(k => /^league\/o/.test(k)).forEach(k => { __db[k].week = weekKey(); }); S.wxp = 1; save(); RANK_CACHE = {}; document.querySelector("[data-act=rank-tab][data-t=fr]").click(); });
+  await page.waitForSelector(".rank-mine");
+  const fr = await page.evaluate(() => ({ rows: document.querySelectorAll("#rank-body .words:not(.rank-mine) .rank-row").length, mine: document.querySelector(".rank-mine .n").textContent }));
+  assert.deepEqual(fr, { rows: 10, mine: "13" });
+  // In the top 10 — no extra row
+  await page.evaluate(() => { S.xp = 99999; save(); RANK_CACHE = {}; document.querySelector("[data-act=rank-tab][data-t=all]").click(); });
+  await page.waitForFunction(() => /Siz 1-oʻrindasiz/.test(document.getElementById("rank-body").textContent));
+  assert.equal(await page.locator(".rank-mine").count(), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

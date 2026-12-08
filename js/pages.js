@@ -511,6 +511,7 @@ function viewPractice() {
 
 /* ---------- Leaderboard ---------- */
 let RANK_TAB = "week", RANK_CACHE = {};
+const RANK_TOP = 10;
 const RANK_TABS = { day: ["Bugun", "Bugun eng koʻp XP toʻplaganlar"], week: ["Hafta", "Liga ichidagi haftalik reyting · har dushanba yangilanadi"], fr: ["Doʻstlar", "Doʻstlaringiz bilan haftalik bellashuv"], all: ["Umumiy", "Eng yuqori darajali oʻquvchilar"] };
 function viewRank() {
   const lg = lgOf(S.lg), r = S.lgr;
@@ -584,27 +585,36 @@ async function loadRank() {
       ${i === 0 && fr === 7 ? `<span class="crown" aria-hidden="true"></span>` : i === 0 ? `<svg class="crown" viewBox="0 0 24 18" fill="#ffc83d" aria-hidden="true"><path d="M2 5l5 4 5-8 5 8 5-4-2 12H4z"/></svg>` : `<span class="place">${i + 1}</span>`}
       <span data-av="${esc(r.id)}">${avatarHTML(r.id === USER.uid ? MYPHOTO : AV_CACHE[r.id], r.id, "", { n: fr, lv: lvlOf(r.xp) }, r.hr)}</span>
       <b>${esc(r.name || "Oʻquvchi")}</b><span>${r[key]} XP${tab === "all" ? ` · ${lvlOf(r.xp)}-dar.` : ""}</span><i class="ped" aria-hidden="true">${i + 1}</i></div>`; };
+  // Only the top 10 are shown (2026-12-08); below them, the learner's own place when it is lower
+  const row = (r, n, mineRow) => `<div class="rank-row${r.id === USER.uid ? " me" : ""}">
+      <span class="n">${n}</span><span data-av="${esc(r.id)}">${avatarHTML(r.id === USER.uid ? MYPHOTO : AV_CACHE[r.id], r.id, "", { n: frameOf(r.xp, r.lg) }, r.hr)}</span>
+      <span style="min-width:0"><b>${esc(mineRow ? "Siz" : r.name || "Oʻquvchi")}</b><small>${sub(r)}</small></span><span class="xp">${r[key]} XP</span></div>`;
+  const top = rows.slice(3, RANK_TOP), mineVal = tab === "day" ? (S.day === todayKey() ? S.dayXp : 0) : tab === "week" ? S.wxp : S.xp;
+  const full = tab === "all" ? rows.length >= 100 : rows.length >= 300;
   $("rank-body").innerHTML = `<div class="glass podium">${pod(1)}${pod(0)}${pod(2)}</div>
-    ${rows.length > 3 ? `<div class="glass words" style="margin-top:12px">${rows.slice(3, 50).map((r, i) => `<div class="rank-row${r.id === USER.uid ? " me" : ""}">
-      <span class="n">${i + 4}</span><span data-av="${esc(r.id)}">${avatarHTML(r.id === USER.uid ? MYPHOTO : AV_CACHE[r.id], r.id, "", { n: frameOf(r.xp, r.lg) }, r.hr)}</span>
-      <span style="min-width:0"><b>${esc(r.name || "Oʻquvchi")}</b><small>${sub(r)}</small></span><span class="xp">${r[key]} XP</span></div>${i + 4 === upN && rows.length > upN ? `<div class="lg-zone">⬆ Koʻtarilish zonasi</div>` : ""}`).join("")}</div>` : ""}
-    <p class="sub" style="text-align:center;margin-top:12px">${me >= 0 ? `Siz ${me + 1}-oʻrindasiz · eng yaxshi ${Math.max(1, Math.round((me + 1) / rows.length * 100))}%` : S.pub ? "Mashq qilib XP toʻplang, shunda reytingda paydo boʻlasiz." : "Siz reytingda koʻrinmaysiz. Buni Profil → Sozlamalarda yoqish mumkin."}</p>`;
-  loadRankPhotos(rows.slice(0, 50).map(r => r.id));
+    ${top.length ? `<div class="glass words" style="margin-top:12px">${top.map((r, i) => row(r, i + 4) + (i + 4 === upN && rows.length > upN ? `<div class="lg-zone">⬆ Koʻtarilish zonasi</div>` : "")).join("")}</div>` : ""}
+    ${me >= RANK_TOP ? `<div class="rank-gap" aria-hidden="true">···</div><div class="glass words rank-mine">${row(rows[me], me + 1, true)}</div>` : ""}
+    <p class="sub" style="text-align:center;margin-top:12px">${me >= 0 ? `Siz ${me + 1}-oʻrindasiz${me >= RANK_TOP ? ` · top ${RANK_TOP} ga yana ${Math.max(1, rows[RANK_TOP - 1][key] - rows[me][key] + 1)} XP` : ""}${upN > RANK_TOP ? ` · koʻtarilish zonasi — birinchi ${upN} oʻrin` : ""}` : S.pub && mineVal > 0 && full ? `Siz ${rows.length}+ oʻrindasiz — mashq qilib yuqoriga chiqing` : S.pub ? "Mashq qilib XP toʻplang, shunda reytingda paydo boʻlasiz." : "Siz reytingda koʻrinmaysiz. Buni Profil → Sozlamalarda yoqish mumkin."}</p>`;
+  loadRankPhotos(rows.slice(0, RANK_TOP).map(r => r.id).concat(me >= RANK_TOP ? [USER.uid] : []));
 }
 
 function frRender(rows) {
   rows = rows.sort((a, b) => (b.wxp || 0) - (a.wxp || 0) || (b.xp || 0) - (a.xp || 0));
   const others = rows.filter(r => r.id !== USER.uid);
   const hidden = frList().length - others.length;
-  $("rank-body").innerHTML = `${others.length ? `<div class="glass words">${rows.map((r, i) => `<div class="rank-row${r.id === USER.uid ? " me" : ""}">
+  const me = rows.findIndex(r => r.id === USER.uid);
+  const row = (r, i) => `<div class="rank-row${r.id === USER.uid ? " me" : ""}">
       <span class="n">${i + 1}</span><span data-av="${esc(r.id)}">${avatarHTML(r.id === USER.uid ? MYPHOTO : AV_CACHE[r.id], r.id, "", { n: frameOf(r.xp, r.lg) }, r.hr)}</span>
       <span style="min-width:0"><b>${esc(r.id === USER.uid ? "Siz" : r.name || "Oʻquvchi")}</b><small>${lvlOf(r.xp)}-daraja · ${lgOf(r.lg).uz} · ${r.streak || 0} kun</small></span>
-      <span class="xp">${r.wxp || 0} XP${r.id === USER.uid ? "" : `<button class="fr-x" data-act="fr-del" data-u="${esc(r.id)}" aria-label="Doʻstlikdan olib tashlash">×</button>`}</span></div>`).join("")}</div>
+      <span class="xp">${r.wxp || 0} XP${r.id === USER.uid ? "" : `<button class="fr-x" data-act="fr-del" data-u="${esc(r.id)}" aria-label="Doʻstlikdan olib tashlash">×</button>`}</span></div>`;
+  // The top 10 friends; my own place below them when it is lower
+  $("rank-body").innerHTML = `${others.length ? `<div class="glass words">${rows.slice(0, RANK_TOP).map(row).join("")}</div>
+    ${me >= RANK_TOP ? `<div class="rank-gap" aria-hidden="true">···</div><div class="glass words rank-mine">${row(rows[me], me)}</div><p class="sub" style="text-align:center">Doʻstlar orasida ${me + 1}-oʻrindasiz</p>` : ""}
     ${hidden > 0 ? `<p class="sub" style="text-align:center">${hidden} ta doʻstingiz reytingda koʻrinishni oʻchirgan</p>` : ""}`
     : `<div class="glass empty">${mascot("wave")}<b>Hali doʻstlar yoʻq</b><span class="muted">Doʻstlaringizni taklif qiling — birga oʻrganish qiziqroq va natija yuqoriroq boʻladi.</span></div>`}
   ${frInviteBox()}`;
   CatLife.scan();
-  loadRankPhotos(others.map(r => r.id));
+  loadRankPhotos(rows.slice(0, RANK_TOP).map(r => r.id).filter(id => id !== USER.uid));
 }
 
 /* ---------- Profile & statistics ---------- */

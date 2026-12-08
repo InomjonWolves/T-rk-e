@@ -78,3 +78,38 @@ test("audio: a word played before the list of recordings came waits for it and p
   assert.deepEqual(await page.evaluate(() => [__played.length, __tts.length]), [0, 0]);
   assert.deepEqual(errors, []);
 });
+
+// A phone's recognizer started right after a sound: the first start ends at once, the microphone never opened
+// (no audiostart) — the app waits a moment after the sound and starts once more by itself, so ONE tap is enough
+test("speech: the first tap works — a wait after the sound, and one quiet retry when the microphone never opened", async () => {
+  const flaky = () => {
+    window.__srLog = []; window.__fails = 1;
+    delete window.webkitSpeechRecognition;
+    window.SpeechRecognition = class {
+      start() {
+        const me = this;
+        __srLog.push(["start", Date.now()]);
+        if (window.__fails > 0) { window.__fails--; setTimeout(() => { me.onerror && me.onerror({ error: "aborted" }); me.onend && me.onend(); }, 20); return; }
+        setTimeout(() => { me.onaudiostart && me.onaudiostart(); me.onresult && me.onresult({ results: [Object.assign([{ transcript: window.__say() }], { isFinal: true })] }); me.onend && me.onend(); }, 60);
+      }
+      stop() {} abort() { if (this.onend) this.onend(); }
+    };
+  };
+  const { page, errors } = await openApp(browser, "#home", { init: flaky });
+  await page.evaluate(() => startSession("say", "pron"));
+  await page.waitForSelector("#mic-btn");
+  // A sound has just ended; one tap
+  await page.evaluate(() => { window.__say = () => SES.items[SES.i].tr; __srLog = []; window.__fails = 1; sndNow(); window.__t0 = Date.now(); });
+  await page.click("#mic-btn");
+  await page.waitForFunction(() => SES.answered, null, { timeout: 5000 });
+  const r = await page.evaluate(() => ({ starts: __srLog.map(x => x[0]), wait: __srLog[0][1] - __t0, fb: document.getElementById("fb").className, text: document.getElementById("fb").textContent }));
+  assert.deepEqual(r.starts, ["start", "start"], "a quiet second start");
+  assert.ok(r.wait >= 300, `waited ${r.wait} ms after the sound`);
+  assert.equal(r.fb, "feedback ok");
+  // A stop by the learner is never retried; the same for the level tests' microphone
+  await page.evaluate(() => { __srLog = []; window.__fails = 1; });
+  const cap = await page.evaluate(() => new Promise(res => { const b = document.createElement("button"); window.__say = () => "merhaba"; micCapture({ kind: "say", tr: "Merhaba" }, b, best => res(best)); }));
+  assert.equal(cap.score, 1);
+  assert.equal(await page.evaluate(() => __srLog.length), 2);
+  assert.deepEqual(errors, []);
+});

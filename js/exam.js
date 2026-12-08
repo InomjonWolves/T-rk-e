@@ -974,7 +974,9 @@ function mkMicStart() {
     };
     try { r.start(); } catch (e) { rec.on = false; }
   };
-  run();
+  // Right after the question was read aloud: a moment for the audio to let go (srStart's SR_QUIET)
+  const gap = SR_QUIET - (Date.now() - SND_T);
+  if (gap > 0) setTimeout(run, gap); else run();
 }
 // Stops listening; done(text) gets everything heard once the recognizer has handed over its last words
 function mkMicStop(done) {
