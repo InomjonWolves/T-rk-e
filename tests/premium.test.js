@@ -1,5 +1,6 @@
-// Premium (js/premium.js, 2026-12-08): the Deneme sınavı is paid — the offer with the price and the payment code, the one
-// free listening section, a payment request for the admin, the admin granting 30 days, a premium learner's full test
+// Plans (js/premium.js, 2026-12-08): the Deneme sınavı is paid — Pro (tickets 1–4) and Max (all 20, 5–20 listed «tez
+// orada»); the one free try is ticket 1's listening, and the offer opens in place of the reading section; the admin grants
+// a plan; the bot's payment steps, receipts with the code, and the admin's /ok passed back
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const { launch } = require("./helpers");
@@ -12,41 +13,60 @@ const U = { uid: "u1", displayName: "Ali", email: "ali@example.com" };
 // The first-visit tour and the welcome card may cover the page
 const quiet = page => page.evaluate(() => { S.onb = 1; for (const id of ["onboard", "welcome", "celebrate"]) { const e = document.getElementById(id); if (e) e.hidden = true; } });
 
-test("premium: without it the exam shows the offer; the free listening once; a payment request with the code", async () => {
+test("plans: the offer with Pro and Max; the free listening of ticket 1, then the plans instead of reading", async () => {
   const { page, errors } = await openFb(browser, "#mock", { user: U });
   await page.waitForSelector(".mk-cards");
   assert.equal(await page.evaluate(() => isPrem()), false);
   await page.waitForSelector(".prem-get");
   assert.ok(await page.locator(".mk-card.locked").count() >= 4, "every ticket locked");
-  // The full test → the offer, with the trial and the code
+  assert.equal(await page.locator(".mk-soon-n").count(), 16, "tickets 5–20 listed, «tez orada»");
+  // A ticket not added yet → the offer with Max picked
   await quiet(page);
-  await page.click('.mk-start [data-act="mk-start"][data-s="all"]');
-  await page.waitForSelector("#sheet .prem-sheet");
+  await page.click('.mk-soon [data-act="mk-soon"][data-n="12"]');
+  await page.waitForSelector("#sheet .prem-plan.prem-max.on");
+  assert.match(await page.textContent("#sheet .prem-sheet h2"), /12-bilet tez orada/);
+  await page.evaluate(() => closeSheet());
+  // The plans: both prices, the code; picking a plan changes the pay link
+  await quiet(page);
+  await page.click('[data-act="prem-open"]');
+  await page.waitForSelector("#sheet .prem-plans");
   const code = await page.evaluate(() => premCode("u1"));
   assert.match(code, /^[A-Z2-9]{6}$/);
-  assert.match(await page.textContent("#sheet .prem-sheet"), /29 000 soʻm/);
+  const txt = await page.textContent("#sheet .prem-sheet");
+  assert.match(txt, /29 000/); assert.match(txt, /99 000/); assert.match(txt, /20 ta bilet/);
   assert.match(await page.textContent("#sheet .prem-code"), new RegExp(code));
-  assert.equal(await page.getAttribute('#sheet [data-act="prem-pay"]', "href"), "https://t.me/TurkceYolBot?start=prem_" + code);
-  // Paying: the request for the admin (the link itself is not followed in the test)
+  assert.equal(await page.getAttribute('#sheet [data-act="prem-pay"]', "href"), `https://t.me/TurkceYolBot?start=prem_${code}_pro`);
+  await page.click('#sheet [data-act="prem-plan"][data-p="max"]');
+  assert.equal(await page.getAttribute('#sheet [data-act="prem-pay"]', "href"), `https://t.me/TurkceYolBot?start=prem_${code}_max`);
+  assert.equal(await page.getAttribute('#sheet .prem-plan.prem-max', "aria-checked"), "true");
+  // Paying: the request for the admin, with the plan (the link itself is not followed in the test)
   await page.evaluate(() => { document.querySelector('#sheet [data-act="prem-pay"]').addEventListener("click", e => e.preventDefault()); });
-  await quiet(page);
   await page.click('#sheet [data-act="prem-pay"]');
   await page.waitForFunction(() => window.__db["premreq/u1"]);
-  assert.deepEqual(await page.evaluate(() => { const r = __db["premreq/u1"]; return [r.c, r.n, r.e]; }), [code, "Ali", "ali@example.com"]);
-  // The free listening section
+  assert.deepEqual(await page.evaluate(() => { const r = __db["premreq/u1"]; return [r.c, r.p, r.n, r.e]; }), [code, "max", "Ali", "ali@example.com"]);
+  await page.evaluate(() => closeSheet());
+  // «Start» with no plan → ticket 1 as a full test, the free try
   await quiet(page);
-  await page.click('#sheet [data-act="mk-start"][data-s="l"]');
+  await page.click('.mk-start [data-act="mk-start"][data-s="all"]');
   await page.waitForSelector(".mk-intro");
-  assert.deepEqual(await page.evaluate(() => MK.secs), ["l"]);
+  assert.deepEqual(await page.evaluate(() => [MK.id, MK.secs.length, MK.trial]), ["b1", 4, 1]);
   await quiet(page);
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-bar");
-  assert.equal(await page.evaluate(() => !!S.mkTry), true, "the trial is used once it begins");
-  await page.evaluate(() => mkQuit());
-  // Now even listening needs premium; the mistakes drill too
+  assert.equal(await page.evaluate(() => S.mkTry), "b1", "the trial is used once it begins");
+  // Listening ends → the listening result and the plans, not the reading section
+  await page.evaluate(() => mkEnd());
+  await page.waitForSelector("#sheet .prem-plans");
+  assert.match(await page.textContent("#sheet .prem-sheet h2"), /Tinglash boʻlimi yakunlandi/);
+  assert.match(await page.textContent("#sheet .prem-score"), /\/ 75/);
+  assert.deepEqual(await page.evaluate(() => [MK.phase, MK.secs, MK.wall.length, MK.full, S.mk.b1.s.l != null]), ["done", ["l"], 4, false, true]);
+  await page.evaluate(() => closeSheet());
+  assert.equal(await page.locator(".mk-road .mk-rs.lock").count(), 3, "the other three sections closed");
+  assert.equal(await page.locator(".mk-card.prem-card .prem-plans, .prem-card .prem-plans").count(), 1, "the plans stay on the result page");
+  // Now ticket 1 needs a plan too; no second free try; the mistakes drill is paid
   await page.evaluate(() => { location.hash = "#mock"; });
   await page.waitForSelector(".mk-cards");
-  await page.evaluate(() => { const b = document.querySelector('.mk-card [data-act="mk-lock"]'); b.click(); });
+  await page.evaluate(() => document.querySelector('.mk-card [data-act="mk-lock"]').click());
   await page.waitForSelector("#sheet .prem-sheet");
   assert.equal(await page.locator('#sheet [data-act="mk-start"]').count(), 0, "no second free section");
   await page.evaluate(() => { closeSheet(); location.hash = "#mock-fix"; });
@@ -55,44 +75,65 @@ test("premium: without it the exam shows the offer; the free listening once; a p
   await page.close();
 });
 
-test("premium: the admin grants 30 days from the request; a premium learner starts the full test", async () => {
-  let { page, errors } = await openFb(browser, "#admin", { user: { uid: "adm", displayName: "Admin", email: "a@x.uz" }, seed: { "admins/adm": { on: true }, "premreq/u2": { c: "ABC234", n: "Vali", e: "v@x.uz", at: "TS" } } });
+test("plans: the admin grants Pro or Max; a change of plan keeps what is left, by price; Pro opens tickets 1–4", async () => {
+  let { page, errors } = await openFb(browser, "#admin", { user: { uid: "adm", displayName: "Admin", email: "a@x.uz" }, seed: { "admins/adm": { on: true }, "premreq/u2": { c: "ABC234", p: "max", n: "Vali", e: "v@x.uz", at: "TS" } } });
   await page.waitForSelector(".prem-req");
-  assert.match(await page.textContent(".prem-req"), /ABC234.*Vali/);
+  assert.match(await page.textContent(".prem-req"), /ABC234.*Max.*Vali/);
+  assert.equal(await page.getAttribute('[data-act="prem-grant"][data-u="u2"][data-p="max"]', "class"), "btn btn-grad", "the plan asked for comes first");
   await quiet(page);
-  await page.click('[data-act="prem-grant"][data-u="u2"]');
+  await page.click('[data-act="prem-grant"][data-u="u2"][data-p="max"]');
   await page.waitForFunction(() => window.__db["prem/u2"] && !window.__db["premreq/u2"]);
-  const left = await page.evaluate(() => (__db["prem/u2"].until.__ts - Date.now()) / 864e5);
+  const [plan, left] = await page.evaluate(() => [__db["prem/u2"].plan, (__db["prem/u2"].until.__ts - Date.now()) / 864e5]);
+  assert.equal(plan, "max");
   assert.ok(left > 29.9 && left <= 30, `${left} days`);
+  // Pro with 20 days left → Max: 30 days + 20 × 29/99; Max again: 30 more from its end
+  const d = await page.evaluate(() => { const n = 1e12, D = 864e5; return [(premUntilNew(n + 20 * D, "pro", "max", n) - n) / D, (premUntilNew(n + 5 * D, "max", "max", n) - n) / D, (premUntilNew(n - D, "pro", "max", n) - n) / D]; });
+  assert.ok(Math.abs(d[0] - (30 + 20 * 29 / 99)) < 0.01, String(d[0]));
+  assert.deepEqual(d.slice(1), [35, 30]);
   assert.deepEqual(errors, []);
   await page.close();
-  // The learner with premium: the full test opens, the list says until when
+  // The learner with the first premium ("m1" = Pro): tickets 1–4 open, 5–20 not; the full test starts
   ({ page, errors } = await openFb(browser, "#mock", { user: U, seed: { "prem/u1": { until: { __ts: Date.now() + 5 * 864e5 }, plan: "m1" } } }));
   await page.waitForSelector(".prem-on");
+  assert.match(await page.textContent(".prem-on"), /Pro faol/);
   assert.equal(await page.locator(".mk-card.locked").count(), 0);
+  assert.deepEqual(await page.evaluate(() => [mkCan("b4"), mkCan("b5")]), [true, false]);
   await quiet(page);
   await page.click('.mk-start [data-act="mk-start"][data-s="all"]');
   await page.waitForSelector(".mk-intro");
-  assert.deepEqual(await page.evaluate(() => [MK.full, MK.secs.length, !!S.mkTry]), [true, 4, false]);
+  assert.deepEqual(await page.evaluate(() => [MK.full, MK.secs.length, MK.trial, !!S.mkTry]), [true, 4, 0, false]);
   assert.deepEqual(errors, []);
   await page.close();
 });
 
-test("bot: /start prem_<code> gives the payment details and tells the admin; a receipt photo goes to the admin", () => {
+test("bot: the plan's payment steps; a receipt with its code to the admin; the admin's /ok and /no back to the learner", () => {
   const bot = require("../tools/telegram-bot.js");
   process.env.TG_ADMIN = "777"; process.env.PAY_CARD = "8600 0000 0000 0000"; process.env.PAY_NAME = "Test";
   const now = Date.now(), msg = (o) => ({ message: Object.assign({ message_id: 5, date: now / 1000, chat: { id: 42, type: "private" }, from: { first_name: "Ali", username: "ali" } }, o) });
-  const r = bot.handle(msg({ text: "/start prem_ABC234" }), now);
+  let r = bot.handle(msg({ text: "/start prem_ABC234" }), now);
   assert.equal(r.method, "sendMessage");
-  assert.match(r.text, /29 000 soʻm/);
-  assert.match(r.text, /8600 0000 0000 0000/);
-  assert.match(r.text, /ABC234/);
+  assert.match(r.text, /Pro/); assert.match(r.text, /29 000 soʻm/); assert.match(r.text, /8600 0000 0000 0000/); assert.match(r.text, /ABC234/);
   assert.equal(r.also.chat_id, 777);
-  assert.match(r.also.text, /ABC234.*Ali @ali/);
-  const p = bot.handle(msg({ photo: [{ file_id: "x" }] }), now);
-  assert.match(p.text, /Chek qabul qilindi/);
-  assert.deepEqual(p.also, { method: "forwardMessage", chat_id: 777, from_chat_id: 42, message_id: 5 });
-  // A plain /start stays the greeting
+  assert.match(r.also.text, /ABC234 · Pro.*Ali @ali\n#chat42/);
+  r = bot.handle(msg({ text: "/start prem_ABC234_max" }), now);
+  assert.match(r.text, /Max/); assert.match(r.text, /99 000 soʻm/);
+  // A receipt: its code from the caption; forwarded, then a summary line with the chat
+  const p = bot.handle(msg({ photo: [{ file_id: "x" }], caption: "toʻladim ABC234" }), now);
+  assert.match(p.text, /Chek qabul qilindi \(kod/);
+  assert.deepEqual(p.also[0], { method: "forwardMessage", chat_id: 777, from_chat_id: 42, message_id: 5 });
+  assert.match(p.also[1].text, /kod ABC234.*\n#chat42/);
+  assert.match(bot.handle(msg({ photo: [{ file_id: "x" }] }), now).text, /kodingizni alohida xabar qilib yozing/);
+  // The code on its own; a question
+  assert.match(bot.handle(msg({ text: "ABC234" }), now).also.text, /Kod ABC234/);
+  assert.match(bot.handle(msg({ text: "/savol tarif ochilmadi" }), now).also.text, /tarif ochilmadi/);
+  // The admin answers the summary: /ok, /no, text — to chat 42
+  const adm = t => bot.handle(msg({ chat: { id: 777, type: "private" }, text: t, reply_to_message: { text: p.also[1].text } }), now);
+  let a = adm("/ok");
+  assert.deepEqual([a.chat_id, /tasdiqlandi/.test(a.text), /tasdiq/.test(a.also.text)], [42, true, true]);
+  a = adm("/no summa 20 000 keldi");
+  assert.match(a.text, /Toʻlov topilmadi: summa 20 000 keldi/);
+  assert.match(adm("Ertaga ochiladi").text, /Admin:<\/b> Ertaga ochiladi/);
+  // A plain /start stays the greeting; a word is still looked up
   assert.match(bot.handle(msg({ text: "/start" }), now).text, /Pamuk/);
   delete process.env.TG_ADMIN; delete process.env.PAY_CARD; delete process.env.PAY_NAME;
   assert.match(bot.handle(msg({ text: "/start prem_ABC234" }), now).text, /admin shu chatga yuboradi/);

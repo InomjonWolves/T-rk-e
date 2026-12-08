@@ -129,7 +129,8 @@ function mkStart(id, which) {
   const secs = which === "all" ? mkSecsOf(t) : [which];
   Object.values(MK_RECS).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); MK_RECS = {}; MK_BLOBS = {}; MK_AIP = {};
   // The full test is always strict, like the real exam; a single section follows the learner's switch
-  MK = { id, secs, full: which === "all" && mkWhole(t), strict: which === "all" || !!S.mkStrict, si: 0, pi: 0, phase: "intro", left: 0, t: 0, started: 0, ans: { l: {}, r: {}, w: {}, s: {} }, ord: {}, plays: {}, used: {}, score: {}, xp: {}, sp: { i: 0, st: "ready" }, res: null };
+  // MK.trial — the free try (ticket 1's listening; the offer opens instead of the reading section)
+  MK = { id, secs, trial: mkCan(id) ? 0 : 1, full: which === "all" && mkWhole(t), strict: which === "all" || !!S.mkStrict, si: 0, pi: 0, phase: "intro", left: 0, t: 0, started: 0, ans: { l: {}, r: {}, w: {}, s: {} }, ord: {}, plays: {}, used: {}, score: {}, xp: {}, sp: { i: 0, st: "ready" }, res: null };
   // Options of a question with its own choices come in a new order every run (shared A–F options keep theirs)
   ["l", "r"].forEach(sec => mkQs(t, sec).forEach(x => { if (x.q.o) MK.ord[sec + x.k] = shuffle(x.q.o.map((_, i) => i)); }));
   mkSave();
@@ -139,7 +140,7 @@ function mkBegin() {
   const t = mkTest(MK.id), sec = MK.secs[MK.si];
   MK.phase = "run"; MK.pi = 0; MK.t = 0; MK.started = MK.started || Date.now();
   // The one free listening section is used once it begins
-  if (sec === "l" && !isPrem() && !S.mkTry) { S.mkTry = MK.id; save(); }
+  if (sec === "l" && MK.trial && !S.mkTry) { S.mkTry = MK.id; save(); }
   if (sec === "w" || sec === "s") MK.ai = mkAiCan() && S.aiOk === true && (sec === "w" || mkRecAble());
   if (sec === "s") MK.sp = { i: 0, st: "ready" };
   else { MK.left = mkSecMin(t, sec) * 60; MK.dl = Date.now() + MK.left * 1000; }
@@ -275,7 +276,7 @@ function mkPrev() {
 function mkPick(which) {
   const r = id => (S.mk || {})[id] || {}, n = t => which === "all" ? r(t.id).n || 0 : mkHistList(t.id).filter(h => !h.f && h.s[which] != null).length;
   // The full test — only whole tests; one section — the tests that have it; never a draft
-  const can = mkListed().filter(t => which === "all" ? mkWhole(t) : t[which]);
+  const can = mkListed().filter(t => (which === "all" ? mkWhole(t) : t[which]) && mkCan(t.id));
   return (can.length ? can : mkListed()).slice().sort((a, b) => n(a) - n(b))[0].id;
 }
 /* The home page's first block: the full mock exam (always strict); one section on its own starts from #mock (2026-12-01:
@@ -303,14 +304,23 @@ function mkHomeHub() {
   </section>`;
 }
 // Premium (js/premium.js): without it every ticket shows a lock — tapping opens the offer (with the free listening)
-const mkLocked = t => !isPrem();
+const mkLocked = t => !mkCan(t.id);
 const MK_STEPS = () => MK_SECS.map((s, i) => `<li><span class="mk-rs-ico ${mkSk(s).c}-t">${ICON[mkSk(s).ico]}</span><b lang="tr">${mkSk(s).tr}</b><small>${MOCK_INFO[s][0]} ${s === "w" ? "topshiriq" : "savol"} · ${MOCK_INFO[s][1]} daq</small></li>`).join("");
 function mkMockCard(t, i) {
   const r = (S.mk || {})[t.id] || {}, lock = mkLocked(t), whole = mkWhole(t), one = mkSecsOf(t)[0];
   return `<div class="glass mk-card${lock ? " locked" : ""}">
-    <a class="mk-card-top" href="#mock-${t.id}"><span class="mk-card-n">${/^\d+$/.test(t.id) ? t.id : i + 1}</span><span><b lang="tr">${esc(t.tr)}</b><small>${r.b != null ? `Eng yaxshi: ${mkN(r.b)} · ${mkLevel(r.b)}` : !whole ? `Hozircha: ${mkSecsOf(t).map(x => mkSk(x).uz).join(", ")}` : r.s ? "Boʻlimlar boshlangan" : t.free ? "Bepul" : "Yangi"}</small></span>${ICON.chev}</a>
-    ${lock ? `<button class="btn btn-soft" data-act="mk-lock" data-id="${t.id}">${ICON.lock}Ochish</button>` : `<button class="btn btn-grad" data-act="mk-start" data-id="${t.id}" data-s="${whole ? "all" : one}">${ICON.play}${whole ? "Boshlash" : mkSk(one).uz}</button>`}
+    <a class="mk-card-top" href="#mock-${t.id}"><span class="mk-card-n">${/^\d+$/.test(t.id) ? t.id : i + 1}</span><span><b lang="tr">${esc(t.tr)}</b><small>${r.b != null ? `Eng yaxshi: ${mkN(r.b)} · ${mkLevel(r.b)}` : !whole ? `Hozircha: ${mkSecsOf(t).map(x => mkSk(x).uz).join(", ")}` : r.s ? "Boʻlimlar boshlangan" : lock ? (t.id === PREM_FREE && premTrial() ? "Tinglash — bepul" : mkNum(t.id) > PLANS.pro.n ? "Max tarifida" : "Pro tarifida") : "Yangi"}</small></span>${ICON.chev}</a>
+    ${lock && t.id === PREM_FREE && premTrial() ? `<button class="btn btn-grad" data-act="mk-start" data-id="${t.id}" data-s="all">${ICON.play}Bepul boshlash</button>` : lock ? `<button class="btn btn-soft" data-act="mk-lock" data-id="${t.id}">${ICON.lock}Ochish</button>` : `<button class="btn btn-grad" data-act="mk-start" data-id="${t.id}" data-s="${whole ? "all" : one}">${ICON.play}${whole ? "Boshlash" : mkSk(one).uz}</button>`}
   </div>`;
+}
+/* Tickets not added yet (up to MK_TOTAL): listed locked, «tez orada» — Max opens each the day it comes */
+const mkSoonFrom = () => Math.max(0, ...mkListed().map(t => mkNum(t.id))) + 1;
+function mkSoonCards() {
+  const from = mkSoonFrom();
+  if (from > MK_TOTAL) return "";
+  let h = "";
+  for (let n = from; n <= MK_TOTAL; n++) h += `<button class="mk-soon-n" data-act="mk-soon" data-n="${n}" aria-label="${n}-bilet, tez orada">${ICON.lock}<b>${n}</b></button>`;
+  return `<div class="glass pad mk-soon"><div class="mk-soon-head"><b>${from}–${MK_TOTAL}-biletlar</b><span class="tag violet-t">Max · tez orada</span></div><div class="mk-soon-grid">${h}</div></div>`;
 }
 function viewMockList() {
   if (!mkReady()) return `${topbar()}${catLoader()}`;
@@ -325,9 +335,10 @@ function viewMockList() {
   </div>
   ${premLine()}
   ${mkFixCard()}
-  <section class="section"><div class="section-head"><h2>Sinovlar</h2><span class="muted">${mkListed().length} ta</span></div>
+  <section class="section"><div class="section-head"><h2>Biletlar</h2><span class="muted">${Math.max(MK_TOTAL, mkListed().length)} ta</span></div>
     <div class="mk-cards">${mkListed().map(mkMockCard).join("")}</div>
-    <p class="muted mk-more-soon">Yangi sinovlar qoʻshib borilmoqda.</p></section>
+    ${mkSoonCards()}
+    <p class="muted mk-more-soon">${mkSoonFrom() <= MK_TOTAL ? `${mkSoonFrom()}–${MK_TOTAL}-biletlar navbat bilan qoʻshiladi — Max tarifida har biri chiqishi bilan ochiladi.` : "Yangi biletlar qoʻshib borilmoqda."}</p></section>
   <details class="glass mk-how"><summary><b>Qanday baholanadi?</b></summary>
     <div class="mk-how-body">
       <p>Har bir boʻlim <b>0–${sc.max}</b> ball bilan baholanadi, umumiy ball — toʻrt boʻlimning oʻrtachasi.</p>
@@ -369,10 +380,11 @@ function mkRender(top) {
 /* ---------- The exam ---------- */
 // The four steps of a full test: done (its score), now, still closed
 function mkRoad() {
-  if (!MK || MK.secs.length < 2) return "";
-  return `<ol class="mk-road" aria-label="Imtihon bosqichlari">${MK.secs.map((s, i) => {
-    const k = mkSk(s), sc = MK.score[s], st = sc ? "done" : i === MK.si ? "now" : "lock";
-    return `<li class="mk-rs ${st}"${st === "now" ? ' aria-current="step"' : ""}><span class="mk-rs-ico">${st === "done" ? ICON.check : st === "lock" ? ICON.lock : i + 1}</span><b lang="tr">${k.tr}</b><small>${st === "done" ? `${mkN(sc.v)}/75` : st === "now" ? "Hozir" : "Yopiq"}</small></li>`;
+  const secs = MK && (MK.wall || MK.secs);
+  if (!secs || secs.length < 2) return "";
+  return `<ol class="mk-road" aria-label="Imtihon bosqichlari">${secs.map((s, i) => {
+    const k = mkSk(s), sc = MK.score[s], st = sc ? "done" : i === MK.si && !MK.wall ? "now" : "lock";
+    return `<li class="mk-rs ${st}"${st === "now" ? ' aria-current="step"' : ""}><span class="mk-rs-ico">${st === "done" ? ICON.check : st === "lock" ? ICON.lock : i + 1}</span><b lang="tr">${k.tr}</b><small>${st === "done" ? `${mkN(sc.v)}/75` : st === "now" ? "Hozir" : MK.wall ? "Tarif bilan" : "Yopiq"}</small></li>`;
   }).join("")}</ol>`;
 }
 function mkSecDone() {
@@ -1370,6 +1382,14 @@ function mkEnd() {
     skillTime(sec, MK.used[sec] || 0);
     const a = xpAward(MK_KIND[sec], { acc: sc.p, key: `mk|${MK.id}|${sec}`, sk: sec });
     MK.xp[sec] = a.xp;
+    // The free try ends here: the listening result, and the plans in place of the reading section (MK.wall — the
+    // sections the full test would have had, for the steps on the result page)
+    if (MK.trial && !mkCan(MK.id) && MK.si + 1 < MK.secs.length) {
+      MK.wall = MK.secs.slice(); MK.secs = MK.secs.slice(0, MK.si + 1); MK.full = false;
+      mkDone(t); mkSave(); mkRender(true);
+      setTimeout(() => { if (MK && MK.wall && location.hash === "#mock-" + MK.id) premSheet(MK.id, { after: { v: sc.v } }); }, 500);
+      return;
+    }
     // The next section starts at once, its clock with it (2026-12-08: no intro page, no start button between sections);
     // only speaking with no way to hear the learner stops at its intro (it offers to skip)
     if (MK.si + 1 < MK.secs.length) {
@@ -1420,6 +1440,7 @@ function mkResultHTML(t) {
     <span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.round(v)}" aria-label="${k(s).uz}"><i style="width:${Math.round(v / max * 100)}%"></i></span><b class="mk-sv">${mkN(v)}${prev ? dl(v, prev.s[s]) : ""}</b></div>`; };
   return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Deneme sınavı</a></div>
   ${mkRoad()}
+  ${MK.wall && !mkCan(MK.id) ? premCard({ id: MK.id, after: { v: res.v } }) : ""}
   <div class="glass pad mk-res">
     ${catSVG({ pose: res.v >= MOCK.scale.bands[1][1] ? "cheer" : "sit", cls: "mascot" })}
     <small class="muted">${many ? "Umumiy natija" : `${k(MK.secs[0]).uz} boʻlimi`} · <span lang="tr">${esc(t.tr)}</span></small>
@@ -1725,13 +1746,16 @@ function mkAct(act, b) {
     const s = b.dataset.s, id = b.dataset.id;
     if (!mkGate(id, s)) return;
     closeSheet();
-    if (mkReady()) mkStart(id === "auto" ? mkPick(s) : id, s);
-    else { toast("Yuklanmoqda…"); loadMock().then(() => mkStart(id === "auto" ? mkPick(s) : id, s), () => toast("Sinov yuklanmadi. Internetni tekshiring")); }
+    // Without a plan the free try is always ticket 1, from its listening section on as a full test
+    const free = !(id && id !== "auto" ? mkCan(id) : isPrem()), run = () => free ? mkStart(PREM_FREE, "all") : mkStart(id === "auto" ? mkPick(s) : id, s);
+    if (mkReady()) run();
+    else { toast("Yuklanmoqda…"); loadMock().then(run, () => toast("Sinov yuklanmadi. Internetni tekshiring")); }
     return;
   }
   if (act === "mk-fs") { S.mkFs = ((S.mkFs || 0) + 1) % 3; save(); mkFsApply(); toast(["Odatiy matn", "Kattaroq matn", "Eng katta matn"][S.mkFs]); return; }
   if (act.startsWith("mk-f")) { mkfAct(act, b); return; }
-  if (act === "mk-lock") { premSheet(b.dataset.id); return; }
+  if (act === "mk-lock") { premSheet(b.dataset.id, { plan: mkNum(b.dataset.id) > PLANS.pro.n ? "max" : undefined }); return; }
+  if (act === "mk-soon") { if (!mkPremOn() || premPlan() === "max" || premAdm()) toast(`${b.dataset.n}-bilet tez orada qoʻshiladi`); else premSheet(null, { plan: "max", soon: b.dataset.n }); return; }
   if (act === "mk-test-sound") { ttsCancel(); speakSeq([[MK_VOICE, MK_CHECK_TR]], () => { if (typeof AEL !== "undefined" && AEL) try { AEL.volume = 1; } catch (e) {} }, { rate: 1 }); setTimeout(mkVolApply, 60); return; }
   if (act === "mk-test-mic") { mkMicTest(); return; }
   if (act === "mk-ch") { mkChar(b.dataset.c); return; }
@@ -1750,7 +1774,7 @@ function mkAct(act, b) {
   if (!MK) return;
   const t = mkTest(MK.id), sec = MK.secs[MK.si];
   if (act === "mk-go") mkBegin();
-  else if (act === "mk-again") { const which = MK.full ? "all" : MK.secs[0]; MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} mkStart(t.id, which); }
+  else if (act === "mk-again") { const which = MK.full || MK.wall ? "all" : MK.secs[0]; MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} mkStart(t.id, which); }
   else if (act === "mk-skip") { MK.score.s = { v: 0, p: 0, items: mkTurns(t).map(() => 0), skipped: true }; MK.secs = MK.secs.filter(s => s !== "s"); if (!MK.secs.length) { MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} go("mock"); return; } mkDone(t); mkSave(); mkRender(true); }
   else if (act === "mk-media-retry") { MEDIA_ERR = false; loadMedia().then(() => mkRender()); mkRender(); }
   else if (act === "mk-part") { MK.pi = +b.dataset.p; mkSave(); mkRender(true); }

@@ -159,7 +159,7 @@ service cloud.firestore {
       allow read: if okUser() && (request.auth.uid == uid || isAdmin());
       allow create, update: if isAdmin()
         && request.resource.data.keys().hasOnly(['until', 'plan', 'by', 'at'])
-        && request.resource.data.until is timestamp && request.resource.data.plan is string && request.resource.data.plan.size() <= 10
+        && request.resource.data.until is timestamp && request.resource.data.plan in ['pro', 'max']
         && request.resource.data.by == request.auth.uid && request.resource.data.at == request.time;
       allow delete: if isAdmin();
     }
@@ -167,8 +167,9 @@ service cloud.firestore {
     match /premreq/{uid} {
       allow read: if okUser() && (request.auth.uid == uid || isAdmin());
       allow create, update: if okUser() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['c', 'n', 'e', 'at'])
+        && request.resource.data.keys().hasOnly(['c', 'p', 'n', 'e', 'at'])
         && request.resource.data.c is string && request.resource.data.c.matches('[A-Z0-9]{6}')
+        && request.resource.data.get('p', 'pro') in ['pro', 'max']
         && request.resource.data.n is string && request.resource.data.n.size() <= 60
         && request.resource.data.e is string && request.resource.data.e.size() <= 120
         && request.resource.data.at == request.time;
