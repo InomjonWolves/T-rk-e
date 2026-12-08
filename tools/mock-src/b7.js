@@ -82,7 +82,8 @@ module.exports = {
             { l: "C", x: 270, y: 20, w: 90, h: 38 }, { l: "D", x: 270, y: 64, w: 90, h: 34 },
             { l: "E", x: 200, y: 20, w: 40, h: 74 }, { l: "F", x: 160, y: 124, w: 80, h: 56 },
             { l: "G", x: 256, y: 124, w: 46, h: 56 }, { l: "H", x: 310, y: 124, w: 52, h: 56 }
-          ]
+          ],
+          img: { src: "img/mock/b7-kroki.jpg", w: 791, h: 318, alt: "Kroki: Giriş, Kısa Koridor, Ana Koridor, Yan Koridor, Resepsiyon; A–H harfli odalar" }
         },
         audio: A({ "Selin Hanım": "f" }, [
           L("Selin Hanım", "Ortak çalışma alanımıza hoş geldiniz! Şimdi girişteyiz; önümüzdeki kısa koridordan yürüyerek ana koridora çıkacağız."),
