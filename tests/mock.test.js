@@ -868,12 +868,10 @@ test("mock: ticket b2 — reading, writing and speaking come first, its photos e
 test("mock: the voiced tickets say and show which question (or speaker) is heard; their maps are the author's drawings (2026-12-08)", async () => {
   const { page, errors } = await openApp(browser, "#mock", { noSample: true });
   await page.evaluate(() => loadMock());
-  // Maps: b5–b8 and b10 drawn (b9 still our SVG), each a 1000×562 picture that exists
+  // Maps: every ticket b5–b10 has its drawing (1000 px wide, the file exists)
   const maps = await page.evaluate(() => MOCK.tests.filter(t => /^b([5-9]|10)$/.test(t.id)).map(t => [t.id, t.l.parts[3].map.img || null]));
-  for (const [id, img] of maps) {
-    if (id === "b9") { assert.equal(img, null); continue; }
-    assert.ok(img && img.w === 1000 && img.h === 562 && fs.existsSync(path.join(ROOT, img.src)), id);
-  }
+  assert.equal(maps.length, 6);
+  for (const [id, img] of maps) assert.ok(img && img.w === 1000 && img.h >= 560 && img.h <= 565 && fs.existsSync(path.join(ROOT, img.src)), id);
   // Cues: ordinals, a part of speakers, ranges; the book tickets (one recording) get none
   const c = await page.evaluate(() => ({ ord: [1, 2, 3, 4, 9, 14, 19, 23, 30, 35].map(n => trOrd(n, 1)), b1: mkCueTexts(mkTest("b1")).length, b6: mkCueTexts(mkTest("b6")) }));
   assert.deepEqual(c.ord, ["Birinci", "İkinci", "Üçüncü", "Dördüncü", "Dokuzuncu", "On dördüncü", "On dokuzuncu", "Yirmi üçüncü", "Otuzuncu", "Otuz beşinci"]);

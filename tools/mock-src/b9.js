@@ -82,7 +82,8 @@ module.exports = {
             { l: "C", x: 100, y: 82, w: 70, h: 54 }, { l: "D", x: 234, y: 6, w: 122, h: 44 },
             { l: "E", x: 200, y: 72, w: 70, h: 50 }, { l: "F", x: 282, y: 72, w: 74, h: 50 },
             { l: "G", x: 20, y: 162, w: 150, h: 30 }, { l: "H", x: 200, y: 136, w: 70, h: 56 }
-          ]
+          ],
+          img: { src: "img/mock/b9-kroki.jpg", w: 1000, h: 563, alt: "Kroki: Giriş, Bilgi, Ana Yol, Doğu Yolu, Batı Yolu; A–H harfli binalar" }
         },
         audio: A({ "Murat Bey": "m" }, [
           L("Murat Bey", "Teknoparkımıza hoş geldiniz! Şu anda kuzeydeki ana girişteyiz. Ana yol buradan güneye doğru uzanıyor; sorularınız olursa hemen yanımızdaki bilgi noktasına uğrayabilirsiniz."),

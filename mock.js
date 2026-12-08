@@ -9982,7 +9982,13 @@ var MOCK = {
          "w": 70,
          "h": 56
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/b9-kroki.jpg",
+        "w": 1000,
+        "h": 563,
+        "alt": "Kroki: Giriş, Bilgi, Ana Yol, Doğu Yolu, Batı Yolu; A–H harfli binalar"
+       }
       },
       "audio": {
        "cast": {
