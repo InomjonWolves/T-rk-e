@@ -98,7 +98,7 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.click(".mk-dn-go");
   await page.waitForSelector(".mk-intro");
   assert.match(await page.textContent(".mk-intro"), /Tinglash/);
-  assert.match(await page.textContent(".mk-intro"), /har bir yozuv 2 marta, toʻxtatish va qaytarish yoʻq\./);
+  assert.match(await page.textContent(".mk-intro"), /har biri 2 marta\), toʻxtatib boʻlmaydi\./);
   assert.match(await page.textContent(".mk-next"), /keyingi boʻlim oʻzi boshlanadi/);
   assert.equal(await page.locator('.mk-intro [data-act="mk-test-mic"]').count(), 1, "the microphone check for the speaking to come");
   assert.equal(await page.locator(".mk-road .mk-rs").count(), 4);
@@ -225,7 +225,7 @@ test("mock: one section only; leaving half-way asks first, then drops the run �
   const { page, errors } = await openApp(browser, "#mock-1");
   await page.waitForSelector(".mk-test");
   await page.click('[data-act="mk-start"][data-s="r"]');
-  assert.match(await page.textContent(".mk-intro"), /yarmida tark etsangiz, javoblar saqlanmaydi/);
+  assert.match(await page.textContent(".mk-intro"), /Yarmida chiqsangiz, javoblar saqlanmaydi/);
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-bar");
   assert.equal(await page.evaluate(() => localStorage.getItem("ty-mock-run")), null, "a run under way is not kept");
@@ -287,7 +287,7 @@ test("mock: strict listening — the stream stops when leaving and goes on from 
   assert.equal(await page.getAttribute('[data-act="mk-strict"]', "aria-checked"), "true");
   await page.click('[data-act="mk-start"][data-s="l"]');
   await page.waitForSelector(".mk-intro");
-  assert.match(await page.textContent(".mk-intro"), /har bir yozuv 2 marta/);
+  assert.match(await page.textContent(".mk-intro"), /har biri 2 marta/);
   assert.equal(await page.locator(".mk-road").count(), 0, "one section: no steps");
   // Each recording lasts long enough for the exit dialog below (a slow server: between two recordings nothing plays)
   await page.evaluate(() => { MK_GAP = 20; speakSeq = (lines, done) => setTimeout(done, 3000); });
@@ -759,7 +759,7 @@ test("mock: a test that comes section by section — test 10's listening (one re
   await page.click('[data-act="mk-strict"]');
   await page.click('[data-act="mk-start"][data-s="l"]');
   await page.waitForSelector(".mk-intro");
-  assert.match(await page.textContent(".mk-intro"), /bitta yozuvda: har bir matn unda ikki marta/);
+  assert.match(await page.textContent(".mk-intro"), /Bitta yozuv: har matn ikki marta/);
   assert.equal(await page.evaluate(() => MK.full), false);
   await page.click('[data-act="mk-go"]');
   await page.waitForFunction(() => MK.cond && MK.cond.done, null, { timeout: 15000 });

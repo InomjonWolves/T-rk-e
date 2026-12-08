@@ -10,7 +10,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Savol va javob", k: "mc", lv: "B1",
-        d: "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+        d: "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
         qs: [
           Q(Q1, ["Şifrem çok uzun ve karmaşık, unutmam imkânsız.", "Hatırlamıyorum, sanırım iki yıl önce.", "Şifremi kimseyle paylaşmam."], 1,
             "Savol: «Şifreni en son ne zaman değiştirdin?» (parolingni oxirgi marta qachon oʻzgartirding?) — vaqt haqidagi javob: B.", { audio: ask("Ayşe", "f", "Şifreni en son ne zaman değiştirdin?") }),
@@ -32,7 +32,7 @@ module.exports = {
       },
       {
         t: "2-qism · Doğru / Yanlış", k: "mc", lv: "B1", o: DY,
-        d: "Maktablardagi yangi «raqamli savodxonlik» darsi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+        d: "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
         audio: A({ Sunucu: "f" }, [
           L("Sunucu", "Şehrimizdeki ortaokullarda bu dönemden itibaren haftada bir saatlik dijital okuryazarlık dersi verilecek."),
           L("Sunucu", "Dersin amacı, öğrencilerin internette karşılaştıkları bilgilerin doğruluğunu sorgulamayı öğrenmesi."),
@@ -54,7 +54,7 @@ module.exports = {
       },
       {
         t: "3-qism · Kim nima haqida?", k: "mc", lv: "B2",
-        d: "Toʻrt kishining ijtimoiy tarmoqlar bilan bogʻliq tajribasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+        d: "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
         o: ["Sosyal medyanın küçük işletmelere kazandırdıkları", "Uzaktaki aileyle bağ kurmanın yolu", "Beğeni sayısına bağımlı hâle gelmek", "Yanlış bilginin hızla yayılması", "Çevrim içi zorbalığın etkileri", "Sosyal medyada yeni bir dil öğrenmek"],
         audio: A({ Leyla: "f", Burak: "m", Selma: "f", Emre: "m" }, [
           L("Leyla", "Bir dönem paylaştığım her fotoğrafın kaç beğeni aldığını dakikada bir kontrol ediyordum. Beklediğim kadar beğeni gelmeyince bütün günüm kötü geçiyordu. Bir gün fark ettim ki fotoğraf çekmeyi sevdiğim için değil, başkalarının onayı için paylaşıyordum. Uygulamanın beğeni sayılarını gizleme ayarını açtım. Şimdi yalnızca gerçekten paylaşmak istediğim anları paylaşıyorum."),
@@ -71,7 +71,7 @@ module.exports = {
       },
       {
         t: "4-qism · Kroki", k: "mc", lv: "B1", o: AH,
-        d: "Fan va texnologiya muzeyidagi ekskursiyani tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+        d: "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
         map: {
           w: 370, h: 200,
           gate: { t: "Giriş", x: 282, y: 182, w: 76, h: 16 },
@@ -103,7 +103,7 @@ module.exports = {
       },
       {
         t: "5-qism · Suhbatlar", k: "mc", lv: "B2",
-        d: "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         qs: [
           Q("Kadını arayan kişi ondan ne istemiştir?",
             ["Bankaya gelip yeni bir kart almasını", "Kartının arkasındaki üç haneli kodu söylemesini", "Hesabındaki parayı başka bir hesaba aktarmasını"], 1,
@@ -151,7 +151,7 @@ module.exports = {
       },
       {
         t: "6-qism · Maʼruza", k: "mc", lv: "C1",
-        d: "«Diqqat iqtisodiyoti» haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         audio: A({ "Elif Hoca": "f" }, [
           L("Elif Hoca", "Bugün dijital çağın görünmez pazarını konuşacağız: dikkat ekonomisi."),
           L("Elif Hoca", "Ücretsiz kullandığımız pek çok uygulamanın asıl ürünü aslında bizim dikkatimizdir; şirketler bu dikkati reklam verenlere satarak gelir elde eder. Bu nedenle uygulamaların temel hedefi, bizi ekranın başında olabildiğince uzun süre tutmaktır."),
@@ -190,7 +190,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Boʻsh joylar", k: "mc", lv: "B1",
-        d: "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+        d: "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
         title: "Güçlü Bir Şifre Nasıl Oluşturulur?",
         text: "Hesaplarımızı korumanın ilk adımı güçlü bir şifre kullanmaktır. Ne var ki pek çok kişi hâlâ doğum tarihi ya da «123456» gibi kolayca (1) ___ şifreler seçiyor. Bilgisayar programları bu tür şifreleri saniyeler içinde çözebiliyor.\n\nUzmanlar, rastgele harf dizileri yerine birbiriyle ilgisiz birkaç kelimeden oluşan uzun bir ifade kullanmayı öneriyor. Örneğin «mavi bisiklet sabah çay içer» gibi bir ifadeyi (2) ___ kolaydır, ama kırmak çok zordur. Şifrenin uzunluğu, içerdiği özel karakterlerden daha (3) ___ bir rol oynar.\n\nBir diğer önemli kural, aynı şifreyi birden fazla hesapta kullanmamaktır. Bir sitede yaşanan veri sızıntısı, aynı şifreyle korunan bütün hesaplarınızı (4) ___ bırakabilir. Onlarca farklı şifreyi akılda tutmak elbette zor; bu yüzden şifre yöneticisi adı verilen uygulamalar giderek (5) ___ kazanıyor.\n\nSon olarak, şifre ne kadar güçlü olursa olsun, onu kimseyle paylaşmamak gerekir. Bankanızdan geldiğini (6) ___ bir mesajda şifreniz soruluyorsa, bunun bir dolandırıcılık girişimi olduğundan emin olabilirsiniz.",
         o: ["savunmasız", "iddia eden", "unutulmuş", "hatırlamak", "tahmin edilebilen", "korumalı", "belirleyici", "popülerlik"],
@@ -205,7 +205,7 @@ module.exports = {
       },
       {
         t: "2-qism · Eʼlonlar", k: "mc", lv: "B1",
-        d: "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
         o: [
           "Muhasebe büromuzda geçen ay bir çalışanımız sahte bir faturaya tıkladı; bunun bir daha olmasını istemiyoruz.",
           "Telefonumun ekranı kırıldı, ama garantisi hâlâ devam ediyor; yetkili servisi arıyorum.",
@@ -231,7 +231,7 @@ module.exports = {
       },
       {
         t: "3-qism · Sarlavhalar", k: "mc", lv: "B2",
-        d: "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
         title: "Dijital Dünyada Yaşamak",
         o: ["Ekran Işığı ve Uyku Düzeni", "Çevrim İçi Alışverişin Gizli Maliyetleri", "Veri Merkezlerinin Çevresel Ayak İzi", "Daktilonun İcadı", "Kayıt Altındaki Hayatlar: Dijital Ayak İzi", "Yaşlıların Dijital Dünyaya Katılımı", "Video Oyunlarının Bilişsel Etkileri", "Radyo Tiyatrosunun Altın Çağı"],
         qs: [
@@ -251,7 +251,7 @@ module.exports = {
       },
       {
         t: "4-qism · Matn", k: "mc", lv: "B2", o: DYV,
-        d: "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+        d: "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
         title: "Sosyal Medya ve Gençlerin Ruh Sağlığı",
         text: "Son on yılda gençlerin sosyal medyada geçirdiği süre hızla artarken, aynı dönemde kaygı ve depresyon belirtileri gösteren gençlerin oranında da bir yükseliş gözlemlendi. Bu eş zamanlılık, pek çok kişiyi sosyal medyanın gençlerin ruh sağlığına zarar verdiği sonucuna götürdü. Ancak bilim insanları, iki olgunun aynı anda yaşanmasının birinin diğerine neden olduğu anlamına gelmediğini hatırlatıyor.\n\nAraştırmaların sonuçları, sanıldığından daha karmaşık bir tablo çiziyor. Sosyal medyayı ölçülü kullanan gençlerin, hiç kullanmayanlara göre kendilerini daha az yalnız hissettiğini gösteren çalışmalar da var. Asıl belirleyici olan, ne kadar süre değil, nasıl kullanıldığı gibi görünüyor. Arkadaşlarıyla aktif olarak yazışan ve içerik üreten gençler genellikle olumlu etkiler bildirirken, başkalarının paylaşımlarını saatlerce pasif biçimde izleyenlerde kıskançlık ve yetersizlik duyguları daha sık görülüyor.\n\nÖzellikle görüntüye dayalı platformlar, filtrelerle kusursuzlaştırılmış bedenler ve hayatlar sunarak gençlerin kendilerini sürekli başkalarıyla kıyaslamasına yol açıyor. Ergenlik döneminde kimlik ve öz güven henüz gelişmekteyken bu kıyaslar daha derin izler bırakabiliyor.\n\nUzmanlar yasaklardan çok bilinçlendirmeyi öneriyor. Gençlerin, gördükleri görüntülerin çoğunun düzenlenmiş olduğunu fark etmesi, kendi kullanım alışkanlıklarını gözlemlemesi ve rahatsız edici hesapları takipten çıkarabilmesi önemli. Ailelere ise çocuklarıyla ekran süresinden çok, ekranda neler yaşadıklarını konuşmaları tavsiye ediliyor.",
         qs: [
@@ -276,7 +276,7 @@ module.exports = {
       },
       {
         t: "5-qism · Matn va xatboshilar", k: "mc", lv: "C1", o: AE,
-        d: "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+        d: "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
         title: "Gözetim Çağında Mahremiyet",
         text: "A) «Saklayacak bir şeyim yoksa korkacak bir şeyim de yok» cümlesi, mahremiyet tartışmalarında en sık duyulan savunmalardan biridir. Bu bakış açısına göre yalnızca yasa dışı işler yapanların gözetimden çekinmesi gerekir. Ne var ki bu argüman, mahremiyeti suç saklamakla eşitleyerek onun insan onuru ve özgürlükle olan derin bağını göz ardı eder.\n\nB) Mahremiyet, bireyin kendini kime, ne ölçüde ve hangi bağlamda açacağına kendisinin karar verebilmesidir. Bir doktorla paylaştığımız bilginin işverenimizin eline geçmesi, ortada hiçbir suç olmasa bile ciddi bir hak ihlalidir. Sorun bilginin kendisi değil, bağlamından koparılarak başka amaçlarla kullanılmasıdır.\n\nC) Dijital çağda gözetim, devletlerin tekelinde olmaktan çıktı. Ücretsiz hizmet sunan pek çok şirket, kullanıcıların davranışlarını kaydederek ayrıntılı profiller oluşturuyor ve bu profilleri reklamcılara satıyor. Kullanıcıların büyük bölümü, kimsenin okumadığı uzun kullanım koşullarını onaylayarak bu sürece farkında olmadan rıza gösteriyor.\n\nD) Gözetimin belki de en sinsi etkisi, davranışlarımızı farkında olmadan değiştirmesidir. İzlendiğini bilen insanlar, yasal olsa bile tartışmalı görüşlerini dile getirmekten kaçınmaya, merak ettikleri konuları araştırmaktan çekinmeye başlar. Bu «caydırıcı etki», demokratik toplumların can damarı olan özgür düşünce ortamını sessizce aşındırır.\n\nE) Bu nedenle mahremiyetin korunması yalnızca bireysel önlemlerle sağlanamaz. Verilerin toplanmasında açık ve anlaşılır rızayı zorunlu kılan, gereğinden fazla veri toplanmasını yasaklayan ve bağımsız kurumlarca denetlenen yasal düzenlemeler gerekir. Mahremiyeti bir lüks değil, temel bir hak olarak görmek, dijital çağın en önemli sınavlarından biridir.",
         qs: [
@@ -302,21 +302,21 @@ module.exports = {
     tasks: [
       {
         id: "1.1", t: "1.1-topshiriq · Qarindoshga xat", min: 45, max: 60, lv: "A2", ctx: 1,
-        d: "E-pochtani oʻqing. Xolangizning qizi (kuzeningiz) Aylin’ga xat yozib, bu ilova haqidagi tajribangizni aytib bering: nimasi yoqdi va qanday muammolar boʻldi (taxminan 50 soʻz).",
+        d: "Xolangizning qizi (kuzeningiz) Aylin’ga xat yozing: bu ilova haqida — nimasi yoqdi va qanday muammolar boʻldi.",
         tr: "Kuzeniniz Aylin’e bu uygulamayla ilgili deneyiminizi anlatan bir mektup yazınız. Neleri beğendiğinizi ve hangi sorunları yaşadığınızı belirtiniz.",
         m: "Selam Aylin! Geçen hafta ModaNet’ten bir mont aldım. Uygulamada çok fazla seçenek var ve fiyatlar gerçekten uygun. Ama ödeme yaparken iki kez hata aldım, sonra da bana sürekli reklam e-postaları gelmeye başladı. Yine de mont çok güzel çıktı. Sen de oradan alışveriş yaparsan ödeme sırasında dikkatli ol. Sevgiler!",
         need: [["Salomlashish", "merhaba|selam|sevgili|canım|aylin"], ["Yoqqan tomonlar", "beğendim|uygun|güzel|seçenek|kolay|sevdim"], ["Muammolar", "ama|ancak|hata|sorun|reklam|yavaş|maalesef"], ["Maslahat", "dikkatli|bence|tavsiye|öner"], ["Xayrlashish", "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"]]
       },
       {
         id: "1.2", t: "1.2-topshiriq · Rasmiy xat", min: 120, max: 150, lv: "B1", ctx: 1,
-        d: "Mijozlar tajribasi jamoasiga rasmiy xat yozing: ilovaning yoqqan tomonlarini, duch kelgan muammolarni aytib (shaxsiy maʼlumotlar masalasini ham), yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+        d: "Mijozlar tajribasi jamoasiga rasmiy xat yozing: ilovaning yoqqan tomonlari, muammolar (shaxsiy maʼlumotlar ham) va takliflaringiz.",
         tr: "ModaNet Müşteri Deneyimi Ekibine bir mektup yazınız. Uygulamanın beğendiğiniz yönlerini ve yaşadığınız sorunları anlatınız; uygulamanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
         m: "Sayın ModaNet Müşteri Deneyimi Ekibi,\n\nE-postanız için teşekkür ederim. Uygulamanızla ilgili deneyimlerimi aşağıda paylaşıyorum.\n\nÖncelikle ürün çeşitliliği ve fiyatlarınız oldukça başarılı. Kargo takibinin anlık olarak yapılabilmesi de büyük bir kolaylık. Siparişim söz verilen tarihte ve özenle paketlenmiş olarak elime ulaştı.\n\nNe yazık ki son güncellemeden sonra uygulama belirgin biçimde yavaşladı. Ödeme sırasında iki kez hata aldım ve kartımdan para çekilip çekilmediğini anlamak için bankamı aramak zorunda kaldım. Daha da önemlisi, hiçbir onay vermememe rağmen her gün reklam e-postaları almaya başladım. Bu durum kişisel verilerimin nasıl kullanıldığı konusunda ciddi bir endişe yarattı.\n\nBu nedenle ödeme sisteminin acilen kontrol edilmesini ve reklam e-postaları için müşterilerden açık onay alınmasını öneriyorum. Ayrıca e-posta listesinden tek tıkla çıkılabilmesi ve güncellemelerin yayımlanmadan önce daha dikkatli test edilmesi de faydalı olacaktır. Böylece müşterilerinizin güveni de artacaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nCan Yıldız",
         need: [["Rasmiy murojaat", "sayın|değerli|ekibi"], ["Yoqqan tomonlar", "başarılı|kolaylık|memnun|uygun|zamanında|beğendim"], ["Muammolar", "ne yazık ki|maalesef|yavaş|hata|sorun|endişe"], ["Shaxsiy maʼlumotlar", "kişisel veri|onay|izin|gizlilik|reklam e-posta"], ["Takliflar", "öner|rica|olmalı|gerek|edilmesini|alınmasını"], ["Rasmiy yakun", "saygılarımla|iyi çalışmalar"]]
       },
       {
         id: "2", t: "2-topshiriq · Forumga post (blog)", min: 180, max: 200, lv: "B2",
-        d: "Ijtimoiy tarmoqlar haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Bolalarning ijtimoiy tarmoqlardan foydalanishi uchun yosh chegarasi qoʻyilishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+        d: "Forumga post yozing: «Bolalarning ijtimoiy tarmoqlardan foydalanishi uchun yosh chegarasi qoʻyilishi kerakmi?» Fikringizni dalil va misollar bilan asoslang.",
         tr: "Sosyal medyayı ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Çocukların sosyal medya kullanımı için yaş sınırı getirilmeli mi?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
         m: "Kaç yaşında sosyal medya?\n\nMerhaba arkadaşlar! İki çocuk annesi bir öğretmen olarak bu tartışmaya ben de katılmak istiyorum.\n\nBence çocukların sosyal medya kullanımı için mutlaka bir yaş sınırı olmalı ve bu sınır gerçekten uygulanmalı. Çünkü küçük yaştaki çocuklar, karşılaştıkları içeriklerin gerçek mi yoksa düzenlenmiş mi olduğunu ayırt edemiyor. Örneğin sınıfımdaki on yaşındaki bir öğrencim, filtreli fotoğraflardaki kusursuz yüzleri gerçek sanıp kendi görünüşünden utanmaya başlamıştı. Ayrıca çocuklar tanımadıkları kişilerle kolayca iletişim kurabiliyor; bu da onları dolandırıcılara ve zorbalığa karşı savunmasız bırakıyor. Üstelik saatlerce ekran başında kalmak, çocukların uykusunu, derslerini ve arkadaşlarıyla yüz yüze oyun oynama zamanını da azaltıyor.\n\nÖte yandan yasakların tek başına çözüm olmadığını da biliyorum. Çocuklar bir şekilde bu yasakları aşmanın yolunu buluyor; yaşlarını farklı yazarak hesap açabiliyorlar. Üstelik sosyal medya, doğru kullanıldığında çocukların ilgi alanlarını keşfetmesine ve uzaktaki akrabalarıyla iletişim kurmasına da yardımcı oluyor.\n\nSonuç olarak yaş sınırı gerekli, ama yeterli değil. Okullarda dijital okuryazarlık dersleri verilmeli, aileler de çocuklarıyla ekranda neler yaşadıklarını düzenli olarak konuşmalı. Teknoloji şirketleri de yaş doğrulama sistemlerini ciddiye almalı ve çocuklara yönelik hesaplarda sonsuz kaydırma gibi özellikleri kapatmalı.\n\nSiz ne düşünüyorsunuz? Çocuklarınız kaç yaşında sosyal medyaya başladı? Yorumlarda paylaşır mısınız?",
         need: [["Mavzu", "sosyal medya|yaş sınırı|çocuk"], ["Oʻz fikringiz", "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"], ["Dalil va misol", "örneğin|mesela|çünkü|nedeniyle|bu yüzden|için"], ["Ikkinchi tomon", "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"], ["Oʻquvchiga murojaat", "siz ne düşünüyorsunuz|sizce|yorum|paylaş|arkadaşlar"], ["Xulosa", "sonuç olarak|kısacası|özetle|sonuçta"]]
@@ -327,7 +327,7 @@ module.exports = {
     parts: [
       {
         t: "1.1-qism · Oʻzingiz haqingizda", prep: 5, talk: 30, lv: "B1",
-        d: "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+        d: "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
         qs: [
           { q: "Günde ortalama kaç saatinizi internette geçiriyorsunuz?", kw: "saat|internet|gün|telefon|iş|ders|sosyal medya|video|haber|fazla|azalt",
             m: "Günde ortalama dört saatimi internette geçiriyorum. Bunun iki saati işimle ilgili; e-postalara bakıyor ve araştırma yapıyorum. Akşamları da haber okuyup video izliyorum. Açıkçası bu süreyi biraz azaltmam gerektiğini düşünüyorum." },
@@ -339,7 +339,7 @@ module.exports = {
       },
       {
         t: "1.2-qism · Ikki rasm", prep: 5, talk: 30, pics: ["ailetelefon", "ailesohbet"], lv: "B1",
-        d: "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+        d: "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
         qs: [
           { q: "Resimlerde ne görüyorsunuz? Karşılaştırın.", prep: 10, talk: 45, kw: "resim|aile|yemek|masa|telefon|sohbet|gül|konuş|ekran|karşılaştır|farklı|birinci|ikinci",
             m: "İki resimde de akşam yemeği yiyen bir aile görüyorum. Birinci resimde aile üyelerinin hepsi telefonuna bakıyor; kimse birbiriyle konuşmuyor ve yemekler soğuyor. İkinci resimde ise masada telefon yok. Aile üyeleri gülerek sohbet ediyor ve birbirlerine bakıyor. Bence ikinci resimdeki aile çok daha mutlu görünüyor." },
@@ -351,7 +351,7 @@ module.exports = {
       },
       {
         t: "2-qism · Rasm va savollar", prep: 60, talk: 120, pics: ["geceekran"], lv: "B2",
-        d: "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+        d: "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
         qs: [
           { q: "Resme bakın ve aşağıdaki soruları cevaplayın.", cues: ["Sizce teknoloji bağımlılığının belirtileri nelerdir?", "Hiç telefonunuzdan uzak kalmayı denediniz mi? Nasıl hissettiniz?", "İnsanlar teknolojiyi daha sağlıklı kullanmak için neler yapabilir?"],
             kw: "telefon|gece|ekran|uyku|bağımlı|bildirim|yorgun|denedim|uzak|huzur|kapat|sınır|spor|kitap|sağlıklı",
@@ -360,7 +360,7 @@ module.exports = {
       },
       {
         t: "3-qism · Munozara", prep: 60, talk: 120, lv: "C1",
-        d: "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+        d: "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
         qs: [
           { q: "«Sosyal medya hesapları için kimlik doğrulaması zorunlu olmalı mı?»",
             pro: ["Sahte hesapların ve dolandırıcılığın önüne geçer.", "Çevrim içi zorbalık yapanlar daha kolay bulunur.", "İnsanlar yazdıklarının sorumluluğunu daha çok üstlenir."],

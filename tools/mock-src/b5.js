@@ -10,7 +10,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Savol va javob", k: "mc", lv: "B1",
-        d: "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+        d: "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
         qs: [
           Q(Q1, ["Dersler bu dönem çok zor geçti.", "Hocamız çok anlayışlı ve sabırlıdır.", "Pazartesi ve çarşamba sabahları."], 2,
             "Savol: «Dersler bu dönem hangi günler yapılıyor?» (bu semestr darslar qaysi kunlari?) — kunlar aytilgan javob: C.", { audio: ask("Ayşe", "f", "Dersler bu dönem hangi günler yapılıyor?") }),
@@ -32,7 +32,7 @@ module.exports = {
       },
       {
         t: "2-qism · Doğru / Yanlış", k: "mc", lv: "B1", o: DY,
-        d: "Radiodagi «umr boʻyi oʻrganish» haqidagi eshittirishni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+        d: "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
         audio: A({ Sunucu: "f" }, [
           L("Sunucu", "Değerli dinleyiciler, bugünkü programımızda ömür boyu öğrenme kavramını konuşacağız."),
           L("Sunucu", "Eskiden insanlar okulda öğrendikleriyle bütün meslek hayatlarını geçirebiliyordu; bugün ise bilgi çok hızlı eskiyor."),
@@ -55,7 +55,7 @@ module.exports = {
       },
       {
         t: "3-qism · Kim nima haqida?", k: "mc", lv: "B2",
-        d: "Toʻrt kishining oʻrganish tajribasi haqidagi hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+        d: "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
         o: ["Hatalardan öğrenmenin değeri", "Teknolojinin öğrenmeye getirdiği dikkat sorunu", "Akranlarla birlikte öğrenmenin gücü", "Öğretmenin rol model olması", "Ezberci eğitimin sınırları", "Uzaktan eğitimin maliyet avantajı"],
         audio: A({ Selma: "f", Burak: "m", Leyla: "f", Emre: "m" }, [
           L("Selma", "Üniversitede en zor dersim istatistikti. Hocanın anlattıklarını derste anlamıyordum, ama sınavdan önce dört arkadaşla bir çalışma grubu kurduk. Her birimiz bir konuyu üstlenip diğerlerine anlattı. Bir konuyu başkasına anlatmaya çalışırken kendi eksiklerimi de fark ettim. Dönem sonunda hepimiz dersi geçtik; tek başıma çalışsaydım bunu başarabileceğimi sanmıyorum."),
@@ -72,7 +72,7 @@ module.exports = {
       },
       {
         t: "4-qism · Kroki", k: "mc", lv: "B1", o: AH,
-        d: "Universitet kampusi boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+        d: "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
         map: {
           w: 370, h: 200,
           gate: { t: "Ana Giriş", x: 147, y: 182, w: 76, h: 16 },
@@ -105,7 +105,7 @@ module.exports = {
       },
       {
         t: "5-qism · Suhbatlar", k: "mc", lv: "B2",
-        d: "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         qs: [
           Q("Oya Hanım’ın yüksek lisans için kendi ülkesindeki bir üniversiteyi seçmesinin temel nedeni nedir?",
             ["Yurt dışındaki üniversitelerin ücretleri çok yüksek olduğu için", "Araştırmasının verilerini yerinde toplaması gerektiği için", "Ailesinden uzakta yaşamak istemediği için"], 1,
@@ -153,7 +153,7 @@ module.exports = {
       },
       {
         t: "6-qism · Maʼruza", k: "mc", lv: "C1",
-        d: "Xotira va «unutish egri chizigʻi» haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         audio: A({ "Elif Hoca": "f" }, [
           L("Elif Hoca", "Bugünkü dersimizde belleğin işleyişine dair en eski ve en çok tekrarlanan deneylerden birini ele alacağız."),
           L("Elif Hoca", "On dokuzuncu yüzyılın sonunda Alman psikolog Hermann Ebbinghaus, anlamsız hecelerden oluşan listeleri ezberleyerek kendi belleğini sınadı. Anlamsız heceler seçmesinin nedeni, önceki bilgilerin ve çağrışımların sonuçları etkilemesini önlemekti."),
@@ -194,7 +194,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Boʻsh joylar", k: "mc", lv: "B1",
-        d: "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+        d: "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
         title: "Okuma Alışkanlığı Nasıl Kazanılır?",
         text: "Okuma alışkanlığı, çocuklukta kazanıldığında hayat boyu (1) ___ bir hazinedir. Araştırmalar, evde kitap okunan ailelerde büyüyen çocukların kelime dağarcığının daha geniş olduğunu gösteriyor. Ancak bu alışkanlığı kazandırmak için çocuğa kitabı bir (2) ___ gibi sunmamak gerekir. «Bu kitabı bitirmeden tablet yok» gibi cümleler, okumayı bir cezaya dönüştürür.\n\nUzmanlara göre en etkili yöntem, çocuğun ilgi alanına uygun kitaplar seçmektir. Dinozorları seven bir çocuk, önce dinozor ansiklopedilerine, sonra da bilim kurgu (3) ___ yönelebilir. Kütüphaneye birlikte gitmek ve kitabı çocuğun kendisinin seçmesine izin vermek de merakı artırır.\n\nEbeveynlerin örnek olması da en az bu kadar önemlidir. Elinden telefonu düşürmeyen bir annenin ya da babanın çocuğuna «kitap oku» demesi pek (4) ___ değildir. Akşamları ailece yarım saatlik bir okuma zamanı belirlemek, zamanla herkes için keyifli bir (5) ___ hâline gelebilir.\n\nSon olarak, okumanın yalnızca kâğıt kitaplarla sınırlı olmadığını unutmamak gerekir. Sesli kitaplar ve çocuk dergileri de okuma sevgisini (6) ___ araçlardır. Önemli olan, çocuğun okumayı bir zorunluluk değil, bir keyif olarak görmesidir.",
         o: ["ödev", "besleyen", "kitaplığa", "sürecek", "alışkanlık", "zorunlu", "romanlarına", "inandırıcı"],
@@ -209,7 +209,7 @@ module.exports = {
       },
       {
         t: "2-qism · Eʼlonlar", k: "mc", lv: "B1",
-        d: "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
         o: [
           "Gün boyu bilgisayar başında çalışıyorum; akşamları ellerimle bir şey üretip kafamı dağıtmak istiyorum.",
           "Oğlum on yaşında; oyun oynamak yerine bilgisayarda kendi oyununu yazmayı hayal ediyor.",
@@ -235,7 +235,7 @@ module.exports = {
       },
       {
         t: "3-qism · Sarlavhalar", k: "mc", lv: "B2",
-        d: "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
         title: "Geleceğin Okulu",
         o: ["Sınıfın Fiziksel Yapısı Değişiyor", "Notların Ötesinde Değerlendirme", "Öğretmenin Yeni Rolü: Rehberlik", "Okul Yemeklerinin Besin Değeri", "Kişiye Özel Öğrenme Yolları", "Duygusal Becerilerin Önemi", "Okul ile Aile Arasındaki Köprü", "Okul Üniformalarının Tarihi"],
         qs: [
@@ -255,7 +255,7 @@ module.exports = {
       },
       {
         t: "4-qism · Matn", k: "mc", lv: "B2", o: DYV,
-        d: "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+        d: "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
         title: "İki Dilli Büyümek",
         text: "Dünya nüfusunun yarısından fazlasının günlük hayatında birden fazla dil kullandığı tahmin ediliyor. Buna rağmen uzun yıllar boyunca iki dilli büyümenin çocukların gelişimini olumsuz etkilediği düşünüldü. Yirminci yüzyılın başlarında yapılan bazı araştırmalar, iki dilli çocukların zekâ testlerinde daha düşük puanlar aldığını ileri sürüyordu. Ancak sonraki yıllarda bu çalışmaların ciddi yöntem hataları içerdiği anlaşıldı: testler çocukların iyi bilmediği dilde yapılmış, ailelerin ekonomik durumu ise hiç hesaba katılmamıştı.\n\n1960’lardan itibaren yürütülen daha dikkatli araştırmalar, tablonun tam tersini çizdi. İki dilli çocukların özellikle dikkati yönetme ve görevler arasında geçiş yapma konusunda tek dilli akranlarından daha başarılı olduğu gözlemlendi. Bilim insanları bunu, iki dilli beynin sürekli olarak bir dili etkinleştirip diğerini bastırmak zorunda kalmasıyla açıklıyor. Bu durum, beyin için bir tür günlük egzersiz işlevi görüyor.\n\nBununla birlikte iki dilliliğin bazı zorlukları da yok değil. İki dilli çocukların her bir dildeki kelime dağarcığı, ilk yıllarda tek dilli akranlarınınkinden biraz daha dar olabiliyor. Ne var ki iki dildeki kelimeler birlikte sayıldığında aradaki fark ortadan kalkıyor. Çocukların bir cümlede iki dili karıştırması da ailelerin sık sık endişelendiği bir konu. Uzmanlar, bunun bir karışıklık belirtisi değil, iki dili esnek biçimde kullanabilmenin doğal bir göstergesi olduğunu belirtiyor.\n\nPeki aileler ne yapmalı? Araştırmacılar en önemli etkenin, çocuğun her iki dille de yeterince ve anlamlı biçimde karşılaşması olduğunu vurguluyor. Bazı aileler «bir ebeveyn, bir dil» yöntemini uyguluyor: anne bir dilde, baba diğer dilde konuşuyor. Bu yöntem işe yarayabilir, ancak tek doğru yol değildir. Asıl belirleyici olan, dilin oyunlarda, masallarda ve günlük sohbetlerde canlı tutulmasıdır. Çocuğun ikinci dili yalnızca ödev yaparken duyması, o dili sevmesini zorlaştırır.",
         qs: [
@@ -280,7 +280,7 @@ module.exports = {
       },
       {
         t: "5-qism · Matn va xatboshilar", k: "mc", lv: "C1", o: AE,
-        d: "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+        d: "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
         title: "Üniversitenin Geleceği: Diploma mı, Beceri mi?",
         text: "A) Yüzyıllar boyunca üniversite diploması, bireyin belirli bir bilgi birikimine sahip olduğunu kanıtlayan en güvenilir belge olarak kabul edildi. Ne var ki son yıllarda bazı büyük teknoloji şirketlerinin işe alımda diploma şartını kaldırması, bu kabulün sarsıldığını gösteriyor. Söz konusu şirketler, adayın hangi okuldan mezun olduğundan çok, gerçek bir problemi nasıl çözdüğüne bakmayı tercih ettiklerini açıklıyor.\n\nB) Bu eğilimin arkasında, bilginin yarı ömrünün giderek kısalması yatıyor. Dört yıllık bir lisans programının ilk yılında öğretilen bazı teknik bilgilerin, öğrenci mezun olduğunda çoktan güncelliğini yitirmiş olması artık şaşırtıcı değil. Bu durum, belirli bir alanda kısa sürede yetkinlik kazandıran sertifika programlarının ve mikro yeterlilik belgelerinin hızla yaygınlaşmasına yol açtı.\n\nC) Ancak üniversitenin işlevini yalnızca mesleki beceri kazandırmaya indirgemek, kurumun tarihsel misyonunu gözden kaçırmak anlamına gelir. Üniversite; eleştirel düşünmenin, farklı disiplinlerin bir araya geldiği tartışmaların ve kısa vadeli ekonomik getirisi olmayan temel araştırmaların yapıldığı ender mekânlardan biridir. Bugün kullandığımız pek çok teknolojinin kökeninde, ilk yapıldığında hiçbir pratik amacı olmayan akademik çalışmalar bulunmaktadır.\n\nD) Öte yandan üniversitelerin değişime direnmesi de kendi meşruiyetini tehdit ediyor. Eleştirmenler, pek çok programın müfredatının on yıllardır neredeyse hiç değişmediğini, öğrencilerin ise yüksek harçlar ödeyerek iş piyasasında karşılığı belirsiz bir diploma aldığını vurguluyor. Özellikle öğrenim kredisi borcunun genç kuşakların omzunda ağır bir yük hâline geldiği ülkelerde, üniversitenin bir yatırım olarak mantıklı olup olmadığı yüksek sesle sorgulanıyor.\n\nE) Muhtemel gelecek, bu iki ucun bir sentezi olacak gibi görünüyor. Bazı üniversiteler, lisans eğitimini sabit bir dört yıllık süreç olmaktan çıkarıp hayat boyu dönülebilen modüler bir yapıya dönüştürmeye başladı. Bu modelde mezunlar, meslek hayatları boyunca belirli aralıklarla kampüse dönerek kısa programlarla bilgilerini güncelliyor. Böylece üniversite, gençliğin birkaç yılını geçirdiği bir durak olmaktan çıkıp ömür boyu süren bir öğrenme ortaklığına dönüşüyor.",
         qs: [
@@ -306,21 +306,21 @@ module.exports = {
     tasks: [
       {
         id: "1.1", t: "1.1-topshiriq · Doʻstga xat", min: 45, max: 60, lv: "A2", ctx: 1,
-        d: "E-pochtani oʻqing. Doʻstingiz Selin ham shu kursga yozilmoqchi. Unga xat yozib, kurs haqidagi tajribangizni aytib bering: nima yoqdi, nima yoqmadi va unga nima maslahat berasiz (taxminan 50 soʻz).",
+        d: "Shu kursga yozilmoqchi boʻlgan doʻstingiz Selin’ga xat yozing: nima yoqdi, nima yoqmadi, qanday maslahat berasiz.",
         tr: "Arkadaşınız Selin de bu kursa yazılmayı düşünüyor. Ona bir mektup yazarak kursla ilgili deneyiminizi anlatınız. Beğendiğiniz ve beğenmediğiniz noktaları belirtiniz ve ona bir tavsiyede bulununuz.",
         m: "Selam Selin! Nasılsın? BilgiYolu’ndaki İspanyolca kursunu sonunda bitirdim. Öğretmenimiz çok sabırlıydı ve dersler gerçekten eğlenceliydi. Ama canlı derslerde bağlantı sık sık kesildi, ödevlerime de bazen iki hafta sonra cevap geldi. Yine de temel konuşmayı öğrendim ve çok eğlendim. Bence kursa yazıl, ama kayıttan önce teknik desteği sor. Görüşürüz, sevgiler!",
         need: [["Salomlashish", "merhaba|selam|sevgili|canım|selin"], ["Yoqqan tomonlar", "beğendim|sevdim|sabırlı|eğlenceli|faydalı|güzel|iyi|öğrendim"], ["Yoqmagan tomonlar", "ama|ancak|kesil|geç|sorun|beğenmedim|maalesef"], ["Maslahat", "bence|tavsiye|yazıl|öner|sor|dikkat"], ["Xayrlashish", "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"]]
       },
       {
         id: "1.2", t: "1.2-topshiriq · Rasmiy xat", min: 120, max: 150, lv: "B1", ctx: 1,
-        d: "Oʻquvchilar xizmati jamoasiga rasmiy xat yozing: kursning qaysi tomonlari yoqqanini, qanday muammolar boʻlganini aytib, kursni yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+        d: "Oʻquvchilar xizmati jamoasiga rasmiy xat yozing: kursning qaysi tomonlari yoqqanini, qanday muammolar boʻlganini aytib, takliflar bering.",
         tr: "Öğrenci hizmetleri ekibine bir mektup yazınız. Kursun beğendiğiniz yönlerini ve karşılaştığınız sorunları anlatınız; kursun nasıl geliştirilebileceğine dair önerilerde bulununuz.",
         m: "Sayın BilgiYolu Öğrenci Hizmetleri Ekibi,\n\nE-postanız için teşekkür ederim. ‘Temel İspanyolca’ kursuyla ilgili görüşlerimi memnuniyetle paylaşmak isterim.\n\nÖncelikle öğretmenimizin anlatımı çok açıktı ve ders materyalleri oldukça faydalıydı. Haftalık konuşma pratikleri sayesinde kısa sürede temel diyalogları kurabilir hâle geldim. Ders notlarının her dersten sonra sisteme yüklenmesi de tekrar yapmamı kolaylaştırdı.\n\nNe yazık ki canlı derslerde sık sık bağlantı sorunu yaşadık. Bazı derslerde görüntü donduğu için konuyu takip edemedim. Ayrıca ödevlerime ancak iki hafta sonra geri bildirim aldım; bu da hatalarımı zamanında düzeltmemi zorlaştırdı.\n\nBu nedenle canlı dersler için daha güçlü bir platform kullanılmasını ve derslerin kaydının öğrencilerle paylaşılmasını öneriyorum. Ödevlere en geç üç gün içinde dönüş yapılması da öğrencilerin motivasyonunu artıracaktır. Ayrıca teknik bir sorun yaşandığında öğrencilerin hızlıca ulaşabileceği bir destek hattı oluşturulabilir.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nDeniz Kaya",
         need: [["Rasmiy murojaat", "sayın|değerli|öğrenci hizmetleri"], ["Yoqqan tomonlar", "faydalı|açık|memnun|beğendim|sayesinde|başarılı"], ["Muammolar", "sorun|kesil|don|geç|ne yazık ki|maalesef|zorlaş"], ["Takliflar", "öner|rica|olmalı|gerek|kullanılmasını|paylaşılmasını|yapılması"], ["Rasmiy ohang", "rica|umuyor|dikkate|teşekkür ederim|memnuniyetle"], ["Rasmiy yakun", "saygılarımla|iyi çalışmalar"]]
       },
       {
         id: "2", t: "2-topshiriq · Forumga post (blog)", min: 180, max: 200, lv: "B2",
-        d: "Taʼlim haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Onlayn taʼlim yuzma-yuz taʼlim oʻrnini bosa oladimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+        d: "Forumga post yozing: «Onlayn taʼlim yuzma-yuz taʼlim oʻrnini bosa oladimi?» Fikringizni dalil va misollar bilan asoslang.",
         tr: "Eğitimin geleceğini ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Çevrim içi eğitim, yüz yüze eğitimin yerini alabilir mi?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
         m: "Ekran mı, sınıf mı?\n\nMerhaba arkadaşlar! Geçen yıl hem çevrim içi hem de yüz yüze kurslara katıldım, bu yüzden bu tartışmaya ben de katılmak istiyorum.\n\nBence çevrim içi eğitim çok değerli, ancak yüz yüze eğitimin yerini tamamen alamaz. Elbette çevrim içi derslerin önemli avantajları var. Örneğin küçük bir kasabada yaşayan biri, büyük şehirdeki en iyi öğretmenlerin derslerine evinden katılabiliyor. Ayrıca kayıtlı dersleri istediğimiz zaman tekrar izleyebiliyoruz; bu da çalışan insanlar için büyük bir kolaylık. Üstelik yol masrafı ve zaman kaybı da ortadan kalkıyor.\n\nÖte yandan öğrenme yalnızca bilgi almak değildir. Sınıfta arkadaşlarımızla tartışıyor, birlikte proje hazırlıyor ve öğretmenin yüz ifadesinden bile bir şeyler öğreniyoruz. Ekran başında ise dikkat çok kolay dağılıyor. Benim çevrim içi kursumda katılımcıların yarısı kameralarını hiç açmadı ve derse ilgileri giderek azaldı. Özellikle küçük çocukların sosyal becerilerini geliştirmesi için okul ortamı vazgeçilmezdir. Laboratuvar deneyleri, spor ve sanat dersleri de ekran başında aynı verimle yapılamaz.\n\nSonuç olarak en doğru yol, iki yöntemi akıllıca birleştirmektir. Teorik konular çevrim içi öğrenilebilir, uygulama ve tartışmalar ise sınıfta yapılabilir. Böylece hem esneklikten hem de birlikte öğrenmenin sıcaklığından vazgeçmemiş oluruz.\n\nSiz ne düşünüyorsunuz? Deneyimlerinizi yorumlarda paylaşır mısınız?",
         need: [["Mavzu", "çevrim içi|online|uzaktan|yüz yüze|sınıf"], ["Oʻz fikringiz", "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"], ["Dalil va misol", "örneğin|mesela|çünkü|nedeniyle|bu yüzden|için"], ["Ikkinchi tomon", "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"], ["Oʻquvchiga murojaat", "siz ne düşünüyorsunuz|sizce|yorum|paylaş|arkadaşlar"], ["Xulosa", "sonuç olarak|kısacası|özetle|sonuçta"]]
@@ -331,7 +331,7 @@ module.exports = {
     parts: [
       {
         t: "1.1-qism · Oʻzingiz haqingizda", prep: 5, talk: 30, lv: "B1",
-        d: "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+        d: "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
         qs: [
           { q: "Okulda en sevdiğiniz ders hangisiydi? Neden?", kw: "ders|sev|matematik|edebiyat|tarih|fizik|kimya|biyoloji|resim|müzik|öğretmen|çünkü|ilgi",
             m: "Okulda en sevdiğim ders biyolojiydi. Çünkü canlıların nasıl çalıştığını öğrenmek bana hep çok ilginç geliyordu. Ayrıca öğretmenimiz dersleri deneylerle anlatırdı; laboratuvarda mikroskopla hücreleri incelediğimiz günü hâlâ hatırlıyorum." },
@@ -343,7 +343,7 @@ module.exports = {
       },
       {
         t: "1.2-qism · Ikki rasm", prep: 5, talk: 30, pics: ["muzegezi", "sinifders"], lv: "B1",
-        d: "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+        d: "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
         qs: [
           { q: "Resimlerde ne görüyorsunuz? Karşılaştırın.", prep: 10, talk: 45, kw: "resim|müze|gezi|sınıf|ders|öğrenci|öğretmen|rehber|tahta|kitap|karşılaştır|farklı|ikinci|birinci",
             m: "Birinci resimde bir grup öğrenci bir müzeyi geziyor. Rehber onlara eski eserleri anlatıyor, öğrenciler de dikkatle dinleyip not alıyor. İkinci resimde ise öğrenciler sınıfta, sıralarında oturmuş kitaplarından ders çalışıyor. Birinci resimde öğrenme daha hareketli ve eğlenceli görünüyor, ikincisinde ise daha sessiz ve düzenli." },
@@ -355,7 +355,7 @@ module.exports = {
       },
       {
         t: "2-qism · Rasm va savollar", prep: 60, talk: 120, pics: ["mezuniyet"], lv: "B2",
-        d: "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+        d: "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
         qs: [
           { q: "Resme bakın ve aşağıdaki soruları cevaplayın.", cues: ["Mezuniyet sizin için ne anlama gelir?", "Eğitim hayatınızda sizi en çok etkileyen kişi kimdi?", "Gelecekte eğitiminizi nasıl sürdürmek istiyorsunuz?"],
             kw: "mezuniyet|mezun|diploma|tören|öğretmen|etkile|eğitim|üniversite|yüksek lisans|kurs|gelecek|hedef|emek|gurur|aile",
@@ -364,7 +364,7 @@ module.exports = {
       },
       {
         t: "3-qism · Munozara", prep: 60, talk: 120, lv: "C1",
-        d: "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+        d: "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
         qs: [
           { q: "«Ev ödevleri kaldırılmalı mı?»",
             pro: ["Öğrencilere dinlenme ve hobiler için zaman kalır.", "Aileyle geçirilen zaman artar.", "Okuldaki öğrenme daha verimli hâle gelebilir."],

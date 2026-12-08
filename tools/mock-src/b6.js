@@ -10,7 +10,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Savol va javob", k: "mc", lv: "B1",
-        d: "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+        d: "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
         qs: [
           Q(Q1, ["Geçen hafta telefonuma indirdim, çok beğendim.", "Genellikle yabancı makaleleri özetletmek için.", "Uygulama tamamen ücretsiz, sen de indirebilirsin."], 1,
             "Savol: «Bu yapay zekâ uygulamasını en çok ne için kullanıyorsun?» (bu ilovadan koʻproq nima uchun foydalanasan?) — maqsad: maqolalarni qisqartirish: B.", { audio: ask("Ayşe", "f", "Bu yapay zekâ uygulamasını en çok ne için kullanıyorsun?") }),
@@ -32,7 +32,7 @@ module.exports = {
       },
       {
         t: "2-qism · Doğru / Yanlış", k: "mc", lv: "B1", o: DY,
-        d: "Kasalxonadagi sunʼiy intellekt tizimi haqidagi yangilikni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+        d: "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
         audio: A({ Spiker: "f" }, [
           L("Spiker", "Şimdi sağlık haberlerine geçiyoruz."),
           L("Spiker", "Şehrimizdeki devlet hastanesi, göğüs röntgenlerini inceleyen yapay zekâ destekli bir sistemi altı aydır deneme amaçlı kullanıyor."),
@@ -55,7 +55,7 @@ module.exports = {
       },
       {
         t: "3-qism · Kim nima haqida?", k: "mc", lv: "B2",
-        d: "Toʻrt kishining sunʼiy intellekt bilan bogʻliq tajribasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+        d: "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
         o: ["Yapay zekâ sayesinde kazanılan zaman", "Makineye fazla güvenmenin bedeli", "Yaratıcılıkta yeni bir ortak", "Kişisel verilerin korunması kaygısı", "Yapay zekânın dil öğrenmeye katkısı", "Robotların fabrikalarda işçilerin yerini alması"],
         audio: A({ Leyla: "f", Burak: "m", Selma: "f", Emre: "m" }, [
           L("Leyla", "Geçen ay bir sunum hazırlarken istatistikleri bir sohbet robotundan aldım. Rakamlar o kadar ikna edici görünüyordu ki kontrol etmeye gerek duymadım. Toplantıda müdürümüz bir rakamın kaynağını sorunca cevap veremedim; sonradan o istatistiğin hiç var olmadığını öğrendim. O gün çok mahcup oldum. Artık yapay zekâdan aldığım her bilgiyi mutlaka güvenilir bir kaynaktan doğruluyorum."),
@@ -72,7 +72,7 @@ module.exports = {
       },
       {
         t: "4-qism · Kroki", k: "mc", lv: "B1", o: AH,
-        d: "Texnologiya yarmarkasidagi yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+        d: "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
         map: {
           w: 370, h: 200,
           gate: { t: "Giriş Kapısı", x: 147, y: 182, w: 76, h: 16 },
@@ -105,7 +105,7 @@ module.exports = {
       },
       {
         t: "5-qism · Suhbatlar", k: "mc", lv: "B2",
-        d: "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         qs: [
           Q("Öğretmen ödevden neden şüphelenmiştir?",
             ["Ödev teslim tarihinden sonra gönderildiği için", "Bazı paragraflar öğrencinin üslubuna benzemediği için", "Ödevde çok fazla dil bilgisi hatası olduğu için"], 1,
@@ -153,7 +153,7 @@ module.exports = {
       },
       {
         t: "6-qism · Maʼruza", k: "mc", lv: "C1",
-        d: "Sunʼiy intellektdagi xolislik muammosi haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         audio: A({ "Mehmet Bey": "m" }, [
           L("Mehmet Bey", "Bugün yapay zekâ sistemlerinin belki de en az konuşulan ama en önemli sorunlarından birini ele alacağız: algoritmik ön yargı."),
           L("Mehmet Bey", "Yaygın bir yanılgıya göre makineler tarafsızdır; çünkü duyguları yoktur ve yalnızca verilere dayanarak karar verirler."),
@@ -194,7 +194,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Boʻsh joylar", k: "mc", lv: "B1",
-        d: "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+        d: "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
         title: "Akıllı Asistanlar Hayatımızda",
         text: "Birkaç yıl öncesine kadar bilim kurgu filmlerinde gördüğümüz sesli asistanlar, bugün pek çok evin (1) ___ bir parçası oldu. Mutfakta yemek yaparken tarif sormak, sabah alarmı kurmak ya da en sevdiğimiz şarkıyı çaldırmak için artık bir düğmeye (2) ___ bile gerek yok.\n\nBu asistanlar, söylediklerimizi anlamak için büyük miktarda veriyle (3) ___ yapay zekâ modellerini kullanıyor. Ne kadar çok kullanırsak alışkanlıklarımızı o kadar iyi öğreniyorlar. Örneğin her sabah aynı saatte haberleri dinleyen birine, bir süre sonra haber bültenini kendiliğinden önerebiliyorlar.\n\nAncak bu kolaylığın bir (4) ___ de var. Asistanların bizi duyabilmesi için sürekli dinleme modunda olması, pek çok kişide gizlilik kaygısı yaratıyor. Uzmanlar, ses kayıtlarının saklanıp saklanmadığını cihazın ayarlarından düzenli olarak (5) ___ öneriyor.\n\nYaşlılar ve görme engelliler için ise sesli asistanlar gerçek bir (6) ___ niteliği taşıyor. İlaç saatlerini hatırlatan, telefonla arama yapan ve gazete haberlerini okuyan bir asistan, onların hayatını önemli ölçüde kolaylaştırıyor.",
         o: ["eğitilmiş", "yardımcı", "dokunmak", "vazgeçilmez", "kontrol etmeyi", "eskimiş", "bedeli", "basmaya"],
@@ -209,7 +209,7 @@ module.exports = {
       },
       {
         t: "2-qism · Eʼlonlar", k: "mc", lv: "B1",
-        d: "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
         o: [
           "Bilgisayarım çöktü ve içinde tezimin tek kopyası vardı; ne yapacağımı bilmiyorum.",
           "Gün boyu ekrana bakmaktan gözlerim ve zihnim yoruldu; birkaç gün her şeyden uzaklaşmak istiyorum.",
@@ -235,7 +235,7 @@ module.exports = {
       },
       {
         t: "3-qism · Sarlavhalar", k: "mc", lv: "B2",
-        d: "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
         title: "Yapay Zekâ Gündelik Hayatı Nasıl Değiştiriyor?",
         o: ["Sağlıkta Erken Teşhis", "Tarımda Akıllı Çözümler", "Kişiselleştirilmiş Eğitim Deneyimi", "Uzay Turizminin Geleceği", "Ulaşımda Trafik Yönetimi", "Sanatta İnsan ve Makine İş Birliği", "Enerji Tüketiminin Akıllıca Yönetimi", "Antik Çağda Otomatik Makineler"],
         qs: [
@@ -255,7 +255,7 @@ module.exports = {
       },
       {
         t: "4-qism · Matn", k: "mc", lv: "B2", o: DYV,
-        d: "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+        d: "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
         title: "Gerçek ile Sahtenin Sınırında",
         text: "Birkaç yıl öncesine kadar bir videoyu kanıt olarak gösterdiğimizde tartışma genellikle sona ererdi. Bugün ise durum değişti. «Derin sahte» olarak adlandırılan teknoloji sayesinde, bir kişinin yüzünü ve sesini taklit eden videolar birkaç saat içinde, üstelik çoğu zaman ücretsiz uygulamalarla üretilebiliyor.\n\nBu teknolojinin her kullanımı kötü niyetli değil. Sinema endüstrisi, yaşlı oyuncuları gençleştirmek ya da farklı dillerdeki dublajlarda dudak hareketlerini sese uydurmak için benzer yöntemlerden yararlanıyor. Bazı müzeler de tarihî kişilikleri «konuşturarak» ziyaretçilerin ilgisini çekmeye çalışıyor.\n\nNe var ki asıl tehlike, bu araçların aldatmak için kullanılması. Ünlü kişileri hiç söylemedikleri sözleri söylüyormuş gibi gösteren videolar sosyal medyada hızla yayılıyor. Araştırmalar, yanlış haberlerin doğru haberlere göre çok daha hızlı paylaşıldığını, yalanlamaların ise aynı kitleye çoğu zaman hiç ulaşmadığını ortaya koyuyor. Dolandırıcılar da bir şirket yöneticisinin sesini taklit ederek çalışanlardan para transferi yapmalarını isteyebiliyor.\n\nPeki sahte bir videoyu nasıl anlayabiliriz? Uzmanlar, göz kırpma sıklığındaki doğal olmayan değişiklikleri, yüz ile boyun arasındaki renk farklarını ve ses ile dudak hareketleri arasındaki küçük uyumsuzlukları dikkate almayı öneriyor. Ancak teknoloji geliştikçe bu ipuçları da giderek azalıyor. Bu nedenle en güvenilir yöntem, şaşırtıcı bir içerikle karşılaştığımızda önce kaynağını sorgulamak ve haberi güvenilir yayın kuruluşlarından doğrulamaktır. Bazı ülkeler, yapay zekâyla üretilen içeriklerin açıkça etiketlenmesini zorunlu kılan yasalar hazırlıyor.",
         qs: [
@@ -280,7 +280,7 @@ module.exports = {
       },
       {
         t: "5-qism · Matn va xatboshilar", k: "mc", lv: "C1", o: AE,
-        d: "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+        d: "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
         title: "Yapay Zekâyı Yönetmek",
         text: "A) Yapay zekâ teknolojilerinin baş döndürücü bir hızla gelişmesi, hükümetleri zor bir ikilemle karşı karşıya bırakıyor. Erken ve katı bir düzenleme yeniliği boğabilir; geç kalınmış bir düzenleme ise toplumu, etkileri henüz tam anlaşılmamış sistemlerin insafına terk edebilir. Teknoloji tarihinde bu gerilimin pek çok örneği vardır, ancak hiçbirinde değişimin hızı bu denli yüksek olmamıştır.\n\nB) Bazı ülkelerin benimsediği risk temelli yaklaşım, yapay zekâ uygulamalarını yol açabilecekleri zararın büyüklüğüne göre sınıflandırmayı öneriyor. Buna göre bir film öneri sistemi ile kredi başvurularını değerlendiren ya da hastalara teşhis koyan bir sistem aynı kurallara tabi tutulmuyor. Yüksek riskli kabul edilen uygulamalar için şeffaflık, insan denetimi ve düzenli bağımsız denetimler zorunlu hâle getiriliyor.\n\nC) Eleştirmenler ise bu yaklaşımın uygulamada sanıldığı kadar kolay olmadığını vurguluyor. Aynı yazılım farklı bağlamlarda bambaşka riskler taşıyabiliyor: bir metin üretme aracı ödev hazırlamak için zararsız görünürken, sahte haber üretmek için kullanıldığında ciddi bir tehdit hâline geliyor. Ayrıca düzenlemelerin getirdiği yüksek uyum maliyetlerinin büyük şirketlere avantaj sağlayıp küçük girişimleri piyasadan silebileceği kaygısı dile getiriliyor.\n\nD) Sorunun bir başka boyutu, teknolojinin sınır tanımamasıdır. Bir ülkede yasaklanan bir uygulama, başka bir ülkedeki sunucular üzerinden kolayca erişilebilir durumda kalabiliyor. Bu nedenle pek çok uzman, iklim değişikliğiyle mücadelede olduğu gibi, yapay zekâ alanında da uluslararası iş birliği olmadan kalıcı bir çözüm bulunamayacağını savunuyor. Ancak ülkelerin ekonomik çıkarlarının farklılığı, ortak kurallar üzerinde uzlaşmayı güçleştiriyor.\n\nE) Belki de en önemli soru, düzenlemenin kimin sesini yansıtacağıdır. Teknik konuların karmaşıklığı, karar süreçlerinin büyük ölçüde mühendislerin ve şirket temsilcilerinin elinde kalmasına yol açabiliyor. Oysa yapay zekânın etkilerini en çok hissedecek olan öğretmenler, sağlık çalışanları, sanatçılar ve sıradan yurttaşlar da bu tartışmanın tarafıdır. Demokratik bir denetim, ancak toplumun farklı kesimlerinin sürece anlamlı biçimde katılmasıyla mümkün olabilir.",
         qs: [
@@ -306,21 +306,21 @@ module.exports = {
     tasks: [
       {
         id: "1.1", t: "1.1-topshiriq · Doʻstga xat", min: 45, max: 60, lv: "A2", ctx: 1,
-        d: "E-pochtani oʻqing. Doʻstingiz Kerem’ga xat yozib, virtual yordamchidan foydalanish tajribangizni aytib bering: nimasi foydali boʻldi, nimasi yoqmadi (taxminan 50 soʻz).",
+        d: "Doʻstingiz Kerem’ga xat yozing: virtual yordamchi haqida — nimasi foydali boʻldi, nimasi yoqmadi.",
         tr: "Arkadaşınız Kerem’e bu sanal asistanı kullanma deneyiminizi anlatan bir mektup yazınız. Neleri yararlı bulduğunuzu ve neleri beğenmediğinizi belirtiniz.",
         m: "Merhaba Kerem! Belediyenin yeni sanal asistanını denedim. Gece yarısı su arızasını bildirmek çok kolaydı, vergimi de birkaç dakikada ödedim. Ama otoparkla ilgili bir soru sorduğumda beni hiç anlamadı ve bir çalışana da bağlamadı. Yine de basit işler için harika. Sen de bir dene, bence işine yarar. Görüşürüz!",
         need: [["Salomlashish", "merhaba|selam|sevgili|canım|kerem"], ["Foydali tomonlar", "kolay|hızlı|yararlı|faydalı|harika|güzel|ödedim|bildirdim"], ["Yoqmagan tomonlar", "ama|ancak|anlamadı|bağlamadı|sorun|beğenmedim|maalesef"], ["Maslahat yoki fikr", "bence|dene|tavsiye|öner"], ["Xayrlashish", "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"]]
       },
       {
         id: "1.2", t: "1.2-topshiriq · Rasmiy xat", min: 120, max: 150, lv: "B1", ctx: 1,
-        d: "Axborot texnologiyalari boshqarmasiga rasmiy xat yozing: virtual yordamchining foydali tomonlarini, duch kelgan muammolaringizni aytib, uni yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+        d: "Axborot texnologiyalari boshqarmasiga rasmiy xat yozing: yordamchining foydali tomonlari, muammolar va takliflaringiz.",
         tr: "Bilgi İşlem Müdürlüğüne bir mektup yazınız. Asistanın yararlı bulduğunuz yönlerini ve karşılaştığınız sorunları anlatınız; asistanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
         m: "Sayın Bilgi İşlem Müdürlüğü,\n\nE-postanız için teşekkür ederim. ‘Akıllı Belediye’ sanal asistanıyla ilgili deneyimlerimi paylaşmak isterim.\n\nÖncelikle asistanın yirmi dört saat hizmet vermesi çok yararlı. Geçen hafta gece yarısı sokağımızdaki su arızasını birkaç dakika içinde bildirebildim. Vergi ödeme işlemi de oldukça hızlı ve anlaşılırdı. Ayrıca ödeme sonrasında makbuzun e-posta adresime hemen gönderilmesi çok pratikti.\n\nNe yazık ki daha ayrıntılı sorularda ciddi sorunlar yaşadım. Mahallemizdeki otopark düzenlemesiyle ilgili sorumu asistan üç kez yanlış anladı ve her seferinde aynı genel cevabı verdi. Üstelik beni bir çalışana yönlendirme seçeneği de sunmadı.\n\nBu nedenle asistanın anlayamadığı sorularda vatandaşları otomatik olarak bir belediye çalışanına bağlamasını öneriyorum. Ayrıca sık sorulan sorular listesinin güncellenmesi ve asistanın yaşlılar için sesli kullanım seçeneği sunması da faydalı olacaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nAli Demir",
         need: [["Rasmiy murojaat", "sayın|değerli|müdürlüğü"], ["Foydali tomonlar", "yararlı|faydalı|hızlı|anlaşılır|kolay|bildirebildim"], ["Muammolar", "sorun|yanlış anladı|ne yazık ki|maalesef|sunmadı|anlamadı"], ["Takliflar", "öner|rica|olmalı|gerek|bağlamasını|güncellenmesi|sunması"], ["Rasmiy ohang", "rica|umuyor|dikkate|teşekkür ederim"], ["Rasmiy yakun", "saygılarımla|iyi çalışmalar"]]
       },
       {
         id: "2", t: "2-topshiriq · Forumga post (blog)", min: 180, max: 200, lv: "B2",
-        d: "Texnologiya haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Sunʼiy intellekt hayotimizni osonlashtiryaptimi yoki yangi muammolar keltirib chiqaryaptimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+        d: "Forumga post yozing: «Sunʼiy intellekt hayotimizni osonlashtiryaptimi yoki yangi muammolar keltirib chiqaryaptimi?» Fikringizni dalil va misollar bilan asoslang.",
         tr: "Teknolojiyi ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Yapay zekâ hayatımızı kolaylaştırıyor mu, yoksa yeni sorunlar mı yaratıyor?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
         m: "Yardımcı mı, yeni bir dert mi?\n\nMerhaba arkadaşlar! Yapay zekâyı her gün işimde kullanan biri olarak bu konudaki düşüncelerimi paylaşmak istiyorum.\n\nBence yapay zekâ hayatımızı büyük ölçüde kolaylaştırıyor. Örneğin ben bir pazarlama şirketinde çalışıyorum ve eskiden saatlerimi alan rapor özetlerini artık birkaç dakikada hazırlayabiliyorum. Annem de telefonundaki çeviri uygulaması sayesinde yurt dışındaki torunuyla rahatça konuşabiliyor. Üstelik doktorlar bazı hastalıkları yapay zekâ desteğiyle çok daha erken teşhis edebiliyor. Navigasyon uygulamaları da trafikte kaybettiğimiz zamanı her gün azaltıyor.\n\nÖte yandan bu teknolojinin yarattığı sorunları da görmezden gelemeyiz. Sohbet robotları bazen tamamen uydurma bilgileri büyük bir özgüvenle sunabiliyor. Geçen ay bir arkadaşım ödevinde böyle bir bilgi kullandığı için düşük not aldı. Ayrıca kişisel verilerimizin nasıl toplandığı ve kimlerle paylaşıldığı da belirsiz. Bazı meslek gruplarının işini kaybetme korkusu da oldukça haklı bir kaygı. Özellikle çeviri ve müşteri hizmetleri gibi alanlarda bu değişim şimdiden hissediliyor.\n\nSonuç olarak yapay zekâ kendi başına ne iyi ne de kötü; her şey onu nasıl kullandığımıza bağlı. Bilgiyi kontrol etmeyi bilen bilinçli kullanıcılar ve adil yasalar olursa, faydaları zararlarından çok daha fazla olacaktır. Bu yüzden okullarda da yapay zekâ okuryazarlığı öğretilmeli.\n\nSiz ne düşünüyorsunuz? Yorumlarda deneyimlerinizi paylaşır mısınız?",
         need: [["Mavzu", "yapay zekâ|yapay zeka|teknoloji|robot"], ["Oʻz fikringiz", "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"], ["Dalil va misol", "örneğin|mesela|çünkü|nedeniyle|sayesinde|bu yüzden|için"], ["Ikkinchi tomon", "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"], ["Oʻquvchiga murojaat", "siz ne düşünüyorsunuz|sizce|yorum|paylaş|arkadaşlar"], ["Xulosa", "sonuç olarak|kısacası|özetle|sonuçta"]]
@@ -331,7 +331,7 @@ module.exports = {
     parts: [
       {
         t: "1.1-qism · Oʻzingiz haqingizda", prep: 5, talk: 30, lv: "B1",
-        d: "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+        d: "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
         qs: [
           { q: "Günlük hayatınızda hangi teknolojik cihazları kullanıyorsunuz?", kw: "telefon|bilgisayar|tablet|saat|televizyon|kulaklık|kullan|her gün|iş|ders|cihaz",
             m: "Günlük hayatımda en çok akıllı telefonumu kullanıyorum. Sabah alarmım, mesajlarım ve haritalarım hep telefonda. İşte ise bütün gün dizüstü bilgisayarla çalışıyorum. Akşamları da kulaklığımla müzik dinleyip bazen tablette film izliyorum." },
@@ -343,7 +343,7 @@ module.exports = {
       },
       {
         t: "1.2-qism · Ikki rasm", prep: 5, talk: 30, pics: ["robotgarson", "insangarson"], lv: "B1",
-        d: "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+        d: "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
         qs: [
           { q: "Resimlerde ne görüyorsunuz? Karşılaştırın.", prep: 10, talk: 45, kw: "resim|robot|garson|kafe|restoran|müşteri|servis|insan|gülümse|tepsi|karşılaştır|farklı|birinci|ikinci",
             m: "Birinci resimde bir kafede müşterilere servis yapan bir robot görüyorum. Robotun üzerinde tepsiler var ve masaya doğru ilerliyor. İkinci resimde ise gülümseyen bir garson müşterilerle sohbet ederek kahvelerini getiriyor. Birinci resim daha modern ve ilginç görünüyor, ama ikinci resimdeki ortam bence daha sıcak ve samimi." },
@@ -355,7 +355,7 @@ module.exports = {
       },
       {
         t: "2-qism · Rasm va savollar", prep: 60, talk: 120, pics: ["yzdoktor"], lv: "B2",
-        d: "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+        d: "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
         qs: [
           { q: "Resme bakın ve aşağıdaki soruları cevaplayın.", cues: ["Yapay zekâ en çok hangi alanlarda insanlara yardımcı olabilir?", "Sağlığınızla ilgili bir konuda bir doktora mı, yoksa bir yapay zekâ uygulamasına mı danışmayı tercih edersiniz? Neden?", "Gelecekte yapay zekânın hayatımızı nasıl değiştireceğini düşünüyorsunuz?"],
             kw: "yapay zekâ|yapay zeka|doktor|röntgen|hastalık|teşhis|sağlık|eğitim|ulaşım|güven|gelecek|iş|danış|tercih",
@@ -364,7 +364,7 @@ module.exports = {
       },
       {
         t: "3-qism · Munozara", prep: 60, talk: 120, lv: "C1",
-        d: "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+        d: "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
         qs: [
           { q: "«Okullarda yapay zekâ kullanımı serbest bırakılmalı mı?»",
             pro: ["Öğrencilerin araştırma yapmasını hızlandırır.", "Her öğrenciye kişisel destek sağlar.", "Öğrencileri geleceğin iş dünyasına hazırlar."],

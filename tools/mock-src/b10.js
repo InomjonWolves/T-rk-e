@@ -10,7 +10,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Savol va javob", k: "mc", lv: "B1",
-        d: "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+        d: "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
         qs: [
           Q(Q1, ["Çünkü metro hem daha hızlı hem de daha ucuz.", "Arabamı geçen yıl ikinci el olarak aldım.", "İş yerim şehir merkezindeki büyük binada."], 0,
             "Savol: «Neden artık işe arabayla gitmiyorsun?» (nega endi ishga mashinada bormaysan?) — sabab: metro tezroq va arzonroq: A.", { audio: ask("Ayşe", "f", "Neden artık işe arabayla gitmiyorsun?") }),
@@ -32,7 +32,7 @@ module.exports = {
       },
       {
         t: "2-qism · Doğru / Yanlış", k: "mc", lv: "B1", o: DY,
-        d: "Shahardagi velosiped ijarasi tizimi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+        d: "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
         audio: A({ Sunucu: "f" }, [
           L("Sunucu", "Belediyemizin geçen bahar başlattığı bisiklet paylaşım sistemi, ilk yılını geride bıraktı."),
           L("Sunucu", "Şehrin farklı noktalarındaki altmış istasyonda toplam bin iki yüz bisiklet bulunuyor; bunların üçte biri elektrikli."),
@@ -54,7 +54,7 @@ module.exports = {
       },
       {
         t: "3-qism · Kim nima haqida?", k: "mc", lv: "B2",
-        d: "Toʻrt kishining hayot tarzidagi oʻzgarishlar haqidagi hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+        d: "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
         o: ["Toplu taşımanın eksiklikleri", "Onarmanın keyfini yeniden keşfetmek", "Mahallede başlayan bir paylaşım", "Organik gıdaların yüksek fiyatı", "Az eşyayla yaşamanın getirdiği özgürlük", "Evde enerji tasarrufu için teknoloji"],
         audio: A({ Selma: "f", Emre: "m", Ece: "f", Can: "m" }, [
           L("Selma", "Eskiden bir şey bozulduğunda hiç düşünmeden yenisini alırdım. Geçen yıl tost makinem bozulunca bir arkadaşım beni mahalledeki tamir kafeye götürdü. Gönüllü bir usta, makineyi benimle birlikte açtı ve yalnızca bir kablonun koptuğunu gösterdi. On dakikada tamir ettik. Şimdi her ay oraya gidiyorum; bir şeyi kendi ellerimle onarmanın verdiği mutluluğu hiçbir alışveriş vermiyor."),
@@ -71,7 +71,7 @@ module.exports = {
       },
       {
         t: "4-qism · Kroki", k: "mc", lv: "B1", o: AH,
-        d: "«Yashil mahalla» boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+        d: "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
         map: {
           w: 370, h: 200,
           gate: { t: "Giriş", x: 282, y: 2, w: 76, h: 16 },
@@ -103,7 +103,7 @@ module.exports = {
       },
       {
         t: "5-qism · Suhbatlar", k: "mc", lv: "B2",
-        d: "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         qs: [
           Q("Güneş panellerinin maliyeti nasıl karşılanacaktır?",
             ["Tamamı apartman sakinleri tarafından tek seferde", "Yarısı belediye tarafından, kalanı taksitle", "Tamamı bir enerji şirketi tarafından"], 1,
@@ -152,7 +152,7 @@ module.exports = {
       },
       {
         t: "6-qism · Maʼruza", k: "mc", lv: "C1",
-        d: "Aylanma iqtisodiyot haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         audio: A({ "Selin Hanım": "f" }, [
           L("Selin Hanım", "Bugün ekonomimizin dayandığı temel modeli sorgulayacağız: al, üret, kullan ve at."),
           L("Selin Hanım", "Sanayi devriminden bu yana ekonomi doğrusal bir çizgide işliyor. Doğadan hammadde alıyor, ürünler üretiyor, onları kısa bir süre kullanıyor ve sonra atıyoruz. Bu model, kaynakların sınırsız olduğu varsayımına dayanıyordu."),
@@ -191,7 +191,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Boʻsh joylar", k: "mc", lv: "B1",
-        d: "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+        d: "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
         title: "Kent Bostanları",
         text: "Büyük şehirlerde yaşayanların çoğu, yediği sebzenin nerede ve nasıl yetiştiğini bilmiyor. Son yıllarda (1) ___ kent bostanları, bu kopukluğu gidermeyi amaçlıyor. Boş arsalar, okul bahçeleri hatta apartman çatıları, mahalle sakinlerinin birlikte sebze yetiştirdiği yeşil alanlara dönüşüyor.\n\nKent bostanlarının yararları yalnızca taze sebzeyle (2) ___. Uzmanlara göre toprakla uğraşmak stresi azaltıyor ve ruh sağlığını olumlu yönde etkiliyor. Çocuklar ise bir tohumun nasıl filizlendiğini kendi gözleriyle görerek doğayı daha iyi (3) ___.\n\nBostanlar, mahalle sakinlerini bir araya getiren birer buluşma noktası da oluyor. Yıllardır aynı apartmanda oturup birbirini tanımayan komşular, burada tecrübelerini (4) ___ ve ürünlerini paylaşıyor.\n\nBununla birlikte bostan kurmak her zaman kolay değil. Şehir toprağı bazen ağır metallerle (5) ___ olabiliyor; bu yüzden ekim yapmadan önce toprağın test edilmesi gerekiyor. Ayrıca bostanların uzun ömürlü olması, gönüllülerin düzenli olarak (6) ___ bağlı.",
         o: ["yaygınlaşan", "aktarıyor", "çalışmasına", "tanıyor", "pahalı", "kuraklık", "sınırlı değil", "kirlenmiş"],
@@ -206,7 +206,7 @@ module.exports = {
       },
       {
         t: "2-qism · Eʼlonlar", k: "mc", lv: "B1",
-        d: "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
         o: [
           "Eski kıyafetlerimi atmak istemiyorum; onları başka kıyafetlerle değiştirebileceğim bir yer arıyorum.",
           "Bozulan elektrikli süpürgemi yenisini almadan önce tamir ettirmek istiyorum.",
@@ -232,7 +232,7 @@ module.exports = {
       },
       {
         t: "3-qism · Sarlavhalar", k: "mc", lv: "B2",
-        d: "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
         title: "Geleceğin Şehirleri",
         o: ["Yağmur Suyunu Toplayan Binalar", "Şehirlerin Isı Adaları", "Arabasız Sokakların Dönüşümü", "Gece Işıklarının Görünmez Zararı", "Atık Isıyla Isınan Mahalleler", "Akıllı Sayaçlarla Bilinçli Tüketim", "Gökdelenlerin Mimari Tarihi", "Kırsaldan Kente Göçün Nedenleri"],
         qs: [
@@ -252,7 +252,7 @@ module.exports = {
       },
       {
         t: "4-qism · Matn", k: "mc", lv: "B2", o: DYV,
-        d: "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+        d: "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
         title: "Hızlı Modanın Gerçek Bedeli",
         text: "Bir zamanlar giyim mağazaları yılda iki koleksiyon çıkarırdı: biri yaz, biri kış için. Bugün ise bazı büyük markalar her hafta yeni ürünler sunuyor. «Hızlı moda» adı verilen bu model, son moda kıyafetleri çok düşük fiyatlarla satarak tüketicileri sık sık alışveriş yapmaya teşvik ediyor. Araştırmalara göre bugün bir kişi, yirmi yıl öncesine göre yaklaşık iki kat fazla giysi satın alıyor; ama her birini neredeyse yarı yarıya daha kısa süre giyiyor.\n\nBu modelin çevresel bedeli oldukça ağır. Tek bir pamuklu tişörtün üretimi için binlerce litre su gerekiyor. Kumaşların boyanması sırasında kullanılan kimyasallar ise pek çok ülkede doğrudan nehirlere karışıyor. Sentetik kumaşlar yıkandıkça suya minik plastik lifler bırakıyor ve bu lifler sonunda okyanuslara ulaşıyor. Üstelik satılan giysilerin önemli bir bölümü birkaç yıl içinde çöp sahalarına gidiyor.\n\nHızlı modanın insani boyutu da göz ardı edilmemeli. Düşük fiyatların arkasında, çoğu zaman uzun saatler boyunca düşük ücretlerle ve güvencesiz koşullarda çalışan işçiler bulunuyor.\n\nSon yıllarda bu duruma tepki olarak «yavaş moda» anlayışı yaygınlaşıyor. Bu anlayışı benimseyenler daha az ama daha kaliteli giysi almayı, eskiyen kıyafetlerini onarmayı ve ikinci el ürünleri tercih etmeyi öneriyor. Uzmanlara göre en sürdürülebilir giysi, zaten dolabımızda bulunan giysidir.",
         qs: [
@@ -277,7 +277,7 @@ module.exports = {
       },
       {
         t: "5-qism · Matn va xatboshilar", k: "mc", lv: "C1", o: AE,
-        d: "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+        d: "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
         title: "Yeşil Şehir, Adil Şehir",
         text: "A) Dünya nüfusunun yarısından fazlası bugün şehirlerde yaşıyor ve bu oranın yüzyılın ortasına kadar üçte ikiye ulaşması bekleniyor. Küresel enerji tüketiminin ve karbon salımının büyük bölümünden sorumlu olan şehirler, iklim krizinin hem başlıca nedeni hem de çözümün anahtarı konumunda.\n\nB) Bu nedenle pek çok şehir yönetimi iddialı yeşil dönüşüm planları açıklıyor: geniş parklar, bisiklet yolları, enerji verimli binalar. Ne var ki bu projeler beklenmedik bir yan etkiye yol açabiliyor. Yeşillendirilen mahallelerde konut fiyatları ve kiralar hızla yükseliyor; o mahallenin eski, çoğu zaman dar gelirli sakinleri başka semtlere taşınmak zorunda kalıyor. Araştırmacılar bu olguya «yeşil soylulaştırma» adını veriyor.\n\nC) Ortaya çıkan tablo ironik: çevre kirliliğinden ve sıcak hava dalgalarından en çok etkilenen kesimler, iyileştirme yapıldığında o iyileştirmeden en az yararlanabilenler oluyor. Sürdürülebilirlik, yalnızca çevreyi değil adaleti de gözeten bir anlayışla ele alınmadığında, var olan eşitsizlikleri derinleştirebilir.\n\nD) Bazı şehirler bu sorunu aşmak için farklı yollar deniyor. Yeşil alanları tek bir gösterişli park yerine, şehrin dört bir yanına dağılmış küçük cep parkları biçiminde planlıyorlar. Kira artışlarını sınırlayan düzenlemelerle ve belediyeye ait uygun fiyatlı konutlarla eski sakinlerin mahallelerinde kalmasını sağlamaya çalışıyorlar.\n\nE) Uzmanlar, en kalıcı çözümün planlamaya mahalle sakinlerinin baştan katılması olduğunu vurguluyor. Yukarıdan dayatılan projeler yerine, ihtiyaçları en iyi bilen insanların söz sahibi olduğu süreçler hem daha adil hem de daha uzun ömürlü sonuçlar doğuruyor. Kısacası geleceğin şehri yalnızca yeşil değil, herkes için yaşanabilir olmalı.",
         qs: [
@@ -303,21 +303,21 @@ module.exports = {
     tasks: [
       {
         id: "1.1", t: "1.1-topshiriq · Doʻstga xat", min: 45, max: 60, lv: "A2", ctx: 1,
-        d: "E-pochtani oʻqing. Boshqa shaharda yashaydigan doʻstingiz Ezgi’ga xat yozib, mahallangizdagi bu yangilik haqida aytib bering: nima oʻzgardi, sizga yoqdimi yoki yoʻqmi (taxminan 50 soʻz).",
+        d: "Boshqa shahardagi doʻstingiz Ezgi’ga xat yozing: mahalladagi yangilik haqida — nima oʻzgardi, sizga yoqdimi.",
         tr: "Başka bir şehirde yaşayan arkadaşınız Ezgi’ye bir mektup yazınız. Mahallenizdeki bu yeniliği anlatınız: neler değişti, beğendiniz mi, beğenmediniz mi?",
         m: "Selam Ezgi! Mahallemizde yeni bir uygulama başladı. Sokaklara akıllı çöp konteynerleri kondu; çöpler artık yalnızca konteynerler dolunca toplanıyor. Geri dönüşüm kutuları da var. Bu çok hoşuma gitti, sokaklar daha temiz. Ama en yakın konteyner evimize biraz uzak. Senin şehrinde de böyle bir şey var mı? Görüşmek üzere!",
         need: [["Salomlashish", "merhaba|selam|sevgili|canım|ezgi"], ["Nima oʻzgardi", "konteyner|geri dönüşüm|çöp|uygulama|kutu"], ["Fikringiz", "beğendim|hoşuma gitti|güzel|temiz|memnun|ama|maalesef|uzak"], ["Savol", "var mı|sen|senin"], ["Xayrlashish", "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"]]
       },
       {
         id: "1.2", t: "1.2-topshiriq · Rasmiy xat", min: 120, max: 150, lv: "B1", ctx: 1,
-        d: "Hokimiyatning tozalik boʻlimiga rasmiy xat yozing: yangi tizimning yoqqan tomonlarini, duch kelgan muammolarni aytib, yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+        d: "Hokimiyatning tozalik boʻlimiga rasmiy xat yozing: yangi tizimning yoqqan tomonlarini, duch kelgan muammolarni aytib, takliflar bering.",
         tr: "Belediye Temizlik İşleri Müdürlüğüne bir mektup yazınız. Yeni uygulamanın beğendiğiniz yönlerini ve yaşadığınız sorunları anlatınız; uygulamanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
         m: "Sayın Belediye Temizlik İşleri Müdürlüğü,\n\nE-postanız için teşekkür ederim. Mahallemizde başlatılan ‘Akıllı Atık’ uygulamasıyla ilgili görüşlerimi paylaşmak istiyorum.\n\nÖncelikle uygulamanın genel olarak başarılı olduğunu düşünüyorum. Konteynerler artık taşmadığı için sokaklarımız çok daha temiz ve kötü koku sorunu büyük ölçüde ortadan kalktı. Çöp kamyonlarının daha az gelmesi de gürültüyü azalttı.\n\nNe yazık ki bazı sorunlar da var. Bizim sokağımızdaki konteyner kaldırıldı ve en yakını şimdi yaklaşık üç yüz metre uzakta. Bu durum özellikle yaşlı komşularımız için büyük bir zorluk. Ayrıca geri dönüşüm kutularının üzerinde hangi atığın nereye atılacağını gösteren bir açıklama bulunmuyor; bu yüzden pek çok kişi atıkları yanlış kutuya atıyor.\n\nBu nedenle konteyner sayısının artırılmasını ve kutuların üzerine resimli açıklamalar konmasını öneriyorum. Mahallede kısa bir bilgilendirme toplantısı da düzenlenebilir.\n\nİlginiz için şimdiden teşekkür ederim.\n\nSaygılarımla,\nCan Yıldız",
         need: [["Rasmiy murojaat", "sayın|değerli|müdürlüğü"], ["Yoqqan tomonlar", "başarılı|temiz|memnun|azalttı|olumlu|beğendim"], ["Muammolar", "ne yazık ki|maalesef|sorun|uzak|zorluk|yanlış"], ["Takliflar", "öner|rica|olmalı|gerek|artırılmasını|düzenlenebilir"], ["Rasmiy yakun", "saygılarımla|iyi çalışmalar"]]
       },
       {
         id: "2", t: "2-topshiriq · Forumga post (blog)", min: 180, max: 200, lv: "B2",
-        d: "Shahar hayoti haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Shahar markazlarida shaxsiy avtomobildan foydalanish taqiqlanishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+        d: "Forumga post yozing: «Shahar markazlarida shaxsiy avtomobildan foydalanish taqiqlanishi kerakmi?» Fikringizni dalil va misollar bilan asoslang.",
         tr: "Şehir hayatını ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Şehir merkezlerinde özel araç kullanımı yasaklanmalı mı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
         m: "Şehir merkezi kimin için?\n\nMerhaba arkadaşlar! Her gün şehir merkezinde çalışan biri olarak bu konudaki düşüncelerimi paylaşmak istiyorum.\n\nBence şehir merkezlerinde özel araç kullanımı büyük ölçüde sınırlandırılmalı. Çünkü merkezdeki trafik hem zamanımızı hem de sağlığımızı tüketiyor. Örneğin benim işe gitmem arabayla kırk dakika sürüyordu, metroyla ise yalnızca on beş dakika sürüyor. Ayrıca egzoz gazları hava kirliliğinin en önemli nedenlerinden biri; bu kirlilik özellikle çocukların ve yaşlıların sağlığını tehdit ediyor. Arabasız sokaklar, yayalar ve bisikletliler için çok daha güvenli. Avrupa’daki bazı şehirlerde arabaya kapatılan sokaklarda dükkânların daha çok müşteri kazandığı da biliniyor.\n\nÖte yandan tam bir yasağın bazı insanları zor durumda bırakacağını da kabul etmeliyiz. Engelli bireyler, yaşlılar ve küçük çocuklu aileler için araba bazen bir lüks değil, bir ihtiyaç. Merkezde dükkânı olan esnafın da mallarını taşıyabilmesi gerekiyor. Üstelik toplu taşıması yetersiz olan bir şehirde yasak, insanları işe gitmekte zorlanır hâle getirebilir.\n\nSonuç olarak, yasaktan önce güçlü bir toplu taşıma sistemi kurulmalı. Engelliler, acil durum araçları ve belirli saatlerde mal taşıyan araçlar için istisnalar tanınmalı. Böylece şehir merkezleri gerçekten herkesin keyifle yaşadığı yerler hâline gelebilir.\n\nSiz ne düşünüyorsunuz? Kendi şehrinizde arabasız bir merkez hayal edebiliyor musunuz? Yorumlarda paylaşın!",
         need: [["Mavzu", "araç|araba|şehir merkezi|trafik"], ["Oʻz fikringiz", "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"], ["Dalil va misol", "örneğin|mesela|çünkü|nedeniyle|bu yüzden|için"], ["Ikkinchi tomon", "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"], ["Oʻquvchiga murojaat", "siz ne düşünüyorsunuz|sizce|yorum|arkadaşlar"], ["Xulosa", "sonuç olarak|kısacası|özetle|sonuçta"]]
@@ -328,7 +328,7 @@ module.exports = {
     parts: [
       {
         t: "1.1-qism · Oʻzingiz haqingizda", prep: 5, talk: 30, lv: "B1",
-        d: "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+        d: "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
         qs: [
           { q: "Yaşadığınız şehirde en çok neyi seviyorsunuz?", kw: "şehir|sev|park|tarih|insan|deniz|yemek|sokak|çünkü|hareketli|sakin",
             m: "Yaşadığım şehirde en çok tarihî sokaklarını seviyorum. Hafta sonları eski mahallelerde yürüyüş yapıyor, küçük kafelerde çay içiyorum. İnsanlar da çok misafirperver. Ama trafik bazen beni gerçekten yoruyor." },
@@ -340,7 +340,7 @@ module.exports = {
       },
       {
         t: "1.2-qism · Ikki rasm", prep: 5, talk: 30, pics: ["trafiksikisik", "bisikletyolu"], lv: "B1",
-        d: "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+        d: "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
         qs: [
           { q: "Resimlerde ne görüyorsunuz? Karşılaştırın.", prep: 10, talk: 45, kw: "resim|trafik|araba|kalabalık|bisiklet|yol|ağaç|gürültü|duman|karşılaştır|farklı|birinci|ikinci",
             m: "Birinci resimde trafikte sıkışıp kalmış onlarca araba görüyorum. Hava gri ve dumanlı, sürücüler sinirli görünüyor. İkinci resimde ise ağaçlarla çevrili geniş bir bisiklet yolu var. İnsanlar bisikletle rahatça ilerliyor, bazıları da yürüyor. Birinci resim stresli ve gürültülü bir şehri, ikincisi ise sakin ve sağlıklı bir şehri gösteriyor." },
@@ -352,7 +352,7 @@ module.exports = {
       },
       {
         t: "2-qism · Rasm va savollar", prep: 60, talk: 120, pics: ["plastiksahil"], lv: "B2",
-        d: "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+        d: "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
         qs: [
           { q: "Resme bakın ve aşağıdaki soruları cevaplayın.", cues: ["Sizce plastik kirliliğinin en önemli nedenleri neler?", "Siz günlük hayatınızda plastik kullanımını azaltmak için neler yapıyorsunuz?", "Bu sorunun çözümünde devletlerin ve bireylerin sorumluluğu nedir?"],
             kw: "plastik|sahil|deniz|şişe|poşet|çöp|tek kullanımlık|bez çanta|matara|geri dönüşüm|devlet|yasa|birey|sorumluluk|gönüllü",
@@ -361,7 +361,7 @@ module.exports = {
       },
       {
         t: "3-qism · Munozara", prep: 60, talk: 120, lv: "C1",
-        d: "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+        d: "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
         qs: [
           { q: "«Çevreyi kirleten ürünlere ek vergi getirilmeli mi?»",
             pro: ["İnsanları çevre dostu ürünlere yönlendirir.", "Toplanan vergi çevre projelerine harcanabilir.", "Kirletenin bedel ödemesi adil bir ilkedir."],

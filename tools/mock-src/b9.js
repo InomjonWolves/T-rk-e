@@ -10,7 +10,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Savol va javob", k: "mc", lv: "B1",
-        d: "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+        d: "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
         qs: [
           Q(Q1, ["Müze hafta içi saat beşte, hafta sonu altıda kapanıyor.", "Bilet fiyatları öğrenciler için oldukça uygundu.", "Dinozor iskeletlerinin olduğu salon beni büyüledi."], 2,
             "Savol: «Bu müzede en çok hangi bölümü beğendin?» (muzeyning qaysi qismi koʻproq yoqdi?) — dinozavr skeletlari zali: C.", { audio: ask("Ayşe", "f", "Bu müzede en çok hangi bölümü beğendin?") }),
@@ -32,7 +32,7 @@ module.exports = {
       },
       {
         t: "2-qism · Doğru / Yanlış", k: "mc", lv: "B1", o: DY,
-        d: "«Yosh ixtirochilar» tanlovi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+        d: "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
         audio: A({ Spiker: "m" }, [
           L("Spiker", "Bu yıl dördüncüsü düzenlenen Genç Mucitler Yarışması’nın sonuçları dün akşam açıklandı."),
           L("Spiker", "Yarışmaya on dört ile on sekiz yaş arasındaki öğrencilerden tam iki bin üç yüz proje başvurdu."),
@@ -54,7 +54,7 @@ module.exports = {
       },
       {
         t: "3-qism · Kim nima haqida?", k: "mc", lv: "B2",
-        d: "Toʻrt kishining fan va texnologiya bilan bogʻliq hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+        d: "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
         o: ["Hasta takibini kolaylaştıran bir buluş", "Bir icadın beklenmedik zararları", "Bilimin çocukluk merakıyla başlaması", "Laboratuvardaki bir başarısızlıktan çıkan ders", "Bilim insanlarının düşük maaşları", "Bir uygulamanın tarım işini dönüştürmesi"],
         audio: A({ Zeynep: "f", "Murat Bey": "m", Defne: "f", Tolga: "m" }, [
           L("Zeynep", "Doktora tezim için tam sekiz ay boyunca aynı deneyi tekrarladım ve her seferinde beklediğimin tersi bir sonuç aldım. Neredeyse pes edecektim. Sonunda kullandığım cihazın yanlış ayarlandığını fark ettim; ama asıl önemli olan, bu süreçte varsayımlarımı sorgulamayı öğrenmemdi. Artık bir sonuç beni şaşırttığında hemen kendimi değil, önce yöntemimi kontrol ediyorum."),
@@ -71,7 +71,7 @@ module.exports = {
       },
       {
         t: "4-qism · Kroki", k: "mc", lv: "B1", o: AH,
-        d: "Texnoparkdagi ekskursiyani tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+        d: "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
         map: {
           w: 370, h: 200,
           gate: { t: "Giriş", x: 147, y: 2, w: 76, h: 16 },
@@ -103,7 +103,7 @@ module.exports = {
       },
       {
         t: "5-qism · Suhbatlar", k: "mc", lv: "B2",
-        d: "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         qs: [
           Q("Burak Bey’in uygulaması ne işe yaramaktadır?",
             ["Hastanelerdeki eski işitme cihazlarını onarır.", "İşitme cihazlarını internetten daha ucuza satar.", "Sıradan bir telefonla işitme testi yapılmasını sağlar."], 2,
@@ -151,7 +151,7 @@ module.exports = {
       },
       {
         t: "6-qism · Maʼruza", k: "mc", lv: "C1",
-        d: "Tasodifiy kashfiyotlar haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         audio: A({ "Zehra Hanım": "f" }, [
           L("Zehra Hanım", "Bugün bilim tarihinin belki de en çok sevilen hikâyelerini konuşacağız: tesadüfen yapılan keşifleri."),
           L("Zehra Hanım", "1928 yılında Alexander Fleming, tatilden döndüğünde laboratuvarındaki bakteri kaplarından birinde küf ürediğini fark etti. Küfün çevresindeki bakteriler ölmüştü. Bu basit gözlem, ilk antibiyotik olan penisilinin keşfine yol açtı."),
@@ -189,7 +189,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Boʻsh joylar", k: "mc", lv: "B1",
-        d: "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+        d: "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
         title: "3D Yazıcılar: Evdeki Küçük Fabrika",
         text: "Bir zamanlar yalnızca bilim kurgu filmlerinde gördüğümüz 3D yazıcılar, bugün okullarda, hastanelerde hatta evlerde (1) ___ bir hâle geldi. Bu cihazlar, bilgisayarda tasarlanan bir nesneyi plastik ya da metal gibi malzemeleri katman katman üst üste koyarak üretiyor.\n\nTeknolojinin en heyecan verici kullanım alanlarından biri tıp. Hastanın vücut ölçülerine tam olarak (2) ___ protezler artık birkaç gün içinde ve çok daha düşük bir maliyetle üretilebiliyor. Bazı cerrahlar ise zor bir ameliyattan önce hastanın organının bir modelini basarak ameliyatı (3) ___ planlayabiliyor.\n\n3D yazıcılar, üretimin (4) ___ yollarını da değiştiriyor. Bir yedek parçayı fabrikadan sipariş edip haftalarca beklemek yerine, onu ihtiyaç duyulan yerde basmak mümkün. Bu, özellikle ulaşımın zor olduğu bölgeler için büyük bir avantaj.\n\nYine de bu teknolojinin bazı (5) ___ var. Evde kullanılan yazıcıların çoğu plastikle çalışıyor ve hatalı baskılar ciddi miktarda atık oluşturuyor. Ayrıca telif hakkıyla korunan tasarımların izinsiz kopyalanması da yeni hukuki (6) ___ yol açıyor.",
         o: ["önceden", "sınırlılıkları", "yaygın", "pahalı", "tartışmalara", "uyan", "kalıcı", "geleneksel"],
@@ -204,7 +204,7 @@ module.exports = {
       },
       {
         t: "2-qism · Eʼlonlar", k: "mc", lv: "B1",
-        d: "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
         o: [
           "Kızım uzaya çok meraklı; ona yıldızları gösterebileceğimiz bir etkinlik arıyorum.",
           "Kurduğum küçük teknoloji şirketi için yatırımcılarla tanışmak istiyorum.",
@@ -230,7 +230,7 @@ module.exports = {
       },
       {
         t: "3-qism · Sarlavhalar", k: "mc", lv: "B2",
-        d: "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
         title: "Bilim Gündelik Hayatımızda",
         o: ["Mutfaktaki Bilim: Pişirmenin Kimyası", "Gökyüzündeki Görünmez Yardımcılar", "Uykunun Beyin İçin Önemi", "Aşıların Kısa Tarihi", "Doğadan İlham Alan Tasarımlar", "Bir Mucize Malzemenin Bugünkü Sorunları", "Antik Çağda Astronomi", "Dünyanın En Uzun Köprüleri"],
         qs: [
@@ -250,7 +250,7 @@ module.exports = {
       },
       {
         t: "4-qism · Matn", k: "mc", lv: "B2", o: DYV,
-        d: "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+        d: "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
         title: "Bilimde Tekrarlanabilirlik Sorunu",
         text: "Bilimin en temel ilkelerinden biri, bir araştırmanın sonuçlarının başka araştırmacılar tarafından aynı yöntemlerle tekrarlandığında da elde edilebilmesidir. Bir bulgu ancak bu şekilde doğrulandığında bilimsel bilgi olarak kabul edilir. Ne var ki son yıllarda yapılan büyük çaplı çalışmalar, özellikle psikoloji ve tıp alanında yayımlanmış pek çok araştırmanın sonuçlarının tekrarlanamadığını ortaya koydu. Bu durum bilim dünyasında «tekrarlanabilirlik krizi» olarak adlandırılıyor.\n\nSorunun birkaç nedeni var. Bilimsel dergiler, şaşırtıcı ve olumlu sonuçlar içeren makaleleri yayımlamaya daha isteklidir; bir yöntemin işe yaramadığını gösteren çalışmalar ise çoğu zaman çekmecelerde kalır. Akademik kariyeri büyük ölçüde yayın sayısına bağlı olan araştırmacılar da bu nedenle dikkat çekici sonuçlar elde etme baskısı hisseder. Az sayıda katılımcıyla yapılan çalışmalar ise tesadüfi sonuçları gerçek bir etki gibi gösterebilir.\n\nÖnemle belirtmek gerekir ki bu kriz, bilimin güvenilmez olduğu anlamına gelmez. Aksine, hataların başka bilim insanları tarafından fark edilmesi, bilimin kendini düzelten bir sistem olduğunu gösterir. Nitekim bilim dünyası bu soruna karşı önlemler almaya başladı. Bazı dergiler, araştırmacıların çalışmaya başlamadan önce yöntemlerini ve hipotezlerini kaydettirmesini istiyor; böylece sonuç ne olursa olsun makale yayımlanabiliyor. Araştırma verilerinin herkese açık paylaşılması da giderek yaygınlaşıyor.\n\nUzmanlar, medyanın da bu konuda sorumluluk taşıdığını hatırlatıyor. Tek bir araştırmaya dayanan «Kahve ömrü uzatıyor» ya da «Çikolata zayıflatıyor» gibi haber başlıkları, sonraki çalışmalarla çürütüldüğünde bilime duyulan güveni zedeleyebiliyor.",
         qs: [
@@ -275,7 +275,7 @@ module.exports = {
       },
       {
         t: "5-qism · Matn va xatboshilar", k: "mc", lv: "C1", o: AE,
-        d: "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+        d: "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
         title: "Açık Bilim: Bilginin Duvarlarını Yıkmak",
         text: "A) Kamu kaynaklarıyla finanse edilen araştırmaların sonuçları, çoğu zaman yalnızca yüksek abonelik ücretleri ödeyen kurumların erişebildiği dergilerde yayımlanır. Böylece vergileriyle bu araştırmaları destekleyen yurttaşlar, ortaya çıkan bilgiye ulaşmak için bir kez daha ödeme yapmak zorunda kalır. Açık bilim hareketi, bu çelişkiye bir tepki olarak doğdu.\n\nB) Açık bilim yalnızca makalelere ücretsiz erişimden ibaret değildir. Araştırmada kullanılan ham verilerin, analiz yöntemlerinin ve hatta başarısız deneylerin de paylaşılmasını savunur. Bu sayede başka araştırmacılar sonuçları denetleyebilir, aynı veriyi farklı sorular için kullanabilir ve aynı deneyi gereksiz yere tekrarlamaktan kurtulur.\n\nC) Açıklığın somut yararları, özellikle salgın dönemlerinde belirgin biçimde görüldü. Bir virüsün genetik dizilimi birkaç gün içinde dünyanın dört bir yanındaki laboratuvarlarla paylaşıldığında, teşhis testleri ve tedavi çalışmaları eşi görülmemiş bir hızla başladı. Bilginin serbestçe dolaşması, bilim insanları arasında rekabet yerine iş birliğini öne çıkardı.\n\nD) Yine de açık bilimin önünde ciddi engeller bulunuyor. Makaleleri ücretsiz erişime açmanın maliyeti çoğu zaman yazarlara yükleniyor; bu da kaynakları kısıtlı ülkelerdeki araştırmacıları dezavantajlı duruma düşürüyor. Ayrıca hasta bilgileri gibi hassas verilerin paylaşılması, kişisel mahremiyetin korunması açısından dikkatli düzenlemeler gerektiriyor.\n\nE) Belki de en büyük engel, akademik dünyanın ödül sisteminde yatıyor. Araştırmacılar hâlâ büyük ölçüde saygın dergilerde yayımladıkları makalelerle değerlendiriliyor; veri paylaşmak ya da başkalarının çalışmalarını tekrarlamak ise kariyerlerine pek katkı sağlamıyor. Açık bilimin gerçek anlamda yaygınlaşması, bilim insanlarının nasıl değerlendirildiğine dair köklü bir değişimi gerektiriyor.",
         qs: [
@@ -301,21 +301,21 @@ module.exports = {
     tasks: [
       {
         id: "1.1", t: "1.1-topshiriq · Doʻstga xat", min: 45, max: 60, lv: "A2", ctx: 1,
-        d: "E-pochtani oʻqing. Doʻstingiz Deniz’ga xat yozib, «Bilim Şenliği»da nimalar boʻlganini, nima yoqqanini aytib bering va keyingi yili birga borishni taklif qiling (taxminan 50 soʻz).",
+        d: "Doʻstingiz Deniz’ga xat yozing: «Bilim Şenliği»da nimalar boʻlganini, nima yoqqanini aytib bering va keyingi yili birga borishni taklif qiling.",
         tr: "Arkadaşınız Deniz’e bir mektup yazınız. Bilim Şenliği’nde neler yaşadığınızı ve neleri beğendiğinizi anlatınız; gelecek yıl birlikte gitmeyi öneriniz.",
         m: "Merhaba Deniz! Geçen hafta sonu şehir parkındaki Bilim Şenliği’ne gittim. Robot atölyesine katıldım ve kendi elimle küçük bir robot yaptım. En çok gökyüzü gösterisini beğendim. Ama atölyeler çok kalabalıktı, bu yüzden biraz sırada bekledim. Gelecek yıl birlikte gidelim mi? Eminim sen de benim gibi çok eğlenirsin. Biletler de ucuzdu. Görüşmek üzere!",
         need: [["Salomlashish", "merhaba|selam|sevgili|canım|deniz"], ["Nima boʻldi", "gittim|katıldım|yaptım|izledim|gördüm"], ["Yoqqan narsa", "beğendim|sevdim|güzel|eğlenceli|harika"], ["Taklif", "birlikte|gidelim|gelir misin|ister misin|beraber"], ["Xayrlashish", "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"]]
       },
       {
         id: "1.2", t: "1.2-topshiriq · Rasmiy xat", min: 120, max: 150, lv: "B1", ctx: 1,
-        d: "Bilim markazining tadbirlar jamoasiga rasmiy xat yozing: qaysi tadbirlar yoqqanini, qanday muammolar boʻlganini aytib, keyingi yil uchun takliflar bering (120–150 soʻz).",
+        d: "Bilim markazining tadbirlar jamoasiga rasmiy xat yozing: qaysi tadbirlar yoqqanini, qanday muammolar boʻlganini aytib, keyingi yil uchun takliflar bering.",
         tr: "Şehir Bilim Merkezi Etkinlik Ekibine bir mektup yazınız. Beğendiğiniz etkinlikleri ve yaşadığınız sorunları anlatınız; gelecek yıl için önerilerde bulununuz.",
         m: "Sayın Şehir Bilim Merkezi Etkinlik Ekibi,\n\nE-postanız için teşekkür ederim. Bilim Şenliği’ne on yaşındaki oğlumla birlikte katıldık ve genel olarak çok memnun kaldık.\n\nÖzellikle robot atölyesi ve akşamki gökyüzü gözlemi harikaydı. Gönüllü üniversite öğrencilerinin her soruyu sabırla cevaplaması da oğlumun bilime olan ilgisini artırdı. Oğlum eve döndüğünde kendi deneylerini yapmak istediğini söyledi.\n\nBununla birlikte bazı sorunlar yaşadık. Robot atölyesine girebilmek için bir saatten fazla sırada bekledik. Ayrıca kimya gösterisinde ses sistemi yetersizdi; arka sıralarda oturanlar hiçbir şey duyamadı. Parkta dinlenmek için oturacak gölge bir yer de yoktu.\n\nGelecek yıl atölyeler için internetten saatli kayıt sistemi kurulmasını öneriyorum. Gösteriler için daha güçlü hoparlörler kullanılabilir ve dinlenme alanlarına tente kurulabilir. Böylece hem bekleme süreleri kısalacak hem de ziyaretçiler etkinliklerden çok daha fazla yararlanacaktır.\n\nŞenliğin her yıl düzenlenmesini dilerim.\n\nSaygılarımla,\nCan Yıldız",
         need: [["Rasmiy murojaat", "sayın|değerli|ekibi"], ["Yoqqan tadbirlar", "harika|memnun|beğendim|başarılı|ilgi"], ["Muammolar", "ne yazık ki|maalesef|bununla birlikte|sorun|bekledik|yetersiz|kalabalık"], ["Takliflar", "öner|rica|olmalı|gerek|kurulabilir|kullanılabilir"], ["Rasmiy yakun", "saygılarımla|iyi çalışmalar"]]
       },
       {
         id: "2", t: "2-topshiriq · Forumga post (blog)", min: 180, max: 200, lv: "B2",
-        d: "Fan haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Davlatlar koinot tadqiqotlariga katta pul ajratishi kerakmi yoki bu mablagʻ Yerdagi muammolarga sarflanishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+        d: "Forumga post yozing: «Davlatlar koinot tadqiqotlariga katta pul ajratishi kerakmi yoki bu mablagʻ Yerdagi muammolarga sarflanishi kerakmi?» Fikringizni dalil va misollar bilan asoslang.",
         tr: "Bilimi ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Devletler uzay araştırmalarına büyük bütçeler ayırmalı mı, yoksa bu kaynaklar dünyadaki sorunlara mı harcanmalı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
         m: "Uzaya harcanan para boşa mı gidiyor?\n\nMerhaba arkadaşlar! Bir fizik öğretmeni olarak bu konuda ben de fikrimi paylaşmak istiyorum.\n\nİlk bakışta, dünyada hâlâ açlık ve yoksulluk varken uzaya milyarlarca harcamak yanlış görünebilir. Bu parayla okullar, hastaneler ve temiz su kaynakları yapılabileceğini düşünenleri anlıyorum. Ayrıca uzay projeleri çoğu zaman yıllarca sürüyor, çok pahalıya mal oluyor ve sonuçları belirsiz olabiliyor.\n\nAncak bence uzay araştırmaları dünyadaki sorunlardan ayrı değil, aksine onların çözümüne katkı sağlıyor. Örneğin hava durumu tahminleri, orman yangınlarının erken tespiti ve tarımda ürün takibi, uydular sayesinde mümkün oluyor. Kuraklık yaşayan bir bölgedeki çiftçi, uydudan gelen verilerle ne zaman ekim yapacağına karar verebiliyor. Üstelik su arıtma sistemlerinden hafif protezlere kadar pek çok buluş, ilk olarak uzay çalışmaları için geliştirildi.\n\nBunun yanında uzay araştırmaları gençlere ilham veriyor. Pek çok öğrencim, bir roket fırlatışını izledikten sonra fiziğe ilgi duymaya başladı ve mühendis olmaya karar verdi. Bu merak, bir ülkenin geleceği için en değerli yatırımlardan biri.\n\nSonuç olarak, uzay bütçesini tamamen kesmek yerine onu akıllıca kullanmak gerektiğini düşünüyorum. Öncelik, insanların günlük hayatına doğrudan katkı sağlayan projelere verilmeli.\n\nSiz ne düşünüyorsunuz? Uzaya yatırım yapmak sizce bir lüks mü, yoksa bir ihtiyaç mı? Yorumlarda buluşalım!",
         need: [["Mavzu", "uzay|bütçe|araştırma"], ["Oʻz fikringiz", "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"], ["Dalil va misol", "örneğin|mesela|çünkü|sayesinde|bu yüzden|nedeniyle"], ["Ikkinchi tomon", "ilk bakışta|öte yandan|buna karşın|ancak|bununla birlikte|oysa"], ["Oʻquvchiga murojaat", "siz ne düşünüyorsunuz|sizce|yorum|arkadaşlar"], ["Xulosa", "sonuç olarak|kısacası|özetle|sonuçta"]]
@@ -326,7 +326,7 @@ module.exports = {
     parts: [
       {
         t: "1.1-qism · Oʻzingiz haqingizda", prep: 5, talk: 30, lv: "B1",
-        d: "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+        d: "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
         qs: [
           { q: "Okulda en sevdiğiniz fen dersi hangisiydi? Neden?", kw: "fizik|kimya|biyoloji|ders|deney|öğretmen|sevdim|çünkü|laboratuvar|ilginç",
             m: "Okulda en sevdiğim ders biyolojiydi. Çünkü canlıların nasıl yaşadığını öğrenmek bana çok ilginç geliyordu. Öğretmenimiz bizi sık sık laboratuvara götürür, mikroskopla yaprakları incelerdik. O günlerden beri doğaya daha dikkatli bakıyorum." },
@@ -338,7 +338,7 @@ module.exports = {
       },
       {
         t: "1.2-qism · Ikki rasm", prep: 5, talk: 30, pics: ["labdeney", "dogagozlem"], lv: "B1",
-        d: "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+        d: "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
         qs: [
           { q: "Resimlerde ne görüyorsunuz? Karşılaştırın.", prep: 10, talk: 45, kw: "resim|laboratuvar|deney|doğa|çocuk|büyüteç|böcek|tüp|önlük|karşılaştır|farklı|birinci|ikinci",
             m: "İki resimde de bilimle ilgilenen çocuklar görüyorum. Birinci resimde beyaz önlüklü ve gözlüklü öğrenciler bir laboratuvarda deney yapıyor; ellerinde renkli sıvılarla dolu tüpler var. İkinci resimde ise bir çocuk bahçede elindeki büyüteçle bir yaprağın üzerindeki böceği inceliyor. Birinci resimdeki ortam daha düzenli ve resmî, ikincisi ise daha özgür ve doğal görünüyor." },
@@ -350,7 +350,7 @@ module.exports = {
       },
       {
         t: "2-qism · Rasm va savollar", prep: 60, talk: 120, pics: ["mucit"], lv: "B2",
-        d: "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+        d: "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
         qs: [
           { q: "Resme bakın ve aşağıdaki soruları cevaplayın.", cues: ["Sizce iyi bir mucidin hangi özellikleri olmalı?", "Çocukken bir şey icat etmeyi ya da yapmayı denediniz mi?", "Gençleri bilim ve teknolojiye yönlendirmek için neler yapılabilir?"],
             kw: "mucit|icat|robot|merak|sabır|hata|dene|çocukken|yaptım|atölye|okul|destek|proje|genç|ilham",
@@ -359,7 +359,7 @@ module.exports = {
       },
       {
         t: "3-qism · Munozara", prep: 60, talk: 120, lv: "C1",
-        d: "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+        d: "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
         qs: [
           { q: "«Genetiği değiştirilmiş gıdaların üretimi ve satışı serbest bırakılmalı mı?»",
             pro: ["Kuraklığa ve hastalıklara dayanıklı ürünler açlıkla mücadeleye katkı sağlar.", "Daha az ilaç kullanımı gerektirerek doğayı korur.", "Besin değeri artırılmış ürünler sağlığa yararlı olabilir."],

@@ -63,7 +63,7 @@ var MOCK = {
        "to": 156.7,
        "once": true
       },
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C). Namuna: «Niye ona karşı özverili davranmıyorsun?» → B «Fedakâr olmayı artık bıraktım.»",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -157,7 +157,7 @@ var MOCK = {
        "to": 328,
        "once": true
       },
-      "d": "Ona bolasiga ertak aytib beradi. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "o": [
        "Doğru",
        "Yanlış"
@@ -205,7 +205,7 @@ var MOCK = {
        "to": 657.6,
        "once": true
       },
-      "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "En üst aşamaya giden yol, şimdi yeni bir alanda",
        "Uçuşta elektronik cihaz kullanımının serbest olması",
@@ -247,7 +247,7 @@ var MOCK = {
        "to": 954.7,
        "once": true
       },
-      "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "o": [
        "A",
        "B",
@@ -429,7 +429,7 @@ var MOCK = {
        "to": 1408.7,
        "once": true
       },
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "h": "1-suhbat · Kemal Sunal",
@@ -506,7 +506,7 @@ var MOCK = {
        "once": true,
        "to": 1843.4
       },
-      "d": "Endüstri mühendisliği (sanoat muhandisligi) haqidagi matnni tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Aşağıdakilerden hangisi endüstri mühendisliği mesleği gerektiren özelliklerden biri değildir?",
@@ -579,7 +579,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "Gelenekler ve Modern Yaşam",
       "text": "Gelenekler, toplumların kültürel kimliklerinin önemli bir parçasıdır. Geçmişten günümüze aktarılan bu uygulamalar, insanların günlük yaşamlarında hâlâ önemli bir yer tutar. Özellikle düğünler, bayramlar ve özel kutlamalar gibi (1) ___ etkinliklerde geleneklerin izlerini görmek mümkündür. Bu tür etkinlikler, toplumun birlik ve beraberliğini güçlendirirken, aynı zamanda nesiller arasında bir köprü görevi görür.\n\nGeleneklerin modern yaşamla uyumu bazen zor olabilir. Özellikle teknolojinin hızla gelişmesi, bazı geleneklerin (2) ___ olmasına neden olmuştur. Ancak, birçok insan bu gelenekleri yaşatmaya çalışarak, kültürel miraslarını korumaktadır. Örneğin, Türk kültüründe misafirperverlik, hâlâ çok önemli bir değerdir ve misafirlere ikramda bulunmak, toplumun (3) ___ bir parçasıdır.\n\nGeleneklerin yaşatılması, sadece aile içinde değil, toplumun genelinde de önemlidir. Özellikle gençlerin bu geleneklere ilgi göstermesi, kültürel devamlılık açısından (4) ___ bir rol oynar. Ancak, bazı gelenekler zamanla değişebilir veya yerini yeni uygulamalara bırakabilir. Bu durum, toplumların dinamik yapısının bir sonucudur.\n\nGünümüzde, geleneklerin korunması ve yaşatılması için çeşitli çalışmalar yapılmaktadır. Özellikle eğitim kurumları, gençlere bu değerleri aktarmak için (5) ___ programlar düzenlemektedir. Bu tür çalışmalar, geleneklerin gelecek nesillere aktarılmasında önemli bir adımdır.\n\nGelenekler, toplumların kimliklerini korumak ve geleceğe taşımak için (6) ___ bir araçtır. Bu nedenle, geleneklerin yaşatılması, sadece geçmişe saygı değil, aynı zamanda geleceğe yapılan bir yatırımdır.",
       "o": [
@@ -629,7 +629,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Restoran va kafelarning eʼlonlarini (7–14) va maʼlumotlarni (A–J) oʻqing. Har bir eʼlonga mos maʼlumotni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos maʼlumotni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Bu restoran, müşterilerine günün her saati hizmet verebilir.",
        "Bu restoranda hafta sonları öğle yemeği yiyemezsiniz.",
@@ -689,7 +689,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Bilinçaltının Gücü",
       "o": [
        "Zihnin İkiliği",
@@ -744,7 +744,7 @@ var MOCK = {
       "t": "4-qism · Matn",
       "k": "mc",
       "lv": "B2",
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Müzik ve Yaratıcılık",
       "text": "“Yaratıcılık nedir?” sorusu sorulduğunda aklımıza pek çok şey gelse de tanım olarak tanımını yapmak çoğu zaman zordur. Cevap ne olursa olsun aslında bütün ifadeler ortak bir paydada toplanır. Önemli olan yapılan tanımlar değil, yaratımlardır, ortaya konan üründür. Bu ürünler herkesin baktığı bakış açılarıyla değil, farklı bakış açılarıyla oluşmaktadır. Eleştirel bakabilmek, yeni önermelerde bulunabilmek, alışılagelen fikirleri kabullenememek, problemleri farklı yollardan çözmeye çalışmak yaratıcılık için oldukça önemlidir. Aslında ortada her zaman bir problem olması gerekmez, yaratıcılık her zaman bir ihtiyaca yönelik olarak ortaya çıkmaz. Bir anda bazen bir duygu sürükler sizi, bazen bir beyin fırtınası. Yaratıcılığın kimlere mahsus olduğu, kimlere yaratıcı denildiği, yaratılan ürünlerin ne kadar işe yaradığı, yaratılan ürünün hangi amaçla ortaya çıktığı, yaratıcılığın aklımıza gelen ilk örneklerle sınırlı olup olmadığı değildir aslında problemimiz. Varmak istediğimiz nokta yaratıcılığın ortak paydasının ne olduğudur.\n\nTüm dünyanın yaratıcılığıyla tanıyıp kabul ettiği, yaratıcı insanlar denildiğinde akla ilk gelen isimler vardır elbette. Örneğin Mozart, Beethoven, Edison, da Vinci, Picasso, Escher, Newton, Einstein… İster sanatçı olsun ister bilim insanı, bütün bu isimlerin kesiştiği tek bir ortak payda vardır: hâlâ yaşıyor olmaları. Çok fazla tanımı yapılsa da, farklı kavramlarla karıştırılsa da benim için yaratıcılığın tek bir tanımı vardır: ölümden sonra yaşamak. Diğer bir ifadeyle, yüzyıllar geçse de hâlâ konuşulmak, arkada bir iz bırakmak. Zaten insanlığın varoluşsal amacı da bu değil midir, iz bırakmak?\n\nTarih boyunca müziğin diğer bilim dallarıyla olan ilişkisine baktığımızda ünlü bilim insanlarının müzikle olan ilişkisini ve düşüncelerini ya da ünlü sanatçıların diğer bilim dallarıyla olan ilişkisini inceleyebiliyoruz.\n\nPisagor (MÖ 586), matematik, gök bilimi ve müzik konularında çalışmıştır, sayı ve armoni bağıntısından söz etmektedir. Evrendeki cisimlerin hareket ederken belirli aralıklarla ses çıkardığını söyler. Ona göre, ruhun temizlenmesinde müzik bir araçtır. Pisagor okulunun (Quadrivium) programına göre müzik; geometri, aritmetik ve astronomi ile aynı düzeyde kabul görmüştür. Değişik uzunluklara sahip bir tel ile değişik sesler elde edildiğini ortaya çıkartan Pisagor, bugün kullanılmakta olan müzikal dizinin temelini oluşturması açısından oldukça önemli adımlar atmıştır.\n\nKonfüçyüs (MÖ 551-478), duyguların dışa vurumunun seslerle mümkün olduğunu savunarak, belirli modların insanlar üzerine etkisini incelemiş, insanların tedavi edilmesinde müziğin önemli bir yeri olduğunu vurgulamıştır. Büyük filozof “Bütün sesler dimağdan çıkar. Müzik de onların farkları ve uygunlukları arasında bir geçittir. Müzik içten gelmekle sükûneti sağlar.” demiştir.\n\nPlaton (MÖ 428-348) ise, müziği etiğin bir parçası olarak kabul etmektedir. Platon, karışıklıktan kaçınır ve basitliği savunur. Karışıklığın düzensizlik ve depresyona yol açacağını ifade eder. Platon müziğin eğlenceden ibaret olmadığını, ruhani bir boyutunun olduğunu söylemiştir. Platon'a göre müzik, insan ruhunu sakinleştiren, dinginleştiren bir sanattır. Ona göre melodi; söz, makam ve ritim karışımıdır. Sözleri müziğin efendisi olarak tanımlar. Müzik eğitiminin insanı yücelttiğini ve düzeni sağladığını savunur.\n\nKant (1724-1804), ilk kez estetik yargı sorununu ortaya atan kişilerdendir. Ona göre müzik, ton duyumlarının zaman içindeki oyunudur. Kant, sanatı duyumların güzel oyunu olarak görür. “Hoşa giden şey duyuları doğrudan etkileyendir.” demiştir.\n\nJohann Wolfgang von Goethe'nin (1749-1832) bilinen en ünlü eseri, operaya da konu olan “Faust”tur. Müziği dinî (kutsal) ve din dışı (dünyevi) olmak üzere ikiye ayırır. Dünyevi müzik kutsal olanla karıştırılmamalı ve tamamen güler yüzlü olmalıdır. Goethe'ye göre müzik, insanları her zaman kilise müziği olarak ritüele, halk müziği olarak dansa yönlendirir.\n\nA. Schopenhauer'a (1788-1860) göre en genel anlamıyla müzik özden söz eder. Schopenhauer müziği sanat kategorisinde en üste koyar ve duygu sanatı olarak ele alır.\n\nBu tarihsel süreç incelendiğinde müziğin hem sanat hem de bir bilim dalı olduğu yadsınamaz bir gerçek olarak karşımıza çıkmaktadır. Müziğin diğer disiplinlerle olan bu yakın ilişkisi müziği sadece bir eğlence aracı olarak görenlere de güzel bir yanıt olsa gerek. Bu açıklamalardan sonra, kendimize, hem bir sanat dalı hem de bilim dalı olan müziğin, hayatımızın ne kadar içinde olduğunu sormamız gerekiyor. Tabii ki bir müzisyenin salt bir yeteneğe ihtiyacı vardır, fakat sizce yukarıda bahsetmiş olduğum bilim insanlarının müzikle ilgilenmeleri ve varoluşsal anlamda müziği çözümlemeleri için üstün yeteneklere ihtiyaçları var mıydı? Hepsi için üstün yetenekli müzisyenler mi demeliyiz? Tabii ki hayır. Onlar sadece fark ettiler. Müzikle ilgilenmek, müziği hayatlarına almak için yeteneğin zorunlu olmadığını fark ettiler. Bu sebeple müziği ya felsefelerine dâhil ettiler ya da matematiklerine. İhtiyacımız olan tek şey farkındalık. İşte bu farkındalıktan sonra eleştirel bir düşünme içerisine girmemiz gerektiğini düşünüyorum. Bu aşamada “sanat – yaratıcılık – yetenek” kalıbının yerini “sanat – yaratıcılık – bilim” kalıbı alabilir. Uğraştığımız bilim dalı ne olursa olsun yaratıcı düşünmelerle sanata ulaşabilir, en azından sanatın içine bir nebze dahi olsa adım atabiliriz. İster bilim insanı olsun, ister sanat insanı, onları yaşadığımız yüzyılda tanıyor olmamızın tek sebebi adım atmış olmalarıdır. Onların eserleri, besteleri, buluşları hâlâ güncel ve değerlidir.",
       "o": [
@@ -828,7 +828,7 @@ var MOCK = {
       "t": "5-qism · Matn va xatboshilar",
       "k": "mc",
       "lv": "C1",
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshida (A–E) aytilganini toping.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)?",
       "title": "Bitcoin Hakkında Her Şey",
       "text": "A) İnternet dünyasında son yıllarda popüler bir hâle gelen ve yeni para birimi olarak görülen Bitcoin, birçok tartışmayı ve hukuki olayı beraberinde getiriyor olsa da son zamanlarda oldukça büyük firmalar tarafından destekleniyor. Peki, Bitcoin nedir? Biz de değeri son dönemde inanılmaz bir şekilde artarak yatırımcıların odak noktası hâline gelen bu para birimi hakkında, merak edilenleri sizler için bir araya getirdik. 2008 yılında ortaya çıkan Bitcoin, ilk etapta deneysel bir proje olarak görülüyordu. Dünyanın bir ucundan diğer ucuna internet üzerinden kolayca ödeme yapmayı sağlayan Bitcoin, yıllar içerisinde gelişti ve internet kullanıcılarının vazgeçilmez ödeme birimi hâline gelmeye başladı. Buna karşın, Bitcoin'in bağlı olduğu bir ödeme sistemi veya herhangi bir merkezi bulunmamaktadır. Bitcoin'in kurucusu hakkında bugüne kadar bilinen tek şey takma isminin “Satoshi Nakamoto” olduğuydu. Yakın zamanda Bitcoin kurucusu BBC, Economist ve GQ'ya açıklama yaparak kendini deşifre etti. Açıklamaya göre Bitcoin'i Avustralyalı Craig Wright kurmuş. 1970 doğumlu Craig Wright'ın bilgisayar mühendisi olduğu da açıklamalardaki yerini aldı. Dünya üzerinde 15 milyondan fazla Bitcoin'in döndüğünü belirten Craig Wright, kimliğini bu zamana kadar ünlü olmamak için gizlediğini dile getiriyor.\n\nB) Bu sanal para biriminin bağlı olduğu bir güç veya merkez bulunmadığı için fiyatını tamamen arz ve talep koşulları belirliyor. Normal ekonomi şartlarında olduğu gibi talep artınca fiyat yükselirken, talep azalınca fiyat düşüyor. Ancak, bu sanal para biriminin değeri son yıllarda ciddi bir düşüş yaşamış olsa da Bitcoin'in değerinin tekrar yükselişe geçtiğini rahatlıkla söyleyebiliriz. Bundan yaklaşık 1 yıl önce, 1 BTC yaklaşık 1.361,68 TL seviyesindeydi. 12 Ekim itibarıyla yeni bir rekora imza atan Bitcoin, 18.300 TL seviyesini gördü. Üstelik uzmanlar, Bitcoin'in hâlen hak ettiği seviyede olmadığını ve yükselmeye devam edeceğini savunuyorlar. Yine günümüz ekonomisinden bir örnek vermek gerekirse, dolar veya avro düşünce yüksek oranlarda alım yaparak, yükseldiğinde satan kişiler, sanal para için de aynı yatırımı gerçekleştiriyorlar. Gün içerisinde değerinde ciddi değişimler olabildiği için düşük kurdan alım yapmış olan kişiler 1 günde ciddi kâr elde edebiliyorlar. Bitcoin satın almak veya göndermek için sanal cüzdanlar oluşturmak gerekiyor. BTCTurk tarzı siteler üzerinden oluşturabileceğiniz bu sanal cüzdanlar için herhangi bir sınır bulunmuyor. Yani bir kişi istediği kadar sanal cüzdan oluşturabiliyor. Transfer işlemleri doğrudan sanal cüzdanınızın numarasına yapılıyor. Bunu banka para transferlerinde kullanılan IBAN numarasına benzetebiliriz. Satın aldığınız veya madencilik ile elde ettiğiniz Bitcoin'i, internet üzerinden harcayabilir veya başkalarına gönderebilirsiniz. Ülkemizde yaygın olmasa da Steam gibi popüler internet mağazaları Bitcoin'e geçiş için çalışmalarına devam ediyor.\n\nC) Bu para birimi ile birlikte birçok insanın aklına, mining yani madencilik gelmektedir. Geçtiğimiz yıllarda bu sanal para birimini üretmek isteyen kullanıcılar, bilgisayar donanımlarına yüksek yatırımlar yaparak özellikle ekran kartları sayesinde üretim yapıyordu. Ancak günümüzde bu iş için özel üretilen cihazların satışa sunulması ve bazı ülkelerde çiftlik diye tabir edilen devasa üretim alanlarının kurulması, kişisel olarak madencilik yapmanın artık daha zor bir hâle gelmesine neden oldu. Bilgisayarların harcayacağı elektrik ile oluşacak olan ek maliyet göz önüne alındığında madencilik avantajlı bir yatırım olmaktan da çıktı.\n\nD) Bir diğer alternatif olan Cloud Mining ise belirli firmalarla yapacağınız dönemsel anlaşmalar sonucunda üretim için kullanılan özel donanımlara bir nevi ortak olarak, hiçbir işleme gerek kalmadan kazanç sağlamanızdır. Cloud Mining firmalarına ödeyeceğiniz tutarlar, genellikle 3 veya 6 ay arasında kâr etmenizi sağlıyor. Ancak, son yıllarda çok güvenilir olduğu belirtilen bazı firmaların kapanması insanların bu yatırımları yaparken tereddüt etmesine sebep olmaktadır. Bitcoin'in tamamen sanal bir para birimi olması, herhangi bir banka tarafından basılmaması, Bitcoin hesaplarınıza el konulamaması ve özellikle bir güç tarafından kontrol edilememesi, Bitcoin'in ekonomi uzmanlarınca övgüyle bahsedilen yönleridir. Ancak dijital ve internet kavramları ile bağlantılı olan en büyük tehlike, siber saldırılar, dijital para birimleri için de büyük bir risk oluşturuyor.\n\nE) 6,5 milyar doları geçen pazar değeriyle finansal çevrelerin geleceğinden umutlu olduğu para birimi, maalesef dijital yapıda olması nedeniyle büyük hırsızlıklara konu olabiliyor. Örneğin, geçtiğimiz yıl ocak ayında Slovenya merkezli Bitstamp saldırıya uğramış ve yaklaşık olarak 5 milyon dolar değerinde BTC çalınmıştı. Yine şubat ayında yapılan bir diğer saldırıda, Çin merkezli Bter ele geçirildi ve 1,75 milyon dolar değerinde BTC çalındı. Peki, insanlar Bitcoin alım satım işlemlerine nasıl güveniyorlar? Aslında bu sorunun cevabı hem çok basit hem çok zor. İnternet ortamında her zaman yapılan uyarı sanal para birimi için de geçerli. Virüslere ve bilinmeyen e-postalara karşı dikkatli olmanız gerekiyor. Zira bilgisayarınıza bulaşan bir virüs ile cüzdanınıza ulaşan kötü niyetli bir kişi, tüm paranızı boşaltarak ortadan kaybolabilir. Bu konuda sizlere önerimiz, kullandığınız cüzdanı mutlaka şifrelemeniz, bilgisayarınızı sürekli güvenli tutmanız ve yapacağınız transfer işlemlerinin geri alınamaz olduğunu hiçbir zaman unutmayarak bilinen ve güvenilir platformları tercih etmeniz olacaktır.",
       "o": [
@@ -902,7 +902,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Qoʻshningiz Aren Aydınga park yangilanishi haqidagi hislaringizni va qanday park koʻrishni xohlashingizni yozing (taxminan 50 soʻz).",
+      "d": "Qoʻshningiz Aren Aydınga xat yozing: park yangilanishi haqidagi hislaringiz va qanday park istashingiz.",
       "tr": "Komşunuz Aren Aydın’a parkın yenilenmesiyle ilgili duygularınızı ve nasıl bir park görmek istediğinizi anlatınız.",
       "m": "Merhaba Aren! Muhtarın e-postasını okudun mu? Parkımız yenilenecekmiş, buna çok sevindim. Bence parkta daha çok ağaç ve çiçek olmalı. Çocuklar için güvenli bir oyun alanı, yaşlılar için de gölgeli banklar gerekli. Akşamları yürüyüş yapabileceğimiz aydınlık yollar olsa harika olur. Belki proje için birlikte bir öneri hazırlarız. Sen ne düşünüyorsun? Görüşürüz!",
       "need": [
@@ -931,7 +931,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Mahalla raisi (muxtor) ga rasmiy xat yozing: park loyihasi haqidagi hislaringiz va qanday park koʻrishni xohlashingizni batafsil tushuntiring (120–150 soʻz).",
+      "d": "Mahalla raisiga (muxtor) rasmiy xat yozing: park loyihasi haqidagi fikringiz va qanday park istashingizni batafsil tushuntiring.",
       "tr": "Mahalle muhtarına bir mektup yazınız. Park projesiyle ilgili duygularınızı ve nasıl bir park görmek istediğinizi ayrıntılı biçimde açıklayınız.",
       "m": "Sayın Muhtar Deniz Işık,\n\nMahallemizdeki parkın yenilenmesiyle ilgili e-postanızı büyük bir memnuniyetle okudum. Uzun zamandır bu parkı kullanan bir mahalle sakini olarak böyle bir projenin başlatılmasından çok mutluyum ve fikirlerimi paylaşmak istiyorum.\n\nÖncelikle parkın daha yeşil olması için yeni ağaçlar dikilmesini ve çim alanların genişletilmesini öneriyorum. Şu anda parkta gölge çok az olduğu için yaz aylarında oturmak neredeyse imkânsız. Ayrıca çocuk oyun alanının yumuşak bir zeminle yenilenmesi gerektiğini düşünüyorum, çünkü mevcut oyuncaklar oldukça eski ve güvenli değil. Akşam saatlerinde parkın daha iyi aydınlatılması da güvenlik açısından önemli. Yaşlılar için banklar ve küçük bir spor alanı olursa her yaştan insan burada keyifle vakit geçirebilir. Bunların yanı sıra çöp kutularının sayısının artırılması ve köpek sahipleri için ayrı bir alan oluşturulması parkı daha temiz hâle getirebilir.\n\nÖnerilerimi dikkate alacağınızı umuyor, projede emeği geçen herkese teşekkür ediyorum.\n\nSaygılarımla,\nBir mahalle sakini",
       "need": [
@@ -967,7 +967,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Sayohatchilar forumidagi muhokamaga post yozing: «Atrof-muhitni asrash shaxslarning vazifasimi yoki davlatlarningmi?» Fikringizni dalillar va misollar bilan asoslang (180–200 soʻz).",
+      "d": "Forumga post yozing: «Atrof-muhitni asrash shaxslarning vazifasimi yoki davlatlarningmi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Gezginler için düzenlenen bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Çevreyi korumak bireylerin mi yoksa devletlerin mi sorumluluğundadır?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Gezgin arkadaşlar, merhaba! Bu soruyu okuyunca son yolculuğum aklıma geldi. Geçen yaz gittiğim bir sahil kasabasında plajlar plastik şişelerle doluydu. O gün kendime şunu sordum: Bu durumdan kim sorumlu?\n\nBence çevreyi korumak hem bireylerin hem de devletlerin görevidir; ancak en büyük sorumluluk devletlere düşer. Çünkü fabrikaların atıklarını denetlemek, toplu taşımayı geliştirmek ve geri dönüşüm sistemleri kurmak ancak devletin gücüyle mümkündür. Ormanları yangınlardan korumak ve temiz enerjiye yatırım yapmak da büyük bütçeler gerektirir; hiçbir birey tek başına bir nehri temizleyemez. Örneğin bazı ülkelerde plastik poşetler yasaklandıktan sonra denizlerdeki çöp miktarı kısa sürede azaldı.\n\nÖte yandan bireylerin rolünü küçümsememek gerekir. Biz gezginler her gün küçük kararlar veriyoruz: Tek kullanımlık şişe yerine matara taşıyabilir, kısa mesafeleri yürüyerek gidebilir, gittiğimiz yerlerde çöplerimizi geride bırakmayabiliriz. Milyonlarca insanın bu küçük alışkanlıkları bir araya gelince büyük bir fark yaratır. Geçen ay bir dağ köyünde gönüllülerle birlikte patikalardaki çöpleri topladık ve bir günde onlarca torba doldurduk. Üstelik devletler de genellikle halkın istediği değişiklikleri yapar.\n\nSonuç olarak devletler kuralları koymalı, bireyler ise bu kurallara uymakla kalmayıp başkalarına örnek olmalıdır. Siz ne düşünüyorsunuz? Yolculuklarınızda çevre için neler yapıyorsunuz? Yorumlarda paylaşırsanız sevinirim.",
       "need": [
@@ -1002,7 +1002,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Mahallenizden bahsedebilir misiniz?",
@@ -1030,7 +1030,7 @@ var MOCK = {
        "evyemek"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -1059,7 +1059,7 @@ var MOCK = {
        "mutlu"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -1078,7 +1078,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Televizyon izlemek bilgi ve kültür kazandırır mı?»",
@@ -1112,7 +1112,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C). Namuna: «Niye ona karşı özverili davranmıyorsun?» → B «Fedakâr olmayı artık bıraktım.»",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -1206,7 +1206,7 @@ var MOCK = {
       "t": "2-qism · Doğru / Yanlış",
       "k": "mc",
       "lv": "B1",
-      "d": "Kelajakdagi kasblar haqidagi matnni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "o": [
        "Doğru",
        "Yanlış"
@@ -1254,7 +1254,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Görsellikteki sınırları aşan teknoloji",
        "Deterjanlarla beyazlık kaybı",
@@ -1296,7 +1296,7 @@ var MOCK = {
       "t": "4-qism · Kroki",
       "k": "mc",
       "lv": "B1",
-      "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "o": [
        "A",
        "B",
@@ -1481,7 +1481,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "h": "1-suhbat · Kemal Sunal",
@@ -1558,7 +1558,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "Nobel adabiyot mukofoti haqidagi matnni tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Dinlediğiniz metne göre edebiyat uzmanları arasından seçilen üyelerden ölenlerin yerine yenisini kim seçiyor?",
@@ -1637,7 +1637,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "Münir Özkul",
       "text": "Münir Özkul, Türk sinemasının en büyük oyuncularından birisidir. Bizler onu daha çok “Kel Mahmut” (1) ___ tanırız. Çünkü Münir Özkul, Hababam Sınıfı filminde müdür yardımcısı rolündedir ve kafası biraz keldir. Öğrenciler de (2) ___ ona “Kel Mahmut” lakabını vermişlerdir. Münir Özkul 15 Ağustos 1925 tarihinde İstanbul’un Bakırköy semtinde dünyaya gelmiştir. Babası paşa, annesi de paşa kızıdır. İkisi de Münir Özkul’un paşa olmasını istemiş ama o hep oyuncu olmak istediğini dile getirmiştir. Bir gün katıldığı bir televizyon programında “15 yaşıma kadar paşa olarak büyüdüm ama paşa olamayacağımı anladım.” demiştir.\n\nMünir Özkul her zaman okuldan kaçan, üç yıllık lise dönemini sekiz farklı lisede ve sekiz yılda bitiren bir öğrenciydi. Okulda çok (3) ___ olan Özkul, bu zamanlarda tiyatroya merak salmıştı. Kariyer hayatına 1940 yılında Bakırköy Halkevinde başladı. Mahcuplar isimli oyun onun oynadığı ilk oyundu. Bu oyunda hizmetçi rolündeydi. Münir Özkul tiyatrodaki rolünü utanmadan oynamış ve herkesi kendine hayran bırakmıştı.\n\nTiyatroda onlarca oyunda rol alan Münir Özkul, sinemada 200’den fazla filmde oynamıştır. Bu filmlerden en bilineni ise Hababam Sınıfı’dır. Hababam Sınıfı, Özel Çamlıca Lisesinin en (4) ___ sınıfıydı. Münir Özkul da bu lisede müdür yardımcısıydı. Öğrenciler ona “Kel Mahmut” derlerdi. Kel Mahmut, o çalışma gücü varken çalışmayan sınıfa doğruyu öğretebilmek için çok zorlandı. (5) ___ bazen hasta oldu bazen de işinden istifa etti. Öğrencileri onu, o da öğrencilerini her zaman çok sevdi.\n\nMünir Özkul 2003 yılında demans hastası oldu. Bu tarihten sonra evinden çıkmak ve kimseyle görüşmek istemedi. (6) ___ geçmişini unuttu. 5 Ocak 2018’de Beyoğlu’nun Cihangir semtindeki evinde 92 yaşında hayatını kaybetti. O her şeyi unuttu ama biz onu çok iyi hatırlıyoruz ve Kel Mahmut’u çok seviyoruz.",
       "o": [
@@ -1687,7 +1687,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Eʼlonlarni (7–14) va vaziyatlarni (A–J) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "İş ortağınız sadece internet üzerinden bilet almak isteyenlere daha ucuz uçuşlar sunan bir hava yolu servisi arıyor.",
        "Bir iş arkadaşınız, kendisi ve partneri için mart ayında fiyat indirimleri olan bir otel arıyor.",
@@ -1747,7 +1747,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Nükleer Santraller Yararlı mı, Zararlı mı?",
       "o": [
        "Enerji Gereksinimi Karşısında Nükleer Çözüm",
@@ -1802,7 +1802,7 @@ var MOCK = {
       "t": "4-qism · Matn",
       "k": "mc",
       "lv": "B2",
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Şamanizm",
       "text": "Şamanizm, özellikle Asya toplumlarında sıklıkla görülen, ruhlarla insanlar arasında aracılık yaptığı ve hastaları iyileştirme gücüne sahip olduğu kabul edilen Şamanlar çevresinde yoğunlaşan bir inanç sistemidir. Şamanizm ata ruhlarına ve doğa varlıklarına tapınmaya dayanan eski bir Asya dinidir. On üçüncü yüzyılda Avrupalı gezginlerin Mançu-Tunguz halklarından duydukları Şaman kelimesi, daha sonra Sibirya sihirbazlarına verilen bir isim olarak yaygınlaşmıştır. Şamanizm ise genellikle Sibirya kavimlerinin dinî inançlarını ve bu inançlara bağlı olarak dinî merasimlerini ifade eden bir terim olmuştur. Çok geniş bir alana yayılan Şamanizm, Türk-Moğol kültür tarihinde önemli bir yer tutmaktadır.\n\nÇin kaynaklarından anlaşıldığına göre eski Orta Asya Şamanizminin temelleri, Gök Tanrı, güneş, yer, su, atalar ve ocak, yani ateş kültlerine dayanmaktaydı. Bu anlamda, Asya halklarının inandığı Şamanlığın temelinde, insanın ve doğanın birlik-beraberlik içerisinde olması ve bunların birbirleriyle uyumlu olması düşüncelerinin yattığını söylemek yanlış olmayacaktır. Şamanizm’de, evren, dünya; insanlar, hayvanlar ve bitkiler âlemi bir bütün olarak düşünülürdü. Dünya ve Gök, yaratma eylemini birlikte ve iş birliği hâlinde gerçekleştirmekteydi. Bunlar bütün varlıkların yaratıcısı olmalarından dolayı kutsaldı. İşte, bu yüzden, Asya’nın göçebe halklarında Gök ile Yer’i, Su’yu kutsal sayma ve bunlara saygı gösterme, inanışın özünü oluşturuyordu. Bu sebeple de dağın eteğinde ya da zirvesinde; nehrin ya da gölün kıyısında; yolun ya da atın bağlandığı direğin yanında bir göçebenin dinî eylemleri, tüm yaşamın ortak bir bilinci paylaştığı doğaya dönüktü.\n\nŞamanizm’deki bir diğer inanış da insan neslinin sonsuz bir şekilde devamlılığı düşüncesiydi. Şamanist olan birisi kendini, babasına, dedelerine veya atalarına ait bir hayatın devamını yaşayan bir kişi olarak görürdü. Atalara saygı her şeyden kutsaldı. Yani, Şamanizm’de atalar kültü de hâkimdi. Bununla birlikte, söz konusu insan, aynı zamanda kendi geleceğini de sonraki nesillerde görmekteydi ki bu durum, var oluşun ana anlamı olarak açıklanmaktaydı. Yani, bir insanın görevi, çocuklarına ve torunlarına toplumun en iyi yanlarını aşılayarak onları en iyi şekilde yetiştirmek ve onları hayata hazırlamaktı.\n\nŞamanizm en eski inanç sistemidir. Türklerin, Moğolların ve Asya göçebelerinin eski dinidir. Şamanlar, bir yanda gökyüzünü mesken tutmuş iyilik tanrılarına, bir yanda yer altının karanlığına gömülmüş kötülük tanrılarına ve ağaçta, taşta, dağda, suda, ateşte, ayda, güneşte uyuyan ruhların varlığına inanmışlardır. Şamanlar, bu tanrılarla ve ruhlarla insanlar arasında aracılık yapan kişilerdir. Eski Türklerde iyi ruh “Ülgen”, kötü ruh “Erlik” diye adlandırılmıştır. “Ülgen” aynı zamanda iyi ruhların başında bulunan, onlara emir veren bir tanrıdır. “Ülgen”, en büyük semavi ruh olarak kabul edilmiş ve semanın en üst tabakasında bulunan insan şeklindeki bir varlık olarak tasavvur edilmiştir. Gökte yaşadığına inanılan bu en büyük ruhun, insanları, ovaları, ateşi, yeri, güneşi, ayı, yıldızları yarattığına ve kâinatın düzenini sağladığına inanılmıştır. Yine Şamanist kavimlere göre gökte ve yerde meydana gelen çeşitli tabiat olayları, birtakım ruhların ve tanrıların eseriydi. Onlara göre tıpkı hastalık gibi ölüm de kötü ruhların bir eseri sayılıyordu.\n\nAğaçlara, taşlara, su kaynaklarının etrafına bez bağlamak Şamanizm’de önemli bir ritüeldir. Gökteki tanrılara ulaşmak için beyaz, yer-su ruhlarına ulaşmak için kırmızı, yeraltı tanrılarına ve ruhlarına ulaşmak için ise siyah bez parçaları kullanılıyordu. İnsanlar bu yolla tanrılara dileklerini ve isteklerini ilettiklerine inanıyorlardı. Günümüzde hâlen Moğolistan’ın dört bir yanında, yol kenarlarında bulunan taş yığınları kutsal sayılır. Bu taş yığınlarına “Ovo” denir. Bu yığına, taş, para ve kumaş gibi şeyler bırakmanın şans getireceğine inanılır. Ovo’nun etrafında dönüp dua etmek aynı zamanda güvenli bir yolculuğun da garantisi olarak kabul edilir.\n\nUygarlaşmış dünyada yaşayan bizlerin “büyücü doktor” olarak adlandırdığımız Şamanlar, kendilerinin ve topluluklarının esenliği için geliştirdikleri ve kuşaktan kuşağa devamını sağladıkları son derece olağanüstü kadim tekniklerin koruyucularıydı. Bazı Şamanist törenler hem hasta hem de Şamanlar için zorlu bir yolculuk anlamı taşırdı. Şamanlar, destansı yolculukları ve çabaları aracılığıyla hastalarının iyileşmesine yardımcı olurlardı. Şamanlar, hastalarına, hastalıklara ya da ölüme karşı giriştikleri mücadelede duygusal ve ruhsal olarak yalnız olmadıklarını gösterirlerdi. Onlar, derin bir düzeyde kendi özel güçlerini hastalarıyla paylaşırlar ve onları, başka bir insanın onlara yardımcı olmak için kendisini feda etmeye hazır olduğuna ikna ederlerdi. Şamanlar, yaptıkları törenlerde insanlarla ruhlar arasında aracılık yaparlardı. Şamanlar bu törenlerle iyi ruhların yararlı etkilerini sürdürmeye çalışırken kötü ruhların zararlı etkilerini de önlemeye çalışırlardı. Şamanlar, kötü ruhlarla mücadele içerisine girerlerdi. Bu şekilde Şamanlar, hastalarını kötülüklerden, kötü ruhların tesirinden kurtarmaya çalışırlardı.\n\nArkeolojik ve etnolojik kanıtlar Şamanik yöntemlerin en azından yirmi ya da otuz bin yaşında olduğunu bildirmektedir. Şamanik varsayımlar ve yöntemlerle ilgili dikkate değer şeylerden birisi de bunların dünyanın pek çok bölgesinde farklı isimlerle, adlandırmalarla görülmüş olmasıdır. Öyle ki Avustralya’dan Kuzey ve Güney Amerika’ya, Sibirya ve Orta Asya’dan Doğu ve Kuzey Avrupa’ya ve hatta Güney Afrika’ya kadar çok geniş coğrafyalarda Şamanizm’e ait izlere rastlanmıştır.",
       "o": [
@@ -1886,7 +1886,7 @@ var MOCK = {
       "t": "5-qism · Matn va xatboshilar",
       "k": "mc",
       "lv": "C1",
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Yunus Emre",
       "text": "A) Yunus Emre, tasavvuf şiirinin en önemli temsilcisidir. Hayatı hakkında çok az şey bilinen Yunus Emre’nin, on üçüncü yüzyılın ikinci çeyreği ile on dördüncü yüzyılın ilk çeyreğinde yaşadığı düşünülmektedir. Bazı araştırmacılar Sarıköy’de yaşadığını, bazılarıysa Karamanlı olduğunu düşünür. Hacı Bektaş-ı Veli’nin bir eserine dayanarak Sarıköy’de yaşadığı ihtimali daha güçlü görünmektedir. Ölümü 1320 olarak kabul edilen Yunus Emre’nin seksen iki yaşında öldüğü söylenir. Buna göre, doğum tarihi de 1238 yılına denk gelmektedir. Yunus Emre’nin eserleri yaşamı hakkında bazı bilgiler içermektedir. Bütün bir Anadolu’yu dolaştığı, Mevlana’yı gördüğü eserlerinde geçen cümlelerden anlaşılmaktadır.\n\nB) Yunus Emre’nin yaşamı halk arasında şöyle anlatılmaktadır: “Yunus Emre küçükken okula gitmiş ama alfabeyi bir türlü öğrenememiştir. Bunun üzerine okulu bırakıp köyünde çiftçilik yapmaya başlamıştır. İlerleyen yıllarda kıtlık olur. Yunus da kıtlıktan etkilenir. Kırşehir’e yakın Sulucakarahöyük’te Hacı Bektaş-ı Veli’nin yanına gitmeye karar verir. Yolda giderken eli boş gitmemek için alıç toplar. Hacı Bektaş-ı Veli’nin dergâhına varır. Hacı Bektaş-ı Veli, Yunus’un samimi ve saygılı davranışlarından çok memnun kalır. Yunus’un buğday için geldiğini öğrenince “Sorun bakalım buğday mı ister, himmet mi?” der. Bu sözleri duyan Yunus “Ben himmeti ne yapayım, karın doyurmaz ki, bana buğday gerek.” der. Buğdayını alan Yunus yola çıkar. Yolda giderken buğdayı aldığına pişman olan Yunus, geri döner. Hacı Bektaş-ı Veli’nin huzuruna çıkar ve buğdayı istemediğini, himmet istediğini söyler. Hacı Bektaş-ı Veli “O söylediğin artık geçti, biz o anahtarı Tapduk Emre’ye verdik.” der. Yunus, bunun üzerine Tapduk Emre’yi bulmak için yola çıkar. Tapduk Emre’yi bulur ve ona durumu anlatır. Tapduk Emre’nin dervişi olur ve dergâha odun taşımakla görevlendirilir. Kırk yıl odun taşıdığı dergâha bir tek eğri odun getirmez. Sebebini soranlara ise “Bu kapıdan içeriye odunun eğrisi bile giremez.” der. Tapduk Emre kızını Yunus ile evlendirir ama Yunus, şeyhinin kızına kendisini layık görmediği için kıza elini sürmez. Onun tek amacı erenler mertebesine ulaşmaktır. Yunus bir türlü erenler mertebesine ulaşamadığını düşünüp üzülür ve Tapduk Emre’nin yanından ayrılır.\n\nC) Tapduk Emre’den ayrı geçirdiği zaman içinde başından geçen bazı olaylar sonucunda Yunus istediği mertebeye ulaştığını anlar. Tekrar Tapduk Emre’nin yanına döner ama Tapduk Emre’ye mahcup olduğu için önce karısı ile görüşür. Şeyhinin kendini affetmesini ister. Kadın “Bilirsin gözleri görmez, sen kapının eşiğine yat. O, sabah namazına kalktığında ayağı sana dokunur. “Bu kim?” diye bana sorar. Ben de “Yunus” derim. Eğer “Hangi Yunus?” derse ses çıkarmadan çek git. Yok, eğer “Bizim Yunus mu?” derse, kalk şeyhinin eline sarıl.” der. Kadının dediğini yapan Yunus, “Bizim Yunus mu?” sorusu üzerine kalkar şeyhinin ellerine sarılır. Bu olaydan sonra da Yunus’un hayatını kaybettiği söylenir.\n\nD) Yunus Emre sanat yaşamında halka, halkın dili ile hitap etmiştir. Yani Türkçeyi çok güzel kullanmıştır. Öz Türkçe ile eserler vermiştir. Bu da Yunus’un her zaman okunup anlaşılmasında önemli bir rol oynamıştır. Yunus’un şiirleri tasavvuf ağırlıklıdır. Tasavvuf, ruhunu temiz tutmak, Allah sevgisini kalbinde yaşamak, Allah’ı öylesine sevmektir ki cennet için değil, onun sevgisine erişebilmek için uğraş vermek, ömrünü bu yola adamak demektir. İşte Yunus, bu bağlamda şiirler yazmıştır. Onun hoşgörüsü de çok önemlidir. “Yaratılmışı hoş gördük, yaratandan ötürü.” diyebilecek olgunluktadır. Yunus Emre bir halk şairi değil, halkın şairidir. Öylesine çok sevilmiştir ki Anadolu’nun çeşitli yerlerinde adına anıt mezarlar yaptırılmıştır. Aruz ölçüsü ile de şiirler yazmıştır ama onun en güzel şiirleri hece ölçüsü ile yazdıklarıdır. Yunus Emre’nin “Risaletü’n-Nushiyye” ve “Divan” olmak üzere iki eseri vardır. Başlangıçta eserlerine başka âşıkların eserleri karıştırıldıysa da sonradan bunlar ayıklanmıştır.\n\nE) Yunus Emre’nin şiir dünyası, yalnızca yaşadığı dönemin değil, sonraki yüzyılların da düşünce iklimini derinden etkilemiş; dil, inanç ve insan anlayışı bakımından evrensel bir değer kazanmıştır. Onun şiirlerinde görülen yalınlık, aslında derin bir tasavvufi birikimin dışa vurumudur; bu yönüyle Yunus, karmaşık metafizik meseleleri dahi herkesin anlayabileceği bir sadelikle ifade etmeyi başarmıştır. Şiirlerinde sıkça rastlanan “aşk” kavramı, dünyevi bir duygunun ötesinde, ilahi hakikate ulaşmanın en temel yolu olarak ele alınır. Bu nedenle Yunus’un dizeleri, yalnızca edebî bir zevk sunmakla kalmaz, aynı zamanda okuyucusunu içsel bir yolculuğa davet eder. Onun insanı merkeze alan yaklaşımı, dil, din ve ırk ayrımı gözetmeksizin bütün insanlığa hitap eden kapsayıcı bir anlayışı yansıtır. Böylece Yunus Emre, hem Türk edebiyatının hem de tasavvuf düşüncesinin en özgün ve kalıcı isimlerinden biri olarak varlığını günümüze kadar sürdürmüştür.",
       "o": [
@@ -1960,7 +1960,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Amakivachchangiz (kuzeningiz) Aren Aydınga mehmonxonada qolganingiz haqida xat yozing: nimalar yoqmadi va mehmonxona nimani yaxshilashi kerak (taxminan 50 soʻz).",
+      "d": "Amakivachchangiz (kuzeningiz) Aren Aydınga mehmonxonada qolganingiz haqida xat yozing: nimalar yoqmadi va mehmonxona nimani yaxshilashi kerak.",
       "tr": "Kuzeniniz Aren Aydın’a oteldeki konaklamanız hakkında bir mektup yazınız. Beğenmediğiniz şeyleri ve otelin neyi geliştirmesi gerektiğini belirtiniz.",
       "m": "Merhaba Aren! Geçen hafta Sahid Zarafshon otelinde kaldım ama pek memnun kalmadım. Havuz kapalıydı, Wi-Fi sürekli kesiliyordu ve kahvaltı çok sadeydi. Odadaki klima da gürültülüydü. Personel kibar ama işlerini çok yavaş yapıyordu. Bence otel önce internetini düzeltmeli, kahvaltıyı da zenginleştirmeli. Sen oraya gidersen bu sorunları önceden sor. Görüşmek üzere, sevgiler!\nBilge",
       "need": [
@@ -1989,7 +1989,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Mehmonxonaning mijozlar bilan ishlash jamoasiga rasmiy xat yozing: hafsalangiz pir boʻlganini bildiring va mehmonxonani qanday yaxshilash mumkinligi haqida takliflar bering (120–150 soʻz).",
+      "d": "Mehmonxonaning mijozlar bilan ishlash jamoasiga rasmiy xat yozing: noroziligingizni bildirib, takliflar bering.",
       "tr": "Müşteri ilişkileri ekibine bir mektup yazınız. Hayal kırıklığınızı ifade ediniz ve otelin kendini nasıl geliştirebileceğine dair önerilerde bulununuz.",
       "m": "Sayın Sahid Zarafshon Müşteri İlişkileri Ekibi,\n\nE-postanız ve görüşlerime değer verdiğiniz için teşekkür ederim. Otelinizde geçirdiğim üç gün maalesef beklentilerimi karşılamadı. Rezervasyon yaparken havuz ve spa hizmetlerinin açık olacağı belirtilmişti, ancak ikisi de kapalıydı ve bu konuda önceden bilgilendirilmedim. Ayrıca odadaki internet bağlantısı sık sık kesildiği için işimi yapmakta zorlandım. Kahvaltının çeşidi az, resepsiyondaki bekleme süresi ise oldukça uzundu. Odamın penceresinden gelen trafik gürültüsü yüzünden geceleri de iyi uyuyamadım.\n\nGelecekteki misafirlerinizin daha iyi bir deneyim yaşaması için birkaç önerim var. Öncelikle kullanılamayan hizmetler hakkında misafirlere rezervasyon sırasında bilgi verilmesini rica ediyorum. İnternet altyapısının yenilenmesi ve kahvaltıya yerel lezzetlerin eklenmesi de memnuniyeti artıracaktır. Odalara ses yalıtımı yapılması da iyi olur. Son olarak yoğun saatlerde resepsiyonda daha fazla personel çalışabilir.\n\nÖnerilerimi dikkate alacağınızı umuyorum.\n\nSaygılarımla,\nBilge Günay",
       "need": [
@@ -2025,7 +2025,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Sayohatchilar uchun onlayn muhokamada qatnashyapsiz: «Sayohatda mehmonxonada qolishni afzal koʻrasizmi yoki uy ijaraga olishnimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Sayohatda mehmonxonada qolishni afzal koʻrasizmi yoki uy ijaraga olishnimi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Gezginler için düzenlenen bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Seyahat ederken otellerde kalmayı mı yoksa ev kiralamayı mı tercih edersiniz?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Otel mi, kiralık ev mi?\n\nMerhaba gezgin arkadaşlar! Bu soruyu ben de uzun süre düşündüm. Bence doğru cevap, yolculuğun amacına ve kiminle seyahat ettiğimize bağlı. Yine de çoğu zaman ev kiralamayı tercih ediyorum.\n\nHer şeyden önce kiralık ev daha ekonomik olabiliyor. Örneğin geçen yaz ailemle İstanbul’da bir hafta kaldık. Mutfağı olan bir daire kiraladığımız için yemeğimizi kendimiz pişirdik ve otele göre neredeyse yarı yarıya tasarruf ettik. Çocuklarımız için ayrı bir oda olması da tatili çok daha rahat geçirmemizi sağladı. Ayrıca evde kalınca mahallenin pazarına, fırınına gidiyor, şehri bir turist gibi değil, oralı biri gibi yaşıyorsunuz.\n\nÖte yandan otellerin de önemli avantajları var. İş için kısa bir yolculuk yapıyorsanız resepsiyonun her saat açık olması, odanızın her gün temizlenmesi ve hazır kahvaltı büyük kolaylık sağlıyor. Ayrıca otellerde güvenlik daha sıkı olduğu için yalnız seyahat edenler kendini daha güvende hissediyor. Bir sorun çıktığında muhatap bulmak da otelde çok daha kolay. Kiralık evlerde ise ilandaki fotoğraflarla gerçek durum bazen birbirini tutmuyor.\n\nSonuç olarak uzun ve kalabalık tatillerde ev, kısa ve yoğun iş gezilerinde ise otel daha mantıklı. Bu yüzden karar vermeden önce yolculuğunuzun amacını mutlaka düşünün. Siz hangisini tercih ediyorsunuz? Deneyimlerinizi yorumlarda paylaşırsanız çok sevinirim!",
       "need": [
@@ -2064,7 +2064,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Nerede oturuyorsunuz?",
@@ -2092,7 +2092,7 @@ var MOCK = {
        "okcu"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -2121,7 +2121,7 @@ var MOCK = {
        "umutsuz"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -2140,7 +2140,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Sigara ve tütün ürünleri yasaklanmalı mı?»",
@@ -2174,7 +2174,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -2268,7 +2268,7 @@ var MOCK = {
       "t": "2-qism · Doğru / Yanlış",
       "k": "mc",
       "lv": "B1",
-      "d": "Göç (migratsiya) haqidagi matnni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "o": [
        "Doğru",
        "Yanlış"
@@ -2316,7 +2316,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Farkındalığın Değişim İçin Yetmediği Durumlar",
        "Tehlike Olmasa da Devreye Giren Korku",
@@ -2358,7 +2358,7 @@ var MOCK = {
       "t": "4-qism · Kroki",
       "k": "mc",
       "lv": "B1",
-      "d": "Yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "o": [
        "A",
        "B",
@@ -2532,7 +2532,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "h": "1-suhbat · Diksiyon",
@@ -2609,7 +2609,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "Postmodern taʼlim haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Postmodern eğitim anlayışına göre bilginin temel işlevi aşağıdakilerden hangisiyle en iyi açıklanabilir?",
@@ -2688,7 +2688,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "İnsan ve Doğa",
       "text": "Doğa ile uyumlu yaşam, çevre duyarlılığı özellikle genç kuşakları etkisi altına alıyor. Doğayla uyumlu yaşama isteğine ilginin artmasındaki en büyük etken, endüstrinin ve aşırı (1) ___ beraberinde getirdiği olumsuzluklardır. İnsanların eleştirileri öncelikle artan (2) ___ karşı olmuştur. Çünkü doğal kaynakların azalması; toprak, hava ve su kirliliğinin artmasıyla kuraklığa ve çölleşmeye neden olmaktadır.\n\nHâlbuki günümüzde modern yapıların inşasında kullanılan teknoloji, özellikle sanayileşmenin neden olduğu doğaya (3) ___ mimariden insanlığı kurtarabilir. Gelecek nesillere bunun olabilirliğini göstermek amacıyla Eskişehir’de yeni açılan teknoloji parkının içerisinde “Eskişehir Enerji Evi”nin yapımına başlandı. Bu evin işlevini en yalın hâliyle “toprağın yükselerek (4) ___ içine alması” olarak tanımlayabiliriz.\n\nYapısı ve konumuyla ısı ve ışıktan enerji (5) ___ sağlayan, ayrıca geleneksel Anadolu mimarisini örnek alan bu ev, insanların gelecekte doğayla uyumlu bir şekilde yaşayabileceğinin en somut örneğidir. Doğayı yıpratmayan, (6) ___ ve dönüştürülebilir enerji kaynaklarını kullanan binaların çoğalması, yaşam alanlarımızın genişlemesine ve çevreyle olan ilişkilerimizin normalleşmesine büyük ölçüde katkı sağlayacaktır.",
       "o": [
@@ -2738,7 +2738,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Antrenman bitmişti ama telefona baktım — vücudum hâlâ çalışıyor, sayılar durmadan değişiyordu.",
        "Düzenli spor yapan insanların daha mutlu olduğunu okuyunca harekete geçmeye karar verdim.",
@@ -2798,7 +2798,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Okyanuslar: Gezegenimizin Bilinmeyeni",
       "o": [
        "Atlantik Okyanusu’nun Keşif Tarihi",
@@ -2853,7 +2853,7 @@ var MOCK = {
       "t": "4-qism · Matn",
       "k": "mc",
       "lv": "B2",
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Karar Vermenin Nörobilimine Dair",
       "text": "Yüzyıllar boyunca filozoflar ve ekonomistler, insanların temelde rasyonel varlıklar olduğunu varsaydı. Bu görüşe göre insanlar seçeneklerini soğukkanlılıkla değerlendirir, olası sonuçları dikkatle hesaplar ve kendileri için en iyi kararı alır. Homo economicus olarak bilinen bu model, yirminci yüzyılın büyük bölümüne kadar sosyal bilimlere egemen oldu. Ancak modern nörobilim ve davranışsal ekonomi alanlarındaki araştırmalar, bu anlayışın gerçeklikten ne kadar uzak olduğunu açıkça ortaya koydu. İnsan beynindeki karar alma süreci, bilim insanlarının uzun süre öngördüğünden çok daha karmaşık, duygusal ve evrimsel kısıtlamalarla şekillenmiş bir yapıya sahiptir. Bu durum, bireylerin kendi düşünce süreçleri hakkındaki köklü varsayımlarını yeniden ve derinlemesine sorgulamalarını zorunlu kılmaktadır.\n\nNörolojik açıdan bakıldığında kararlar, birbiriyle sürekli etkileşen iki farklı sistem aracılığıyla şekillenir. Birinci sistem prefrontal korteksle bağlantılıdır ve bilinçli, analitik düşünceyi yönetir. Bu sistem yavaş çalışır; seçenekleri karşılaştırmamıza ve uzun vadeli sonuçları ayrıntılı biçimde değerlendirmemize olanak tanır. İkinci sistem ise amigdala gibi daha eski beyin bölgelerinde yer alır ve çok daha hızlı işlev görür; bilinçli düşünme devreye girmeden önce güçlü duygusal tepkiler üretir. Nobel ödüllü psikolog Daniel Kahneman bu ayrımı ‘Sistem 1’ ve ‘Sistem 2’ olarak tanımlamış ve karar almada her iki sistemin de belirleyici rol oynadığını savunmuştur. Ancak günümüz nörobilimcileri, bu ayrımın pratikte çok daha girift bir gerçekliği yansıttığını ve iki sistemin çoğu zaman iç içe geçerek işlev gördüğünü hatırlatmaktadır.\n\nNörobilimdeki en ilgi çekici bulgulardan biri, duyguların karar alma sürecinde sandığımızdan çok daha önemli bir işlev üstlendiğini göstermektedir. Nörolog Antonio Damasio, beynin ventromedyal prefrontal korteks adı verilen bölgesinde hasar oluşan hastalar üzerinde kapsamlı araştırmalar yürüttü. Bu hastalar zekâ testlerinde normal puanlar alıyor ve mantıksal akıl yürütme becerilerini koruyordu. Buna karşın günlük hayattaki en basit kararları bile vermekte ciddi güçlük çektiler; önemsiz konularda saatlerce düşünüp taşınarak bir sonuca ulaşamadılar. Damasio’nun ‘somatik işaretleyici hipotezi’ne göre duygusal sinyaller, rasyonel analiz başlamadan önce belirli seçenekleri kabul edilebilir ya da olumsuz olarak işaretler; böylece hem karar sürecini hızlandırır hem de değerlendirme gerektiren seçenek sayısını yönetilebilir bir düzeye indirger. Bu çarpıcı bulgular, duyguların iyi karar almanın önünde bir engel değil, vazgeçilmez ve işlevsel bir bileşeni olduğunu açıkça kanıtlamaktadır.\n\nKarar almayı etkileyen bir diğer önemli etken ise zamansal indirim olarak adlandırılan eğilimdir. İnsanlar, ilerideki kazanımlar nesnel olarak daha değerli olsa bile anlık ödülleri genellikle çok daha cazip bulur. Beyin görüntüleme çalışmaları, anlık ödüllerin beyindeki ödül merkezlerini ertelenmiş ödüllere kıyasla çok daha güçlü biçimde harekete geçirdiğini ortaya koymaktadır. Atalarımız için hayatta kalmak adına mevcut kaynakları hemen ele geçirmek son derece işlevseldi; ancak aynı mekanizma, uzun vadeli tasarrufu, sağlıklı beslenmek için anlık isteklere direnmeyi ya da düzenli ders çalışmayı ciddi ölçüde zorlaştırmaktadır. Evrimsel açıdan avantajlı olan bu eğilim, modern yaşamın gerektirdiği uzun vadeli planlama anlayışıyla açıkça ve kaçınılmaz biçimde çelişmektedir.\n\nAraştırmacıları en çok şaşırtan bulgulardan biri ise sonradan gerekçe uydurma olgusudur. Çalışmalar, insanların bilinç dışı süreçler tarafından zaten alınmış olan kararlar için sonradan tutarlı ve inandırıcı açıklamalar ürettiğini ortaya koymaktadır. Yani kasıtlı bir tercih yaptığımızı zannettiğimizde, aslında yalnızca önceden verilmiş bir kararı sonradan anlamlandırıyor ve meşrulaştırıyor olabiliriz. Bu çarpıcı bulgu, irademizin ve özgür seçim yapma kapasitemizin gerçek sınırlarına ilişkin derin sorular doğurmakta; hem felsefe hem de psikoloji alanında canlı tartışmalara zemin hazırlamaktadır.\n\nTüm bu bulgular, insan iradesinin tamamen bir yanılsama olduğu anlamına gelmez. Aksine, beynin nasıl çalıştığını anlamak, daha bilinçli ve özgür seçimler yapabilmemize güçlü bir zemin hazırlar. Bilişsel davranışçı teknikler, farkındalık egzersizleri ve seçim ortamlarının akıllıca düzenlenmesi — uzmanların ‘dürtükleme’ adını verdiği yöntem — bu nörobiyolojik ön yargıların üstesinden gelmek için bilim insanları tarafından geliştirilmiş etkili ve pratik araçlardır. Kendi beynimizin kısıtlarını, eğilimlerini ve ön yargılarını tanımak; daha düşünceli, daha sorumlu ve nihayetinde daha özgür bireyler olabilmenin ilk ve en önemli adımını oluşturmaktadır.",
       "o": [
@@ -2937,7 +2937,7 @@ var MOCK = {
       "t": "5-qism · Matn va xatboshilar",
       "k": "mc",
       "lv": "C1",
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Eğitimde Dijital Dönüşüm",
       "text": "A) Dijital teknolojinin eğitime entegrasyonu, 21. yüzyılın en tartışmalı pedagojik gündemlerinden birini oluşturmaktadır. Teknoloji yanlıları, dijital araçların kişiselleştirilmiş öğrenme yollarını mümkün kıldığını ve geleneksel eğitimin üretemediği katılım düzeylerini yakaladığını öne sürmektedir. Eleştirmenler ise hem pedagojik etkinliğin gerçek kanıtlarını hem de ticari bağımlılıklar ve veri güvenliği risklerini gündemin merkezine taşımaktadır. Eğitimde teknolojiyi tartışmak; öğrenmenin ne anlama geldiğini ve toplumun eğitimden ne beklediğini sorgulayan daha derin sorularla kaçınılmaz biçimde yüzleşmeyi gerektirmektedir. Eğitim teknolojisinin iyi tasarlanmış çalışmaları çoğunlukla oldukça sınırlı, bağlama özgü sonuçlar sunmaktadır: Belirli bir ortamda işe yarayan bir şey, farklı bir demografik, kurumsal ya da altyapısal bağlamda aynı etkiyi göstermeyebilir. Dolayısıyla sektörden bağımsız, küçük gruplar yerine geniş popülasyonlara odaklanan ve uzun vadeli öğrenme sonuçlarını izleyen kanıt temelli eğitim politikası için zorunludur.\n\nB) Kovid-19 salgını, uzaktan öğrenme altyapısına küresel ölçekte büyük baskı uyguladı ve mevcut dijital uçurumu çarpıcı biçimde görünür kıldı. Yeterli kaynaklara sahip öğrenciler için uzaktan öğrenme belirli ölçüde işlev gördü; ancak bu koşullardan yoksun milyonlarca çocuk için etkin öğrenme neredeyse imkânsız hâle geldi. Araştırmalar, okul kapanmalarının mevcut başarı uçurumlarını daha da derinleştirdiğini ortaya koymaktadır. Bu bulgu, eğitimdeki eşitlik sorununun çözüme kavuşturulmamış, süregelen bir zorluk olduğunu göstermektedir. Salgın süreci; ev ortamındaki güven, uyarıcı zenginliği, ebeveyn kapasitesi ve teknoloji erişiminin öğrencinin başarısını ne kadar belirleyici biçimde etkilediğini açıkça ortaya koymuştur. Bu durum, okul kurumunun yalnızca bilgi aktarımında değil, eşitsiz ev koşullarını telafi eden eşitleştirici bir mekanizma olarak da işlev gördüğünü kanıtlamakta; dijital alternatifin bu işlevi ne ölçüde üstlenebileceğini sorgulatmaktadır.\n\nC) Yapay zekâ destekli öğrenme platformları hem gerçek pedagojik potansiyel hem de ciddi riskler barındırmaktadır. Uyarlanabilir öğrenme sistemleri, bireysel güçlükleri tespit ederek öğrenim boşluklarını kapatabilir. Bununla birlikte bu sistemler, öğretmenleri bilgi aktarımına indirgeme ya da ezberlemeyi derinlemesine anlayışın önüne geçirme gibi riskler barındırmaktadır. Daha da kaygı verici olan ise öğrenci performansı üzerinden toplanan verilerin, gelecekteki fırsatları etkileyebilecek kalıcı dijital izler bırakmasıdır. Bu veri birikimi sorusu, uyarlanabilir sistemlerin geçmiş hatalar hakkında “profilden kaçış olmayan” bir kayıt oluşturma riskini barındırdığı bakımından özellikle rahatsız edicidir. Bu veriye kimin erişebildiği, ne kadar süre saklandığı ve kimin denetimine tabi olduğu soruları teknik sorular değil, siyasi tercihler ve hukuki çerçeveler aracılığıyla yanıtlanması gereken normatif sorulardır. Eğitimde teknoloji tartışması bu nedenle pedagoji ile veri yönetişiminin kesiştiği bir noktada sürdürülmelidir.\n\nD) Öğretmenlik mesleği, dijital dönüşümün getirdiği en tartışmalı güç dinamikleriyle yüzleşmek durumundadır. Teknoloji, rutin görevleri otomatikleştirerek öğretmenleri anlamlı pedagojik etkinliklere yönlendirebilir. Öte yandan standartlaştırılmış verilerle ölçülen öğretmen etkinliği, pedagojik özerkliği tehdit etmektedir. Eğitim teknolojisi endüstrisinin sınırlı bağımsız kanıta dayanan araştırmaları belirli platformların benimsenmesini yönlendirmekte; bu durum öğretmenleri mesleki yargıları ile kurumsal baskılar arasında sıkıştırmaktadır. Edtech çözümlerini test eden bağımsız meta-analitik çalışmalar, etkinin çoğu iddianın çok altında kaldığını ve orta büyüklük ile geniş bağlam heterojenliği içeren bir tabloyu ön plana çıkarmaktadır. Bu sonuçlar, öğretmenlerin hem araştırmayı eleştirel okumak için gerekli kapasiteye sahip olmalarını hem de mesleki karar alırken ticari çıkarlardan korunmalarını gerektirmektedir. Bu çift talep, öğretmenleri uygulayıcı olarak değil, öğretim profesyoneli olarak konumlandıran bir sistem tasarımını zorunlu kılmaktadır.\n\nE) Eğitimde dijital dönüşümün etkin yönetimi; pedagojik yetkinliğe, kanıta dayalı politikaya ve eşitliği merkeze alan bir vizyona ihtiyaç duymaktadır. Dijital araçlar amaç hâline geldiğinde en büyük zararı verme kapasitesini kazanmaktadır. Yapay zekânın tam potansiyelini gerçekleştirebilmesi için bu araçların eşitsizlikleri azaltan bir işlev üstlenmesi zorunludur. Eğitimde dijital geleceği belirleyecek olan araçlar ya da teknolojik kapasite değil; hangi değerlerin eğitim sisteminin kalbine yerleştirileceğini belirleyen toplumsal tercihlerdir. Bu tercihler; öğretmen özerkliğinin ne anlam taşıdığını, öğrenme başarısının nasıl tanımlanacağını, verinin kime ait olduğunu ve toplumun eğitim için ne kadar kaynak ayırmak istediğini belirleyecektir. Teknoloji, tüm bu değer tercihlerini uygulamaya koyan bir araç olarak görülmelidir: İyi kullanıldığında eşitliği ve öğrenmeyi güçlendiren, kötü kullanıldığında mevcut eşitsizlikleri pekiştiren bir çoğaltıcı. Bu analitik netlik olmaksızın eğitim teknolojisi tartışmaları, teknik iyimserlik ile teknoloji karamsarlığı arasında kısır bir döngüde sıkışıp kalmaya devam edecektir.",
       "o": [
@@ -3011,7 +3011,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Amakivachchangiz (kuzeningiz) Aren Aydınga kasalxonadagi tajribangiz haqida xat yozing: nimalar yoqmadi va kasalxona nimani yaxshilashi kerak (taxminan 50 soʻz).",
+      "d": "Amakivachchangiz (kuzeningiz) Aren Aydınga kasalxonadagi tajribangiz haqida xat yozing: nimalar yoqmadi va kasalxona nimani yaxshilashi kerak.",
       "tr": "Kuzeniniz Aren Aydın’a hastane deneyiminiz hakkında bir mektup yazınız. Beğenmediğiniz şeyleri ve hastanenin neyi geliştirmesi gerektiğini belirtiniz.",
       "m": "Selam Aren! Geçen ay Umut Hastanesine gittim ama hiç memnun kalmadım. Randevum saat onda olmasına rağmen bir buçuk saat bekledim. Bekleme salonu da çok kalabalık ve sıcaktı. Doktor iyiydi ama benimle sadece beş dakika ilgilendi. Bence hastane randevu sistemini düzeltmeli ve daha çok doktor çalıştırmalı. Sen nasılsın? Görüşmek üzere, sevgiler!\nBilge",
       "need": [
@@ -3040,7 +3040,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Kasalxonaning bemorlar bilan ishlash jamoasiga rasmiy xat yozing: hafsalangiz pir boʻlganini bildiring va kasalxonani qanday yaxshilash mumkinligi haqida takliflar bering (120–150 soʻz).",
+      "d": "Kasalxonaning bemorlar bilan ishlash jamoasiga rasmiy xat yozing: noroziligingizni bildirib, takliflar bering.",
       "tr": "Hasta ilişkileri ekibine bir mektup yazınız. Hayal kırıklığınızı ifade ediniz ve hastanenin nasıl iyileştirilebileceğine dair önerilerde bulununuz.",
       "m": "Sayın Umut Hastanesi Hasta İlişkileri Ekibi,\n\nE-postanız ve görüşlerimi sorduğunuz için teşekkür ederim. Geçen ayki ziyaretim maalesef beklentilerimi karşılamadı. Önceden randevu almama rağmen muayene için yaklaşık bir buçuk saat beklemek zorunda kaldım ve bu gecikme hakkında hiçbir bilgi verilmedi. Ayrıca kan tahlili sonucum sisteme geç girildiği için aynı gün tekrar doktora görünemedim. Bekleme salonunun kalabalık ve havasız olması da özellikle yaşlı hastalar için ciddi bir sorundu.\n\nHastanenizin hizmet kalitesini artırmak için birkaç önerim var. Öncelikle randevu saatlerine daha dikkatli uyulmasını ve gecikmelerde hastalara kısa mesajla bilgi verilmesini rica ediyorum. Yoğun saatlerde doktor ve hemşire sayısının artırılması da bekleme sürelerini kısaltacaktır. Bekleme salonuna daha fazla oturma yeri konulabilir. Son olarak tahlil sonuçlarının daha hızlı paylaşılması büyük kolaylık sağlar.\n\nÖnerilerimi dikkate alacağınızı umuyorum.\n\nSaygılarımla,\nBilge Günay",
       "need": [
@@ -3076,7 +3076,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Sogʻliqni saqlash xizmatlari haqidagi onlayn muhokamada qatnashyapsiz: «Sogʻligʻingiz bilan bogʻliq muammolarda davlat kasalxonasini afzal koʻrasizmi yoki xususiy klinikanimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Sogʻligʻingiz bilan bogʻliq muammolarda davlat kasalxonasini afzal koʻrasizmi yoki xususiy klinikanimi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Sağlık hizmetlerini ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Sağlık sorunlarınız için devlet hastanelerini mi yoksa özel klinikleri mi tercih edersiniz?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Devlet hastanesi mi, özel klinik mi?\n\nMerhaba arkadaşlar! Bu soru hepimizin hayatında önemli bir yer tutuyor. Bence doğru cevap, sağlık sorununun türüne göre değişiyor. Yine de ciddi hastalıklarda devlet hastanelerini tercih ediyorum.\n\nHer şeyden önce devlet hastaneleri çok daha ekonomik. Örneğin geçen yıl babam kalp ameliyatı oldu. Devlet hastanesinde tedavi masraflarının büyük kısmını sigorta karşıladı; aynı ameliyat özel bir klinikte ailemizin bütçesini çok zorlayacaktı. Ayrıca büyük devlet hastanelerinde her bölümün uzmanı ve modern cihazlar bir arada bulunuyor. Acil bir durumda bu çok önemli, çünkü hastayı başka bir yere göndermeye gerek kalmıyor.\n\nÖte yandan özel kliniklerin de ciddi avantajları var. Randevu almak çok kolay ve neredeyse hiç beklemiyorsunuz. Doktorlar hastaya daha fazla zaman ayırıyor, ortam da daha sakin ve temiz oluyor. Bu yüzden basit kontroller ya da diş tedavisi için özel klinikleri daha pratik buluyorum. Ancak her şeyin bir bedeli var ve fiyatlar herkesin karşılayabileceği düzeyde değil. Ayrıca bazı küçük kliniklerde gerekli cihazlar bulunmadığı için hastalar yine devlet hastanesine yönlendiriliyor.\n\nSonuç olarak ciddi ve pahalı tedavilerde devlet hastanesi, hızlı ve rutin işlemlerde ise özel klinik daha mantıklı. Siz hangisini tercih ediyorsunuz? Deneyimlerinizi yorumlarda paylaşırsanız çok sevinirim!",
       "need": [
@@ -3115,7 +3115,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "En sevdiğiniz film hangisi?",
@@ -3143,7 +3143,7 @@ var MOCK = {
        "online"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -3172,7 +3172,7 @@ var MOCK = {
        "diller"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -3191,7 +3191,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Lisansüstü eğitim için yabancı dil şartı doğru mu?»",
@@ -3225,7 +3225,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -3319,7 +3319,7 @@ var MOCK = {
       "t": "2-qism · Doğru / Yanlış",
       "k": "mc",
       "lv": "B1",
-      "d": "Din va jamiyat haqidagi matnni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "o": [
        "Doğru",
        "Yanlış"
@@ -3367,7 +3367,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Toʻrt kishining turli vaziyatlardagi nutqini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Sahip Olmanın Doyumsuzluğu",
        "Fiyatın Gizli Bedelleri",
@@ -3409,7 +3409,7 @@ var MOCK = {
       "t": "4-qism · Kroki",
       "k": "mc",
       "lv": "B1",
-      "d": "Sport majmuasidagi yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "o": [
        "A",
        "B",
@@ -3567,7 +3567,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "h": "1-suhbat · Işık hızı",
@@ -3644,7 +3644,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "Viruslardan biologik kurashda foydalanish haqidagi matnni tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Avustralya’da tavşan popülasyonunu kontrol etmek amacıyla kullanılan iki virüs uygulamasından çıkarılabilecek en isabetli yargı hangisidir?",
@@ -3723,7 +3723,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "Dünyanın Dört Bir Yanından Danslar",
       "text": "Vals, 16. yüzyılın ortalarında Fransa’nın Provence bölgesinde ortaya çıkmış olsa da asıl ününü Johann Strauss’un müziğinin etkisiyle (1) ___ kazanmıştır. Aristokratların gözdesi olan bu dans türü, baloların vazgeçilmez eğlencelerinden biridir. 3/4’lük adımlarla yapılan bu dans türü romantik ve duygusaldır; erkekle kadını zarif bir şekilde bir araya getirir.\n\nCumbia’nın kökeni (2) ___ dayanıyor olsa da Arjantin bu dansı kendilerine mal etmeyi başarmıştır. Klasik cumbia dansı salsaya oldukça benzer hareketlerden oluşsa bile temelde oldukça farklıdır. Arjantin’de cumbia villera ve cumbia santafesina gibi farklı türleri de bulunmaktadır.\n\nZeybek, Türkiye’nin daha çok batı bölgelerinde yapılan bir danstır. Dansın içindeki diz vurma, sekme ve yürüyüşler; zeybek dansı yapan kişinin kendine güvenini ve (3) ___ gösterir. En ağır ve gösterişli zeybek oyunlarına Muğla ve Aydın’da rastlanır.\n\nAdumu dansı, Kenya ve Tanzanya’da Maasai kabilesinin erkeklerinin yaptığı ilginç bir dans türüdür. “Zıplama dansı” olarak bilinen bu dans, kabilenin erkeklerinin (4) ___ geçişini simgeler. Erkekler geleneksel törenlerde yarım çember oluşturur ve ellerinden geldiğince yükseğe (5) ___ çalışır.\n\nKathakali; oyunculuk, dans ve makyajın muhteşem bir birleşimidir. El, kol, ayak hareketleri ve özellikle mimik hareketleri ön plandadır. Toplam 9 çeşit yüz ifadesi kullanılmaktadır. Yeşile boyanmış sanatçı iyi karakteri temsil ederken (6) ___ boyanmış sanatçı kötü karakteri temsil eder.",
       "o": [
@@ -3773,7 +3773,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Geçen yıl boyunca hiç hastaneye gitmek zorunda kalmadım, sağlıklı olmak gerçekten güzel.",
        "Haftalarca ilaç kullandım ama asıl farkı ellerin dokunuşu yarattı.",
@@ -3833,7 +3833,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Sanatın Toplumsal İşlevi",
       "o": [
        "Antika Mobilya Restorasyonu",
@@ -3888,7 +3888,7 @@ var MOCK = {
       "t": "4-qism · Matn",
       "k": "mc",
       "lv": "B2",
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Bağırsak Mikrobiyomu",
       "text": "İnsan vücudu, yaklaşık otuz yedi trilyon insan hücresinden oluşmaktadır. Ancak son araştırmalar, vücudumuzda insan hücrelerine eşit ya da daha fazla sayıda mikroorganizmanın yaşadığını ortaya koymaktadır. Bu mikroorganizmaların büyük çoğunluğu bağırsaklarda yerleşik olup birlikte bağırsak mikrobiyomu adıyla anılan devasa ve son derece karmaşık bir ekosistemi oluştururlar. Son on beş yılda bu alandaki araştırmalar inanılmaz bir ivme kazanmış; bağırsak mikrobiyomunun yalnızca sindirimle değil, bağışıklık sistemi, ruh hâli, beyin işlevi ve hatta kronik hastalıkların gelişimi ile de yakından ilişkili olduğu anlaşılmıştır. Bu çarpıcı bulgular, mikrobiyomu günümüz tıbbının en heyecan verici ve umut vadeden yeni sınır alanlarından biri hâline getirmiştir. Mikrobiyomun yaşlanma süreciyle olan ilişkisi de sağlıklı yaşamın biyolojik sırlarını çözmeye yönelik araştırmalarda giderek daha merkezî bir yer edinmektedir.\n\nBağırsak mikrobiyomunun en kritik işlevlerinden biri, bağışıklık sisteminin sürekli ve hassas biçimde düzenlenmesidir. Bağırsak, vücudun dış çevreyle temas ettiği en büyük ve en önemli yüzeylerden birini oluşturmaktadır; bağışıklık hücrelerinin önemli bir kısmı bu kritik bölgede yoğunlaşmıştır. Mikrobiyomdaki bakteriler, bağışıklık hücrelerini sürekli uyararak hem yabancı patojenlere karşı duyarlı hem de gereksiz inflamatuvar tepkilere karşı dengeli kalmalarını sağlar. Bu hassas dengenin bozulması — disbiyozis olarak adlandırılan durum — alerjik hastalıklar, otoimmün bozukluklar ve kronik inflamasyon gibi ciddi patolojilerin gelişimiyle yakından ilişkilendirilmektedir. Probiyotik ve prebiyotik takviyelerin mikrobiyom üzerindeki etkisi ise piyasadaki tüm iddiaların bilimsel kanıtlarla desteklenmediği hatırlanarak dikkatli biçimde değerlendirilmelidir.\n\nBağırsak-beyin ekseni adı verilen çift yönlü iletişim ağı, araştırmacıların son yıllarda en yoğun ve heyecan verici biçimde ilgi gösterdiği konulardan biridir. Bağırsak, yaklaşık beş yüz milyon nöron içermekte ve bu etkileyici durum ona zaman zaman ‘ikinci beyin’ unvanını kazandırmaktadır. Vagus siniri, bağırsak ile beyin arasındaki ana iletişim hattını oluşturmakta ve her iki yönde de kesintisiz sinyal iletimini sağlamaktadır. Mikrobiyom bu ağ üzerinden serotonin, dopamin ve gama-aminobütirik asit gibi önemli nörotransmitterlerin üretimini etkileyebilmektedir. İlginç biçimde, vücuttaki serotoninin yaklaşık yüzde doksanı bağırsakta üretilmektedir. Mikrobiyomun kanser riski ve tedavisiyle ilişkisi de araştırmacıların gündemine hızla girmekte ve kişiselleştirilmiş onkoloji uygulamaları için yeni ufuklar açmaktadır.\n\nBu bulguların ruh sağlığı açısından sonuçları son derece dikkat çekici ve umut vericidir. Hayvan deneyleri, mikrop içermeyen steril ortamda yetiştirilmiş farelerin anksiyete benzeri davranışlar sergilediğini ve bu hayvanlara bağırsak bakterileri nakledildiğinde belirgin ve ölçülebilir davranışsal değişiklikler yaşandığını ortaya koymuştur. İnsanlar üzerinde yürütülen gözlemsel çalışmalar, depresyon ve anksiyete tanısı almış bireylerde mikrobiyom çeşitliliğinin daha düşük olduğunu tutarlı biçimde göstermektedir. Nedensellik ilişkisi henüz tam olarak kurulmamış olsa da bu bulgular, psikiyatrik bozukluklara yönelik yeni tedavi yaklaşımlarına kapı aralayan önemli araştırma sorularını gündeme taşımaktadır. Dünya genelinde farklı kültürlerin geleneksel fermente gıdalarına olan yeniden ilgi, mikrobiyom sağlığını destekleme konusundaki bilimsel bulguları toplumsal bir farkındalığa dönüştürmektedir.\n\nMikrobiyomun şekillenmesinde beslenme alışkanlıkları, doğum biçimi, antibiyotik kullanımı ve çevresel faktörler belirleyici rol oynamaktadır. Lif açısından zengin, işlenmemiş ve çeşitli gıdalardan oluşan bir diyet, mikrobiyom çeşitliliğini olumlu ve kalıcı biçimde etkilemektedir. Buna karşılık aşırı işlenmiş gıdalar ve tekrarlayan antibiyotik kullanımı mikrobiyom dengesini ciddi ve uzun süreli biçimde bozabilmektedir. Sezaryen doğumla dünyaya gelen bebeklerin, vajinal doğumla dünyaya gelen bebeklere kıyasla farklı bir ilk mikrobiyom yapısı oluşturduğu gözlemlenmektedir. Otizm spektrum bozukluğu ile bağırsak mikrobiyomu arasındaki olası ilişkiye dair araştırmalar da nörogelişimsel hastalıklar alanında umut vadeden kapılar aralamaktadır.\n\nBağırsak mikrobiyomu araştırmaları, sağlık ve hastalık anlayışımızı kökten ve kalıcı biçimde değiştirme potansiyeline sahiptir. Her bireyin kendine özgü mikrobiyom profilinin, kişiselleştirilmiş tıp uygulamalarında temel bir kılavuz olarak kullanılabileceği öngörülmektedir. Mikrobiyota nakli gibi yenilikçi tedavi yaklaşımları, bu alanın yalnızca teorik değil klinik açıdan da son derece umut verici olduğunu somut biçimde kanıtlamaktadır. Bağırsak sağlığını korumak, artık tüm beden ve zihin sağlığı için vazgeçilmez bir öncelik hâline gelmektedir. Bağırsak mikrobiyomunu anlama yolculuğu, insanın doğayla ne ölçüde iç içe olduğunu ve sağlığın bireysel sınırları aştığını bize güçlü biçimde hatırlatmaktadır.",
       "o": [
@@ -3972,7 +3972,7 @@ var MOCK = {
       "t": "5-qism · Matn va xatboshilar",
       "k": "mc",
       "lv": "C1",
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Ekonomik Eşitsizlik",
       "text": "A) Küresel ekonomik eşitsizlik, 21. yüzyılın belirleyici siyasi gerilimlerinden biri olmayı sürdürmektedir. Oxfam’ın 2024 raporuna göre dünyanın en varlıklı yüzde biri, küresel servetin yüzde kırk üçüne sahiptir. Neoliberal iktisatçılar bu yoğunlaşmanın bir bölümünü üretkenlik farklılıklarıyla açıklasa da bu yaklaşım, eşitsizliğin kalıtsal ayrıcalık, vergi arbitrajı ve küresel güç yapıları tarafından biçimlendirildiğini gösteren kapsamlı bir açıklamadan uzak kalmaktadır. Servet yoğunlaşması yalnızca etik açıdan değil, toplumsal güvenin erimesine ve siyasi kutuplaşmaya katkısı nedeniyle demokratik yönetim kapasitesi açısından da ciddi bir sorun teşkil etmektedir. Siyasi etkinin servetle birlikte yoğunlaşma eğilimi gösterdiği toplumlarda çoğunluğun tercihlerini yansıtan politikaların hayata geçirilmesi giderek güçleşmektedir; bu durum karar alma süreçlerini meritokratik olmaktan çok servet tarafından belirlenen yapılara dönüştürmektedir. Ekonomik eşitsizliği yalnızca bir dağıtım sorunu olarak görmek, onun demokratik yönetişim ve toplumsal uyum üzerindeki derin etkilerini göz ardı etmek anlamına gelir.\n\nB) Ekonomik eşitsizlik yalnızca servet dağılımıyla sınırlı olmayıp fırsatlara erişimde de ciddi farklılıklara yol açmaktadır. Araştırmalar, sosyoekonomik altyapının bireylerin eğitim başarısı, sağlık çıktıları ve mesleki hareketliliği üzerindeki belirleyici etkisini ortaya koymaktadır. Zengin ülkelerde bile kuşaklar arası gelir hareketliliğinin son derece sınırlı olduğu görülmektedir. Bu bulgular, mevcut sistemin liyakat temelli olmaktan çok yapısal ayrıcalıkları yeniden ürettiğini güçlü biçimde ileri sürmektedir. Kuşaklar arası hareketlilik eğilimlerinin kıyaslanması, İskandinav modellerinin hem yeniden dağıtım politikası hem de evrensel kamu hizmeti sunumu aracılığıyla çok daha yüksek hareketlilik düzeyleri sağladığını göstermektedir. Bu kıyaslama, ekonomik hareketliliğin kader değil, politika tercihleriyle biçimlenen bir sonuç olduğuna dair önemli ampirik kanıt sunmaktadır. Fırsat eşitsizliği, yoksul hanelerde doğmanın birey için ortalama sonucu nasıl belirlediğini göstermesi bakımından, liyakat retoriğinin en dolaysız biçimde çürütülmesi olarak değerlendirilmelidir.\n\nC) Vergi politikası, ekonomik eşitsizliğin güncel tartışmalarında merkezî bir yer tutmaktadır. Çok uluslu şirketler ve varlıklı bireyler tarafından gerçekleştirilen vergi kaçakçılığının küresel boyutunun yıllık birkaç trilyon dolar olduğu tahmin edilmektedir. Bu durum gelir eşitsizliğini derinleştirirken kamu hizmetlerini finanse etmesi beklenen devlet gelirlerini ciddi ölçüde aşındırmaktadır. Küresel asgari kurumlar vergisi fikri önem kazanmakta; ancak egemenlik hakları ve rekabetçilik kaygıları yoğun müzakereyi zorunlu kılmaktadır. Bu müzakereler çoğu kez teknik bakımdan küçümsenemez görünmektedir; ancak siyasi aktörlerin, vergi yapılarında yakınsama sağlanamaması için teknik karmaşıklığı bir kılıf olarak kullandığı da görülmektedir. Servetin vergilendirilmesiyle ilgili üretilen akademik literatür, mali düzenlemenin teknik çözümleri bulunmadığı için değil, bu çözümlerin hayata geçirilmesi için gereken siyasi irade mevcut olmadığı için yetersiz kaldığına işaret etmektedir. Vergi politikası, bu nedenle teknik bir kalibrasyonun ötesinde temelden bir güç müzakeresidir.\n\nD) Teknoloji, ekonomik eşitsizliği hem azaltma hem de derinleştirme kapasitesine sahiptir. Dijital araçlar, küresel pazarlara erişimi kolaylaştırarak fırsatları demokratikleştirmiştir. Öte yandan otomasyon orta gelir segmentini aşındırmakta, yapay zekânın artan ekonomik değeri ise büyük ölçüde bu teknolojilere sahip olan şirketlerde ve bireysel sermaye sahiplerinde yoğunlaşmaktadır. Dijitalleşmenin fırsatları demokratikleştirdiği anlatısı, varlıklı ülkelerde bile dijital erişim, dijital okuryazarlık ve dijital altyapıda derin yapısal eşitsizlikler bulunduğunu görmezden gelme riski taşımaktadır. Dijital ekonomiden elde edilen kazancın kime akacağı sorusu, teknolojik yapılara değil, ona eşlik eden mülkiyet yapılarına, fikrî mülkiyet rejimine ve vergi düzenleme ortamına göre belirlenmektedir. Dolayısıyla ‘teknoloji eşitsizliği çözer’ anlatısı, yapısal dönüşümün önündeki engelleri görmezden gelen bir iyimserliği yansıtmaktadır.\n\nE) Ekonomik eşitsizliği gidermek, yeniden dağıtım politikalarını aşan daha kapsamlı yapısal değişiklikleri gerektirmektedir. Evrensel temel gelir, servet vergisi ve toprak değer vergisi gibi öneriler farklı siyasi çevrelerden artan ilgiyle karşılanmaktadır. Ancak bu önerilerin her biri kendine özgü uygulama güçlükleri barındırmaktadır. Ekonomik eşitsizliği salt teknik bir mesele olarak ele almak hatalıdır; bu sorun özünde refahın nasıl paylaşılacağına ilişkin derin bir güç sorusuyla yüzleşmeyi gerektirmektedir. Eşitsizlik azaltımına ilişkin ampirik kanıtlar tutarsız bir tablo ortaya koymaktadır: Bazı toplumlarda ekonomik büyüme kuşaklar arası hareketliliği artırırken bazılarında aynı büyüme servet yoğunlaşmasını derinleştirmiştir. Bu farklılığı açıklayan değişken, ekonomik büyümenin miktarı değil, büyümenin gerçekleştiği kurumsal çerçeve ve yapısal güç dengesidir. Ekonomik eşitsizliği azaltmak isteyenlerin, piyasa çıktıları üzerinde mücadele etmek yerine sistemin bünyesindeki güç asimetrilerini doğrudan ele alması gerekmektedir.",
       "o": [
@@ -4046,7 +4046,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Amakivachchangiz (kuzeningiz) Aren Aydınga avtobusdagi safaringiz haqida xat yozing: nimalar yoqmadi va firma nimani yaxshilashi kerak (taxminan 50 soʻz).",
+      "d": "Amakivachchangiz (kuzeningiz) Aren Aydınga avtobusdagi safaringiz haqida xat yozing: nimalar yoqmadi va firma nimani yaxshilashi kerak.",
       "tr": "Kuzeniniz Aren Aydın’a otobüs yolculuğunuz hakkında bir mektup yazınız. Beğenmediğiniz şeyleri ve firmanın neyi geliştirmesi gerektiğini belirtiniz.",
       "m": "Selam Aren! Geçen ay HızlıYol otobüsüyle Ankara’ya gittim ama yolculuk çok yorucuydu. Otobüs bir saat geç kalktı, klima çalışmıyordu ve koltuklar çok dardı. Mola yerinde de yemekler pahalıydı. Bence firma saatlere uymalı ve otobüslerin bakımını düzenli yapmalı. Sen yolculuk yapacaksan başka bir firma seç. Görüşmek üzere!\nBilge",
       "need": [
@@ -4075,7 +4075,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Firmaning mijozlar bilan ishlash jamoasiga rasmiy xat yozing: hafsalangiz pir boʻlganini bildiring va xizmatni qanday yaxshilash mumkinligi haqida takliflar bering (120–150 soʻz).",
+      "d": "Firmaning mijozlar bilan ishlash jamoasiga rasmiy xat yozing: noroziligingizni bildirib, takliflar bering.",
       "tr": "Müşteri ilişkileri ekibine bir mektup yazınız. Hayal kırıklığınızı ifade ediniz ve hizmetin nasıl iyileştirilebileceğine dair önerilerde bulununuz.",
       "m": "Sayın HızlıYol Taşımacılık Müşteri İlişkileri Ekibi,\n\nE-postanız ve görüşlerimi sorduğunuz için teşekkür ederim. Geçen ay İstanbul’dan Ankara’ya yaptığım yolculuk maalesef beklentilerimi karşılamadı. Otobüs terminalden bir saat geç hareket etti ve bu gecikme hakkında yolculara hiçbir açıklama yapılmadı. Yolculuk boyunca klima çalışmadığı için araç çok sıcaktı. Ayrıca koltuk ekranlarının çoğu bozuktu ve internet bağlantısı yoktu. Mola yerindeki yemeklerin fiyatı da oldukça yüksekti. Bu kadar uzun bir yolculukta yolcuların böyle sorunlar yaşaması beni gerçekten hayal kırıklığına uğrattı.\n\nHizmet kalitenizi artırmak için birkaç önerim var. Öncelikle sefer saatlerine daha dikkatli uyulmasını, gecikme olduğunda yolculara mesajla bilgi verilmesini rica ediyorum. Araçların bakımlarının yolculuktan önce düzenli olarak kontrol edilmesi de bu tür sorunları önleyecektir. Koltuk ekranlarının onarılması ve araçlara ücretsiz internet bağlantısı eklenmesi de yolculuğu çok daha keyifli hâle getirir. Son olarak daha uygun fiyatlı mola yerleri seçilebilir.\n\nÖnerilerimi dikkate alacağınızı umuyorum.\n\nSaygılarımla,\nBilge Günay",
       "need": [
@@ -4111,7 +4111,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Transport tanlovi haqidagi onlayn muhokamada qatnashyapsiz: «Shaharlararo safarda avtobusni afzal koʻrasizmi yoki poyezdni?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Shaharlararo safarda avtobusni afzal koʻrasizmi yoki poyezdni?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Ulaşım tercihlerini ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Şehirlerarası seyahat ederken otobüsü mü yoksa treni mi tercih edersiniz?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Otobüs mü, tren mi?\n\nMerhaba arkadaşlar! Ben de sık sık şehirler arası yolculuk yapıyorum ve bu soruyu çok düşündüm. Bence mümkün olan her durumda tren daha iyi bir tercih.\n\nHer şeyden önce tren çok daha konforlu. Koltuklar geniş, vagonun içinde rahatça yürüyebiliyorsunuz ve yolda kitap okumak ya da çalışmak mümkün. Örneğin geçen ay Taşkent’ten Semerkant’a hızlı trenle gittim; iki saatlik yolculuk boyunca bilgisayarımda rahatça çalıştım. Ayrıca trenler trafiğe takılmadığı için genellikle tam zamanında varıyor. Çevreye verdiği zarar da otobüse göre daha az. Üstelik trende kendinizi daha güvende hissediyorsunuz, çünkü karayolundaki kaza riski çok daha yüksek.\n\nÖte yandan otobüsün de bazı avantajları olduğunu kabul etmeliyim. Otobüsler neredeyse her şehre ve küçük kasabalara gidiyor, sefer sayısı da çok daha fazla. Bileti de genellikle daha ucuz oluyor. Tren hattı olmayan bir yere gidiyorsanız otobüs zaten tek seçenek. Ancak uzun yolculuklarda dar koltuklar, virajlı yollar ve mola yerlerinde kaybedilen zaman insanı çok yoruyor. Ben otobüste kitap okumaya çalıştığımda başım ağrıyor.\n\nSonuç olarak bütçem kısıtlı değilse ve gideceğim yerde istasyon varsa her zaman treni seçiyorum. Siz hangisini tercih ediyorsunuz, neden? Yorumlarda kendi deneyimlerinizi paylaşırsanız çok sevinirim!",
       "need": [
@@ -4150,7 +4150,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Boş zamanlarınızda neler yaparsınız?",
@@ -4178,7 +4178,7 @@ var MOCK = {
        "tablet"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -4207,7 +4207,7 @@ var MOCK = {
        "zirve"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -4226,7 +4226,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Yapay zekâ, sanatın doğasını değiştirir mi?»",
@@ -4259,7 +4259,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -4439,7 +4439,7 @@ var MOCK = {
        "Doğru",
        "Yanlış"
       ],
-      "d": "Radiodagi «umr boʻyi oʻrganish» haqidagi eshittirishni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "audio": {
        "cast": {
         "Sunucu": "f"
@@ -4520,7 +4520,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Toʻrt kishining oʻrganish tajribasi haqidagi hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Hatalardan öğrenmenin değeri",
        "Teknolojinin öğrenmeye getirdiği dikkat sorunu",
@@ -4592,7 +4592,7 @@ var MOCK = {
        "G",
        "H"
       ],
-      "d": "Universitet kampusi boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "map": {
        "w": 370,
        "h": 200,
@@ -4763,7 +4763,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Oya Hanım’ın yüksek lisans için kendi ülkesindeki bir üniversiteyi seçmesinin temel nedeni nedir?",
@@ -4930,7 +4930,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "Xotira va «unutish egri chizigʻi» haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "audio": {
        "cast": {
         "Elif Hoca": "f"
@@ -5050,7 +5050,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "Okuma Alışkanlığı Nasıl Kazanılır?",
       "text": "Okuma alışkanlığı, çocuklukta kazanıldığında hayat boyu (1) ___ bir hazinedir. Araştırmalar, evde kitap okunan ailelerde büyüyen çocukların kelime dağarcığının daha geniş olduğunu gösteriyor. Ancak bu alışkanlığı kazandırmak için çocuğa kitabı bir (2) ___ gibi sunmamak gerekir. «Bu kitabı bitirmeden tablet yok» gibi cümleler, okumayı bir cezaya dönüştürür.\n\nUzmanlara göre en etkili yöntem, çocuğun ilgi alanına uygun kitaplar seçmektir. Dinozorları seven bir çocuk, önce dinozor ansiklopedilerine, sonra da bilim kurgu (3) ___ yönelebilir. Kütüphaneye birlikte gitmek ve kitabı çocuğun kendisinin seçmesine izin vermek de merakı artırır.\n\nEbeveynlerin örnek olması da en az bu kadar önemlidir. Elinden telefonu düşürmeyen bir annenin ya da babanın çocuğuna «kitap oku» demesi pek (4) ___ değildir. Akşamları ailece yarım saatlik bir okuma zamanı belirlemek, zamanla herkes için keyifli bir (5) ___ hâline gelebilir.\n\nSon olarak, okumanın yalnızca kâğıt kitaplarla sınırlı olmadığını unutmamak gerekir. Sesli kitaplar ve çocuk dergileri de okuma sevgisini (6) ___ araçlardır. Önemli olan, çocuğun okumayı bir zorunluluk değil, bir keyif olarak görmesidir.",
       "o": [
@@ -5100,7 +5100,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Gün boyu bilgisayar başında çalışıyorum; akşamları ellerimle bir şey üretip kafamı dağıtmak istiyorum.",
        "Oğlum on yaşında; oyun oynamak yerine bilgisayarda kendi oyununu yazmayı hayal ediyor.",
@@ -5160,7 +5160,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Geleceğin Okulu",
       "o": [
        "Sınıfın Fiziksel Yapısı Değişiyor",
@@ -5220,7 +5220,7 @@ var MOCK = {
        "Yanlış",
        "Verilmemiş"
       ],
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "İki Dilli Büyümek",
       "text": "Dünya nüfusunun yarısından fazlasının günlük hayatında birden fazla dil kullandığı tahmin ediliyor. Buna rağmen uzun yıllar boyunca iki dilli büyümenin çocukların gelişimini olumsuz etkilediği düşünüldü. Yirminci yüzyılın başlarında yapılan bazı araştırmalar, iki dilli çocukların zekâ testlerinde daha düşük puanlar aldığını ileri sürüyordu. Ancak sonraki yıllarda bu çalışmaların ciddi yöntem hataları içerdiği anlaşıldı: testler çocukların iyi bilmediği dilde yapılmış, ailelerin ekonomik durumu ise hiç hesaba katılmamıştı.\n\n1960’lardan itibaren yürütülen daha dikkatli araştırmalar, tablonun tam tersini çizdi. İki dilli çocukların özellikle dikkati yönetme ve görevler arasında geçiş yapma konusunda tek dilli akranlarından daha başarılı olduğu gözlemlendi. Bilim insanları bunu, iki dilli beynin sürekli olarak bir dili etkinleştirip diğerini bastırmak zorunda kalmasıyla açıklıyor. Bu durum, beyin için bir tür günlük egzersiz işlevi görüyor.\n\nBununla birlikte iki dilliliğin bazı zorlukları da yok değil. İki dilli çocukların her bir dildeki kelime dağarcığı, ilk yıllarda tek dilli akranlarınınkinden biraz daha dar olabiliyor. Ne var ki iki dildeki kelimeler birlikte sayıldığında aradaki fark ortadan kalkıyor. Çocukların bir cümlede iki dili karıştırması da ailelerin sık sık endişelendiği bir konu. Uzmanlar, bunun bir karışıklık belirtisi değil, iki dili esnek biçimde kullanabilmenin doğal bir göstergesi olduğunu belirtiyor.\n\nPeki aileler ne yapmalı? Araştırmacılar en önemli etkenin, çocuğun her iki dille de yeterince ve anlamlı biçimde karşılaşması olduğunu vurguluyor. Bazı aileler «bir ebeveyn, bir dil» yöntemini uyguluyor: anne bir dilde, baba diğer dilde konuşuyor. Bu yöntem işe yarayabilir, ancak tek doğru yol değildir. Asıl belirleyici olan, dilin oyunlarda, masallarda ve günlük sohbetlerde canlı tutulmasıdır. Çocuğun ikinci dili yalnızca ödev yaparken duyması, o dili sevmesini zorlaştırır.",
       "qs": [
@@ -5306,7 +5306,7 @@ var MOCK = {
        "D",
        "E"
       ],
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Üniversitenin Geleceği: Diploma mı, Beceri mi?",
       "text": "A) Yüzyıllar boyunca üniversite diploması, bireyin belirli bir bilgi birikimine sahip olduğunu kanıtlayan en güvenilir belge olarak kabul edildi. Ne var ki son yıllarda bazı büyük teknoloji şirketlerinin işe alımda diploma şartını kaldırması, bu kabulün sarsıldığını gösteriyor. Söz konusu şirketler, adayın hangi okuldan mezun olduğundan çok, gerçek bir problemi nasıl çözdüğüne bakmayı tercih ettiklerini açıklıyor.\n\nB) Bu eğilimin arkasında, bilginin yarı ömrünün giderek kısalması yatıyor. Dört yıllık bir lisans programının ilk yılında öğretilen bazı teknik bilgilerin, öğrenci mezun olduğunda çoktan güncelliğini yitirmiş olması artık şaşırtıcı değil. Bu durum, belirli bir alanda kısa sürede yetkinlik kazandıran sertifika programlarının ve mikro yeterlilik belgelerinin hızla yaygınlaşmasına yol açtı.\n\nC) Ancak üniversitenin işlevini yalnızca mesleki beceri kazandırmaya indirgemek, kurumun tarihsel misyonunu gözden kaçırmak anlamına gelir. Üniversite; eleştirel düşünmenin, farklı disiplinlerin bir araya geldiği tartışmaların ve kısa vadeli ekonomik getirisi olmayan temel araştırmaların yapıldığı ender mekânlardan biridir. Bugün kullandığımız pek çok teknolojinin kökeninde, ilk yapıldığında hiçbir pratik amacı olmayan akademik çalışmalar bulunmaktadır.\n\nD) Öte yandan üniversitelerin değişime direnmesi de kendi meşruiyetini tehdit ediyor. Eleştirmenler, pek çok programın müfredatının on yıllardır neredeyse hiç değişmediğini, öğrencilerin ise yüksek harçlar ödeyerek iş piyasasında karşılığı belirsiz bir diploma aldığını vurguluyor. Özellikle öğrenim kredisi borcunun genç kuşakların omzunda ağır bir yük hâline geldiği ülkelerde, üniversitenin bir yatırım olarak mantıklı olup olmadığı yüksek sesle sorgulanıyor.\n\nE) Muhtemel gelecek, bu iki ucun bir sentezi olacak gibi görünüyor. Bazı üniversiteler, lisans eğitimini sabit bir dört yıllık süreç olmaktan çıkarıp hayat boyu dönülebilen modüler bir yapıya dönüştürmeye başladı. Bu modelde mezunlar, meslek hayatları boyunca belirli aralıklarla kampüse dönerek kısa programlarla bilgilerini güncelliyor. Böylece üniversite, gençliğin birkaç yılını geçirdiği bir durak olmaktan çıkıp ömür boyu süren bir öğrenme ortaklığına dönüşüyor.",
       "qs": [
@@ -5373,7 +5373,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Doʻstingiz Selin ham shu kursga yozilmoqchi. Unga xat yozib, kurs haqidagi tajribangizni aytib bering: nima yoqdi, nima yoqmadi va unga nima maslahat berasiz (taxminan 50 soʻz).",
+      "d": "Shu kursga yozilmoqchi boʻlgan doʻstingiz Selin’ga xat yozing: nima yoqdi, nima yoqmadi, qanday maslahat berasiz.",
       "tr": "Arkadaşınız Selin de bu kursa yazılmayı düşünüyor. Ona bir mektup yazarak kursla ilgili deneyiminizi anlatınız. Beğendiğiniz ve beğenmediğiniz noktaları belirtiniz ve ona bir tavsiyede bulununuz.",
       "m": "Selam Selin! Nasılsın? BilgiYolu’ndaki İspanyolca kursunu sonunda bitirdim. Öğretmenimiz çok sabırlıydı ve dersler gerçekten eğlenceliydi. Ama canlı derslerde bağlantı sık sık kesildi, ödevlerime de bazen iki hafta sonra cevap geldi. Yine de temel konuşmayı öğrendim ve çok eğlendim. Bence kursa yazıl, ama kayıttan önce teknik desteği sor. Görüşürüz, sevgiler!",
       "need": [
@@ -5406,7 +5406,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Oʻquvchilar xizmati jamoasiga rasmiy xat yozing: kursning qaysi tomonlari yoqqanini, qanday muammolar boʻlganini aytib, kursni yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "d": "Oʻquvchilar xizmati jamoasiga rasmiy xat yozing: kursning qaysi tomonlari yoqqanini, qanday muammolar boʻlganini aytib, takliflar bering.",
       "tr": "Öğrenci hizmetleri ekibine bir mektup yazınız. Kursun beğendiğiniz yönlerini ve karşılaştığınız sorunları anlatınız; kursun nasıl geliştirilebileceğine dair önerilerde bulununuz.",
       "m": "Sayın BilgiYolu Öğrenci Hizmetleri Ekibi,\n\nE-postanız için teşekkür ederim. ‘Temel İspanyolca’ kursuyla ilgili görüşlerimi memnuniyetle paylaşmak isterim.\n\nÖncelikle öğretmenimizin anlatımı çok açıktı ve ders materyalleri oldukça faydalıydı. Haftalık konuşma pratikleri sayesinde kısa sürede temel diyalogları kurabilir hâle geldim. Ders notlarının her dersten sonra sisteme yüklenmesi de tekrar yapmamı kolaylaştırdı.\n\nNe yazık ki canlı derslerde sık sık bağlantı sorunu yaşadık. Bazı derslerde görüntü donduğu için konuyu takip edemedim. Ayrıca ödevlerime ancak iki hafta sonra geri bildirim aldım; bu da hatalarımı zamanında düzeltmemi zorlaştırdı.\n\nBu nedenle canlı dersler için daha güçlü bir platform kullanılmasını ve derslerin kaydının öğrencilerle paylaşılmasını öneriyorum. Ödevlere en geç üç gün içinde dönüş yapılması da öğrencilerin motivasyonunu artıracaktır. Ayrıca teknik bir sorun yaşandığında öğrencilerin hızlıca ulaşabileceği bir destek hattı oluşturulabilir.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nDeniz Kaya",
       "need": [
@@ -5442,7 +5442,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Taʼlim haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Onlayn taʼlim yuzma-yuz taʼlim oʻrnini bosa oladimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Onlayn taʼlim yuzma-yuz taʼlim oʻrnini bosa oladimi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Eğitimin geleceğini ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Çevrim içi eğitim, yüz yüze eğitimin yerini alabilir mi?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Ekran mı, sınıf mı?\n\nMerhaba arkadaşlar! Geçen yıl hem çevrim içi hem de yüz yüze kurslara katıldım, bu yüzden bu tartışmaya ben de katılmak istiyorum.\n\nBence çevrim içi eğitim çok değerli, ancak yüz yüze eğitimin yerini tamamen alamaz. Elbette çevrim içi derslerin önemli avantajları var. Örneğin küçük bir kasabada yaşayan biri, büyük şehirdeki en iyi öğretmenlerin derslerine evinden katılabiliyor. Ayrıca kayıtlı dersleri istediğimiz zaman tekrar izleyebiliyoruz; bu da çalışan insanlar için büyük bir kolaylık. Üstelik yol masrafı ve zaman kaybı da ortadan kalkıyor.\n\nÖte yandan öğrenme yalnızca bilgi almak değildir. Sınıfta arkadaşlarımızla tartışıyor, birlikte proje hazırlıyor ve öğretmenin yüz ifadesinden bile bir şeyler öğreniyoruz. Ekran başında ise dikkat çok kolay dağılıyor. Benim çevrim içi kursumda katılımcıların yarısı kameralarını hiç açmadı ve derse ilgileri giderek azaldı. Özellikle küçük çocukların sosyal becerilerini geliştirmesi için okul ortamı vazgeçilmezdir. Laboratuvar deneyleri, spor ve sanat dersleri de ekran başında aynı verimle yapılamaz.\n\nSonuç olarak en doğru yol, iki yöntemi akıllıca birleştirmektir. Teorik konular çevrim içi öğrenilebilir, uygulama ve tartışmalar ise sınıfta yapılabilir. Böylece hem esneklikten hem de birlikte öğrenmenin sıcaklığından vazgeçmemiş oluruz.\n\nSiz ne düşünüyorsunuz? Deneyimlerinizi yorumlarda paylaşır mısınız?",
       "need": [
@@ -5481,7 +5481,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Okulda en sevdiğiniz ders hangisiydi? Neden?",
@@ -5509,7 +5509,7 @@ var MOCK = {
        "sinifders"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -5538,7 +5538,7 @@ var MOCK = {
        "mezuniyet"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -5557,7 +5557,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Ev ödevleri kaldırılmalı mı?»",
@@ -5590,7 +5590,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -5770,7 +5770,7 @@ var MOCK = {
        "Doğru",
        "Yanlış"
       ],
-      "d": "Kasalxonadagi sunʼiy intellekt tizimi haqidagi yangilikni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "audio": {
        "cast": {
         "Spiker": "f"
@@ -5851,7 +5851,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Toʻrt kishining sunʼiy intellekt bilan bogʻliq tajribasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Yapay zekâ sayesinde kazanılan zaman",
        "Makineye fazla güvenmenin bedeli",
@@ -5923,7 +5923,7 @@ var MOCK = {
        "G",
        "H"
       ],
-      "d": "Texnologiya yarmarkasidagi yoʻl tushuntirishini tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "map": {
        "w": 370,
        "h": 200,
@@ -6094,7 +6094,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Öğretmen ödevden neden şüphelenmiştir?",
@@ -6261,7 +6261,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "Sunʼiy intellektdagi xolislik muammosi haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "audio": {
        "cast": {
         "Mehmet Bey": "m"
@@ -6381,7 +6381,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "Akıllı Asistanlar Hayatımızda",
       "text": "Birkaç yıl öncesine kadar bilim kurgu filmlerinde gördüğümüz sesli asistanlar, bugün pek çok evin (1) ___ bir parçası oldu. Mutfakta yemek yaparken tarif sormak, sabah alarmı kurmak ya da en sevdiğimiz şarkıyı çaldırmak için artık bir düğmeye (2) ___ bile gerek yok.\n\nBu asistanlar, söylediklerimizi anlamak için büyük miktarda veriyle (3) ___ yapay zekâ modellerini kullanıyor. Ne kadar çok kullanırsak alışkanlıklarımızı o kadar iyi öğreniyorlar. Örneğin her sabah aynı saatte haberleri dinleyen birine, bir süre sonra haber bültenini kendiliğinden önerebiliyorlar.\n\nAncak bu kolaylığın bir (4) ___ de var. Asistanların bizi duyabilmesi için sürekli dinleme modunda olması, pek çok kişide gizlilik kaygısı yaratıyor. Uzmanlar, ses kayıtlarının saklanıp saklanmadığını cihazın ayarlarından düzenli olarak (5) ___ öneriyor.\n\nYaşlılar ve görme engelliler için ise sesli asistanlar gerçek bir (6) ___ niteliği taşıyor. İlaç saatlerini hatırlatan, telefonla arama yapan ve gazete haberlerini okuyan bir asistan, onların hayatını önemli ölçüde kolaylaştırıyor.",
       "o": [
@@ -6431,7 +6431,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Bilgisayarım çöktü ve içinde tezimin tek kopyası vardı; ne yapacağımı bilmiyorum.",
        "Gün boyu ekrana bakmaktan gözlerim ve zihnim yoruldu; birkaç gün her şeyden uzaklaşmak istiyorum.",
@@ -6491,7 +6491,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Yapay Zekâ Gündelik Hayatı Nasıl Değiştiriyor?",
       "o": [
        "Sağlıkta Erken Teşhis",
@@ -6551,7 +6551,7 @@ var MOCK = {
        "Yanlış",
        "Verilmemiş"
       ],
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Gerçek ile Sahtenin Sınırında",
       "text": "Birkaç yıl öncesine kadar bir videoyu kanıt olarak gösterdiğimizde tartışma genellikle sona ererdi. Bugün ise durum değişti. «Derin sahte» olarak adlandırılan teknoloji sayesinde, bir kişinin yüzünü ve sesini taklit eden videolar birkaç saat içinde, üstelik çoğu zaman ücretsiz uygulamalarla üretilebiliyor.\n\nBu teknolojinin her kullanımı kötü niyetli değil. Sinema endüstrisi, yaşlı oyuncuları gençleştirmek ya da farklı dillerdeki dublajlarda dudak hareketlerini sese uydurmak için benzer yöntemlerden yararlanıyor. Bazı müzeler de tarihî kişilikleri «konuşturarak» ziyaretçilerin ilgisini çekmeye çalışıyor.\n\nNe var ki asıl tehlike, bu araçların aldatmak için kullanılması. Ünlü kişileri hiç söylemedikleri sözleri söylüyormuş gibi gösteren videolar sosyal medyada hızla yayılıyor. Araştırmalar, yanlış haberlerin doğru haberlere göre çok daha hızlı paylaşıldığını, yalanlamaların ise aynı kitleye çoğu zaman hiç ulaşmadığını ortaya koyuyor. Dolandırıcılar da bir şirket yöneticisinin sesini taklit ederek çalışanlardan para transferi yapmalarını isteyebiliyor.\n\nPeki sahte bir videoyu nasıl anlayabiliriz? Uzmanlar, göz kırpma sıklığındaki doğal olmayan değişiklikleri, yüz ile boyun arasındaki renk farklarını ve ses ile dudak hareketleri arasındaki küçük uyumsuzlukları dikkate almayı öneriyor. Ancak teknoloji geliştikçe bu ipuçları da giderek azalıyor. Bu nedenle en güvenilir yöntem, şaşırtıcı bir içerikle karşılaştığımızda önce kaynağını sorgulamak ve haberi güvenilir yayın kuruluşlarından doğrulamaktır. Bazı ülkeler, yapay zekâyla üretilen içeriklerin açıkça etiketlenmesini zorunlu kılan yasalar hazırlıyor.",
       "qs": [
@@ -6637,7 +6637,7 @@ var MOCK = {
        "D",
        "E"
       ],
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Yapay Zekâyı Yönetmek",
       "text": "A) Yapay zekâ teknolojilerinin baş döndürücü bir hızla gelişmesi, hükümetleri zor bir ikilemle karşı karşıya bırakıyor. Erken ve katı bir düzenleme yeniliği boğabilir; geç kalınmış bir düzenleme ise toplumu, etkileri henüz tam anlaşılmamış sistemlerin insafına terk edebilir. Teknoloji tarihinde bu gerilimin pek çok örneği vardır, ancak hiçbirinde değişimin hızı bu denli yüksek olmamıştır.\n\nB) Bazı ülkelerin benimsediği risk temelli yaklaşım, yapay zekâ uygulamalarını yol açabilecekleri zararın büyüklüğüne göre sınıflandırmayı öneriyor. Buna göre bir film öneri sistemi ile kredi başvurularını değerlendiren ya da hastalara teşhis koyan bir sistem aynı kurallara tabi tutulmuyor. Yüksek riskli kabul edilen uygulamalar için şeffaflık, insan denetimi ve düzenli bağımsız denetimler zorunlu hâle getiriliyor.\n\nC) Eleştirmenler ise bu yaklaşımın uygulamada sanıldığı kadar kolay olmadığını vurguluyor. Aynı yazılım farklı bağlamlarda bambaşka riskler taşıyabiliyor: bir metin üretme aracı ödev hazırlamak için zararsız görünürken, sahte haber üretmek için kullanıldığında ciddi bir tehdit hâline geliyor. Ayrıca düzenlemelerin getirdiği yüksek uyum maliyetlerinin büyük şirketlere avantaj sağlayıp küçük girişimleri piyasadan silebileceği kaygısı dile getiriliyor.\n\nD) Sorunun bir başka boyutu, teknolojinin sınır tanımamasıdır. Bir ülkede yasaklanan bir uygulama, başka bir ülkedeki sunucular üzerinden kolayca erişilebilir durumda kalabiliyor. Bu nedenle pek çok uzman, iklim değişikliğiyle mücadelede olduğu gibi, yapay zekâ alanında da uluslararası iş birliği olmadan kalıcı bir çözüm bulunamayacağını savunuyor. Ancak ülkelerin ekonomik çıkarlarının farklılığı, ortak kurallar üzerinde uzlaşmayı güçleştiriyor.\n\nE) Belki de en önemli soru, düzenlemenin kimin sesini yansıtacağıdır. Teknik konuların karmaşıklığı, karar süreçlerinin büyük ölçüde mühendislerin ve şirket temsilcilerinin elinde kalmasına yol açabiliyor. Oysa yapay zekânın etkilerini en çok hissedecek olan öğretmenler, sağlık çalışanları, sanatçılar ve sıradan yurttaşlar da bu tartışmanın tarafıdır. Demokratik bir denetim, ancak toplumun farklı kesimlerinin sürece anlamlı biçimde katılmasıyla mümkün olabilir.",
       "qs": [
@@ -6704,7 +6704,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Doʻstingiz Kerem’ga xat yozib, virtual yordamchidan foydalanish tajribangizni aytib bering: nimasi foydali boʻldi, nimasi yoqmadi (taxminan 50 soʻz).",
+      "d": "Doʻstingiz Kerem’ga xat yozing: virtual yordamchi haqida — nimasi foydali boʻldi, nimasi yoqmadi.",
       "tr": "Arkadaşınız Kerem’e bu sanal asistanı kullanma deneyiminizi anlatan bir mektup yazınız. Neleri yararlı bulduğunuzu ve neleri beğenmediğinizi belirtiniz.",
       "m": "Merhaba Kerem! Belediyenin yeni sanal asistanını denedim. Gece yarısı su arızasını bildirmek çok kolaydı, vergimi de birkaç dakikada ödedim. Ama otoparkla ilgili bir soru sorduğumda beni hiç anlamadı ve bir çalışana da bağlamadı. Yine de basit işler için harika. Sen de bir dene, bence işine yarar. Görüşürüz!",
       "need": [
@@ -6737,7 +6737,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Axborot texnologiyalari boshqarmasiga rasmiy xat yozing: virtual yordamchining foydali tomonlarini, duch kelgan muammolaringizni aytib, uni yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "d": "Axborot texnologiyalari boshqarmasiga rasmiy xat yozing: yordamchining foydali tomonlari, muammolar va takliflaringiz.",
       "tr": "Bilgi İşlem Müdürlüğüne bir mektup yazınız. Asistanın yararlı bulduğunuz yönlerini ve karşılaştığınız sorunları anlatınız; asistanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
       "m": "Sayın Bilgi İşlem Müdürlüğü,\n\nE-postanız için teşekkür ederim. ‘Akıllı Belediye’ sanal asistanıyla ilgili deneyimlerimi paylaşmak isterim.\n\nÖncelikle asistanın yirmi dört saat hizmet vermesi çok yararlı. Geçen hafta gece yarısı sokağımızdaki su arızasını birkaç dakika içinde bildirebildim. Vergi ödeme işlemi de oldukça hızlı ve anlaşılırdı. Ayrıca ödeme sonrasında makbuzun e-posta adresime hemen gönderilmesi çok pratikti.\n\nNe yazık ki daha ayrıntılı sorularda ciddi sorunlar yaşadım. Mahallemizdeki otopark düzenlemesiyle ilgili sorumu asistan üç kez yanlış anladı ve her seferinde aynı genel cevabı verdi. Üstelik beni bir çalışana yönlendirme seçeneği de sunmadı.\n\nBu nedenle asistanın anlayamadığı sorularda vatandaşları otomatik olarak bir belediye çalışanına bağlamasını öneriyorum. Ayrıca sık sorulan sorular listesinin güncellenmesi ve asistanın yaşlılar için sesli kullanım seçeneği sunması da faydalı olacaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nAli Demir",
       "need": [
@@ -6773,7 +6773,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Texnologiya haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Sunʼiy intellekt hayotimizni osonlashtiryaptimi yoki yangi muammolar keltirib chiqaryaptimi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Sunʼiy intellekt hayotimizni osonlashtiryaptimi yoki yangi muammolar keltirib chiqaryaptimi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Teknolojiyi ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Yapay zekâ hayatımızı kolaylaştırıyor mu, yoksa yeni sorunlar mı yaratıyor?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Yardımcı mı, yeni bir dert mi?\n\nMerhaba arkadaşlar! Yapay zekâyı her gün işimde kullanan biri olarak bu konudaki düşüncelerimi paylaşmak istiyorum.\n\nBence yapay zekâ hayatımızı büyük ölçüde kolaylaştırıyor. Örneğin ben bir pazarlama şirketinde çalışıyorum ve eskiden saatlerimi alan rapor özetlerini artık birkaç dakikada hazırlayabiliyorum. Annem de telefonundaki çeviri uygulaması sayesinde yurt dışındaki torunuyla rahatça konuşabiliyor. Üstelik doktorlar bazı hastalıkları yapay zekâ desteğiyle çok daha erken teşhis edebiliyor. Navigasyon uygulamaları da trafikte kaybettiğimiz zamanı her gün azaltıyor.\n\nÖte yandan bu teknolojinin yarattığı sorunları da görmezden gelemeyiz. Sohbet robotları bazen tamamen uydurma bilgileri büyük bir özgüvenle sunabiliyor. Geçen ay bir arkadaşım ödevinde böyle bir bilgi kullandığı için düşük not aldı. Ayrıca kişisel verilerimizin nasıl toplandığı ve kimlerle paylaşıldığı da belirsiz. Bazı meslek gruplarının işini kaybetme korkusu da oldukça haklı bir kaygı. Özellikle çeviri ve müşteri hizmetleri gibi alanlarda bu değişim şimdiden hissediliyor.\n\nSonuç olarak yapay zekâ kendi başına ne iyi ne de kötü; her şey onu nasıl kullandığımıza bağlı. Bilgiyi kontrol etmeyi bilen bilinçli kullanıcılar ve adil yasalar olursa, faydaları zararlarından çok daha fazla olacaktır. Bu yüzden okullarda da yapay zekâ okuryazarlığı öğretilmeli.\n\nSiz ne düşünüyorsunuz? Yorumlarda deneyimlerinizi paylaşır mısınız?",
       "need": [
@@ -6812,7 +6812,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Günlük hayatınızda hangi teknolojik cihazları kullanıyorsunuz?",
@@ -6840,7 +6840,7 @@ var MOCK = {
        "insangarson"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -6869,7 +6869,7 @@ var MOCK = {
        "yzdoktor"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -6888,7 +6888,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Okullarda yapay zekâ kullanımı serbest bırakılmalı mı?»",
@@ -6921,7 +6921,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -7101,7 +7101,7 @@ var MOCK = {
        "Doğru",
        "Yanlış"
       ],
-      "d": "Masofadan ishlash haqidagi tadqiqot yangiligini tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "audio": {
        "cast": {
         "Spiker": "f"
@@ -7178,7 +7178,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Kasbini oʻzgartirgan toʻrt kishining hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Hobiyi mesleğe dönüştürmek",
        "Yaşın yeni bir başlangıca engel olmaması",
@@ -7250,7 +7250,7 @@ var MOCK = {
        "G",
        "H"
       ],
-      "d": "Umumiy ish maydoni (kovorking) boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "map": {
        "w": 370,
        "h": 200,
@@ -7419,7 +7419,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Jasur Bey bir şirkette çalışmak istemesinin nedeni olarak ne söylüyor?",
@@ -7586,7 +7586,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "Texnologiya va bandlik haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "audio": {
        "cast": {
         "Murat Bey": "m"
@@ -7702,7 +7702,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "Evden Çalışmanın Altın Kuralları",
       "text": "Son yıllarda milyonlarca insan, mutfak masasını bir anda bir (1) ___ dönüştürmek zorunda kaldı. Bugün uzaktan çalışma pek çok sektörde kalıcı hâle geldi; ancak evden verimli çalışmak sanıldığı kadar kolay değil.\n\nUzmanların ilk önerisi, evde yalnızca çalışmaya (2) ___ bir köşe oluşturmak. Yatakta dizüstü bilgisayarla çalışmak hem duruşumuzu bozuyor hem de beynimizin dinlenme ile çalışma alanlarını birbirinden ayırmasını zorlaştırıyor.\n\nİkinci kural, ofisteymiş gibi düzenli bir (3) ___ uymak. Sabah belirli bir saatte işe başlamak ve akşam bilgisayarı kapatmak, işin bütün güne yayılmasını önlüyor. Bazı çalışanlar, mesaiye başlamadan önce kısa bir yürüyüş yaparak «işe gitme» hissini (4) ___ çalışıyor.\n\nÜçüncü kural iletişimle ilgili. Ofiste bir arkadaşımızın masasına gidip sorabileceğimiz küçük bir soru, uzaktan çalışırken saatlerce (5) ___ bir yazışmaya dönüşebiliyor. Bu nedenle ekiplerin hangi konuda hangi kanalı kullanacağını önceden belirlemesi gerekiyor.\n\nSon olarak yalnızlık meselesini (6) ___ gerek. Haftada en az bir kez meslektaşlarla yüz yüze buluşmak ya da ortak çalışma alanlarında çalışmak, motivasyonu canlı tutmanın en etkili yollarından biri.",
       "o": [
@@ -7752,7 +7752,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Otuz yıl bankacılık yaptım, şimdi emekliyim; birikimimi gençlere aktarmak istiyorum.",
        "Kendi kafemi açmak istiyorum; işletme ruhsatı için neler yapmam gerektiğini öğrenmek istiyorum.",
@@ -7812,7 +7812,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Geleceğin İş Dünyası",
       "o": [
        "Dört Günlük Çalışma Haftası Deneyleri",
@@ -7872,7 +7872,7 @@ var MOCK = {
        "Yanlış",
        "Verilmemiş"
       ],
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Yumuşak Beceriler",
       "text": "İş ilanlarına göz attığınızda, teknik bilgilerin yanında giderek daha sık rastlanan bazı ifadeler dikkat çekiyor: iletişim becerisi, ekip çalışmasına yatkınlık, problem çözme yeteneği… «Yumuşak beceriler» olarak adlandırılan bu özellikler, uzun yıllar boyunca diploma ve sertifikaların gölgesinde kalmıştı. Bugün ise pek çok işveren, işe alımda bunları teknik bilgi kadar, hatta ondan daha fazla önemsiyor.\n\nBunun başlıca nedeni, teknik bilgilerin hızla eskimesi. Bir yazılım dilini ya da bir muhasebe programını öğrenmek birkaç ay sürebilir; ancak öfkeli bir müşteriyi yatıştırmak, farklı görüşteki meslektaşlarla uzlaşmak ya da belirsiz bir durumda karar verebilmek yıllar içinde gelişen becerilerdir. İşverenler, teknik eksiklikleri eğitimle kapatabileceklerini, ancak kişilik özelliklerini değiştirmenin çok daha zor olduğunu düşünüyor.\n\nNe var ki yumuşak becerileri ölçmek kolay değil. Bir adayın özgeçmişine «iletişimi güçlüdür» diye yazması hiçbir şey kanıtlamıyor. Bu nedenle şirketler, adayları gerçek iş durumlarını canlandıran grup görevlerine katmaya, onlara geçmişte karşılaştıkları zorlukları ve bunları nasıl aştıklarını sormaya başladı. Bazı işverenler ise adayların gönüllü çalışmalarını ve takım sporlarındaki deneyimlerini de değerlendirmeye alıyor.\n\nİyi haber şu ki yumuşak beceriler doğuştan gelen yetenekler değildir; geliştirilebilirler. Uzmanlar bunun için kitaplardan çok deneyimin önemli olduğunu vurguluyor. Bir öğrenci kulübünde görev almak, yarı zamanlı bir işte müşterilerle çalışmak ya da bir topluluk önünde konuşma yapmak, insanı bu becerilere hazırlayan en etkili yollar arasında sayılıyor.",
       "qs": [
@@ -7958,7 +7958,7 @@ var MOCK = {
        "D",
        "E"
       ],
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Girişimcilik Efsanesi ve Gerçekler",
       "text": "A) Garajda doğan teknoloji devlerinin hikâyeleri, girişimciliği popüler kültürde neredeyse romantik bir maceraya dönüştürdü. Okulu bırakıp birkaç arkadaşıyla dünyayı değiştiren genç dâhi imgesi, sayısız filme, kitaba ve konferans konuşmasına ilham verdi. Ne var ki bu anlatı, istatistiklerin ortaya koyduğu çok daha sıradan bir gerçeği gölgede bırakıyor.\n\nB) Araştırmalar, yeni kurulan şirketlerin önemli bir bölümünün ilk beş yıl içinde kapandığını gösteriyor. Üstelik başarılı girişimcilerin ortalama yaşı, sanılanın aksine yirmili yaşlar değil, kırklı yaşların ortasıdır. Sektör deneyimi, geniş bir mesleki ilişki ağı ve belirli bir birikim, genç yaşın getirdiği enerjiden çok daha belirleyici görünüyor.\n\nC) Başarısızlığın kültürel algısı da ülkeden ülkeye büyük farklılık gösteriyor. Bazı toplumlarda batan bir şirket, kurucusu için silinmesi güç bir leke olarak görülürken, başka toplumlarda değerli bir öğrenme deneyimi olarak kabul ediliyor. Hatta bazı yatırımcılar, daha önce bir girişimi başarısızlıkla sonuçlanmış kurucuları, hatalarından ders çıkarmış oldukları gerekçesiyle tercih ediyor.\n\nD) Girişimcilik anlatısının bir başka eksik yanı, başarının bireysel dehaya indirgenmesidir. Oysa pek çok başarılı girişimin arkasında, kamu kaynaklarıyla desteklenen üniversite araştırmaları, devletin kurduğu altyapı ve uzun yıllar boyunca biriken kolektif bilgi bulunuyor. İnterneti ya da konum belirleme sistemlerini kullanan sayısız şirket, aslında kamu yatırımlarının meyvelerini topluyor.\n\nE) Bütün bunlar girişimciliğin değersiz olduğu anlamına gelmiyor. Aksine, yeni fikirlerin hayata geçirilmesi ekonomik dinamizmin vazgeçilmez bir koşulu. Ancak sağlıklı bir girişimcilik ekosistemi efsanelere değil; risk almayı makul kılan sosyal güvenlik ağlarına, erişilebilir finansmana ve başarısızlığı damgalamayan bir kültüre dayanmalıdır.",
       "qs": [
@@ -8025,7 +8025,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Doʻstingiz Emre’ga xat yozib, aralash ish modeli haqidagi tajribangizni aytib bering: nimadan mamnunsiz va nima qiyin boʻldi (taxminan 50 soʻz).",
+      "d": "Doʻstingiz Emre’ga xat yozing: aralash ish modeli haqida — nimadan mamnunsiz va nima qiyin boʻldi.",
       "tr": "Arkadaşınız Emre’ye karma çalışma modeliyle ilgili deneyiminizi anlatan bir mektup yazınız. Nelerden memnun kaldığınızı ve nelerin sizi zorladığını belirtiniz.",
       "m": "Merhaba Emre! Nasılsın? Bizim şirkette üç aydır haftada iki gün evden çalışıyoruz. Trafiğe girmediğim için sabahları çok rahatım ve daha çok uyuyabiliyorum. Ama evde çocuklar varken dikkatimi toplamak zor oluyor, akşamları da e-postalara bakıyorum. Yine de bu düzenden memnunum. Sen nasıl çalışıyorsun? Bir gün buluşup konuşalım. Görüşürüz!",
       "need": [
@@ -8058,7 +8058,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Kadrlar boʻlimiga rasmiy xat yozing: aralash modelning ijobiy tomonlarini, duch kelgan qiyinchiliklaringizni aytib, ish tartibini yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "d": "Kadrlar boʻlimiga rasmiy xat yozing: aralash modelning yaxshi tomonlari, qiyinchiliklar va takliflaringiz.",
       "tr": "İnsan Kaynakları Müdürlüğüne bir mektup yazınız. Karma modelin olumlu yönlerini ve karşılaştığınız zorlukları anlatınız; çalışma düzeninin nasıl iyileştirilebileceğine dair önerilerde bulununuz.",
       "m": "Sayın İnsan Kaynakları Müdürlüğü,\n\nKarma çalışma modeliyle ilgili görüşlerimi sorduğunuz için teşekkür ederim.\n\nÖncelikle evden çalıştığım günlerde yola harcadığım iki saati kazanıyorum ve bu sayede raporlarımı çok daha dikkatli hazırlayabiliyorum. Ofiste geçirdiğim günler ise ekip arkadaşlarımla fikir alışverişi yapmak için oldukça verimli geçiyor. Ayrıca bu düzen sayesinde iş ve aile hayatımı daha dengeli bir şekilde planlayabiliyorum.\n\nBununla birlikte bazı zorluklar yaşadım. Ekibimizin her üyesi farklı günlerde ofise geldiği için bazen bütün haftayı kimseyle yüz yüze görüşmeden geçiriyorum. Ayrıca evden çalıştığım günlerde akşam saatlerinde de sık sık iş e-postaları alıyorum. Bu durum zaman zaman dinlenmemi zorlaştırıyor.\n\nBu nedenle her ekibin aynı günlerde ofise gelmesini öneriyorum. Böylece toplantılar ofis günlerinde toplanabilir. Bunun yanı sıra mesai saatleri dışında e-posta gönderilmemesi konusunda açık bir kural konulması çalışanların motivasyonunu artıracaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nSelin Arslan",
       "need": [
@@ -8094,7 +8094,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Martaba haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Yoshlar oʻz biznesini ochishi kerakmi yoki kompaniyada ishlashi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Yoshlar oʻz biznesini ochishi kerakmi yoki kompaniyada ishlashi kerakmi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Kariyer konusunu ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Gençler kendi işini mi kurmalı, yoksa bir şirkette mi çalışmalı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Patron mu olmalı, çalışan mı?\n\nMerhaba arkadaşlar! İki yıl önce üniversiteden mezun olan biri olarak bu konuda kendi deneyimimi paylaşmak istiyorum.\n\nBence gençler kendi işini kurmadan önce birkaç yıl bir şirkette çalışmalı. Çünkü okulda öğrendiklerimiz iş hayatının ancak küçük bir kısmını oluşturuyor. Örneğin ben bir yazılım şirketinde çalışmaya başladığımda müşteriyle nasıl konuşulacağını, bütçenin nasıl yönetileceğini ve bir ekibin nasıl yönlendirileceğini deneyimli meslektaşlarımı izleyerek öğrendim. Ayrıca düzenli bir maaş, insanın birikim yapmasını ve geleceğini planlamasını kolaylaştırıyor. Bir hata yaptığınızda da bedelini tek başınıza ödemiyorsunuz.\n\nÖte yandan kendi işini kurmanın da büyük avantajları var. İnsan kendi fikrini hayata geçirdiğinde çok daha motive oluyor ve zamanını özgürce planlayabiliyor. Üniversiteden arkadaşım Deniz, mezun olur olmaz küçük bir tasarım stüdyosu açtı. İlk yıl çok zorlandı, ama şimdi beş kişiye iş veriyor. Üstelik genç yaşta risk almak daha kolay, çünkü bakmamız gereken bir aile ya da ödememiz gereken büyük borçlar genellikle henüz yok.\n\nSonuç olarak tek bir doğru cevap yok. Her şey kişinin karakterine, fikrine ve hazırlığına bağlı. Ama deneyim kazanmadan atılan adımın çok daha riskli olduğunu düşünüyorum. Önemli olan, hangi yolu seçersek seçelim öğrenmeyi bırakmamak.\n\nSiz ne düşünüyorsunuz? Kendi işini kuranlar deneyimlerini yorumlarda paylaşabilir mi?",
       "need": [
@@ -8133,7 +8133,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Şu anda ne iş yapıyorsunuz ya da hangi mesleği yapmak istiyorsunuz?",
@@ -8161,7 +8161,7 @@ var MOCK = {
        "acikofis"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -8190,7 +8190,7 @@ var MOCK = {
        "akillisera"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -8209,7 +8209,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Üniversite diploması iş bulmak için hâlâ gerekli mi?»",
@@ -8242,7 +8242,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -8422,7 +8422,7 @@ var MOCK = {
        "Doğru",
        "Yanlış"
       ],
-      "d": "Maktablardagi yangi «raqamli savodxonlik» darsi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "audio": {
        "cast": {
         "Sunucu": "f"
@@ -8499,7 +8499,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Toʻrt kishining ijtimoiy tarmoqlar bilan bogʻliq tajribasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Sosyal medyanın küçük işletmelere kazandırdıkları",
        "Uzaktaki aileyle bağ kurmanın yolu",
@@ -8571,7 +8571,7 @@ var MOCK = {
        "G",
        "H"
       ],
-      "d": "Fan va texnologiya muzeyidagi ekskursiyani tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "map": {
        "w": 370,
        "h": 200,
@@ -8738,7 +8738,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Kadını arayan kişi ondan ne istemiştir?",
@@ -8905,7 +8905,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "«Diqqat iqtisodiyoti» haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "audio": {
        "cast": {
         "Elif Hoca": "f"
@@ -9017,7 +9017,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "Güçlü Bir Şifre Nasıl Oluşturulur?",
       "text": "Hesaplarımızı korumanın ilk adımı güçlü bir şifre kullanmaktır. Ne var ki pek çok kişi hâlâ doğum tarihi ya da «123456» gibi kolayca (1) ___ şifreler seçiyor. Bilgisayar programları bu tür şifreleri saniyeler içinde çözebiliyor.\n\nUzmanlar, rastgele harf dizileri yerine birbiriyle ilgisiz birkaç kelimeden oluşan uzun bir ifade kullanmayı öneriyor. Örneğin «mavi bisiklet sabah çay içer» gibi bir ifadeyi (2) ___ kolaydır, ama kırmak çok zordur. Şifrenin uzunluğu, içerdiği özel karakterlerden daha (3) ___ bir rol oynar.\n\nBir diğer önemli kural, aynı şifreyi birden fazla hesapta kullanmamaktır. Bir sitede yaşanan veri sızıntısı, aynı şifreyle korunan bütün hesaplarınızı (4) ___ bırakabilir. Onlarca farklı şifreyi akılda tutmak elbette zor; bu yüzden şifre yöneticisi adı verilen uygulamalar giderek (5) ___ kazanıyor.\n\nSon olarak, şifre ne kadar güçlü olursa olsun, onu kimseyle paylaşmamak gerekir. Bankanızdan geldiğini (6) ___ bir mesajda şifreniz soruluyorsa, bunun bir dolandırıcılık girişimi olduğundan emin olabilirsiniz.",
       "o": [
@@ -9067,7 +9067,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Muhasebe büromuzda geçen ay bir çalışanımız sahte bir faturaya tıkladı; bunun bir daha olmasını istemiyoruz.",
        "Telefonumun ekranı kırıldı, ama garantisi hâlâ devam ediyor; yetkili servisi arıyorum.",
@@ -9127,7 +9127,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Dijital Dünyada Yaşamak",
       "o": [
        "Ekran Işığı ve Uyku Düzeni",
@@ -9187,7 +9187,7 @@ var MOCK = {
        "Yanlış",
        "Verilmemiş"
       ],
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Sosyal Medya ve Gençlerin Ruh Sağlığı",
       "text": "Son on yılda gençlerin sosyal medyada geçirdiği süre hızla artarken, aynı dönemde kaygı ve depresyon belirtileri gösteren gençlerin oranında da bir yükseliş gözlemlendi. Bu eş zamanlılık, pek çok kişiyi sosyal medyanın gençlerin ruh sağlığına zarar verdiği sonucuna götürdü. Ancak bilim insanları, iki olgunun aynı anda yaşanmasının birinin diğerine neden olduğu anlamına gelmediğini hatırlatıyor.\n\nAraştırmaların sonuçları, sanıldığından daha karmaşık bir tablo çiziyor. Sosyal medyayı ölçülü kullanan gençlerin, hiç kullanmayanlara göre kendilerini daha az yalnız hissettiğini gösteren çalışmalar da var. Asıl belirleyici olan, ne kadar süre değil, nasıl kullanıldığı gibi görünüyor. Arkadaşlarıyla aktif olarak yazışan ve içerik üreten gençler genellikle olumlu etkiler bildirirken, başkalarının paylaşımlarını saatlerce pasif biçimde izleyenlerde kıskançlık ve yetersizlik duyguları daha sık görülüyor.\n\nÖzellikle görüntüye dayalı platformlar, filtrelerle kusursuzlaştırılmış bedenler ve hayatlar sunarak gençlerin kendilerini sürekli başkalarıyla kıyaslamasına yol açıyor. Ergenlik döneminde kimlik ve öz güven henüz gelişmekteyken bu kıyaslar daha derin izler bırakabiliyor.\n\nUzmanlar yasaklardan çok bilinçlendirmeyi öneriyor. Gençlerin, gördükleri görüntülerin çoğunun düzenlenmiş olduğunu fark etmesi, kendi kullanım alışkanlıklarını gözlemlemesi ve rahatsız edici hesapları takipten çıkarabilmesi önemli. Ailelere ise çocuklarıyla ekran süresinden çok, ekranda neler yaşadıklarını konuşmaları tavsiye ediliyor.",
       "qs": [
@@ -9273,7 +9273,7 @@ var MOCK = {
        "D",
        "E"
       ],
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Gözetim Çağında Mahremiyet",
       "text": "A) «Saklayacak bir şeyim yoksa korkacak bir şeyim de yok» cümlesi, mahremiyet tartışmalarında en sık duyulan savunmalardan biridir. Bu bakış açısına göre yalnızca yasa dışı işler yapanların gözetimden çekinmesi gerekir. Ne var ki bu argüman, mahremiyeti suç saklamakla eşitleyerek onun insan onuru ve özgürlükle olan derin bağını göz ardı eder.\n\nB) Mahremiyet, bireyin kendini kime, ne ölçüde ve hangi bağlamda açacağına kendisinin karar verebilmesidir. Bir doktorla paylaştığımız bilginin işverenimizin eline geçmesi, ortada hiçbir suç olmasa bile ciddi bir hak ihlalidir. Sorun bilginin kendisi değil, bağlamından koparılarak başka amaçlarla kullanılmasıdır.\n\nC) Dijital çağda gözetim, devletlerin tekelinde olmaktan çıktı. Ücretsiz hizmet sunan pek çok şirket, kullanıcıların davranışlarını kaydederek ayrıntılı profiller oluşturuyor ve bu profilleri reklamcılara satıyor. Kullanıcıların büyük bölümü, kimsenin okumadığı uzun kullanım koşullarını onaylayarak bu sürece farkında olmadan rıza gösteriyor.\n\nD) Gözetimin belki de en sinsi etkisi, davranışlarımızı farkında olmadan değiştirmesidir. İzlendiğini bilen insanlar, yasal olsa bile tartışmalı görüşlerini dile getirmekten kaçınmaya, merak ettikleri konuları araştırmaktan çekinmeye başlar. Bu «caydırıcı etki», demokratik toplumların can damarı olan özgür düşünce ortamını sessizce aşındırır.\n\nE) Bu nedenle mahremiyetin korunması yalnızca bireysel önlemlerle sağlanamaz. Verilerin toplanmasında açık ve anlaşılır rızayı zorunlu kılan, gereğinden fazla veri toplanmasını yasaklayan ve bağımsız kurumlarca denetlenen yasal düzenlemeler gerekir. Mahremiyeti bir lüks değil, temel bir hak olarak görmek, dijital çağın en önemli sınavlarından biridir.",
       "qs": [
@@ -9340,7 +9340,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Xolangizning qizi (kuzeningiz) Aylin’ga xat yozib, bu ilova haqidagi tajribangizni aytib bering: nimasi yoqdi va qanday muammolar boʻldi (taxminan 50 soʻz).",
+      "d": "Xolangizning qizi (kuzeningiz) Aylin’ga xat yozing: bu ilova haqida — nimasi yoqdi va qanday muammolar boʻldi.",
       "tr": "Kuzeniniz Aylin’e bu uygulamayla ilgili deneyiminizi anlatan bir mektup yazınız. Neleri beğendiğinizi ve hangi sorunları yaşadığınızı belirtiniz.",
       "m": "Selam Aylin! Geçen hafta ModaNet’ten bir mont aldım. Uygulamada çok fazla seçenek var ve fiyatlar gerçekten uygun. Ama ödeme yaparken iki kez hata aldım, sonra da bana sürekli reklam e-postaları gelmeye başladı. Yine de mont çok güzel çıktı. Sen de oradan alışveriş yaparsan ödeme sırasında dikkatli ol. Sevgiler!",
       "need": [
@@ -9373,7 +9373,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Mijozlar tajribasi jamoasiga rasmiy xat yozing: ilovaning yoqqan tomonlarini, duch kelgan muammolarni aytib (shaxsiy maʼlumotlar masalasini ham), yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "d": "Mijozlar tajribasi jamoasiga rasmiy xat yozing: ilovaning yoqqan tomonlari, muammolar (shaxsiy maʼlumotlar ham) va takliflaringiz.",
       "tr": "ModaNet Müşteri Deneyimi Ekibine bir mektup yazınız. Uygulamanın beğendiğiniz yönlerini ve yaşadığınız sorunları anlatınız; uygulamanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
       "m": "Sayın ModaNet Müşteri Deneyimi Ekibi,\n\nE-postanız için teşekkür ederim. Uygulamanızla ilgili deneyimlerimi aşağıda paylaşıyorum.\n\nÖncelikle ürün çeşitliliği ve fiyatlarınız oldukça başarılı. Kargo takibinin anlık olarak yapılabilmesi de büyük bir kolaylık. Siparişim söz verilen tarihte ve özenle paketlenmiş olarak elime ulaştı.\n\nNe yazık ki son güncellemeden sonra uygulama belirgin biçimde yavaşladı. Ödeme sırasında iki kez hata aldım ve kartımdan para çekilip çekilmediğini anlamak için bankamı aramak zorunda kaldım. Daha da önemlisi, hiçbir onay vermememe rağmen her gün reklam e-postaları almaya başladım. Bu durum kişisel verilerimin nasıl kullanıldığı konusunda ciddi bir endişe yarattı.\n\nBu nedenle ödeme sisteminin acilen kontrol edilmesini ve reklam e-postaları için müşterilerden açık onay alınmasını öneriyorum. Ayrıca e-posta listesinden tek tıkla çıkılabilmesi ve güncellemelerin yayımlanmadan önce daha dikkatli test edilmesi de faydalı olacaktır. Böylece müşterilerinizin güveni de artacaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nCan Yıldız",
       "need": [
@@ -9409,7 +9409,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Ijtimoiy tarmoqlar haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Bolalarning ijtimoiy tarmoqlardan foydalanishi uchun yosh chegarasi qoʻyilishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Bolalarning ijtimoiy tarmoqlardan foydalanishi uchun yosh chegarasi qoʻyilishi kerakmi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Sosyal medyayı ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Çocukların sosyal medya kullanımı için yaş sınırı getirilmeli mi?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Kaç yaşında sosyal medya?\n\nMerhaba arkadaşlar! İki çocuk annesi bir öğretmen olarak bu tartışmaya ben de katılmak istiyorum.\n\nBence çocukların sosyal medya kullanımı için mutlaka bir yaş sınırı olmalı ve bu sınır gerçekten uygulanmalı. Çünkü küçük yaştaki çocuklar, karşılaştıkları içeriklerin gerçek mi yoksa düzenlenmiş mi olduğunu ayırt edemiyor. Örneğin sınıfımdaki on yaşındaki bir öğrencim, filtreli fotoğraflardaki kusursuz yüzleri gerçek sanıp kendi görünüşünden utanmaya başlamıştı. Ayrıca çocuklar tanımadıkları kişilerle kolayca iletişim kurabiliyor; bu da onları dolandırıcılara ve zorbalığa karşı savunmasız bırakıyor. Üstelik saatlerce ekran başında kalmak, çocukların uykusunu, derslerini ve arkadaşlarıyla yüz yüze oyun oynama zamanını da azaltıyor.\n\nÖte yandan yasakların tek başına çözüm olmadığını da biliyorum. Çocuklar bir şekilde bu yasakları aşmanın yolunu buluyor; yaşlarını farklı yazarak hesap açabiliyorlar. Üstelik sosyal medya, doğru kullanıldığında çocukların ilgi alanlarını keşfetmesine ve uzaktaki akrabalarıyla iletişim kurmasına da yardımcı oluyor.\n\nSonuç olarak yaş sınırı gerekli, ama yeterli değil. Okullarda dijital okuryazarlık dersleri verilmeli, aileler de çocuklarıyla ekranda neler yaşadıklarını düzenli olarak konuşmalı. Teknoloji şirketleri de yaş doğrulama sistemlerini ciddiye almalı ve çocuklara yönelik hesaplarda sonsuz kaydırma gibi özellikleri kapatmalı.\n\nSiz ne düşünüyorsunuz? Çocuklarınız kaç yaşında sosyal medyaya başladı? Yorumlarda paylaşır mısınız?",
       "need": [
@@ -9448,7 +9448,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Günde ortalama kaç saatinizi internette geçiriyorsunuz?",
@@ -9476,7 +9476,7 @@ var MOCK = {
        "ailesohbet"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -9505,7 +9505,7 @@ var MOCK = {
        "geceekran"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -9524,7 +9524,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Sosyal medya hesapları için kimlik doğrulaması zorunlu olmalı mı?»",
@@ -9557,7 +9557,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -9737,7 +9737,7 @@ var MOCK = {
        "Doğru",
        "Yanlış"
       ],
-      "d": "«Yosh ixtirochilar» tanlovi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "audio": {
        "cast": {
         "Spiker": "m"
@@ -9814,7 +9814,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Toʻrt kishining fan va texnologiya bilan bogʻliq hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Hasta takibini kolaylaştıran bir buluş",
        "Bir icadın beklenmedik zararları",
@@ -9886,7 +9886,7 @@ var MOCK = {
        "G",
        "H"
       ],
-      "d": "Texnoparkdagi ekskursiyani tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "map": {
        "w": 370,
        "h": 200,
@@ -10053,7 +10053,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Burak Bey’in uygulaması ne işe yaramaktadır?",
@@ -10220,7 +10220,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "Tasodifiy kashfiyotlar haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "audio": {
        "cast": {
         "Zehra Hanım": "f"
@@ -10328,7 +10328,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "3D Yazıcılar: Evdeki Küçük Fabrika",
       "text": "Bir zamanlar yalnızca bilim kurgu filmlerinde gördüğümüz 3D yazıcılar, bugün okullarda, hastanelerde hatta evlerde (1) ___ bir hâle geldi. Bu cihazlar, bilgisayarda tasarlanan bir nesneyi plastik ya da metal gibi malzemeleri katman katman üst üste koyarak üretiyor.\n\nTeknolojinin en heyecan verici kullanım alanlarından biri tıp. Hastanın vücut ölçülerine tam olarak (2) ___ protezler artık birkaç gün içinde ve çok daha düşük bir maliyetle üretilebiliyor. Bazı cerrahlar ise zor bir ameliyattan önce hastanın organının bir modelini basarak ameliyatı (3) ___ planlayabiliyor.\n\n3D yazıcılar, üretimin (4) ___ yollarını da değiştiriyor. Bir yedek parçayı fabrikadan sipariş edip haftalarca beklemek yerine, onu ihtiyaç duyulan yerde basmak mümkün. Bu, özellikle ulaşımın zor olduğu bölgeler için büyük bir avantaj.\n\nYine de bu teknolojinin bazı (5) ___ var. Evde kullanılan yazıcıların çoğu plastikle çalışıyor ve hatalı baskılar ciddi miktarda atık oluşturuyor. Ayrıca telif hakkıyla korunan tasarımların izinsiz kopyalanması da yeni hukuki (6) ___ yol açıyor.",
       "o": [
@@ -10378,7 +10378,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Kızım uzaya çok meraklı; ona yıldızları gösterebileceğimiz bir etkinlik arıyorum.",
        "Kurduğum küçük teknoloji şirketi için yatırımcılarla tanışmak istiyorum.",
@@ -10438,7 +10438,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Bilim Gündelik Hayatımızda",
       "o": [
        "Mutfaktaki Bilim: Pişirmenin Kimyası",
@@ -10498,7 +10498,7 @@ var MOCK = {
        "Yanlış",
        "Verilmemiş"
       ],
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Bilimde Tekrarlanabilirlik Sorunu",
       "text": "Bilimin en temel ilkelerinden biri, bir araştırmanın sonuçlarının başka araştırmacılar tarafından aynı yöntemlerle tekrarlandığında da elde edilebilmesidir. Bir bulgu ancak bu şekilde doğrulandığında bilimsel bilgi olarak kabul edilir. Ne var ki son yıllarda yapılan büyük çaplı çalışmalar, özellikle psikoloji ve tıp alanında yayımlanmış pek çok araştırmanın sonuçlarının tekrarlanamadığını ortaya koydu. Bu durum bilim dünyasında «tekrarlanabilirlik krizi» olarak adlandırılıyor.\n\nSorunun birkaç nedeni var. Bilimsel dergiler, şaşırtıcı ve olumlu sonuçlar içeren makaleleri yayımlamaya daha isteklidir; bir yöntemin işe yaramadığını gösteren çalışmalar ise çoğu zaman çekmecelerde kalır. Akademik kariyeri büyük ölçüde yayın sayısına bağlı olan araştırmacılar da bu nedenle dikkat çekici sonuçlar elde etme baskısı hisseder. Az sayıda katılımcıyla yapılan çalışmalar ise tesadüfi sonuçları gerçek bir etki gibi gösterebilir.\n\nÖnemle belirtmek gerekir ki bu kriz, bilimin güvenilmez olduğu anlamına gelmez. Aksine, hataların başka bilim insanları tarafından fark edilmesi, bilimin kendini düzelten bir sistem olduğunu gösterir. Nitekim bilim dünyası bu soruna karşı önlemler almaya başladı. Bazı dergiler, araştırmacıların çalışmaya başlamadan önce yöntemlerini ve hipotezlerini kaydettirmesini istiyor; böylece sonuç ne olursa olsun makale yayımlanabiliyor. Araştırma verilerinin herkese açık paylaşılması da giderek yaygınlaşıyor.\n\nUzmanlar, medyanın da bu konuda sorumluluk taşıdığını hatırlatıyor. Tek bir araştırmaya dayanan «Kahve ömrü uzatıyor» ya da «Çikolata zayıflatıyor» gibi haber başlıkları, sonraki çalışmalarla çürütüldüğünde bilime duyulan güveni zedeleyebiliyor.",
       "qs": [
@@ -10584,7 +10584,7 @@ var MOCK = {
        "D",
        "E"
       ],
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Açık Bilim: Bilginin Duvarlarını Yıkmak",
       "text": "A) Kamu kaynaklarıyla finanse edilen araştırmaların sonuçları, çoğu zaman yalnızca yüksek abonelik ücretleri ödeyen kurumların erişebildiği dergilerde yayımlanır. Böylece vergileriyle bu araştırmaları destekleyen yurttaşlar, ortaya çıkan bilgiye ulaşmak için bir kez daha ödeme yapmak zorunda kalır. Açık bilim hareketi, bu çelişkiye bir tepki olarak doğdu.\n\nB) Açık bilim yalnızca makalelere ücretsiz erişimden ibaret değildir. Araştırmada kullanılan ham verilerin, analiz yöntemlerinin ve hatta başarısız deneylerin de paylaşılmasını savunur. Bu sayede başka araştırmacılar sonuçları denetleyebilir, aynı veriyi farklı sorular için kullanabilir ve aynı deneyi gereksiz yere tekrarlamaktan kurtulur.\n\nC) Açıklığın somut yararları, özellikle salgın dönemlerinde belirgin biçimde görüldü. Bir virüsün genetik dizilimi birkaç gün içinde dünyanın dört bir yanındaki laboratuvarlarla paylaşıldığında, teşhis testleri ve tedavi çalışmaları eşi görülmemiş bir hızla başladı. Bilginin serbestçe dolaşması, bilim insanları arasında rekabet yerine iş birliğini öne çıkardı.\n\nD) Yine de açık bilimin önünde ciddi engeller bulunuyor. Makaleleri ücretsiz erişime açmanın maliyeti çoğu zaman yazarlara yükleniyor; bu da kaynakları kısıtlı ülkelerdeki araştırmacıları dezavantajlı duruma düşürüyor. Ayrıca hasta bilgileri gibi hassas verilerin paylaşılması, kişisel mahremiyetin korunması açısından dikkatli düzenlemeler gerektiriyor.\n\nE) Belki de en büyük engel, akademik dünyanın ödül sisteminde yatıyor. Araştırmacılar hâlâ büyük ölçüde saygın dergilerde yayımladıkları makalelerle değerlendiriliyor; veri paylaşmak ya da başkalarının çalışmalarını tekrarlamak ise kariyerlerine pek katkı sağlamıyor. Açık bilimin gerçek anlamda yaygınlaşması, bilim insanlarının nasıl değerlendirildiğine dair köklü bir değişimi gerektiriyor.",
       "qs": [
@@ -10651,7 +10651,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Doʻstingiz Deniz’ga xat yozib, «Bilim Şenliği»da nimalar boʻlganini, nima yoqqanini aytib bering va keyingi yili birga borishni taklif qiling (taxminan 50 soʻz).",
+      "d": "Doʻstingiz Deniz’ga xat yozing: «Bilim Şenliği»da nimalar boʻlganini, nima yoqqanini aytib bering va keyingi yili birga borishni taklif qiling.",
       "tr": "Arkadaşınız Deniz’e bir mektup yazınız. Bilim Şenliği’nde neler yaşadığınızı ve neleri beğendiğinizi anlatınız; gelecek yıl birlikte gitmeyi öneriniz.",
       "m": "Merhaba Deniz! Geçen hafta sonu şehir parkındaki Bilim Şenliği’ne gittim. Robot atölyesine katıldım ve kendi elimle küçük bir robot yaptım. En çok gökyüzü gösterisini beğendim. Ama atölyeler çok kalabalıktı, bu yüzden biraz sırada bekledim. Gelecek yıl birlikte gidelim mi? Eminim sen de benim gibi çok eğlenirsin. Biletler de ucuzdu. Görüşmek üzere!",
       "need": [
@@ -10684,7 +10684,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Bilim markazining tadbirlar jamoasiga rasmiy xat yozing: qaysi tadbirlar yoqqanini, qanday muammolar boʻlganini aytib, keyingi yil uchun takliflar bering (120–150 soʻz).",
+      "d": "Bilim markazining tadbirlar jamoasiga rasmiy xat yozing: qaysi tadbirlar yoqqanini, qanday muammolar boʻlganini aytib, keyingi yil uchun takliflar bering.",
       "tr": "Şehir Bilim Merkezi Etkinlik Ekibine bir mektup yazınız. Beğendiğiniz etkinlikleri ve yaşadığınız sorunları anlatınız; gelecek yıl için önerilerde bulununuz.",
       "m": "Sayın Şehir Bilim Merkezi Etkinlik Ekibi,\n\nE-postanız için teşekkür ederim. Bilim Şenliği’ne on yaşındaki oğlumla birlikte katıldık ve genel olarak çok memnun kaldık.\n\nÖzellikle robot atölyesi ve akşamki gökyüzü gözlemi harikaydı. Gönüllü üniversite öğrencilerinin her soruyu sabırla cevaplaması da oğlumun bilime olan ilgisini artırdı. Oğlum eve döndüğünde kendi deneylerini yapmak istediğini söyledi.\n\nBununla birlikte bazı sorunlar yaşadık. Robot atölyesine girebilmek için bir saatten fazla sırada bekledik. Ayrıca kimya gösterisinde ses sistemi yetersizdi; arka sıralarda oturanlar hiçbir şey duyamadı. Parkta dinlenmek için oturacak gölge bir yer de yoktu.\n\nGelecek yıl atölyeler için internetten saatli kayıt sistemi kurulmasını öneriyorum. Gösteriler için daha güçlü hoparlörler kullanılabilir ve dinlenme alanlarına tente kurulabilir. Böylece hem bekleme süreleri kısalacak hem de ziyaretçiler etkinliklerden çok daha fazla yararlanacaktır.\n\nŞenliğin her yıl düzenlenmesini dilerim.\n\nSaygılarımla,\nCan Yıldız",
       "need": [
@@ -10716,7 +10716,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Fan haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Davlatlar koinot tadqiqotlariga katta pul ajratishi kerakmi yoki bu mablagʻ Yerdagi muammolarga sarflanishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Davlatlar koinot tadqiqotlariga katta pul ajratishi kerakmi yoki bu mablagʻ Yerdagi muammolarga sarflanishi kerakmi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Bilimi ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Devletler uzay araştırmalarına büyük bütçeler ayırmalı mı, yoksa bu kaynaklar dünyadaki sorunlara mı harcanmalı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Uzaya harcanan para boşa mı gidiyor?\n\nMerhaba arkadaşlar! Bir fizik öğretmeni olarak bu konuda ben de fikrimi paylaşmak istiyorum.\n\nİlk bakışta, dünyada hâlâ açlık ve yoksulluk varken uzaya milyarlarca harcamak yanlış görünebilir. Bu parayla okullar, hastaneler ve temiz su kaynakları yapılabileceğini düşünenleri anlıyorum. Ayrıca uzay projeleri çoğu zaman yıllarca sürüyor, çok pahalıya mal oluyor ve sonuçları belirsiz olabiliyor.\n\nAncak bence uzay araştırmaları dünyadaki sorunlardan ayrı değil, aksine onların çözümüne katkı sağlıyor. Örneğin hava durumu tahminleri, orman yangınlarının erken tespiti ve tarımda ürün takibi, uydular sayesinde mümkün oluyor. Kuraklık yaşayan bir bölgedeki çiftçi, uydudan gelen verilerle ne zaman ekim yapacağına karar verebiliyor. Üstelik su arıtma sistemlerinden hafif protezlere kadar pek çok buluş, ilk olarak uzay çalışmaları için geliştirildi.\n\nBunun yanında uzay araştırmaları gençlere ilham veriyor. Pek çok öğrencim, bir roket fırlatışını izledikten sonra fiziğe ilgi duymaya başladı ve mühendis olmaya karar verdi. Bu merak, bir ülkenin geleceği için en değerli yatırımlardan biri.\n\nSonuç olarak, uzay bütçesini tamamen kesmek yerine onu akıllıca kullanmak gerektiğini düşünüyorum. Öncelik, insanların günlük hayatına doğrudan katkı sağlayan projelere verilmeli.\n\nSiz ne düşünüyorsunuz? Uzaya yatırım yapmak sizce bir lüks mü, yoksa bir ihtiyaç mı? Yorumlarda buluşalım!",
       "need": [
@@ -10755,7 +10755,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Okulda en sevdiğiniz fen dersi hangisiydi? Neden?",
@@ -10783,7 +10783,7 @@ var MOCK = {
        "dogagozlem"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -10812,7 +10812,7 @@ var MOCK = {
        "mucit"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -10831,7 +10831,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Genetiği değiştirilmiş gıdaların üretimi ve satışı serbest bırakılmalı mı?»",
@@ -10864,7 +10864,7 @@ var MOCK = {
       "t": "1-qism · Savol va javob",
       "k": "mc",
       "lv": "B1",
-      "d": "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Duyduğunuz soruya uygun cevap:",
@@ -11044,7 +11044,7 @@ var MOCK = {
        "Doğru",
        "Yanlış"
       ],
-      "d": "Shahardagi velosiped ijarasi tizimi haqidagi xabarni tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
       "audio": {
        "cast": {
         "Sunucu": "f"
@@ -11121,7 +11121,7 @@ var MOCK = {
       "t": "3-qism · Kim nima haqida?",
       "k": "mc",
       "lv": "B2",
-      "d": "Toʻrt kishining hayot tarzidagi oʻzgarishlar haqidagi hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
       "o": [
        "Toplu taşımanın eksiklikleri",
        "Onarmanın keyfini yeniden keşfetmek",
@@ -11193,7 +11193,7 @@ var MOCK = {
        "G",
        "H"
       ],
-      "d": "«Yashil mahalla» boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
       "map": {
        "w": 370,
        "h": 200,
@@ -11366,7 +11366,7 @@ var MOCK = {
       "t": "5-qism · Suhbatlar",
       "k": "mc",
       "lv": "B2",
-      "d": "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "qs": [
        {
         "q": "Güneş panellerinin maliyeti nasıl karşılanacaktır?",
@@ -11537,7 +11537,7 @@ var MOCK = {
       "t": "6-qism · Maʼruza",
       "k": "mc",
       "lv": "C1",
-      "d": "Aylanma iqtisodiyot haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
       "audio": {
        "cast": {
         "Selin Hanım": "f"
@@ -11649,7 +11649,7 @@ var MOCK = {
       "t": "1-qism · Boʻsh joylar",
       "k": "mc",
       "lv": "B1",
-      "d": "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
       "title": "Kent Bostanları",
       "text": "Büyük şehirlerde yaşayanların çoğu, yediği sebzenin nerede ve nasıl yetiştiğini bilmiyor. Son yıllarda (1) ___ kent bostanları, bu kopukluğu gidermeyi amaçlıyor. Boş arsalar, okul bahçeleri hatta apartman çatıları, mahalle sakinlerinin birlikte sebze yetiştirdiği yeşil alanlara dönüşüyor.\n\nKent bostanlarının yararları yalnızca taze sebzeyle (2) ___. Uzmanlara göre toprakla uğraşmak stresi azaltıyor ve ruh sağlığını olumlu yönde etkiliyor. Çocuklar ise bir tohumun nasıl filizlendiğini kendi gözleriyle görerek doğayı daha iyi (3) ___.\n\nBostanlar, mahalle sakinlerini bir araya getiren birer buluşma noktası da oluyor. Yıllardır aynı apartmanda oturup birbirini tanımayan komşular, burada tecrübelerini (4) ___ ve ürünlerini paylaşıyor.\n\nBununla birlikte bostan kurmak her zaman kolay değil. Şehir toprağı bazen ağır metallerle (5) ___ olabiliyor; bu yüzden ekim yapmadan önce toprağın test edilmesi gerekiyor. Ayrıca bostanların uzun ömürlü olması, gönüllülerin düzenli olarak (6) ___ bağlı.",
       "o": [
@@ -11699,7 +11699,7 @@ var MOCK = {
       "t": "2-qism · Eʼlonlar",
       "k": "mc",
       "lv": "B1",
-      "d": "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
       "o": [
        "Eski kıyafetlerimi atmak istemiyorum; onları başka kıyafetlerle değiştirebileceğim bir yer arıyorum.",
        "Bozulan elektrikli süpürgemi yenisini almadan önce tamir ettirmek istiyorum.",
@@ -11759,7 +11759,7 @@ var MOCK = {
       "t": "3-qism · Sarlavhalar",
       "k": "mc",
       "lv": "B2",
-      "d": "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
       "title": "Geleceğin Şehirleri",
       "o": [
        "Yağmur Suyunu Toplayan Binalar",
@@ -11819,7 +11819,7 @@ var MOCK = {
        "Yanlış",
        "Verilmemiş"
       ],
-      "d": "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
       "title": "Hızlı Modanın Gerçek Bedeli",
       "text": "Bir zamanlar giyim mağazaları yılda iki koleksiyon çıkarırdı: biri yaz, biri kış için. Bugün ise bazı büyük markalar her hafta yeni ürünler sunuyor. «Hızlı moda» adı verilen bu model, son moda kıyafetleri çok düşük fiyatlarla satarak tüketicileri sık sık alışveriş yapmaya teşvik ediyor. Araştırmalara göre bugün bir kişi, yirmi yıl öncesine göre yaklaşık iki kat fazla giysi satın alıyor; ama her birini neredeyse yarı yarıya daha kısa süre giyiyor.\n\nBu modelin çevresel bedeli oldukça ağır. Tek bir pamuklu tişörtün üretimi için binlerce litre su gerekiyor. Kumaşların boyanması sırasında kullanılan kimyasallar ise pek çok ülkede doğrudan nehirlere karışıyor. Sentetik kumaşlar yıkandıkça suya minik plastik lifler bırakıyor ve bu lifler sonunda okyanuslara ulaşıyor. Üstelik satılan giysilerin önemli bir bölümü birkaç yıl içinde çöp sahalarına gidiyor.\n\nHızlı modanın insani boyutu da göz ardı edilmemeli. Düşük fiyatların arkasında, çoğu zaman uzun saatler boyunca düşük ücretlerle ve güvencesiz koşullarda çalışan işçiler bulunuyor.\n\nSon yıllarda bu duruma tepki olarak «yavaş moda» anlayışı yaygınlaşıyor. Bu anlayışı benimseyenler daha az ama daha kaliteli giysi almayı, eskiyen kıyafetlerini onarmayı ve ikinci el ürünleri tercih etmeyi öneriyor. Uzmanlara göre en sürdürülebilir giysi, zaten dolabımızda bulunan giysidir.",
       "qs": [
@@ -11905,7 +11905,7 @@ var MOCK = {
        "D",
        "E"
       ],
-      "d": "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
       "title": "Yeşil Şehir, Adil Şehir",
       "text": "A) Dünya nüfusunun yarısından fazlası bugün şehirlerde yaşıyor ve bu oranın yüzyılın ortasına kadar üçte ikiye ulaşması bekleniyor. Küresel enerji tüketiminin ve karbon salımının büyük bölümünden sorumlu olan şehirler, iklim krizinin hem başlıca nedeni hem de çözümün anahtarı konumunda.\n\nB) Bu nedenle pek çok şehir yönetimi iddialı yeşil dönüşüm planları açıklıyor: geniş parklar, bisiklet yolları, enerji verimli binalar. Ne var ki bu projeler beklenmedik bir yan etkiye yol açabiliyor. Yeşillendirilen mahallelerde konut fiyatları ve kiralar hızla yükseliyor; o mahallenin eski, çoğu zaman dar gelirli sakinleri başka semtlere taşınmak zorunda kalıyor. Araştırmacılar bu olguya «yeşil soylulaştırma» adını veriyor.\n\nC) Ortaya çıkan tablo ironik: çevre kirliliğinden ve sıcak hava dalgalarından en çok etkilenen kesimler, iyileştirme yapıldığında o iyileştirmeden en az yararlanabilenler oluyor. Sürdürülebilirlik, yalnızca çevreyi değil adaleti de gözeten bir anlayışla ele alınmadığında, var olan eşitsizlikleri derinleştirebilir.\n\nD) Bazı şehirler bu sorunu aşmak için farklı yollar deniyor. Yeşil alanları tek bir gösterişli park yerine, şehrin dört bir yanına dağılmış küçük cep parkları biçiminde planlıyorlar. Kira artışlarını sınırlayan düzenlemelerle ve belediyeye ait uygun fiyatlı konutlarla eski sakinlerin mahallelerinde kalmasını sağlamaya çalışıyorlar.\n\nE) Uzmanlar, en kalıcı çözümün planlamaya mahalle sakinlerinin baştan katılması olduğunu vurguluyor. Yukarıdan dayatılan projeler yerine, ihtiyaçları en iyi bilen insanların söz sahibi olduğu süreçler hem daha adil hem de daha uzun ömürlü sonuçlar doğuruyor. Kısacası geleceğin şehri yalnızca yeşil değil, herkes için yaşanabilir olmalı.",
       "qs": [
@@ -11972,7 +11972,7 @@ var MOCK = {
       "max": 60,
       "lv": "A2",
       "ctx": 1,
-      "d": "E-pochtani oʻqing. Boshqa shaharda yashaydigan doʻstingiz Ezgi’ga xat yozib, mahallangizdagi bu yangilik haqida aytib bering: nima oʻzgardi, sizga yoqdimi yoki yoʻqmi (taxminan 50 soʻz).",
+      "d": "Boshqa shahardagi doʻstingiz Ezgi’ga xat yozing: mahalladagi yangilik haqida — nima oʻzgardi, sizga yoqdimi.",
       "tr": "Başka bir şehirde yaşayan arkadaşınız Ezgi’ye bir mektup yazınız. Mahallenizdeki bu yeniliği anlatınız: neler değişti, beğendiniz mi, beğenmediniz mi?",
       "m": "Selam Ezgi! Mahallemizde yeni bir uygulama başladı. Sokaklara akıllı çöp konteynerleri kondu; çöpler artık yalnızca konteynerler dolunca toplanıyor. Geri dönüşüm kutuları da var. Bu çok hoşuma gitti, sokaklar daha temiz. Ama en yakın konteyner evimize biraz uzak. Senin şehrinde de böyle bir şey var mı? Görüşmek üzere!",
       "need": [
@@ -12005,7 +12005,7 @@ var MOCK = {
       "max": 150,
       "lv": "B1",
       "ctx": 1,
-      "d": "Hokimiyatning tozalik boʻlimiga rasmiy xat yozing: yangi tizimning yoqqan tomonlarini, duch kelgan muammolarni aytib, yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+      "d": "Hokimiyatning tozalik boʻlimiga rasmiy xat yozing: yangi tizimning yoqqan tomonlarini, duch kelgan muammolarni aytib, takliflar bering.",
       "tr": "Belediye Temizlik İşleri Müdürlüğüne bir mektup yazınız. Yeni uygulamanın beğendiğiniz yönlerini ve yaşadığınız sorunları anlatınız; uygulamanın nasıl geliştirilebileceğine dair önerilerde bulununuz.",
       "m": "Sayın Belediye Temizlik İşleri Müdürlüğü,\n\nE-postanız için teşekkür ederim. Mahallemizde başlatılan ‘Akıllı Atık’ uygulamasıyla ilgili görüşlerimi paylaşmak istiyorum.\n\nÖncelikle uygulamanın genel olarak başarılı olduğunu düşünüyorum. Konteynerler artık taşmadığı için sokaklarımız çok daha temiz ve kötü koku sorunu büyük ölçüde ortadan kalktı. Çöp kamyonlarının daha az gelmesi de gürültüyü azalttı.\n\nNe yazık ki bazı sorunlar da var. Bizim sokağımızdaki konteyner kaldırıldı ve en yakını şimdi yaklaşık üç yüz metre uzakta. Bu durum özellikle yaşlı komşularımız için büyük bir zorluk. Ayrıca geri dönüşüm kutularının üzerinde hangi atığın nereye atılacağını gösteren bir açıklama bulunmuyor; bu yüzden pek çok kişi atıkları yanlış kutuya atıyor.\n\nBu nedenle konteyner sayısının artırılmasını ve kutuların üzerine resimli açıklamalar konmasını öneriyorum. Mahallede kısa bir bilgilendirme toplantısı da düzenlenebilir.\n\nİlginiz için şimdiden teşekkür ederim.\n\nSaygılarımla,\nCan Yıldız",
       "need": [
@@ -12037,7 +12037,7 @@ var MOCK = {
       "min": 180,
       "max": 200,
       "lv": "B2",
-      "d": "Shahar hayoti haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Shahar markazlarida shaxsiy avtomobildan foydalanish taqiqlanishi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+      "d": "Forumga post yozing: «Shahar markazlarida shaxsiy avtomobildan foydalanish taqiqlanishi kerakmi?» Fikringizni dalil va misollar bilan asoslang.",
       "tr": "Şehir hayatını ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Şehir merkezlerinde özel araç kullanımı yasaklanmalı mı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
       "m": "Şehir merkezi kimin için?\n\nMerhaba arkadaşlar! Her gün şehir merkezinde çalışan biri olarak bu konudaki düşüncelerimi paylaşmak istiyorum.\n\nBence şehir merkezlerinde özel araç kullanımı büyük ölçüde sınırlandırılmalı. Çünkü merkezdeki trafik hem zamanımızı hem de sağlığımızı tüketiyor. Örneğin benim işe gitmem arabayla kırk dakika sürüyordu, metroyla ise yalnızca on beş dakika sürüyor. Ayrıca egzoz gazları hava kirliliğinin en önemli nedenlerinden biri; bu kirlilik özellikle çocukların ve yaşlıların sağlığını tehdit ediyor. Arabasız sokaklar, yayalar ve bisikletliler için çok daha güvenli. Avrupa’daki bazı şehirlerde arabaya kapatılan sokaklarda dükkânların daha çok müşteri kazandığı da biliniyor.\n\nÖte yandan tam bir yasağın bazı insanları zor durumda bırakacağını da kabul etmeliyiz. Engelli bireyler, yaşlılar ve küçük çocuklu aileler için araba bazen bir lüks değil, bir ihtiyaç. Merkezde dükkânı olan esnafın da mallarını taşıyabilmesi gerekiyor. Üstelik toplu taşıması yetersiz olan bir şehirde yasak, insanları işe gitmekte zorlanır hâle getirebilir.\n\nSonuç olarak, yasaktan önce güçlü bir toplu taşıma sistemi kurulmalı. Engelliler, acil durum araçları ve belirli saatlerde mal taşıyan araçlar için istisnalar tanınmalı. Böylece şehir merkezleri gerçekten herkesin keyifle yaşadığı yerler hâline gelebilir.\n\nSiz ne düşünüyorsunuz? Kendi şehrinizde arabasız bir merkez hayal edebiliyor musunuz? Yorumlarda paylaşın!",
       "need": [
@@ -12076,7 +12076,7 @@ var MOCK = {
       "prep": 5,
       "talk": 30,
       "lv": "B1",
-      "d": "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
       "qs": [
        {
         "q": "Yaşadığınız şehirde en çok neyi seviyorsunuz?",
@@ -12104,7 +12104,7 @@ var MOCK = {
        "bisikletyolu"
       ],
       "lv": "B1",
-      "d": "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
       "qs": [
        {
         "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
@@ -12133,7 +12133,7 @@ var MOCK = {
        "plastiksahil"
       ],
       "lv": "B2",
-      "d": "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
       "qs": [
        {
         "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
@@ -12152,7 +12152,7 @@ var MOCK = {
       "prep": 60,
       "talk": 120,
       "lv": "C1",
-      "d": "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
       "qs": [
        {
         "q": "«Çevreyi kirleten ürünlere ek vergi getirilmeli mi?»",

@@ -435,7 +435,7 @@ function mkRunHTML(t) {
     const rec = sec === "l" && t.l.parts.every(p => p.audio && p.audio.once);
     // The examiner is chosen here for the whole run: the writing and speaking that come later start by themselves
     const aiSec = MK.secs.slice(MK.si).find(s => s === "w" || s === "s"), aiQ = !!aiSec && S.aiOk === undefined && mkAiUser() && mkAiURL();
-    const st = MK.strict, tl = t.l || {}, rules = { l: rec ? `Tinglash imtihondagidek bitta yozuvda: har bir matn unda ikki marta aytiladi, oldidan savollarni oʻqish uchun vaqt beriladi. ${st ? "Yozuv boshlangach toʻxtamaydi va qaytarilmaydi; " : "Mashqda har bir qismni ikki marta tinglash mumkin; "}${tl.extra ? `jami ${tl.min} + ${tl.extra} daqiqa.` : `jami ${tl.min} daqiqa.`}` : st ? `Audio boshlanganda oʻzi ketma-ket ijro etiladi: har bir yozuv ${MK_PLAYS} marta, toʻxtatish va qaytarish yoʻq. ${tl.extra ? `${tl.min} daqiqa tinglash va ${tl.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollar orasida bemalol oʻtishingiz mumkin.` : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. ${tl.extra ? `${tl.min} daqiqa tinglash va ${tl.extra} daqiqa javoblarni koʻrib chiqish uchun. ` : ""}Savollarni audio boshlanishidan oldin oʻqib oling.`, r: (st ? "Vaqt sinovdan chiqib ketsangiz ham yuradi. " : "") + "Qismlar orasida bemalol oʻtishingiz mumkin; javobni boʻlim yakunlanguncha oʻzgartirsa boʻladi. Katta ekranda matn chapda, savollar oʻngda.", w: "Matnni klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki oq qogʻozga qoʻlda yozib, rasmini yuklang (AI imtihonchi bilan)" : "") + ". Soʻz va belgi soni pastda koʻrinib turadi." + (st ? " Vaqt sinovdan chiqib ketsangiz ham yuradi." : ""), s: "Har bir savol oʻqib eshittiriladi, keyin tayyorlanish va gapirish vaqti oʻzi boshlanadi: mikrofon oʻzi yoqiladi va oʻzi oʻchadi." + (st ? " Toʻxtatib, oʻtkazib yoki qayta javob berib boʻlmaydi." : " Mashqda «Tayyorman» va «Tugatdim» tugmalari bor.") }[sec];
+    const st = MK.strict, rules = { l: rec ? `Bitta yozuv: har matn ikki marta aytiladi, oldidan savollarni oʻqishga vaqt beriladi. ${st ? "Yozuv toʻxtamaydi va qaytarilmaydi." : "Mashqda qismni ikki marta tinglash mumkin."}` : st ? `Audio oʻzi ketma-ket ijro etiladi (har biri ${MK_PLAYS} marta), toʻxtatib boʻlmaydi.` : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. Savollarni oldindan oʻqib oling.`, r: "Qismlar orasida bemalol oʻting, javobni oxirigacha oʻzgartirsa boʻladi." + (st ? " Chiqib ketsangiz ham vaqt yuradi." : ""), w: "Klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki qoʻlda yozib, rasmini yuklang" : "") + "." + (st ? " Chiqib ketsangiz ham vaqt yuradi." : ""), s: "Savol oʻqiladi, keyin tayyorlanish va gapirish vaqti oʻzi boshlanadi." + (st ? " Toʻxtatib boʻlmaydi." : " Mashqda «Tayyorman» va «Tugatdim» tugmalari bor.") }[sec];
     return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Deneme sınavı</a></div>
     ${mkRoad()}
     ${mkSecDone()}
@@ -446,8 +446,8 @@ function mkRunHTML(t) {
       <p><b>${parts.length} qism · ${n} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daqiqa</b></p>
       <ul class="mk-parts-list">${parts.map(p => `<li>${esc(p.t)}</li>`).join("")}</ul>
       <p class="muted">${rules}</p>
-      ${MK.si + 1 < MK.secs.length ? `<p class="muted mk-next">Vaqt tugagach (yoki boʻlimni oʻzingiz yakunlasangiz) keyingi boʻlim oʻzi boshlanadi — uning vaqti ham darhol yuradi.</p>` : ""}
-      ${MK.si === 0 ? `<p class="muted mk-once">Sinovni yarmida tark etsangiz, javoblar saqlanmaydi — keyingi safar sinov boshidan boshlanadi.</p>` : ""}
+      ${MK.si + 1 < MK.secs.length ? `<p class="muted mk-next">Vaqt tugagach keyingi boʻlim oʻzi boshlanadi.</p>` : ""}
+      ${MK.si === 0 ? `<p class="muted mk-once">Yarmida chiqsangiz, javoblar saqlanmaydi.</p>` : ""}
       ${MK.strict ? `<span class="tag pink-t">Qatʼiy rejim</span>` : ""}
       ${sec === "l" ? mkSoundCheck() : ""}
       ${MK.secs.slice(MK.si).includes("s") && (canListen() || mkRecAble()) ? mkMicCheck() : ""}
@@ -974,7 +974,7 @@ function mkTaskHTML(tk, t) {
     <article class="mk-text mk-task" lang="tr">${mkParas(tk.tr)}</article>
     <textarea class="mk-write" data-mkw="${tk.id}" lang="tr" spellcheck="false" autocapitalize="sentences" rows="10" aria-label="${esc(tk.t)} — matningiz" placeholder="Shu yerga turkcha yozing…">${esc(v)}</textarea>
     <div class="mk-wc"><span id="mk-wc-${tk.id.replace(".", "-")}" class="${wc ? MK_WCST[mkWc(tk, v).status][0] : ""}">${wc} soʻz</span><small><span id="mk-cc-${tk.id.replace(".", "-")}">${v.length}</span> belgi · talab: ${tk.min}–${tk.max} soʻz · meʼyor ${mkWc(tk, "").range}</small></div>
-    ${MK.pi === 0 ? `<p class="mk-privacy">${ICON.lock}<span>Faqat topshiriqda berilgan ism va maʼlumotlardan foydalaning: oʻz ismingiz, telefon raqami, manzil yoki boshqa shaxsiy maʼlumotni yozmang.</span></p>` : ""}
+    ${MK.pi === 0 ? `<p class="mk-privacy">${ICON.lock}<span>Oʻz ismingiz, telefon raqami va manzilingizni yozmang — faqat topshiriqdagi maʼlumotlar.</span></p>` : ""}
     ${mkChars()}
     ${MK.ai ? mkOcrHTML(tk) : ""}
   </section>`;

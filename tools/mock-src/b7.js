@@ -10,7 +10,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Savol va javob", k: "mc", lv: "B1",
-        d: "Savollarni tinglang (har biri ikki marta). Har bir savolga mos javobni tanlang (A, B yoki C).",
+        d: "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
         qs: [
           Q(Q1, ["Ofisimiz şehrin merkezinde, metroya çok yakın.", "Her gün yeni bir şey öğrenmek beni çok mutlu ediyor.", "Geçen ay işe başladım, hâlâ alışmaya çalışıyorum."], 1,
             "Savol: «Yeni işinde en çok neyi seviyorsun?» (yangi ishingda nimani koʻproq yoqtirasan?) — har kuni yangi narsa oʻrganish: B.", { audio: ask("Ayşe", "f", "Yeni işinde en çok neyi seviyorsun?") }),
@@ -32,7 +32,7 @@ module.exports = {
       },
       {
         t: "2-qism · Doğru / Yanlış", k: "mc", lv: "B1", o: DY,
-        d: "Masofadan ishlash haqidagi tadqiqot yangiligini tinglang. Har bir gap eshitganingizga koʻra toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+        d: "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
         audio: A({ Spiker: "f" }, [
           L("Spiker", "Bir insan kaynakları şirketinin yaptığı yeni bir araştırma, uzaktan çalışmanın çalışanlar üzerindeki etkilerini ortaya koydu."),
           L("Spiker", "Araştırmaya farklı sektörlerden üç bin çalışan katıldı."),
@@ -54,7 +54,7 @@ module.exports = {
       },
       {
         t: "3-qism · Kim nima haqida?", k: "mc", lv: "B2",
-        d: "Kasbini oʻzgartirgan toʻrt kishining hikoyasini tinglang. Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkita sarlavha ortiqcha.",
+        d: "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
         o: ["Hobiyi mesleğe dönüştürmek", "Yaşın yeni bir başlangıca engel olmaması", "Teknolojinin bir mesleği ortadan kaldırması", "Yüksek maaştan çok anlamlı bir iş", "Yurt dışında çalışmanın zorlukları", "Mesleki hayatta mentorluğun rolü"],
         audio: A({ Selma: "f", Burak: "m", Leyla: "f", Emre: "m" }, [
           L("Selma", "Kırk beş yaşında, yirmi yıllık muhasebecilik kariyerimi bırakıp yazılım öğrenmeye karar verdim. Çevremdeki herkes bu yaşta sıfırdan başlamanın çılgınlık olduğunu söyledi. Kursta sınıfın en yaşlısıydım, ama aynı zamanda en disiplinlisiydim. Bir yıl sonra bir finans şirketinde yazılımcı olarak işe başladım. Eski muhasebe bilgim de şimdi büyük bir avantaj oldu."),
@@ -71,7 +71,7 @@ module.exports = {
       },
       {
         t: "4-qism · Kroki", k: "mc", lv: "B1", o: AH,
-        d: "Umumiy ish maydoni (kovorking) boʻylab sayohatni tinglang. Krokida har bir joy qaysi harf bilan belgilanganini tanlang (A–H). Uchta harf ortiqcha.",
+        d: "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
         map: {
           w: 370, h: 200,
           gate: { t: "Giriş", x: 20, y: 182, w: 60, h: 16 },
@@ -103,7 +103,7 @@ module.exports = {
       },
       {
         t: "5-qism · Suhbatlar", k: "mc", lv: "B2",
-        d: "Uchta suhbatni tinglang (har biri ikki marta). Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         qs: [
           Q("Jasur Bey bir şirkette çalışmak istemesinin nedeni olarak ne söylüyor?",
             ["Serbest çalışırken yeterli ve düzenli para kazanamaması", "Bir ekipte çalışıp deneyimli meslektaşlardan öğrenmek istemesi", "Serbest çalışırken yeni müşteri bulmakta çok zorlanması"], 1,
@@ -151,7 +151,7 @@ module.exports = {
       },
       {
         t: "6-qism · Maʼruza", k: "mc", lv: "C1",
-        d: "Texnologiya va bandlik haqidagi maʼruzani tinglang. Har bir savolga toʻgʻri javobni tanlang (A, B yoki C).",
+        d: "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
         audio: A({ "Murat Bey": "m" }, [
           L("Murat Bey", "Bugünkü dersimizin konusu, teknolojik değişimin istihdam üzerindeki etkisi."),
           L("Murat Bey", "On dokuzuncu yüzyılın başında İngiltere’de bazı dokuma işçileri, işlerini ellerinden aldığını düşündükleri makineleri kırarak protesto etmişti. Benzer kaygılar bugün yapay zekâ için dile getiriliyor. Peki tarih bize ne söylüyor?"),
@@ -191,7 +191,7 @@ module.exports = {
     parts: [
       {
         t: "1-qism · Boʻsh joylar", k: "mc", lv: "B1",
-        d: "Matnni oʻqing va boʻsh joylarni (1–6) pastdagi soʻzlar (A–H) bilan toʻldiring. Har bir soʻz bir marta ishlatiladi, ikkita soʻz ortiqcha.",
+        d: "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
         title: "Evden Çalışmanın Altın Kuralları",
         text: "Son yıllarda milyonlarca insan, mutfak masasını bir anda bir (1) ___ dönüştürmek zorunda kaldı. Bugün uzaktan çalışma pek çok sektörde kalıcı hâle geldi; ancak evden verimli çalışmak sanıldığı kadar kolay değil.\n\nUzmanların ilk önerisi, evde yalnızca çalışmaya (2) ___ bir köşe oluşturmak. Yatakta dizüstü bilgisayarla çalışmak hem duruşumuzu bozuyor hem de beynimizin dinlenme ile çalışma alanlarını birbirinden ayırmasını zorlaştırıyor.\n\nİkinci kural, ofisteymiş gibi düzenli bir (3) ___ uymak. Sabah belirli bir saatte işe başlamak ve akşam bilgisayarı kapatmak, işin bütün güne yayılmasını önlüyor. Bazı çalışanlar, mesaiye başlamadan önce kısa bir yürüyüş yaparak «işe gitme» hissini (4) ___ çalışıyor.\n\nÜçüncü kural iletişimle ilgili. Ofiste bir arkadaşımızın masasına gidip sorabileceğimiz küçük bir soru, uzaktan çalışırken saatlerce (5) ___ bir yazışmaya dönüşebiliyor. Bu nedenle ekiplerin hangi konuda hangi kanalı kullanacağını önceden belirlemesi gerekiyor.\n\nSon olarak yalnızlık meselesini (6) ___ gerek. Haftada en az bir kez meslektaşlarla yüz yüze buluşmak ya da ortak çalışma alanlarında çalışmak, motivasyonu canlı tutmanın en etkili yollarından biri.",
         o: ["süren", "ofise", "kapalı", "unutmamak", "programa", "toplantıya", "yaratmaya", "ayrılmış"],
@@ -206,7 +206,7 @@ module.exports = {
       },
       {
         t: "2-qism · Eʼlonlar", k: "mc", lv: "B1",
-        d: "Vaziyatlarni (A–J) va eʼlonlarni (7–14) oʻqing. Har bir eʼlonga mos vaziyatni tanlang. Har biri bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
         o: [
           "Otuz yıl bankacılık yaptım, şimdi emekliyim; birikimimi gençlere aktarmak istiyorum.",
           "Kendi kafemi açmak istiyorum; işletme ruhsatı için neler yapmam gerektiğini öğrenmek istiyorum.",
@@ -232,7 +232,7 @@ module.exports = {
       },
       {
         t: "3-qism · Sarlavhalar", k: "mc", lv: "B2",
-        d: "Oltita xatboshini (I–VI) oʻqing va har biriga mos sarlavhani tanlang (A–H). Har bir sarlavha bir marta ishlatiladi, ikkitasi ortiqcha.",
+        d: "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
         title: "Geleceğin İş Dünyası",
         o: ["Dört Günlük Çalışma Haftası Deneyleri", "Yeşil Ekonominin Yeni Meslekleri", "Ömür Boyu Tek Kariyer Döneminin Sonu", "Antik Roma’da Lonca Sistemi", "Platform Ekonomisi ve Güvencesiz Çalışma", "Yaşlanan Nüfus ve Bakım Meslekleri", "Dijital Göçebeler", "Ofis Mobilyasında Moda Akımları"],
         qs: [
@@ -252,7 +252,7 @@ module.exports = {
       },
       {
         t: "4-qism · Matn", k: "mc", lv: "B2", o: DYV,
-        d: "Matnni oʻqing. 21–24 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 25–29: gap matnga mos kelsa — «Doğru», zid boʻlsa — «Yanlış», matnda bu haqda maʼlumot boʻlmasa — «Verilmemiş».",
+        d: "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
         title: "Yumuşak Beceriler",
         text: "İş ilanlarına göz attığınızda, teknik bilgilerin yanında giderek daha sık rastlanan bazı ifadeler dikkat çekiyor: iletişim becerisi, ekip çalışmasına yatkınlık, problem çözme yeteneği… «Yumuşak beceriler» olarak adlandırılan bu özellikler, uzun yıllar boyunca diploma ve sertifikaların gölgesinde kalmıştı. Bugün ise pek çok işveren, işe alımda bunları teknik bilgi kadar, hatta ondan daha fazla önemsiyor.\n\nBunun başlıca nedeni, teknik bilgilerin hızla eskimesi. Bir yazılım dilini ya da bir muhasebe programını öğrenmek birkaç ay sürebilir; ancak öfkeli bir müşteriyi yatıştırmak, farklı görüşteki meslektaşlarla uzlaşmak ya da belirsiz bir durumda karar verebilmek yıllar içinde gelişen becerilerdir. İşverenler, teknik eksiklikleri eğitimle kapatabileceklerini, ancak kişilik özelliklerini değiştirmenin çok daha zor olduğunu düşünüyor.\n\nNe var ki yumuşak becerileri ölçmek kolay değil. Bir adayın özgeçmişine «iletişimi güçlüdür» diye yazması hiçbir şey kanıtlamıyor. Bu nedenle şirketler, adayları gerçek iş durumlarını canlandıran grup görevlerine katmaya, onlara geçmişte karşılaştıkları zorlukları ve bunları nasıl aştıklarını sormaya başladı. Bazı işverenler ise adayların gönüllü çalışmalarını ve takım sporlarındaki deneyimlerini de değerlendirmeye alıyor.\n\nİyi haber şu ki yumuşak beceriler doğuştan gelen yetenekler değildir; geliştirilebilirler. Uzmanlar bunun için kitaplardan çok deneyimin önemli olduğunu vurguluyor. Bir öğrenci kulübünde görev almak, yarı zamanlı bir işte müşterilerle çalışmak ya da bir topluluk önünde konuşma yapmak, insanı bu becerilere hazırlayan en etkili yollar arasında sayılıyor.",
         qs: [
@@ -277,7 +277,7 @@ module.exports = {
       },
       {
         t: "5-qism · Matn va xatboshilar", k: "mc", lv: "C1", o: AE,
-        d: "Matnni oʻqing. 30–32 savollarda toʻgʻri javobni tanlang (A, B, C yoki D). 33–35: har bir gap qaysi xatboshiga (A–E) tegishli ekanini toping. Ikkita xatbosh ortiqcha.",
+        d: "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
         title: "Girişimcilik Efsanesi ve Gerçekler",
         text: "A) Garajda doğan teknoloji devlerinin hikâyeleri, girişimciliği popüler kültürde neredeyse romantik bir maceraya dönüştürdü. Okulu bırakıp birkaç arkadaşıyla dünyayı değiştiren genç dâhi imgesi, sayısız filme, kitaba ve konferans konuşmasına ilham verdi. Ne var ki bu anlatı, istatistiklerin ortaya koyduğu çok daha sıradan bir gerçeği gölgede bırakıyor.\n\nB) Araştırmalar, yeni kurulan şirketlerin önemli bir bölümünün ilk beş yıl içinde kapandığını gösteriyor. Üstelik başarılı girişimcilerin ortalama yaşı, sanılanın aksine yirmili yaşlar değil, kırklı yaşların ortasıdır. Sektör deneyimi, geniş bir mesleki ilişki ağı ve belirli bir birikim, genç yaşın getirdiği enerjiden çok daha belirleyici görünüyor.\n\nC) Başarısızlığın kültürel algısı da ülkeden ülkeye büyük farklılık gösteriyor. Bazı toplumlarda batan bir şirket, kurucusu için silinmesi güç bir leke olarak görülürken, başka toplumlarda değerli bir öğrenme deneyimi olarak kabul ediliyor. Hatta bazı yatırımcılar, daha önce bir girişimi başarısızlıkla sonuçlanmış kurucuları, hatalarından ders çıkarmış oldukları gerekçesiyle tercih ediyor.\n\nD) Girişimcilik anlatısının bir başka eksik yanı, başarının bireysel dehaya indirgenmesidir. Oysa pek çok başarılı girişimin arkasında, kamu kaynaklarıyla desteklenen üniversite araştırmaları, devletin kurduğu altyapı ve uzun yıllar boyunca biriken kolektif bilgi bulunuyor. İnterneti ya da konum belirleme sistemlerini kullanan sayısız şirket, aslında kamu yatırımlarının meyvelerini topluyor.\n\nE) Bütün bunlar girişimciliğin değersiz olduğu anlamına gelmiyor. Aksine, yeni fikirlerin hayata geçirilmesi ekonomik dinamizmin vazgeçilmez bir koşulu. Ancak sağlıklı bir girişimcilik ekosistemi efsanelere değil; risk almayı makul kılan sosyal güvenlik ağlarına, erişilebilir finansmana ve başarısızlığı damgalamayan bir kültüre dayanmalıdır.",
         qs: [
@@ -303,21 +303,21 @@ module.exports = {
     tasks: [
       {
         id: "1.1", t: "1.1-topshiriq · Doʻstga xat", min: 45, max: 60, lv: "A2", ctx: 1,
-        d: "E-pochtani oʻqing. Doʻstingiz Emre’ga xat yozib, aralash ish modeli haqidagi tajribangizni aytib bering: nimadan mamnunsiz va nima qiyin boʻldi (taxminan 50 soʻz).",
+        d: "Doʻstingiz Emre’ga xat yozing: aralash ish modeli haqida — nimadan mamnunsiz va nima qiyin boʻldi.",
         tr: "Arkadaşınız Emre’ye karma çalışma modeliyle ilgili deneyiminizi anlatan bir mektup yazınız. Nelerden memnun kaldığınızı ve nelerin sizi zorladığını belirtiniz.",
         m: "Merhaba Emre! Nasılsın? Bizim şirkette üç aydır haftada iki gün evden çalışıyoruz. Trafiğe girmediğim için sabahları çok rahatım ve daha çok uyuyabiliyorum. Ama evde çocuklar varken dikkatimi toplamak zor oluyor, akşamları da e-postalara bakıyorum. Yine de bu düzenden memnunum. Sen nasıl çalışıyorsun? Bir gün buluşup konuşalım. Görüşürüz!",
         need: [["Salomlashish", "merhaba|selam|sevgili|canım|emre"], ["Mamnun boʻlgan tomonlar", "memnun|rahat|güzel|seviyorum|kolay|iyi"], ["Qiyinchiliklar", "ama|ancak|zor|sorun|yorucu|maalesef"], ["Doʻstga savol", "sen nasıl|sen ne|senin|sence"], ["Xayrlashish", "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"]]
       },
       {
         id: "1.2", t: "1.2-topshiriq · Rasmiy xat", min: 120, max: 150, lv: "B1", ctx: 1,
-        d: "Kadrlar boʻlimiga rasmiy xat yozing: aralash modelning ijobiy tomonlarini, duch kelgan qiyinchiliklaringizni aytib, ish tartibini yaxshilash boʻyicha takliflar bering (120–150 soʻz).",
+        d: "Kadrlar boʻlimiga rasmiy xat yozing: aralash modelning yaxshi tomonlari, qiyinchiliklar va takliflaringiz.",
         tr: "İnsan Kaynakları Müdürlüğüne bir mektup yazınız. Karma modelin olumlu yönlerini ve karşılaştığınız zorlukları anlatınız; çalışma düzeninin nasıl iyileştirilebileceğine dair önerilerde bulununuz.",
         m: "Sayın İnsan Kaynakları Müdürlüğü,\n\nKarma çalışma modeliyle ilgili görüşlerimi sorduğunuz için teşekkür ederim.\n\nÖncelikle evden çalıştığım günlerde yola harcadığım iki saati kazanıyorum ve bu sayede raporlarımı çok daha dikkatli hazırlayabiliyorum. Ofiste geçirdiğim günler ise ekip arkadaşlarımla fikir alışverişi yapmak için oldukça verimli geçiyor. Ayrıca bu düzen sayesinde iş ve aile hayatımı daha dengeli bir şekilde planlayabiliyorum.\n\nBununla birlikte bazı zorluklar yaşadım. Ekibimizin her üyesi farklı günlerde ofise geldiği için bazen bütün haftayı kimseyle yüz yüze görüşmeden geçiriyorum. Ayrıca evden çalıştığım günlerde akşam saatlerinde de sık sık iş e-postaları alıyorum. Bu durum zaman zaman dinlenmemi zorlaştırıyor.\n\nBu nedenle her ekibin aynı günlerde ofise gelmesini öneriyorum. Böylece toplantılar ofis günlerinde toplanabilir. Bunun yanı sıra mesai saatleri dışında e-posta gönderilmemesi konusunda açık bir kural konulması çalışanların motivasyonunu artıracaktır.\n\nÖnerilerimin dikkate alınacağını umuyorum.\n\nSaygılarımla,\nSelin Arslan",
         need: [["Rasmiy murojaat", "sayın|değerli|müdürlüğü"], ["Ijobiy tomonlar", "kazan|verimli|sayesinde|olumlu|memnun|dikkatli"], ["Qiyinchiliklar", "zorluk|sorun|ne yazık ki|maalesef|bununla birlikte|ancak"], ["Takliflar", "öner|rica|olmalı|gerek|gelmesini|konulması|gönderilmemesi"], ["Rasmiy ohang", "rica|umuyor|dikkate|teşekkür ederim"], ["Rasmiy yakun", "saygılarımla|iyi çalışmalar"]]
       },
       {
         id: "2", t: "2-topshiriq · Forumga post (blog)", min: 180, max: 200, lv: "B2",
-        d: "Martaba haqidagi onlayn muhokamada qatnashyapsiz. Savol: «Yoshlar oʻz biznesini ochishi kerakmi yoki kompaniyada ishlashi kerakmi?» Fikringizni dalillar va misollar bilan post (blog) koʻrinishida yozing (180–200 soʻz).",
+        d: "Forumga post yozing: «Yoshlar oʻz biznesini ochishi kerakmi yoki kompaniyada ishlashi kerakmi?» Fikringizni dalil va misollar bilan asoslang.",
         tr: "Kariyer konusunu ele alan bir çevrim içi tartışmaya katılıyorsunuz. Soru şu: “Gençler kendi işini mi kurmalı, yoksa bir şirkette mi çalışmalı?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
         m: "Patron mu olmalı, çalışan mı?\n\nMerhaba arkadaşlar! İki yıl önce üniversiteden mezun olan biri olarak bu konuda kendi deneyimimi paylaşmak istiyorum.\n\nBence gençler kendi işini kurmadan önce birkaç yıl bir şirkette çalışmalı. Çünkü okulda öğrendiklerimiz iş hayatının ancak küçük bir kısmını oluşturuyor. Örneğin ben bir yazılım şirketinde çalışmaya başladığımda müşteriyle nasıl konuşulacağını, bütçenin nasıl yönetileceğini ve bir ekibin nasıl yönlendirileceğini deneyimli meslektaşlarımı izleyerek öğrendim. Ayrıca düzenli bir maaş, insanın birikim yapmasını ve geleceğini planlamasını kolaylaştırıyor. Bir hata yaptığınızda da bedelini tek başınıza ödemiyorsunuz.\n\nÖte yandan kendi işini kurmanın da büyük avantajları var. İnsan kendi fikrini hayata geçirdiğinde çok daha motive oluyor ve zamanını özgürce planlayabiliyor. Üniversiteden arkadaşım Deniz, mezun olur olmaz küçük bir tasarım stüdyosu açtı. İlk yıl çok zorlandı, ama şimdi beş kişiye iş veriyor. Üstelik genç yaşta risk almak daha kolay, çünkü bakmamız gereken bir aile ya da ödememiz gereken büyük borçlar genellikle henüz yok.\n\nSonuç olarak tek bir doğru cevap yok. Her şey kişinin karakterine, fikrine ve hazırlığına bağlı. Ama deneyim kazanmadan atılan adımın çok daha riskli olduğunu düşünüyorum. Önemli olan, hangi yolu seçersek seçelim öğrenmeyi bırakmamak.\n\nSiz ne düşünüyorsunuz? Kendi işini kuranlar deneyimlerini yorumlarda paylaşabilir mi?",
         need: [["Mavzu", "kendi işini|girişim|şirket|patron|çalışan"], ["Oʻz fikringiz", "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"], ["Dalil va misol", "örneğin|mesela|çünkü|nedeniyle|bu yüzden|için"], ["Ikkinchi tomon", "öte yandan|buna karşın|ancak|bununla birlikte|diğer taraftan|oysa"], ["Oʻquvchiga murojaat", "siz ne düşünüyorsunuz|sizce|yorum|paylaş|arkadaşlar"], ["Xulosa", "sonuç olarak|kısacası|özetle|sonuçta"]]
@@ -328,7 +328,7 @@ module.exports = {
     parts: [
       {
         t: "1.1-qism · Oʻzingiz haqingizda", prep: 5, talk: 30, lv: "B1",
-        d: "Uchta savolga javob bering. Har biriga 30 soniya vaqt bor. Toʻliq gaplar bilan, misol keltirib gapiring.",
+        d: "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
         qs: [
           { q: "Şu anda ne iş yapıyorsunuz ya da hangi mesleği yapmak istiyorsunuz?", kw: "iş|meslek|çalış|öğrenci|mühendis|öğretmen|doktor|yazılım|istiyorum|çünkü|şirket",
             m: "Şu anda üniversitenin son sınıfındayım ve bilgisayar mühendisliği okuyorum. Mezun olunca bir yazılım şirketinde mobil uygulama geliştirmek istiyorum. Çünkü insanların günlük hayatını kolaylaştıran bir şey üretmek bana çok anlamlı geliyor." },
@@ -340,7 +340,7 @@ module.exports = {
       },
       {
         t: "1.2-qism · Ikki rasm", prep: 5, talk: 30, pics: ["evofis", "acikofis"], lv: "B1",
-        d: "Ikki rasmga qarang va savollarga javob bering. Birinchi savolga 45 soniya, qolganlariga 30 soniyadan vaqt bor.",
+        d: "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
         qs: [
           { q: "Resimlerde ne görüyorsunuz? Karşılaştırın.", prep: 10, talk: 45, kw: "resim|ev|ofis|bilgisayar|kedi|toplantı|çalış|kalabalık|yalnız|rahat|karşılaştır|farklı|birinci|ikinci",
             m: "Birinci resimde evinde dizüstü bilgisayarla çalışan bir kadın var. Rahat kıyafetleri giymiş, kucağında da bir kedi oturuyor. İkinci resimde ise kalabalık bir ofiste çalışanlar bir masanın etrafında toplantı yapıyor. Birinci resimdeki ortam daha sakin ve rahat görünüyor, ikincisi ise daha hareketli ve resmî." },
@@ -352,7 +352,7 @@ module.exports = {
       },
       {
         t: "2-qism · Rasm va savollar", prep: 60, talk: 120, pics: ["akillisera"], lv: "B2",
-        d: "Rasmga qarang. Bir daqiqa tayyorlaning, keyin ikki daqiqa davomida uchala savolga javob bering.",
+        d: "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
         qs: [
           { q: "Resme bakın ve aşağıdaki soruları cevaplayın.", cues: ["Sizce gelecekte hangi meslekler daha önemli hâle gelecek?", "Teknoloji sizin mesleğinizi ya da hayalinizdeki mesleği nasıl değiştirebilir?", "Yeni bir meslek öğrenmeniz gerekseydi neler yapardınız?"],
             kw: "meslek|gelecek|teknoloji|sera|tarım|tablet|sensör|veri|yazılım|sağlık|bakım|çevre|değiş|öğren|kurs|staj",
@@ -361,7 +361,7 @@ module.exports = {
       },
       {
         t: "3-qism · Munozara", prep: 60, talk: 120, lv: "C1",
-        d: "Fikrni ikki tomondan muhokama qiling va oʻz qarashingizni ayting. Jadvaldagi dalillardan foydalanishingiz mumkin.",
+        d: "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
         qs: [
           { q: "«Üniversite diploması iş bulmak için hâlâ gerekli mi?»",
             pro: ["Düzenli ve derinlemesine bir bilgi birikimi sağlar.", "Doktorluk, avukatlık gibi pek çok meslek için yasal bir zorunluluktur.", "Geniş bir sosyal ve mesleki çevre kazandırır."],
