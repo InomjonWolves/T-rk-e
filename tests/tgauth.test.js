@@ -80,9 +80,10 @@ test("site in the Mini App: Telegram sign-in leads, signs in with the server's t
   });
   await page.waitForFunction(() => !document.getElementById("auth-body").hidden);
   assert.equal(await page.evaluate(() => !document.getElementById("auth-tg").hidden), true, "Telegram button shown inside Telegram");
-  assert.equal(await page.evaluate(() => document.getElementById("auth-guest").classList.contains("btn-soft")), true, "guest start is the second option");
-  // A guest with progress, then the Telegram button
-  await page.evaluate(() => { localStorage.setItem("ty-guest", "1"); S.xp = 30; save(); });
+  assert.equal(await page.locator("#auth-guest").count(), 0, "no start without an account");
+  // Progress left by the old guest mode, then the Telegram button
+  await page.evaluate(() => { localStorage.setItem("ty-guest", "1"); S.xp = 30; save(); showAuth(false); });
+  assert.match(await page.textContent("#auth-note"), /natijangiz hisobingizga oʻtadi/);
   await page.click("#auth-tg");
   await page.waitForFunction(() => USER && USER.uid === "tg42" && document.getElementById("auth").hidden);
   assert.deepEqual(posted, { initData: signed }, "the exact signed string Telegram gave");

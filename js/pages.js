@@ -52,7 +52,7 @@ function recsCard() {
 function viewHome() {
   const due = dueWords().length, fresh = Math.min(newLeft(), newWords(NEW_PER_DAY).length), todo = due + fresh;
   // Cards that appear only sometimes; on a wide screen they stand beside today's tasks, otherwise those take the width
-  const side = [guestCard(), comebackCard(), gtHomeCard(), installCard()].join("").trim();
+  const side = [comebackCard(), gtHomeCard(), installCard()].join("").trim();
   return `${topbar()}
   ${greeting()}
   ${mkHomeHub()}

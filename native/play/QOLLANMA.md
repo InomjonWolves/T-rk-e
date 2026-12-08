@@ -58,7 +58,7 @@ Busiz Play'dan oʻrnatilgan ilovada «Google bilan kirish» xato beradi (APK dan
 
 **Privacy policy:** `https://turkceyol.web.app/privacy.html`
 
-**App access:** «All or some functionality is restricted» → **Add instructions**: reyting, doʻstlar va guruhlar uchun hisob kerak. Sinov hisobini yarating (masalan, alohida Gmail + parol bilan ilovada roʻyxatdan oʻting) va shu yerga yozing. Izoh: «Asosiy darslar "Hoziroq boshlash" tugmasi bilan hisobsiz ishlaydi».
+**App access:** «All or some functionality is restricted» → **Add instructions**: ilova faqat hisob bilan ochiladi (2026-12-08 dan hisobsiz rejim yoʻq). Tekshiruvchi uchun sinov hisobi: Firebase konsolida (Authentication → Users → Add user) pochta va parol bilan hisob yarating, pochtasini tasdiqlang, va shu yerga yozing — ilovada kirish ekranidagi «Pochta bilan kirish» orqali kiriladi. Izoh: «Sign in: tap "Pochta bilan kirish" (e-mail sign-in) and use the credentials above».
 
 **Ads:** **No, my app does not contain ads**.
 
@@ -81,7 +81,7 @@ Busiz Play'dan oʻrnatilgan ilovada «Google bilan kirish» xato beradi (APK dan
 
 | Maʼlumot turi | Collected | Shared | Ixtiyoriymi | Maqsad |
 |---|---|---|---|---|
-| Personal info → **Name** | Ha | Yoʻq | Ha (hisobsiz ham ishlaydi) | App functionality, Account management |
+| Personal info → **Name** | Ha | Yoʻq | Yoʻq (kirish uchun kerak) | App functionality, Account management |
 | Personal info → **Email address** | Ha | Yoʻq | Ha | App functionality, Account management |
 | Personal info → **User IDs** | Ha | Yoʻq | Ha | App functionality, Account management |
 | Photos and videos → **Photos** (profil rasmi; imtihonda qoʻlyozma sahifa rasmi — AI tekshiruviga, saqlanmaydi) | Ha | **Ha** — Google Gemini API (faqat AI tekshiruvini tanlaganda) | Ha | App functionality |
@@ -142,8 +142,8 @@ Pamuk mushugi har kuni qisqa reja tuzib beradi. Lenta — ijtimoiy tarmoqdagidek
 OʻQITUVCHILAR UCHUN
 Guruh yarating, oʻquvchilarni havola bilan taklif qiling, topshiriq bering va natijalarni Excel faylida yuklab oling.
 
-HISOBSIZ HAM BOSHLASH MUMKIN
-«Hoziroq boshlash» tugmasi bilan roʻyxatdan oʻtmasdan oʻrganing. Keyin Google yoki pochta orqali kirsangiz, natijangiz hisobingizga oʻtadi va istalgan qurilmada davom etadi.
+BIR BOSISHDA KIRISH
+Google hisobingiz bilan bir bosishda kirasiz — natijangiz hisobingizda saqlanadi va istalgan qurilmada (telefon, kompyuter, Telegram) davom etadi.
 
 Kurs, lugʻat va mashqlar bepul, reklama yoʻq. Saytimiz: turkceyol.web.app, Telegram kanalimiz: @turkceyoluz.
 ```

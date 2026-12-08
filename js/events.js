@@ -148,10 +148,9 @@ function onAct(e) {
   else if (act === "photo-remove") { setMyPhoto(""); const y = window.scrollY; route(); window.scrollTo(0, y); }
   else if (act === "auth-tab") setAuthTab(b.dataset.t);
   else if (act === "auth-google") googleSignIn();
-  else if (act === "auth-guest") startGuest();
   else if (act === "auth-tg") tgSignIn();
   else if (act === "close-sheet") closeSheet(true);
-  else if (act === "guest-signup") { closeSheet(true); const u = auth && auth.currentUser; if (u && !USER) { showVerify(u); verifyCheck(true); } else { showAuth(false); setAuthTab("signup"); $("auth-email").open = false; window.scrollTo(0, 0); } }
+  else if (act === "guest-signup") { closeSheet(true); const u = auth && auth.currentUser; if (u && !USER) { showVerify(u); verifyCheck(true); } else { showAuth(false); setAuthTab("login"); $("auth-email").open = false; window.scrollTo(0, 0); } }
   else if (act === "pass-eye") { const i = $("a-pass"), on = i.type === "password"; i.type = on ? "text" : "password"; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Yashirish" : "Koʻrsatish"; }
   else if (act === "auth-reset") resetPassword();
   else if (act === "logout") { ADMIN = false; ADMIN_DATA = null; setLastUser(null); nativeSignOut(); cloudFlush().then(() => auth && auth.signOut()); go("home"); }

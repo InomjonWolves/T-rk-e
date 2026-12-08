@@ -158,16 +158,11 @@ const AUTH_ERR = {
   "auth/redirect-cancelled-by-user": "Kirish bekor qilindi."
 };
 const authMsg = e => AUTH_ERR[e && e.code] || ("Xatolik yuz berdi" + (e && e.code ? ` (${e.code})` : "") + ". Qayta urinib koʻring.");
-/* ---------- Guest mode: the app opens without an account; progress stays on the device until the visitor signs in ---------- */
+/* ---------- No guest mode (2026-12-08): the app opens only with an account — Google, or Telegram inside the Mini App.
+   Progress left on a device by the old guest mode (ty-guest) joins the account at the first sign-in (loadCloud). ---------- */
 const GUEST_KEY = "ty-guest";
 function isGuest() { try { return localStorage.getItem(GUEST_KEY) === "1"; } catch (e) { return false; } }
 function guestEnd() { try { localStorage.removeItem(GUEST_KEY); localStorage.removeItem(KEY); localStorage.removeItem("ty-guest-asked"); } catch (e) {} }
-function startGuest() {
-  try { localStorage.setItem(GUEST_KEY, "1"); } catch (e) {}
-  hideVerify(); hideAuth();
-  if (!USER) { KEYU = KEY; S = loadLocal(KEY); }
-  lgSettle(); route(); showWelcome();
-}
 // Sign-in buttons work as soon as they are visible: they wait for the SDK if it is still loading
 let FB_READY = null;
 async function authReady() {
@@ -175,25 +170,8 @@ async function authReady() {
   authError("Ulanmoqda…", true);
   try { await FB_READY; } catch (e) {}
   if (auth) { authError(""); return true; }
-  authError("Internetga ulanib boʻlmadi. “Hoziroq boshlash” ni bosib, hisobsiz davom etishingiz mumkin.");
+  authError("Internetga ulanib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.");
   return false;
-}
-// A gentle, one-time offer to keep the result after the first finished exercise
-function guestNudge() {
-  if (!isGuest() || USER || !(S.xp > 0) || SES || !$("sheet").hidden) return;
-  try { if (localStorage.getItem("ty-guest-asked")) return; localStorage.setItem("ty-guest-asked", "1"); } catch (e) { return; }
-  openSheet(`<div class="guest-sheet">${mascot("happy")}<h2>Zoʻr boshladingiz!</h2>
-    <p>Hozircha natijangiz faqat shu qurilmada turibdi. Hisob ochsangiz, u saqlanib qoladi: telefon almashsa ham yoʻqolmaydi, reyting va doʻstlar ochiladi.</p>
-    <button class="btn btn-grad btn-block" data-act="guest-signup">Natijamni saqlash</button>
-    <button class="btn btn-ghost btn-block" data-act="close-sheet">Keyinroq</button></div>`);
-}
-function guestCard() {
-  if (USER || EARLY || !window.FIREBASE_CONFIG || !window.FIREBASE_CONFIG.apiKey || !isGuest()) return "";
-  const u = auth && auth.currentUser, wait = u && needsVerify(u);
-  if (!wait && !(S.xp > 0)) return ""; // nothing to save yet: let the visitor look around first
-  return `<section class="section guest-card"><div class="glass pad"><b>${wait ? "Pochtangizni tasdiqlang" : "Natijangizni saqlab qoʻying"}</b>
-    <p class="muted">${wait ? `${esc(u.email || "")} manziliga xat yubordik. Tasdiqlasangiz, natijangiz hisobingizga saqlanadi.` : "Hozir natijalar faqat shu qurilmada. Hisob oching — yoʻqolmaydi, reyting va doʻstlar ochiladi."}</p>
-    <button class="btn btn-grad btn-block" data-act="guest-signup">${wait ? "Tasdiqlash" : "Hisob ochish (bepul)"}</button></div></section>`;
 }
 function authError(e, ok) {
   const el = $("auth-err");
@@ -220,13 +198,12 @@ function showAuth(loading) {
   $("auth-loading").hidden = !loading;
   $("auth-body").hidden = !!loading;
   $("auth-body").style.display = loading ? "none" : "flex";
-  const back = isGuest();
-  // Inside Telegram the one-tap Telegram sign-in leads; the no-account start becomes the quieter option
+  // Inside Telegram the one-tap Telegram sign-in; elsewhere Google. Old e-mail accounts keep a quiet way in
   const tg = !!tgAuthUrl();
   $("auth-tg").hidden = !tg;
-  $("auth-guest").classList.toggle("btn-grad", !tg); $("auth-guest").classList.toggle("btn-soft", tg);
-  $("auth-guest").textContent = back ? "Mehmon sifatida davom etish" : "Hoziroq boshlash";
-  $("auth-guest-note").textContent = back ? "Hisob ochsangiz, shu qurilmadagi natijangiz hisobingizga oʻtadi." : "Roʻyxatdan oʻtish shart emas. Natijangizni keyin bir bosishda saqlab olasiz.";
+  $("auth-note").textContent = isGuest() && ((loadLocal(KEY).xp || 0) > 0) ? "Kiring — shu qurilmadagi natijangiz hisobingizga oʻtadi." : tg ? "Telegram hisobingiz bilan bir bosishda kirasiz — natijalaringiz saqlanadi." : "Bir bosishda kirasiz — natijalaringiz hisobingizda saqlanadi, telefon almashsa ham yoʻqolmaydi.";
+  // The app without its Google plugin: the e-mail form is the only way in, so it is open
+  if (document.documentElement.classList.contains("native-nogoogle")) $("auth-email").open = true;
 }
 function hideAuth() { authEl.hidden = true; document.body.classList.remove("locked"); }
 function busy(on) { const b = $("auth-submit"); b.disabled = on; if (on) b.textContent = "Kuting…"; else setAuthTab(authMode); }
@@ -304,17 +281,17 @@ async function tgSignIn() {
   try {
     const r = await fetch(tgAuthUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: data }) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.token) throw new Error(r.status === 503 ? "Telegram orqali kirish hali sozlanmagan. “Hoziroq boshlash” ni bosing." : "Telegram maʼlumotlari tasdiqlanmadi. Ilovani bot orqali qayta oching.");
+    if (!r.ok || !j.token) throw new Error(r.status === 503 ? "Telegram orqali kirish hozir ishlamayapti. Birozdan keyin qayta urinib koʻring." : "Telegram maʼlumotlari tasdiqlanmadi. Ilovani bot orqali qayta oching.");
     PENDING_NAME = j.name || "";
     const cred = await auth.signInWithCustomToken(j.token);
     if (cred && cred.user && !cred.user.displayName && j.name) cred.user.updateProfile({ displayName: j.name }).catch(() => {});
     authError("");
   } catch (e) {
-    authError(e && e.message && !e.code ? e.message : "Internet bilan muammo. Qayta urinib koʻring yoki “Hoziroq boshlash” ni bosing.");
+    authError(e && e.message && !e.code ? e.message : "Internet bilan muammo. Qayta urinib koʻring.");
   } finally { btn.disabled = false; }
 }
 // Google refuses sign-in inside app web views (Telegram included): say so and offer the real browser
-const TG_AUTH_MSG = "Telegram ichida Google bilan kirib boʻlmaydi (bu Google cheklovi). “Hoziroq boshlash” ni bosing yoki email va parol bilan kiring. Google uchun saytni brauzerda oching: turkceyol.web.app";
+const TG_AUTH_MSG = "Telegram ichida Google bilan kirib boʻlmaydi (bu Google cheklovi). «Telegram orqali kirish» tugmasini bosing yoki saytni brauzerda oching: turkceyol.web.app";
 async function googleSignIn() {
   if (IN_TG) { authError(""); $("auth-err").className = "auth-err"; $("auth-err").textContent = TG_AUTH_MSG; tgOpenBrowser(); return; }
   if (!(await authReady())) return;
@@ -535,7 +512,6 @@ function fbStart() {
   }).catch(err => { showAuth(false); authError(err); });
   auth.onAuthStateChanged(async u => {
     if (!u) {
-      if (isGuest() && !USER && !EARLY) return; // a guest is already using the app on the local copy
       EARLY = null; setLastUser(null);
       USER = null; USERNAME = ""; S = blank(); KEYU = KEY; RANK_CACHE = {}; GRP = {}; GRP_OWN = null; GRP_SYNC_AT = 0; MYPHOTO = ""; PROFILE = { gender: "", birth: "" };
       try { sessionStorage.removeItem("ty-welcomed"); } catch (e) {}
@@ -544,7 +520,6 @@ function fbStart() {
       showAuth(false); setAuthTab(authMode);
       return;
     }
-    if (needsVerify(u) && isGuest() && !USER && !EARLY) { VERIFY_U = u; route(); return; } // learning goes on while the mail is on its way
     if (needsVerify(u)) {
       // Not confirmed yet: none of the app (and no cloud writes) until the address is verified
       if (EARLY) { EARLY = null; S = blank(); KEYU = KEY; USERNAME = ""; MYPHOTO = ""; if (SES) closeSession(); }
@@ -566,16 +541,13 @@ if (FB) {
     loadMyPhoto();
     route();
     showWelcome();
-  } else if (isGuest()) {
-    // A guest from an earlier visit: straight into the app
-    lgSettle(); route(); showWelcome();
   } else { showAuth(false); setAuthTab(authMode); }
   // The Firebase SDK too waits for the first paint: it must not share the bandwidth with the screen being drawn
   FB_READY = new Promise(r => afterPaint(r, 150)).then(loadFirebase).then(fbStart);
   FB_READY.catch(() => {
-    // No SDK (offline and not cached): work locally, as before
-    if (EARLY || isGuest()) return;
-    FB = false; hideAuth(); lgSettle(); route(); showWelcome();
+    // No SDK (offline and not cached): a returning learner goes on with the local copy; a new one needs the internet once
+    if (EARLY) return;
+    authError("Internetga ulanib boʻlmadi. Birinchi kirish uchun internet kerak — ulanib, sahifani yangilang.");
   });
 } else {
   lgSettle();

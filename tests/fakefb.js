@@ -70,8 +70,9 @@ async function openFb(browser, hash = "#home", opts = {}) {
   await page.route("**/firebase-config.js", r => r.fulfill({ body: "window.FIREBASE_CONFIG={apiKey:'test',projectId:'test'};" + (opts.cfg || ""), contentType: "text/javascript" }));
   await page.route(/gstatic\.com\/firebasejs\//, r => r.fulfill({ body: r.request().url().includes("-app-") ? FAKE_FIREBASE : "", contentType: "text/javascript" }));
   await page.route(/^https?:\/\/(?!www\.gstatic\.com\/firebasejs\/)/, r => r.abort());
-  await page.addInitScript(([user, seed, ss]) => {
+  await page.addInitScript(([user, seed, ss, ls]) => {
     sessionStorage["ty-welcomed"] = "1";
+    for (const k in ls) if (localStorage.getItem(k) === null) localStorage.setItem(k, typeof ls[k] === "string" ? ls[k] : JSON.stringify(ls[k]));
     Object.assign(sessionStorage, ss);
     window.__seed = seed;
     if (!window.__fbWrapped) {
@@ -79,7 +80,7 @@ async function openFb(browser, hash = "#home", opts = {}) {
       // Sign the user in as soon as the SDK is there
       Object.defineProperty(window, "firebase", { configurable: true, set(v) { Object.defineProperty(window, "firebase", { value: v, writable: true, configurable: true }); if (user) setTimeout(() => window.__fbUser(user), 0); else setTimeout(() => window.__fbUser(null), 0); } });
     }
-  }, [opts.user || null, opts.seed || {}, opts.session || {}]);
+  }, [opts.user || null, opts.seed || {}, opts.session || {}, opts.local || {}]);
   if (opts.init) await page.addInitScript(opts.init);
   if (opts.routes) for (const [url, fn] of opts.routes) await page.route(url, fn);
   await page.goto(BASE + hash);

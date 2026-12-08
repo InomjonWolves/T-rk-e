@@ -161,7 +161,6 @@ function closeSession() {
   route();
   celebrateQueued();
   if (PAMUK_LATER) { const [m, t] = PAMUK_LATER; PAMUK_LATER = null; setTimeout(() => pamukSay(m, t), 500); }
-  setTimeout(guestNudge, 1200);
 }
 function progressBar() {
   const n = SES.items.length;

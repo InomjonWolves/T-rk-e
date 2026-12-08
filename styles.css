@@ -1597,11 +1597,6 @@ details.fold > .list .unit:active { box-shadow: 0 1px 0 var(--line-2); }
 .pass-row { display: flex; gap: 8px; align-items: stretch; }
 .pass-row input { flex: 1; min-width: 0; }
 .pass-eye { flex: none; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--accent-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-.guest-sheet { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
-.guest-sheet .cat { width: 96px; height: 96px; }
-.guest-sheet p { color: var(--ink-2); line-height: 1.5; }
-.home-side > .guest-card { order: 0; }
-.guest-card .glass { display: flex; flex-direction: column; gap: 10px; border-color: var(--accent); }
 
 /* ---------- Avatar ramkalari (2026-11): reytingdagi kuch va shon-sharaf ---------- */
 .fr { --frw: 3px; --frg: var(--fr1); --frc: var(--fr1c); position: relative; display: inline-grid; place-items: center; flex: none; padding: var(--frw); border-radius: 50%; isolation: isolate; vertical-align: middle; }

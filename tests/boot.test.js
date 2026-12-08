@@ -85,7 +85,7 @@ test("returning user signed out elsewhere: the sign-in screen replaces the local
   await page.close();
 });
 
-test("new visitor: the sign-in screen with its buttons is there at once, before Firebase answers; no SDK at all falls back to guest mode", async () => {
+test("new visitor: the sign-in screen with its buttons is there at once, before Firebase answers; no SDK at all keeps the sign-in screen with a message", async () => {
   let { page, errors } = await open({});
   assert.equal(await page.evaluate(() => !document.getElementById("auth").hidden && document.getElementById("auth-loading").hidden && !document.getElementById("auth-body").hidden), true);
   await page.evaluate(() => __fbResolve(null));
@@ -95,8 +95,8 @@ test("new visitor: the sign-in screen with its buttons is there at once, before 
   await page.close();
 
   ({ page, errors } = await open({}, { sdk: false }));
-  const g = await page.evaluate(() => ({ auth: document.getElementById("auth").hidden, fb: FB, home: !!document.querySelector("#app").children.length }));
-  assert.deepEqual(g, { auth: true, fb: false, home: true });
+  await page.waitForFunction(() => /internet kerak/.test(document.getElementById("auth-err").textContent));
+  assert.equal(await page.evaluate(() => document.getElementById("auth").hidden || !!document.querySelector("#app .view")), false);
   assert.deepEqual(errors, []);
   await page.close();
 });
