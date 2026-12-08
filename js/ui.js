@@ -445,7 +445,7 @@ function showWelcome() {
   const w = $("welcome");
   w.hidden = false; w.classList.remove("out");
   CatLife.scan();
-  clearTimeout(w._t); w._t = setTimeout(hideWelcome, 2400);
+  clearTimeout(w._t); w._t = setTimeout(hideWelcome, 3400);
 }
 function hideWelcome() { const w = $("welcome"); if (w.hidden) return; w.classList.add("out"); setTimeout(() => { w.hidden = true; maybeOnboard(); }, 340); }
 function unitRow(u, ui) {
