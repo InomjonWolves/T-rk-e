@@ -261,7 +261,7 @@ var PREP = { units: [
     "Topshiriqdagi har bir punktga javob bering — bitta punkt tushib qolsa, «Topshiriq» mezoni pasayadi.",
     "Soʻzlar sonini oshirib yubormang: 60 dan ancha koʻp yozish ham ball kamaytiradi. Rasmiy iboralar («Saygılarımla») bu yerda kerak emas."
   ],
-  ph: [["Merhaba … , nasılsın?", "Salom …, qalaysan?"], ["E-postan için çok teşekkürler.", "Xating uchun katta rahmat."], ["Bu habere çok sevindim.", "Bu xabardan juda xursand boʻldim."], ["Bence en iyisi…", "Menimcha eng yaxshisi…"], ["Sen ne düşünüyorsun?", "Sen nima deb oʻylaysan?"], ["Görüşmek üzere, …", "Koʻrishguncha, …"]],
+  ph: [["Merhaba …, nasılsın?", "Salom …, qalaysan?"], ["E-postan için çok teşekkürler.", "Xating uchun katta rahmat."], ["Bu habere çok sevindim.", "Bu xabardan juda xursand boʻldim."], ["Bence en iyisi…", "Menimcha eng yaxshisi…"], ["Sen ne düşünüyorsun?", "Sen nima deb oʻylaysan?"], ["Görüşmek üzere, …", "Koʻrishguncha, …"]],
   pack: "ex-mektup",
   steps: [
     { k: "set", quz: 1, d: "Norasmiy xatga qaysi ibora mos? Tanlang.", qs: [
