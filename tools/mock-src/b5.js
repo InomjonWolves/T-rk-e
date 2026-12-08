@@ -85,7 +85,7 @@ module.exports = {
             { l: "E", x: 118, y: 52, w: 50, h: 40 }, { l: "F", x: 202, y: 52, w: 50, h: 40 },
             { l: "G", x: 118, y: 128, w: 50, h: 40 }, { l: "H", x: 202, y: 128, w: 50, h: 40 }
           ],
-          img: { src: "img/mock/b5-kroki.jpg", w: 791, h: 318, alt: "Kroki: Ana Giriş, Ana Yol, Kampüs Yolu, Fıskiye, Rektörlük; A–H harfli binalar" }
+          img: { src: "img/mock/b5-kroki.jpg", w: 1000, h: 562, alt: "Kroki: Ana Giriş, Ana Yol, Kampüs Yolu, Fıskiye, Rektörlük; A–H harfli binalar" }
         },
         audio: A({ Rehber: "f" }, [
           L("Rehber", "Kampüsümüze hoş geldiniz! Şu anda ana girişteyiz. Karşınızda, yolun sonunda gördüğünüz bina rektörlük; kampüsün tam ortasında da bir fıskiye var."),

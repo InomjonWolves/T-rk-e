@@ -146,6 +146,7 @@ function renderBlocks(blocks) {
 // Lines are strings or [speaker, text]: each speaker gets a voice of their own (another voice, or another pitch)
 // done() — once the last line has played (not when the sequence was cancelled)
 // o.rate — a fixed speed (the exam plays its recordings at their own pace, whatever the learner's setting)
+// o.line(i) — as line i starts (the exam marks the question being heard)
 function speakSeq(lines, done, o = {}) {
   ttsCancel();
   const rate = o.rate || ttsRate();
@@ -156,6 +157,7 @@ function speakSeq(lines, done, o = {}) {
     if (i >= lines.length) { if (done) done(); return; }
     const ln = lines[i++], spk = Array.isArray(ln) ? ln[0] : "", text = audioNorm(Array.isArray(ln) ? ln[1] : ln);
     if (spk && !who.includes(spk)) who.push(spk);
+    if (o.line) try { o.line(i - 1); } catch (e) {}
     const alt = spk ? who.indexOf(spk) % 2 === 1 : false;
     const later = () => setTimeout(next, 350);
     const tts = () => {

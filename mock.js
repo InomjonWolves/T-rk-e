@@ -4695,8 +4695,8 @@ var MOCK = {
        ],
        "img": {
         "src": "img/mock/b5-kroki.jpg",
-        "w": 791,
-        "h": 318,
+        "w": 1000,
+        "h": 562,
         "alt": "Kroki: Ana Giriş, Ana Yol, Kampüs Yolu, Fıskiye, Rektörlük; A–H harfli binalar"
        }
       },
@@ -6023,7 +6023,13 @@ var MOCK = {
          "w": 40,
          "h": 40
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/b6-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: Giriş Kapısı, Danışma, Ana Koridor, Yan Koridor, Konferans Salonu; A–H harfli salonlar"
+       }
       },
       "audio": {
        "cast": {
@@ -7345,8 +7351,8 @@ var MOCK = {
        ],
        "img": {
         "src": "img/mock/b7-kroki.jpg",
-        "w": 791,
-        "h": 318,
+        "w": 1000,
+        "h": 562,
         "alt": "Kroki: Giriş, Kısa Koridor, Ana Koridor, Yan Koridor, Resepsiyon; A–H harfli odalar"
        }
       },
@@ -8664,8 +8670,8 @@ var MOCK = {
        ],
        "img": {
         "src": "img/mock/b8-kroki.jpg",
-        "w": 791,
-        "h": 273,
+        "w": 1000,
+        "h": 562,
         "alt": "Kroki: Giriş, Bilet, Ana Koridor, 1. Koridor, 2. Koridor; A–H harfli salonlar"
        }
       },
@@ -11283,7 +11289,13 @@ var MOCK = {
          "w": 48,
          "h": 82
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/b10-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: Giriş, Giriş Yolu, Durak, Ana Yol, Kuzey Sokağı, Güney Sokağı; A–H harfli binalar"
+       }
       },
       "audio": {
        "cast": {

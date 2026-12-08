@@ -83,7 +83,7 @@ module.exports = {
             { l: "E", x: 200, y: 82, w: 90, h: 46 }, { l: "F", x: 20, y: 152, w: 120, h: 40 },
             { l: "G", x: 150, y: 152, w: 110, h: 40 }, { l: "H", x: 334, y: 82, w: 30, h: 46 }
           ],
-          img: { src: "img/mock/b8-kroki.jpg", w: 791, h: 273, alt: "Kroki: Giriş, Bilet, Ana Koridor, 1. Koridor, 2. Koridor; A–H harfli salonlar" }
+          img: { src: "img/mock/b8-kroki.jpg", w: 1000, h: 562, alt: "Kroki: Giriş, Bilet, Ana Koridor, 1. Koridor, 2. Koridor; A–H harfli salonlar" }
         },
         audio: A({ Rehber: "f" }, [
           L("Rehber", "Bilim ve Teknoloji Müzemize hoş geldiniz! Şu anda girişteyiz; biletlerinizi aldıysanız turumuza başlayabiliriz."),

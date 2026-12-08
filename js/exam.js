@@ -154,7 +154,7 @@ function mkBegin() {
 }
 function mkAway() {
   if (!MK) return;
-  if (MK_PLAYING) { MK_PLAYING = null; ttsCancel(); mkMediaStop(); }
+  if (MK_PLAYING) { MK_PLAYING = null; MK_LIVE = null; ttsCancel(); mkMediaStop(); }
   MK_COND_N++;
   if (typeof AEL !== "undefined" && AEL) try { AEL.volume = 1; } catch (e) {}
   // Strict: a spoken answer left half-way counts as it is; otherwise the turn starts again on return
@@ -424,7 +424,7 @@ async function mkMicTest() {
 function mkBar(t, sec) {
   const k = mkSk(sec), n = MK.secs.length;
   return `<div class="mk-bar"><a class="mk-exit" href="#mock" aria-label="Toʻxtatish va chiqish">${ICON.back}</a>
-    <span class="mk-where"><b>${k.uz}</b><small>${n > 1 ? `${MK.si + 1}/${n}-boʻlim · ` : ""}${sec === "l" || sec === "r" ? `<span id="mk-cnt">${mkSecCount(t, sec) - mkUnanswered(t, sec)}</span>/${mkSecCount(t, sec)} javob` : `<span lang="tr">${esc(t.tr)}</span>`}</small></span>
+    <span class="mk-where"><b>${k.uz}</b><small>${n > 1 ? `${MK.si + 1}/${n}-boʻlim · ` : ""}${sec === "l" || sec === "r" ? `<span id="mk-cnt">${mkSecCount(t, sec) - mkUnanswered(t, sec)}</span>/${mkSecCount(t, sec)} javob` : `<span lang="tr">${esc(t.tr)}</span>`}</small>${sec === "l" ? `<i class="mk-live-l mk-bar-live">${MK_LIVE ? mkLiveLabel(true) : ""}</i>` : ""}</span>
     <button class="mk-fs" data-act="mk-fs" aria-label="Matn oʻlchami">A<small>A</small></button>
     <span class="mk-time${sec !== "s" && MK.left <= 300 ? " low" : ""}" id="mk-time" role="timer" aria-label="Qolgan vaqt">${sec === "s" ? mkSpClock() : mkClock(MK.left)}</span></div>`;
 }
@@ -539,7 +539,7 @@ function mkCondGo() {
 function mkCondPanel(t) {
   const items = mkCondItems(t), c = MK.cond || { i: 0 }, it = items[c.i], n = it ? (MK.plays[it.key] || 0) : 0;
   if (c.done) return `<div class="mk-cond done">${ICON.check}<span><b>Audio tugadi</b><small>Javoblaringizni tekshirib chiqing — vaqt tugaguncha oʻzgartirish mumkin.</small></span>${mkVolHTML()}</div>`;
-  const on = !!MK_PLAYING, all = it && it.au.all, where = all ? `<span id="mk-cond-now">${mkPartAt(MK_MEDIA ? MK_MEDIA.last : MK.cond && MK.cond.at || 0) + 1}-qism</span>` : it ? `${it.pi + 1}-qism · ${items.filter(x => x.pi === it.pi).indexOf(it) + 1}-yozuv` : "";
+  const on = !!MK_PLAYING, all = it && it.au.all, where = all ? `<span id="mk-cond-now">${mkPartAt(MK_MEDIA ? MK_MEDIA.last : MK.cond && MK.cond.at || 0) + 1}-qism</span>` : it ? `<span class="mk-live-l">${MK_LIVE && MK_LIVE.key === it.key ? mkLiveLabel() : `${it.pi + 1}-qism`}</span>` : "";
   const pl = it ? mkPlays(it.au) : MK_PLAYS;
   return `<div class="mk-cond${on ? " on" : ""}"><span class="mk-cond-ico">${ICON.ear}</span><span><b>${on ? `Eshittirilmoqda: ${where}` : c.i || n ? "Audio toʻxtab qoldi" : "Audio tayyor"}</b><small>${on ? all ? "Butun boʻlim bitta yozuvda — oxirigacha uzluksiz. Qismlarga oʻzingiz oʻting" : `${pl > 1 ? `${n}/${pl}-marta · ` : ""}toʻxtatib boʻlmaydi` : "Bosing — audio toʻxtagan joyidan davom etadi"}</small></span>
     ${on ? "" : `<button class="btn btn-grad" data-act="mk-cond-go">${ICON.play}${c.i || n ? "Davom ettirish" : "Boshlash"}</button>`}${mkVolHTML()}</div>`;
@@ -559,12 +559,76 @@ function mkPlayKey(key, au, done) {
     });
     return true;
   }
-  const stop = () => { if (MK_PLAYING !== key || (MK && MK.plays[key] !== n)) return; MK_PLAYING = null; if (typeof AEL !== "undefined" && AEL) try { AEL.volume = 1; } catch (e) {} if (MK && location.hash === "#mock-" + MK.id) mkRender(); if (done) done(true); };
-  speakSeq(au.lines.map(l => [l[0], l[1]]), stop, { rate: 1 });
+  const stop = () => { if (MK_PLAYING !== key || (MK && MK.plays[key] !== n)) return; MK_PLAYING = null; MK_LIVE = null; if (typeof AEL !== "undefined" && AEL) try { AEL.volume = 1; } catch (e) {} if (MK && location.hash === "#mock-" + MK.id) mkRender(); if (done) done(true); };
+  // The examiner first says which question (or which speaker) comes; the screen marks it as it is heard
+  const cue = mkCueOf(mkTest(MK.id), key, au), seq = cue ? cue.seq : au.lines.map(l => [l[0], l[1]]);
+  speakSeq(seq, stop, { rate: 1, line: i => { if (MK_PLAYING !== key || !cue) return; MK_LIVE = Object.assign({ key }, cue.at[i]); mkLiveApply(); } });
   setTimeout(mkVolApply, 60);
   // A voice that never reports its end (some browsers) does not lock the stream for good
-  setTimeout(stop, 4000 + au.lines.reduce((a, l) => a + l[1].length * 110 + 600, 0));
+  setTimeout(stop, 4000 + seq.reduce((a, l) => a + l[1].length * 110 + 600, 0));
   return true;
+}
+/* ---------- Cues in the voiced tickets (2026-12-08, b5–b10) ----------
+   Before each listening text the examiner (MK_VOICE) says which question comes — «Birinci soru.», «Dokuzuncu sorudan on
+   dördüncü soruya kadar.» — and in a part of speakers each speaker is announced: «Birinci konuşmacı.». Meanwhile the
+   question being heard is marked on the screen (.mk-q.live) and named in the panel (.mk-live-l). Recordings (b1–b4)
+   carry their own narration and are left alone. */
+let MK_LIVE = null;
+const TR_ORD = { bir: "birinci", iki: "ikinci", "üç": "üçüncü", "dört": "dördüncü", "beş": "beşinci", "altı": "altıncı", yedi: "yedinci", sekiz: "sekizinci", dokuz: "dokuzuncu", on: "onuncu", yirmi: "yirminci", otuz: "otuzuncu", "kırk": "kırkıncı", elli: "ellinci" };
+function trOrd(n, cap) {
+  const w = trNum(n).split(" "); w[w.length - 1] = TR_ORD[w[w.length - 1]] || w[w.length - 1];
+  const s = w.join(" ");
+  return cap ? s[0].toLocaleUpperCase("tr") + s.slice(1) : s;
+}
+const mkCueText = (a, b) => a === b ? `${trOrd(a, 1)} soru.` : b === a + 1 ? `${trOrd(a, 1)} ve ${trOrd(b)} sorular.` : `${trOrd(a, 1)} sorudan ${trOrd(b)} soruya kadar.`;
+// The cue lines and, for every line of the sequence, the questions it belongs to (s — the speaker's number)
+function mkCueOf(t, key, au) {
+  const m = /^l(\d+)(?:\.(\d+))?$/.exec(key || "");
+  if (!t || !t.l || !m || !au || !au.lines || au.media) return null;
+  const pi = +m[1], pq = mkQs(t, "l").filter(x => x.pi === pi);
+  let mine = [];
+  if (m[2] == null) mine = pq.filter(x => !x.q.audio);
+  else { const qi = +m[2]; for (const x of pq) { if (x.qi < qi) continue; if (x.qi > qi && x.q.audio) break; mine.push(x); } }
+  if (!mine.length) return null;
+  const who = [...new Set(au.lines.map(l => l[0]))], ns = mine.map(x => x.n), seq = [], at = [];
+  if (m[2] == null && mine.length > 1 && who.length === mine.length && mine.every(x => /konuşmacı/i.test(x.q.q))) {
+    let last = null;
+    au.lines.forEach(l => {
+      const i = who.indexOf(l[0]), cur = { pi, ns: [mine[i].n], s: i + 1 };
+      if (l[0] !== last) { seq.push([MK_VOICE, `${trOrd(i + 1, 1)} konuşmacı.`]); at.push(cur); last = l[0]; }
+      seq.push([l[0], l[1]]); at.push(cur);
+    });
+  } else {
+    const cur = { pi, ns };
+    seq.push([MK_VOICE, mkCueText(ns[0], ns[ns.length - 1])]); at.push(cur);
+    au.lines.forEach(l => { seq.push([l[0], l[1]]); at.push(cur); });
+  }
+  return { seq, at };
+}
+// Every cue a ticket can say (tools/audio-texts.js records them in the examiner's voice)
+function mkCueTexts(t) {
+  const out = new Set();
+  (t.l ? t.l.parts : []).forEach((p, pi) => [["l" + pi, p.audio]].concat(p.qs.map((q, qi) => [`l${pi}.${qi}`, q.audio])).forEach(([k, au]) => {
+    const c = au && mkCueOf(t, k, au); if (c) c.seq.forEach(l => { if (l[0] === MK_VOICE) out.add(l[1]); });
+  }));
+  return [...out];
+}
+// short — for the exam's top bar (the question itself is ringed on the page)
+const mkLiveLabel = short => { const L = MK_LIVE; if (!L) return "";
+  const n = L.ns.length > 1 ? `${L.ns[0]}–${L.ns[L.ns.length - 1]}-savol${short ? "" : "lar"}` : `${L.ns[0]}-savol`;
+  return short ? (L.s ? `${L.s}-konuşmacı` : n) : `${L.pi + 1}-qism · ${L.s ? `${L.s}-konuşmacı · ${n}` : n}`; };
+function mkLiveApply() {
+  document.querySelectorAll(".mk-q.live").forEach(el => el.classList.remove("live"));
+  document.querySelectorAll(".mk-live-l").forEach(el => { el.textContent = mkLiveLabel(el.classList.contains("mk-bar-live")) || el.dataset.d || ""; });
+  if (!MK_LIVE) return;
+  let first = null;
+  MK_LIVE.ns.forEach(n => { const el = $("mkq-" + n); if (el) { el.classList.add("live"); first = first || el; } });
+  // A question off the screen is brought into view (not while the learner is typing an answer)
+  if (first && MK_LIVE.ns[0] !== MK_LIVE.seen) {
+    MK_LIVE.seen = MK_LIVE.ns[0];
+    const r = first.getBoundingClientRect(), a = document.activeElement;
+    if ((r.bottom < 70 || r.top > innerHeight - 40) && !(a && /INPUT|TEXTAREA/.test(a.tagName))) first.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
 }
 const mkParas = s => String(s).split(/\n\n+/).map(x => `<p>${esc(x).replace(/\n/g, "<br>").replace(/\((\d+)\) ___/g, '<b class="mk-gapno">($1) ___</b>')}</p>`).join("");
 /* ---------- Recorded listening: big audio and video streamed from the release "mock-media" ----------
@@ -673,10 +737,10 @@ function mkAudioHTML(key, au) {
   const n = MK.plays[key] || 0, on = MK_PLAYING === key, pl = mkPlays(au), left = pl - n;
   if (mkCondOn() && au.once && au.media && mkOneRec(mkTest(MK.id))) { const c = MK.cond || {}, live = MK_PLAYING === "lall";
     return `<div class="mk-audio mk-aust${live ? " on" : ""}">${ICON.ear}<small>${c.done ? "Eshittirildi ✓" : live ? "Umumiy yozuv eshittirilmoqda" : "Navbatda"}</small></div>`; }
-  if (mkCondOn()) return au.media && mkMediaOf(au) && mkMediaOf(au).type === "video" ? mkMediaHTML(key, au, n, on, 0) : `<div class="mk-audio mk-aust${on ? " on" : ""}">${ICON.ear}<small>${on ? `Eshittirilmoqda${pl > 1 ? ` · ${n}/${pl}-marta` : ""}` : n >= pl ? "Eshittirildi ✓" : n ? `${n}/${pl}-marta eshittirildi` : "Navbatda"}</small></div>`;
+  if (mkCondOn()) return au.media && mkMediaOf(au) && mkMediaOf(au).type === "video" ? mkMediaHTML(key, au, n, on, 0) : `<div class="mk-audio mk-aust${on ? " on" : ""}">${ICON.ear}<small>${on ? `Eshittirilmoqda${pl > 1 ? ` · ${n}/${pl}-marta` : ""} <b class="mk-live-l">${MK_LIVE && MK_LIVE.key === key ? mkLiveLabel() : ""}</b>` : n >= pl ? "Eshittirildi ✓" : n ? `${n}/${pl}-marta eshittirildi` : "Navbatda"}</small></div>`;
   if (au.media) return mkMediaHTML(key, au, n, on, left);
   return `<div class="mk-audio${on ? " on" : ""}"><button class="btn ${on ? "btn-soft" : "btn-grad"}" data-act="mk-play" data-k="${key}" ${on || left <= 0 || MK_PLAYING ? "disabled" : ""}>${ICON.speak}${on ? "Eshitilmoqda…" : n ? "Yana tinglash" : "Tinglash"}</button>
-    <small>${on ? "Diqqat bilan tinglang" : left > 0 ? `${left} marta tinglash mumkin` : "Tinglash imkoniyati tugadi"}</small>
+    <small>${on ? `<b class="mk-live-l" data-d="Diqqat bilan tinglang">${MK_LIVE && MK_LIVE.key === key ? mkLiveLabel() : "Diqqat bilan tinglang"}</b>` : left > 0 ? `${left} marta tinglash mumkin` : "Tinglash imkoniyati tugadi"}</small>
     ${!on && !n && !canSpeak() ? `<p class="mk-nosound">Bu qurilmada turkcha ovoz topilmadi. Internetga ulaning (yozuvlar saytdan keladi) yoki Chrome brauzerida oching.</p>` : ""}</div>`;
 }
 function mkPartHTML(t, sec, p, pi) {
@@ -686,15 +750,16 @@ function mkPartHTML(t, sec, p, pi) {
   if (dupOn) qs.forEach(x => { const v = MK.ans[sec][x.k]; if (typeof v === "number") (used[v] = used[v] || []).push(x.n); });
   const opt = (x, j, label) => { const v = MK.ans[sec][x.k], other = dupOn ? (used[j] || []).filter(n => n !== x.n) : [];
     return `<button class="opt${v === j ? " picked" : ""}${other.length ? " used" : ""}" data-act="mk-o" data-k="${x.k}" data-o="${j}" aria-pressed="${v === j}"${other.length ? ` data-u="${other[0]}"` : ""}${letters || other.length ? ` aria-label="${String.fromCharCode(65 + j)}${letters ? ": " + esc(shared[j]) : ""}${other.length ? ` (${other.join(", ")}-savolda belgilangan)` : ""}"` : ""}>${label}</button>`; };
+  const live = x => sec === "l" && MK_LIVE && MK_LIVE.ns.includes(x.n) ? " live" : "";
   const q = x => {
     const num = `<span class="mk-n">${x.n}</span>`;
     if (mkKind(x) === "gap") {
       const [a, b] = x.q.q.split("___"), v = MK.ans[sec][x.k] || "";
-      return `<div class="mk-q mk-gap" id="mkq-${x.n}">${num}<p lang="tr">${esc(a)}<input class="mk-in" data-mkk="${sec}|${x.k}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="tr" aria-label="${x.n}-savol javobi">${esc(b || "")}</p></div>`;
+      return `<div class="mk-q mk-gap${live(x)}" id="mkq-${x.n}">${num}<p lang="tr">${esc(a)}<input class="mk-in" data-mkk="${sec}|${x.k}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="tr" aria-label="${x.n}-savol javobi">${esc(b || "")}</p></div>`;
     }
     const own = x.q.o, ord = own ? MK.ord[sec + x.k] || own.map((_, i) => i) : shared.map((_, i) => i);
     const v = MK.ans[sec][x.k], dup = dupOn && typeof v === "number" ? (used[v] || []).filter(n => n !== x.n) : [];
-    return `<div class="mk-q${x.q.h ? " mk-ex" : ""}" id="mkq-${x.n}">${x.q.h ? `<p class="mk-exh">${esc(x.q.h)}</p>` : ""}${x.q.audio ? mkAudioHTML(sec + x.k, x.q.audio) : ""}<p class="mk-qt">${num}<span lang="tr">${esc(x.q.q)}</span></p>
+    return `<div class="mk-q${x.q.h ? " mk-ex" : ""}${live(x)}" id="mkq-${x.n}">${x.q.h ? `<p class="mk-exh">${esc(x.q.h)}</p>` : ""}${x.q.audio ? mkAudioHTML(sec + x.k, x.q.audio) : ""}<p class="mk-qt">${num}<span lang="tr">${esc(x.q.q)}</span></p>
       <div class="mk-opts${!own && (letters || tiny) ? " letters" : !own && shared ? " row" : ""}" lang="tr">${ord.map(j => opt(x, j, !own && letters ? String.fromCharCode(65 + j) : own ? esc(own[j]) : esc(shared[j]))).join("")}</div>
       ${dup.length ? `<p class="mk-dup">${String.fromCharCode(65 + v)} javobi ${dup.join(", ")}-savolda ham belgilangan</p>` : ""}</div>`;
   };
@@ -1441,7 +1506,7 @@ function mkRight(sec, x) {
 function mkEnd() {
   const sec = MK.secs[MK.si];
   if (sec === "s") { mkMicStop(); mkRecStop(); }
-  if (MK_PLAYING) { MK_PLAYING = null; ttsCancel(); mkMediaStop(); }
+  if (MK_PLAYING) { MK_PLAYING = null; MK_LIVE = null; ttsCancel(); mkMediaStop(); }
   MK.phase = "wait";
   const fin = () => {
     const t = mkTest(MK.id), sc = mkScoreSec(t, sec);

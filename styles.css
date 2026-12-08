@@ -2893,6 +2893,17 @@ html[data-mkfs="2"] .view[data-v="mock"] :is(.mk-text, .mk-qt, .mk-opts .opt, .m
 .mk-qp.ok { background: var(--green-soft); border-color: var(--green); color: var(--green-ink); }
 .mk-qp.cur { box-shadow: 0 0 0 2px var(--accent); }
 .mk-q.flash { animation: mk-flash 1.3s ease; border-radius: 12px; }
+/* The question being heard in a voiced ticket (2026-12-08): ringed and its number lit, with a small «now» tag */
+.mk-q.live { position: relative; margin-inline: -8px; padding: 14px 8px 10px; border-radius: 14px; background: var(--accent-soft); box-shadow: 0 0 0 2px var(--primary); border-top-color: transparent; }
+.mk-q.live .mk-n { background: var(--primary); color: var(--on-primary); animation: mk-live 1.4s ease-in-out infinite; }
+.mk-q.live::after { content: "Eshittirilmoqda"; position: absolute; top: -9px; right: 10px; padding: 1px 8px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 11px; font-weight: 800; }
+html.cyr .mk-q.live::after { content: "Эшиттирилмоқда"; }
+.mk-live-l { color: var(--accent-ink); font-weight: 800; }
+.mk-aust .mk-live-l:not(:empty)::before { content: "· "; color: var(--muted); }
+.mk-where .mk-bar-live { font-style: normal; font-size: 12.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-where .mk-bar-live:empty { display: none; }
+@keyframes mk-live { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .mk-q.live .mk-n { animation: none; } }
 @keyframes mk-flash { 0%, 45% { background: var(--accent-soft); } 100% { background: transparent; } }
 .mk-cond { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px 10px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--violet-soft); color: var(--violet-ink); }
 .mk-cond-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-solid); }

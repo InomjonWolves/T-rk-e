@@ -82,7 +82,8 @@ module.exports = {
             { l: "C", x: 20, y: 14, w: 126, h: 44 }, { l: "D", x: 20, y: 66, w: 126, h: 40 },
             { l: "E", x: 176, y: 134, w: 130, h: 58 }, { l: "F", x: 20, y: 134, w: 126, h: 58 },
             { l: "G", x: 334, y: 140, w: 30, h: 52 }, { l: "H", x: 176, y: 24, w: 48, h: 82 }
-          ]
+          ],
+          img: { src: "img/mock/b10-kroki.jpg", w: 1000, h: 562, alt: "Kroki: Giriş, Giriş Yolu, Durak, Ana Yol, Kuzey Sokağı, Güney Sokağı; A–H harfli binalar" }
         },
         audio: A({ "Selin Hanım": "f" }, [
           L("Selin Hanım", "Yeşil Mahalle’ye hoş geldiniz! Şu anda kuzeydoğudaki girişteyiz. Buradan güneye doğru yürüyerek turumuza başlayacağız."),

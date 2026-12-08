@@ -293,7 +293,7 @@ test("mock: strict listening — the stream stops when leaving and goes on from 
   await page.evaluate(() => { MK_GAP = 20; speakSeq = (lines, done) => setTimeout(done, 3000); });
   await page.click('[data-act="mk-go"]');
   await page.waitForFunction(() => MK_PLAYING);
-  assert.match(await page.textContent(".mk-cond"), /Eshittirilmoqda: 1-qism · 1-yozuv[^]*1\/2-marta/);
+  assert.match(await page.textContent(".mk-cond"), /Eshittirilmoqda: 1-qism[^]*1\/2-marta/);
   // The exit asks; staying does not stop the stream
   await page.click(".mk-exit");
   await page.waitForSelector("#sheet:not([hidden]) .mk-leave");
@@ -861,6 +861,42 @@ test("mock: ticket b2 — reading, writing and speaking come first, its photos e
     await page.waitForSelector(".mk-intro");
   }
   }
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("mock: the voiced tickets say and show which question (or speaker) is heard; their maps are the author's drawings (2026-12-08)", async () => {
+  const { page, errors } = await openApp(browser, "#mock", { noSample: true });
+  await page.evaluate(() => loadMock());
+  // Maps: b5–b8 and b10 drawn (b9 still our SVG), each a 1000×562 picture that exists
+  const maps = await page.evaluate(() => MOCK.tests.filter(t => /^b([5-9]|10)$/.test(t.id)).map(t => [t.id, t.l.parts[3].map.img || null]));
+  for (const [id, img] of maps) {
+    if (id === "b9") { assert.equal(img, null); continue; }
+    assert.ok(img && img.w === 1000 && img.h === 562 && fs.existsSync(path.join(ROOT, img.src)), id);
+  }
+  // Cues: ordinals, a part of speakers, ranges; the book tickets (one recording) get none
+  const c = await page.evaluate(() => ({ ord: [1, 2, 3, 4, 9, 14, 19, 23, 30, 35].map(n => trOrd(n, 1)), b1: mkCueTexts(mkTest("b1")).length, b6: mkCueTexts(mkTest("b6")) }));
+  assert.deepEqual(c.ord, ["Birinci", "İkinci", "Üçüncü", "Dördüncü", "Dokuzuncu", "On dördüncü", "On dokuzuncu", "Yirmi üçüncü", "Otuzuncu", "Otuz beşinci"]);
+  assert.equal(c.b1, 0);
+  for (const s of ["Birinci soru.", "Birinci konuşmacı.", "Dördüncü konuşmacı.", "Dokuzuncu sorudan on dördüncü soruya kadar.", "Yirmi dördüncü ve yirmi beşinci sorular."]) assert.ok(c.b6.includes(s), s);
+  // Playing part 3: the examiner names each speaker first; the question heard is marked and named in the panel
+  await page.evaluate(() => {
+    window.__seq = null; speakSeq = (lines, done, o) => { window.__seq = { lines, done, o }; };
+    MK = null; localStorage.removeItem(MK_KEY); go("mock-b6"); mkStart("b6", "l"); mkBegin(); MK.pi = 2; mkRender(true);
+    mkPlayKey("l2", mkTest("b6").l.parts[2].audio);
+  });
+  await page.waitForFunction(() => window.__seq);
+  const seq = await page.evaluate(() => window.__seq.lines.map(l => l[0]));
+  assert.equal(seq[0], "Sınav");
+  assert.equal(seq.filter(w => w === "Sınav").length, 4, "one cue per speaker");
+  const second = seq.indexOf("Sınav", 1);
+  await page.evaluate(() => window.__seq.o.line(0));
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll(".mk-q.live")].map(e => e.id)), ["mkq-15"]);
+  assert.match(await page.evaluate(() => document.querySelector(".mk-audio .mk-live-l").textContent), /3-qism · 1-konuşmacı · 15-savol/);
+  await page.evaluate(i => window.__seq.o.line(i + 1), second);
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll(".mk-q.live")].map(e => e.id)), ["mkq-16"]);
+  await page.evaluate(() => window.__seq.done());
+  assert.equal(await page.evaluate(() => document.querySelectorAll(".mk-q.live").length), 0);
   assert.deepEqual(errors, []);
   await page.close();
 });

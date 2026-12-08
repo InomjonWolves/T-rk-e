@@ -59,6 +59,10 @@ async function collect() {
       const say = (g, who, tr, max) => { add(tr, "p:" + who, max); g.lines.push([who, audioNorm(tr)]); };
       const chk = { id: "mk:check", lines: [] };
       say(chk, MK_VOICE, MK_CHECK_TR); groups.push(chk);
+      // …and the cues of the voiced tickets: «Birinci soru.», «Birinci konuşmacı.» (mkCueOf, 2026-12-08)
+      const cue = { id: "mk:cue", lines: [] }, cueSeen = new Set();
+      MOCK.tests.forEach(t => mkCueTexts(t).forEach(tr => { if (!cueSeen.has(tr)) { cueSeen.add(tr); say(cue, MK_VOICE, tr); } }));
+      if (cue.lines.length) groups.push(cue);
       // Every ticket's questions first (the exam reads them aloud), then the model answers (heard only on request)
       const sm = [];
       MOCK.tests.forEach(t => {

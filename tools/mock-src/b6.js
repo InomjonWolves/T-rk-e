@@ -84,7 +84,8 @@ module.exports = {
             { l: "C", x: 16, y: 112, w: 100, h: 64 }, { l: "D", x: 254, y: 10, w: 100, h: 40 },
             { l: "E", x: 254, y: 56, w: 100, h: 36 }, { l: "F", x: 254, y: 112, w: 100, h: 64 },
             { l: "G", x: 130, y: 50, w: 40, h: 40 }, { l: "H", x: 206, y: 112, w: 40, h: 40 }
-          ]
+          ],
+          img: { src: "img/mock/b6-kroki.jpg", w: 1000, h: 562, alt: "Kroki: Giriş Kapısı, Danışma, Ana Koridor, Yan Koridor, Konferans Salonu; A–H harfli salonlar" }
         },
         audio: A({ "Görevli": "m" }, [
           L("Görevli", "Teknoloji fuarına hoş geldiniz! Şu anda giriş kapısının hemen önündeki danışma masasındasınız. Ana koridorun sonunda gördüğünüz yer konferans salonu."),
