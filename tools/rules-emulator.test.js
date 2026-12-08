@@ -7,7 +7,7 @@ const { test, before, after } = require("node:test");
 const fs = require("fs");
 const path = require("path");
 const { initializeTestEnvironment, assertSucceeds, assertFails } = require("@firebase/rules-unit-testing");
-const { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp } = require("firebase/firestore");
+const { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp, Timestamp } = require("firebase/firestore");
 const assert = require("node:assert/strict");
 
 let env;
@@ -221,4 +221,25 @@ test("mock calibration answers: a confirmed account adds an anonymous row of 0/1
   await assertFails(setDoc(doc(me, "mkr/a8"), row({ uid: "u1" })));
   await assertFails(getDoc(doc(me, "mkr/a1")));
   await assertFails(updateDoc(doc(me, "mkr/a1"), { th: 1 }));
+});
+
+test("premium: only an admin grants it, the owner reads it; a learner sends one payment request with a 6-letter code", async () => {
+  await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), "admins/adm"), { on: true }); });
+  const me = as("u1", "emailOk"), adm = as("adm", "google"), until = Timestamp.fromMillis(Date.now() + 30 * 864e5);
+  const p = (o = {}) => Object.assign({ until, plan: "m1", by: "adm", at: serverTimestamp() }, o);
+  await assertFails(setDoc(doc(me, "prem/u1"), p({ by: "u1" })), "nobody makes himself premium");
+  await assertSucceeds(setDoc(doc(adm, "prem/u1"), p()));
+  await assertFails(setDoc(doc(adm, "prem/u2"), p({ by: "u1" })));
+  await assertFails(setDoc(doc(adm, "prem/u3"), p({ extra: 1 })));
+  await assertSucceeds(getDoc(doc(me, "prem/u1")));
+  await assertFails(getDoc(doc(as("u2", "emailOk"), "prem/u1")));
+  const r = (o = {}) => Object.assign({ c: "AB12CD", n: "Ali", e: "a@b.uz", at: serverTimestamp() }, o);
+  await assertSucceeds(setDoc(doc(me, "premreq/u1"), r()));
+  await assertSucceeds(setDoc(doc(as("tg42", "telegram"), "premreq/tg42"), r({ e: "" })));
+  await assertFails(setDoc(doc(me, "premreq/u2"), r()));
+  await assertFails(setDoc(doc(me, "premreq/u1"), r({ c: "ab" })));
+  await assertFails(setDoc(doc(as("u3", "emailNo"), "premreq/u3"), r()));
+  await assertSucceeds(getDocs(collection(adm, "premreq")));
+  await assertFails(getDocs(collection(me, "premreq")));
+  await assertSucceeds(deleteDoc(doc(adm, "premreq/u1")));
 });

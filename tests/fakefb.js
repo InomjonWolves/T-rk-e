@@ -12,10 +12,12 @@ const FAKE_FIREBASE = `
   window.__fbVerify = () => { if (user) user.emailVerified = true; };
   const err = code => Promise.reject(Object.assign(new Error(code), { code }));
   const clone = v => v === undefined ? v : JSON.parse(JSON.stringify(v));
+  // A Timestamp is kept as {__ts: ms}; read back it has toMillis() like the SDK's
+  const revive = v => v === undefined ? v : JSON.parse(JSON.stringify(v), (k, x) => x && typeof x === "object" && "__ts" in x ? { __ts: x.__ts, toMillis: () => x.__ts } : x);
   const kids = (path) => Object.keys(db).filter(k => k.startsWith(path + "/") && !k.slice(path.length + 1).includes("/"));
   function snap(path) {
     const id = path.split("/").pop(), d = db[path];
-    return { id, exists: d !== undefined, data: () => clone(d), ref: docRef(path) };
+    return { id, exists: d !== undefined, data: () => revive(d), ref: docRef(path) };
   }
   function docRef(path) {
     return {
@@ -45,6 +47,7 @@ const FAKE_FIREBASE = `
   });
   const fs = () => ({ collection: name => colRef(name), runTransaction });
   fs.FieldValue = { serverTimestamp: () => "TS", increment: n => ({ __inc: n }) };
+  fs.Timestamp = { fromMillis: ms => ({ __ts: ms }) };
   const auth = () => ({
     languageCode: "", get currentUser() { return user; },
     getRedirectResult: () => Promise.resolve(null),

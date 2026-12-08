@@ -154,6 +154,26 @@ service cloud.firestore {
       allow update: if okUser() && errOk(request.resource.data) && request.resource.data.m == resource.data.m
         && request.resource.data.n > resource.data.n && request.resource.data.n <= resource.data.n + 50;
     }
+    // Premium (2026-12-08): Deneme sınavi obunasi. Faqat admin yozadi (toʻlov tasdiqlangach #admin dan), egasi oʻqiydi
+    match /prem/{uid} {
+      allow read: if okUser() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['until', 'plan', 'by', 'at'])
+        && request.resource.data.until is timestamp && request.resource.data.plan is string && request.resource.data.plan.size() <= 10
+        && request.resource.data.by == request.auth.uid && request.resource.data.at == request.time;
+      allow delete: if isAdmin();
+    }
+    // Premium soʻrovi: oʻquvchi toʻlov kodini yuboradi (ism, pochta — admin chekni moslashi uchun); admin koʻradi va oʻchiradi
+    match /premreq/{uid} {
+      allow read: if okUser() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if okUser() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['c', 'n', 'e', 'at'])
+        && request.resource.data.c is string && request.resource.data.c.matches('[A-Z0-9]{6}')
+        && request.resource.data.n is string && request.resource.data.n.size() <= 60
+        && request.resource.data.e is string && request.resource.data.e.size() <= 120
+        && request.resource.data.at == request.time;
+      allow delete: if okUser() && (request.auth.uid == uid || isAdmin());
+    }
     // Haftalik liga natijasi: server (tools/league.js, service account — qoidalarsiz) yozadi; egasi faqat oʻqiydi
     match /lgres/{uid} {
       allow read: if okUser() && request.auth.uid == uid;

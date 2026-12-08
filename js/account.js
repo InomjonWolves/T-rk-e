@@ -489,6 +489,7 @@ async function enterApp(u, quiet) {
   if (!quiet) showAuth(true);
   USER = u;
   await loadCloud(u);
+  premLoad().then(() => { if (/^#(mock|home)/.test(location.hash) && !SES) route(); });
   lgSettle();
   frInbox();
   gtRefresh();

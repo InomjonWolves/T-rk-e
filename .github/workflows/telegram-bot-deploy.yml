@@ -34,6 +34,9 @@ jobs:
       # Telegram orqali kirish: rolsiz alohida xizmat hisobi kaliti (faqat custom token imzolash uchun)
       TG_LOGIN_SA: ${{ secrets.TG_LOGIN_SA }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
+      PAY_CARD: ${{ secrets.PAY_CARD }}
+      PAY_NAME: ${{ secrets.PAY_NAME }}
     steps:
       - name: Kalit tekshiruvi
         if: env.VERCEL_TOKEN == '' || env.TELEGRAM_BOT_TOKEN == ''

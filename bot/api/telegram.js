@@ -13,5 +13,11 @@ module.exports = async (req, res) => {
   let call = null;
   try { call = handle(u); } catch (e) { console.error(e); }
   if (!call) { res.status(200).json({}); return; }
-  res.status(200).json(call);
+  // A second call (the admin's copy of a receipt or a premium request) goes with the bot token, before the answer
+  const { also, ...main } = call;
+  if (also && process.env.TG_BOT_TOKEN) {
+    const { method, ...body } = also;
+    try { await fetch(`https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); } catch (e) { console.error(e); }
+  }
+  res.status(200).json(main);
 };

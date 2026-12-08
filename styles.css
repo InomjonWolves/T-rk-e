@@ -3006,3 +3006,30 @@ html[data-mkfs="2"] .view[data-v="mock"] :is(.mk-text, .mk-qt, .mk-opts .opt, .m
 .pr-res-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
 .pr-res .pr-mock { width: 100%; text-align: left; }
 @media (max-width: 360px) { .pr-pc { grid-template-columns: 1fr; } }
+
+/* ---------- Premium (2026-12-08): the offer, the status line, the admin's requests (js/premium.js) ---------- */
+.prem-sheet { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.prem-sheet h2 { margin: 0; }
+.prem-ico { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 22px; background: var(--orange-soft); color: var(--orange-ink); }
+.prem-ico svg { width: 32px; height: 32px; }
+.prem-price { margin: 0; font-size: 15px; color: var(--ink-2); }
+.prem-price b { font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.prem-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%; }
+.prem-list li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; line-height: 1.4; }
+.prem-list svg { width: 18px; height: 18px; color: var(--green-ink); margin-top: 2px; }
+.prem-sheet .btn svg { width: 18px; height: 18px; }
+.prem-code { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.prem-code b { font-size: 18px; letter-spacing: 0.12em; color: var(--accent-ink); }
+.prem-code small, .prem-free { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.prem-wait { margin: 0; display: inline-flex; align-items: center; gap: 6px; color: var(--orange-ink); font-weight: 700; font-size: 14px; }
+.prem-wait svg { width: 16px; height: 16px; }
+.prem-card { margin-top: 8px; }
+.prem-on { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--orange-ink); }
+.prem-on svg, .prem-get > svg:first-child { width: 20px; height: 20px; color: var(--orange-ink); }
+.prem-get { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; text-align: left; color: inherit; font: inherit; cursor: pointer; border-color: color-mix(in srgb, var(--orange) 45%, var(--line)); }
+.prem-get span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.prem-get small { color: var(--muted); font-size: 13px; }
+.prem-get > svg:last-child { width: 18px; height: 18px; color: var(--muted); }
+.prem-req { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.prem-req > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.prem-req small { overflow: hidden; text-overflow: ellipsis; }

@@ -50,6 +50,8 @@ async function main() {
     envs.push("-e", "TG_BOT_TOKEN=" + TT, "-e", "FB_SA_B64=" + b64);
   } else console.log("TG_LOGIN_SA yoʻq — Telegram orqali kirish oʻchiq qoladi");
   // The mock exam's examiner (api/ai.js) calls Gemini with this key
+  // Premium payments (2026-12-08): the admin's chat for receipts, the card shown to learners (optional)
+  for (const [k, v] of [["TG_ADMIN", process.env.TELEGRAM_ADMIN_ID], ["PAY_CARD", process.env.PAY_CARD], ["PAY_NAME", process.env.PAY_NAME]]) if (v && v.trim()) envs.push("-e", k + "=" + v.trim());
   const GK = process.env.GEMINI_API_KEY;
   if (GK) { console.log("::add-mask::" + GK); envs.push("-e", "GEMINI_API_KEY=" + GK.trim()); }
   else console.log("GEMINI_API_KEY yoʻq — imtihonni AI bilan tekshirish oʻchiq qoladi");

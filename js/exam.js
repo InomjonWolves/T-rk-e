@@ -123,7 +123,7 @@ function mkLoad() {
 const mkBusy = () => MK && MK.phase !== "done";
 function mkStart(id, which) {
   const t = mkTest(id);
-  if (!t) return;
+  if (!t || !mkGate(id, which)) return;
   if (mkLoad() && mkBusy() && MK.started) { toast("Boshlangan sinovni davom ettiring yoki bekor qiling"); go("mock-" + MK.id); return; }
   // A test with some sections only: its "all" is those sections, not a full test (no final level, no certificate)
   const secs = which === "all" ? mkSecsOf(t) : [which];
@@ -138,6 +138,8 @@ function mkStart(id, which) {
 function mkBegin() {
   const t = mkTest(MK.id), sec = MK.secs[MK.si];
   MK.phase = "run"; MK.pi = 0; MK.t = 0; MK.started = MK.started || Date.now();
+  // The one free listening section is used once it begins
+  if (sec === "l" && !isPrem() && !S.mkTry) { S.mkTry = MK.id; save(); }
   if (sec === "w" || sec === "s") MK.ai = mkAiCan() && S.aiOk === true && (sec === "w" || mkRecAble());
   if (sec === "s") MK.sp = { i: 0, st: "ready" };
   else { MK.left = mkSecMin(t, sec) * 60; MK.dl = Date.now() + MK.left * 1000; }
@@ -300,15 +302,14 @@ function mkHomeHub() {
     <div class="mk-hub-links"><a class="link" href="#prep">${ICON.book}Imtihonga tayyorlov — 17 bepul dars</a>${nfix ? `<a class="link" href="#mock-fix">${ICON.target}Xatolar ustida ishlash · ${nfix}</a>` : ""}</div>
   </section>`;
 }
-// Premium: tests without "free" open with a subscription or a book code — until it is switched on, every test is open
-const MOCK_PREMIUM = false;
-const mkLocked = t => MOCK_PREMIUM && !t.free;
+// Premium (js/premium.js): without it every ticket shows a lock — tapping opens the offer (with the free listening)
+const mkLocked = t => !isPrem();
 const MK_STEPS = () => MK_SECS.map((s, i) => `<li><span class="mk-rs-ico ${mkSk(s).c}-t">${ICON[mkSk(s).ico]}</span><b lang="tr">${mkSk(s).tr}</b><small>${MOCK_INFO[s][0]} ${s === "w" ? "topshiriq" : "savol"} · ${MOCK_INFO[s][1]} daq</small></li>`).join("");
 function mkMockCard(t, i) {
   const r = (S.mk || {})[t.id] || {}, lock = mkLocked(t), whole = mkWhole(t), one = mkSecsOf(t)[0];
   return `<div class="glass mk-card${lock ? " locked" : ""}">
     <a class="mk-card-top" href="#mock-${t.id}"><span class="mk-card-n">${/^\d+$/.test(t.id) ? t.id : i + 1}</span><span><b lang="tr">${esc(t.tr)}</b><small>${r.b != null ? `Eng yaxshi: ${mkN(r.b)} · ${mkLevel(r.b)}` : !whole ? `Hozircha: ${mkSecsOf(t).map(x => mkSk(x).uz).join(", ")}` : r.s ? "Boʻlimlar boshlangan" : t.free ? "Bepul" : "Yangi"}</small></span>${ICON.chev}</a>
-    ${lock ? `<button class="btn btn-soft" data-act="mk-lock">${ICON.lock}Ochish</button>` : `<button class="btn btn-grad" data-act="mk-start" data-id="${t.id}" data-s="${whole ? "all" : one}">${ICON.play}${whole ? "Boshlash" : mkSk(one).uz}</button>`}
+    ${lock ? `<button class="btn btn-soft" data-act="mk-lock" data-id="${t.id}">${ICON.lock}Ochish</button>` : `<button class="btn btn-grad" data-act="mk-start" data-id="${t.id}" data-s="${whole ? "all" : one}">${ICON.play}${whole ? "Boshlash" : mkSk(one).uz}</button>`}
   </div>`;
 }
 function viewMockList() {
@@ -322,6 +323,7 @@ function viewMockList() {
     <p class="muted">Jami ~${String(hours).replace(".", ",")} soat · audio har biri 2 marta · natija 0–${sc.max} ball, daraja va sertifikat</p>
     <button class="btn btn-grad btn-block" data-act="mk-start" data-id="auto" data-s="all">${ICON.spark}Tasodifiy imtihonni boshlash</button>
   </div>
+  ${premLine()}
   ${mkFixCard()}
   <section class="section"><div class="section-head"><h2>Sinovlar</h2><span class="muted">${mkListed().length} ta</span></div>
     <div class="mk-cards">${mkListed().map(mkMockCard).join("")}</div>
@@ -1636,6 +1638,7 @@ function mkFixStart() {
   MKF = { items, i: 0, a: null, v: "", right: 0, done: null, ord: items.map(m => m.x.q.o ? shuffle(m.x.q.o.map((_, j) => j)) : null) };
 }
 function viewMockFix() {
+  if (!isPrem()) return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Imtihon sinovi</a></div>${premCard()}`;
   if (!MKF || (!MKF.items.length && !MKF.done)) mkFixStart();
   const head = `${topbar()}<div><a class="back" href="#mock">${ICON.back}Imtihon sinovi</a></div>`;
   if (!MKF.items.length) return `${head}<div class="glass empty">${mascot("trophy")}<b>Xatolar yoʻq!</b><span class="muted">Sinovda xato qilgan savollaringiz shu yerga tushadi.</span><a class="btn btn-grad" href="#mock">Sinovlar</a></div>`;
@@ -1720,13 +1723,15 @@ function mkChar(c) {
 function mkAct(act, b) {
   if (act === "mk-start") {
     const s = b.dataset.s, id = b.dataset.id;
+    if (!mkGate(id, s)) return;
+    closeSheet();
     if (mkReady()) mkStart(id === "auto" ? mkPick(s) : id, s);
     else { toast("Yuklanmoqda…"); loadMock().then(() => mkStart(id === "auto" ? mkPick(s) : id, s), () => toast("Sinov yuklanmadi. Internetni tekshiring")); }
     return;
   }
   if (act === "mk-fs") { S.mkFs = ((S.mkFs || 0) + 1) % 3; save(); mkFsApply(); toast(["Odatiy matn", "Kattaroq matn", "Eng katta matn"][S.mkFs]); return; }
   if (act.startsWith("mk-f")) { mkfAct(act, b); return; }
-  if (act === "mk-lock") { toast("Bu sinov tez orada obuna yoki kitob kodi bilan ochiladi"); return; }
+  if (act === "mk-lock") { premSheet(b.dataset.id); return; }
   if (act === "mk-test-sound") { ttsCancel(); speakSeq([[MK_VOICE, MK_CHECK_TR]], () => { if (typeof AEL !== "undefined" && AEL) try { AEL.volume = 1; } catch (e) {} }, { rate: 1 }); setTimeout(mkVolApply, 60); return; }
   if (act === "mk-test-mic") { mkMicTest(); return; }
   if (act === "mk-ch") { mkChar(b.dataset.c); return; }

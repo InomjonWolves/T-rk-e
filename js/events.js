@@ -13,6 +13,7 @@ function onAct(e) {
   if (act.startsWith("ln-")) { lnAct(act, b); return; }
   if (act.startsWith("mk-")) { mkAct(act, b); return; }
   if (act.startsWith("pr-") && prAct(act, b)) return;
+  if (act.startsWith("prem-") && premAct(act, b, e)) return;
   if (act === "mor-check" || act === "mor-skip") { checkMor(act === "mor-skip"); return; }
   if (act === "course-retry") { route(); return; }
   if (act === "grp-join") { grpJoin(b.dataset.c); return; }

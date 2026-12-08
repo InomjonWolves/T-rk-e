@@ -166,7 +166,7 @@ function viewAdmin() {
   }
   if (!ADMIN_DATA) { adminLoad(); return head + `<div class="glass empty"><b>Yuklanmoqda…</b></div>`; }
   if (ADMIN_DATA.err) return head + `<div class="notice"><div>${esc(ADMIN_DATA.err)}</div></div><button class="btn btn-ghost btn-block" data-act="admin-reload">Qayta urinish</button>`;
-  return head + errsHtml() + adminHtml(adminAgg(ADMIN_DATA.docs), ADMIN_DATA.at);
+  return head + premAdminHtml() + errsHtml() + adminHtml(adminAgg(ADMIN_DATA.docs), ADMIN_DATA.at);
 }
 function adminHtml(a, at) {
   if (!a.total) return `<div class="glass empty"><b>Hali maʼlumot yoʻq</b><p class="muted">Foydalanuvchilar hisobga kirib mashq qilganda statistikalar shu yerda paydo boʻladi.</p></div>`;
