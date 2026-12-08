@@ -11,7 +11,9 @@ Maqsad: ilovani Play'da ommaga chiqarish va pullik imtihon qismiga tayyorlanish.
 - [ ] **Sinovchilar** — 12 shart, **20 tasini** yigʻing (baʼzilari chiqib ketadi): oila, doʻstlar, oʻquvchilar, Telegram kanal. Gmail manzillarini toʻplang (6-band, pastdagi xabarlar).
 - [ ] **Yopiq sinov** (6-band) → opt-in havolani yuboring. Talab: kamida 12 kishi **14 kun uzluksiz** roʻyxatda boʻlsin. Chiqib ketgan oʻrniga qoʻshilgan yangi sinovchining 14 kuni noldan boshlanadi — shuning uchun boshidanoq 20 ta yigʻing va sinovchilar sonini Console'da kuzating.
 - [ ] **Bir vaqtda — YaTT yoki MChJ** oching: Payme/Click (sayt) va Google Play toʻlov hisobi (ilova ichidagi xaridlar) faqat shu bilan ulanadi. Play'da «Payments profile» ni shu nomga oʻtkazasiz.
-- [ ] **Bir vaqtda — Hilol edu bilan kelishuv**: loyiha tayyor (Claude Docs'dagi «Hilol edu bilan kelishuv»), huquqshunosga koʻrsating va imzolang. Shundan keyin 10 ta sinov kitobi va yozuvlari ilovaga qoʻshiladi.
+- [ ] **Bir vaqtda — Hilol edu bilan yozma kelishuv** (huquqshunos bilan) — biletlar va yozuvlardan foydalanish huquqi uchun.
+- [ ] **Premium (2026-12-08):** Firebase konsolida `firestore.rules` ni **Publish** qiling (`prem`, `premreq` boʻlimlari); GitHub secret'lar **`PAY_CARD`** (karta raqami), **`PAY_NAME`** (karta egasi), **`TELEGRAM_ADMIN_ID`**; keyin Actions → «Telegram bot (Vercel)» → Run workflow. Saytda oʻzingiz sinab koʻring: toʻlov kodi → bot → chek → #admin → «+30 kun».
+- [ ] **Play Billing (9-band)** — YaTT va Play «Payments profile» tayyor boʻlgach: ilova ichida premiumni Google Play orqali sotish (Claude ulaydi). Ungacha ilovada tashqi toʻlov havolasi koʻrsatilmaydi (Play siyosati).
 - [ ] **14 kundan keyin** — ommaga chiqarish arizasi (7-band).
 
 ## 0. Nima tayyor
@@ -65,7 +67,7 @@ Busiz Play'dan oʻrnatilgan ilovada «Google bilan kirish» xato beradi (APK dan
 **Content rating** (anketa) → Category: **Reference, News, or Educational**:
 - Zoʻravonlik, qoʻrqinchli mazmun, jinsiy mazmun, soʻkinish, giyohvand moddalar, qimor — **No**.
 - Users can interact or exchange content: **Yes** (reytingda ism va profil rasmi koʻrinadi; chat yoʻq).
-- Shares user location: **No** · Digital purchases: **No**.
+- Shares user location: **No** · Digital purchases: **No** (Play Billing ulanguncha; ulangach — **Yes**).
 
 **Target audience:** **13–15, 16–17, 18 va undan katta** (13 yoshdan kichiklarni belgilamang — aks holda «Families» qoʻshimcha talablari qoʻshiladi).
 
@@ -88,6 +90,7 @@ Busiz Play'dan oʻrnatilgan ilovada «Google bilan kirish» xato beradi (APK dan
 | Audio → **Voice or sound recordings** (imtihondagi gapirish javobi — faqat AI tekshiruvini tanlaganda; saqlanmaydi, «processed ephemerally») | Ha | **Ha** — Google Gemini API | Ha | App functionality |
 | App activity → **App interactions** (natijalar, XP, mashqlar) | Ha | Yoʻq | Ha | App functionality, Analytics |
 | App activity → **Other user-generated content** (tarjimonga yozilgan matn; imtihonda yozilgan matn — AI tekshiruviga) | Ha | **Ha** — tarjima xizmati MyMemory va Google Gemini API, vaqtincha | Ha | App functionality |
+| Financial info → **Purchase history** (premium qachongacha faol; toʻlov soʻrovi — kod, ism, pochta; karta maʼlumoti yigʻilmaydi) | Ha | Yoʻq | Ha (faqat premium olganda) | App functionality, Account management |
 | App info and performance → **Crash logs** (anonim xato hisoboti: xato matni, fayl, versiya — hisob identifikatorisiz) | Ha | Yoʻq | Ha (anonim statistika bilan oʻchadi) | App functionality, Analytics |
 
 Audio: mashqlarda nutqni telefonning oʻz xizmati matnga aylantiradi; ovoz faqat imtihon sinovida AI imtihonchi tanlanganda yuboriladi (yuqoridagi «Voice or sound recordings» qatori). Joylashuv, kontaktlar, qurilma identifikatori — yigʻilmaydi. (Xato hisobotlari — yuqoridagi «Crash logs» qatori.)
@@ -157,7 +160,7 @@ Kurs, lugʻat va mashqlar bepul, reklama yoʻq. Saytimiz: turkceyol.web.app, Tel
 3. **Create new release** → AAB ni yuklang → Release name avtomatik → Release notes:
    ```
    <uz>
-   Yangi: Deneme sınavı — 4 boʻlimli imtihon sinovi, 0–75 ballik natija va taxminiy daraja. AI imtihonchi yozish va gapirishni imtihon mezonlari boʻyicha baholaydi, xatolarni oʻzbekcha tushuntirib tuzatadi; qoʻlda yozilgan matnni rasmdan oʻqiydi. Bosh sahifa soddalashtirildi. Xato yoki taklif boʻlsa, sinovchilar guruhiga yozing.
+   Yangi: «Imtihon yoʻli» — Deneme sınavining har bir qismi uchun 17 ta bepul dars va imtihon lugʻati. Deneme sınavı — 4 boʻlimli imtihon sinovi (tinglash 40 daqiqa, keyingi boʻlimlar oʻzi boshlanadi), 0–75 ballik natija, AI imtihonchi. Google yoki Telegram bilan bir bosishda kirish. Xato yoki taklif boʻlsa, sinovchilar guruhiga yozing.
    </uz>
    ```
 4. **Review release** → **Start rollout to Closed testing**. Google tekshiruvi odatda 1–3 kun.
@@ -204,6 +207,14 @@ Dashboard → **Apply for production** → anketa. Javob namunalari:
 - *Is your app ready for production?* — Yes.
 
 Tasdiqlangach: **Production → Create new release** → oxirgi AAB → bosqichma-bosqich chiqarish (masalan, 20% → 100%).
+
+## 9. Premium ilova ichida — Google Play Billing (keyingi texnik qadam)
+
+Play qoidasi: ilova ichida raqamli xizmat (premium) faqat **Google Play Billing** orqali sotiladi; tashqi toʻlovga (karta, Telegram) yoʻnaltirish taqiqlanadi. Shuning uchun ilovada hozir toʻlov havolasi yoʻq — saytda olingan premium ilovada ham ishlaydi.
+
+1. **Siz:** YaTT/MChJ → Play Console → **Settings → Payments profile** (bank hisobi) → **Monetize → Products → Subscriptions** → `premium_month`, narx 29 000 UZS, muddat 1 oy.
+2. **Claude:** Capacitor xarid plagini + «Google Play orqali sotib olish» tugmasi; server (Vercel) xaridni Google Play Developer API orqali tekshirib `prem/{uid}` ga yozadi (xizmat hisobiga Play Console'da ruxsat kerak).
+3. Data safety → «Purchase history» qatori allaqachon bor; Content rating → Digital purchases: **Yes**.
 
 ## 8. Keyingi yangilanishlar
 
