@@ -21,7 +21,7 @@ test("prep data: every part of the exam has its lesson; answers, models and pack
   const us = PREP.units, ex = new Set(LUGAT.filter(p => p.ex).map(p => p.id));
   assert.equal(new Set(us.map(u => u.id)).size, us.length);
   assert.deepEqual(["l", "r", "w", "s"].map(s => us.filter(u => u.s === s).length), [6, 5, 3, 3], "the exam's parts");
-  assert.equal(ex.size, 10, "ten exam word packs");
+  assert.equal(ex.size, 13, "thirteen exam word packs");
   for (const u of us) {
     assert.ok(u.how.length >= 3 && u.ph.length >= 5, `${u.id}: strategy and phrases`);
     assert.ok(ex.has(u.pack), `${u.id}: its word pack ${u.pack}`);
@@ -122,13 +122,16 @@ test("prep: the list, a lesson answered and checked (best %, XP, skills), writin
   await page.close();
 });
 
-test("exam words: the «Imtihon» chip lists the ten packs and practises them all at once", async () => {
+test("exam words: the «Imtihon» chip lists the thirteen packs and practises them all at once", async () => {
   const { page, errors } = await openApp(browser, "#prep", {});
   await page.waitForSelector('[data-act="pr-lug"]');
+  // The ten tickets' topics, each to an exam pack that exists
+  assert.equal(await page.locator(".pr-tk-i").count(), 10);
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll(".pr-tk-i")].map(a => a.getAttribute("href").slice(7)).filter(id => !LWORDS[id])), []);
   await page.click('[data-act="pr-lug"]');
   await page.waitForSelector('[data-act="lug-lv"][data-l="EX"][aria-pressed="true"]');
-  assert.equal(await page.locator('#app a.unit[href^="#lugat-ex-"]').count(), 10);
-  assert.ok(await page.evaluate(() => pickPool("ex").length) >= 280);
+  assert.equal(await page.locator('#app a.unit[href^="#lugat-ex-"]').count(), 13);
+  assert.ok(await page.evaluate(() => pickPool("ex").length) >= 370);
   await page.click('[data-act="modes"][data-u="ex"]');
   await page.waitForSelector("#sheet:not([hidden])");
   assert.deepEqual(errors, []);

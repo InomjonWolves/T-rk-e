@@ -3101,3 +3101,11 @@ html.cyr .mk-q.live::after { content: "Эшиттирилмоқда"; }
 .ref-prog .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
 .ref-prog .bar i { display: block; height: 100%; border-radius: inherit; background: var(--grad-sky, var(--accent)); }
 .ref-prog small { color: var(--muted); font-size: 12px; }
+
+/* «Imtihon yoʻli»: the ten tickets' topics, each to its exam word pack */
+.pr-tk-note { margin: -4px 0 10px; font-size: 14px; }
+.pr-tk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pr-tk-i { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border-radius: 16px; color: var(--ink); text-decoration: none; }
+.pr-tk-i b { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; color: var(--teal-ink); background: var(--teal-soft); }
+.pr-tk-i span { font-size: 14px; font-weight: 700; line-height: 1.25; min-width: 0; }
+@media (min-width: 720px) { .pr-tk { grid-template-columns: repeat(5, minmax(0, 1fr)); } .pr-tk-i { flex-direction: column; text-align: center; padding: 12px 8px; } }
