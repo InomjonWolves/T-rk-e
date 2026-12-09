@@ -81,6 +81,7 @@ module.exports = {
           gate: { t: "Giriş", x: 165, y: 160, w: 40, h: 16 },
           paths: [[185, 160, 185, 113], [185, 100, 80, 30], [185, 100, 290, 30]],
           marks: [{ t: "Çeşme", x: 185, y: 100, r: 13 }],
+          img: { src: "img/mock/b15-kroki.jpg", w: 1000, h: 562, alt: "Kroki: Müzeler Bahçesi — güneyde Sahil Caddesi ve Giriş, ortada Çeşme, oradan kuzeybatıya ve kuzeydoğuya giden yollar; A–H harfli binalar" },
           boxes: [
             { l: "A", x: 95, y: 120, w: 66, h: 36 }, { l: "B", x: 209, y: 120, w: 66, h: 36 },
             { l: "C", x: 20, y: 70, w: 70, h: 40 }, { l: "D", x: 150, y: 8, w: 70, h: 40 },

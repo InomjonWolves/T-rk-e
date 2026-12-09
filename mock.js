@@ -17772,6 +17772,12 @@ var MOCK = {
          "r": 13
         }
        ],
+       "img": {
+        "src": "img/mock/b15-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: Müzeler Bahçesi — güneyde Sahil Caddesi ve Giriş, ortada Çeşme, oradan kuzeybatıya ve kuzeydoğuya giden yollar; A–H harfli binalar"
+       },
        "boxes": [
         {
          "l": "A",
