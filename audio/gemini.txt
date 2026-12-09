@@ -566,6 +566,7 @@
 1cmcoahf3jg Despina
 1cmdhbrpam6 Autonoe
 1cou7ai8ne9 Leda
+1cuhihhzho8 Sulafat
 1cykq5rmvow Gacrux
 1czhybw102s Sadachbia
 1dn6wsg09ow Sadaltager
@@ -662,6 +663,7 @@
 1lczya9h8i5 Achird
 1ld6j3oi3fb Leda
 1lec86unpeg Aoede
+1lhfwg21bjl Iapetus
 1lllvomslcj Sulafat
 1ln7bgwf532 Charon
 1lo3vxww95i Kore
@@ -778,6 +780,7 @@
 1vxaa5f5wts Puck
 1w2qxsltvr1 Achird
 1w4creqhidn Achird
+1w4lysa6gvp Iapetus
 1w54iqk215g Kore
 1w87olzcxkb Sulafat
 1w8bsspbtzo Iapetus
@@ -789,6 +792,7 @@
 1wpx6kevtvr Rasalgethi
 1wykl4v9deh Erinome
 1x2cpjr0dt5 Laomedeia
+1x5jnztm0jx Sulafat
 1x5z8wwv7e6 Achernar
 1xbgmhf9p8c Achird
 1xbu1zmm6aw Puck
@@ -999,6 +1003,7 @@
 2fpr1f6wsre Rasalgethi
 2g13dpsq2z5 Sadaltager
 2gc5rooxwna Laomedeia
+2gcr1ergl4o Sulafat
 2ggl5jchb8t Zephyr
 2gh66wu2j50 Gacrux
 2gict0r6g2a Laomedeia
