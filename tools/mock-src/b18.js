@@ -83,7 +83,8 @@ module.exports = {
             { l: "C", x: 204, y: 110, w: 66, h: 62 }, { l: "D", x: 284, y: 110, w: 66, h: 62 },
             { l: "E", x: 100, y: 12, w: 66, h: 60 }, { l: "F", x: 20, y: 12, w: 66, h: 60 },
             { l: "G", x: 204, y: 12, w: 66, h: 60 }, { l: "H", x: 284, y: 12, w: 66, h: 60 }
-          ]
+          ],
+          img: { src: "img/mock/b18-kroki.jpg", w: 1000, h: 562, alt: "Kroki: üniversite kampüsü — güneyde Ana Kapı, kuzeye uzanan Vatan Caddesi ve onu ortada kesen Bahçe Sokak; A–H harfli sekiz bina" }
         },
         audio: A({ Kaan: "m" }, [
           L("Kaan", "Üniversitemize hoş geldiniz! Ana kapıdan girdik; şimdi Vatan Caddesi boyunca kuzeye doğru yürüyeceğiz."),

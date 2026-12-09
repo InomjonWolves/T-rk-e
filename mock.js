@@ -21695,7 +21695,13 @@ var MOCK = {
          "w": 66,
          "h": 60
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/b18-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: üniversite kampüsü — güneyde Ana Kapı, kuzeye uzanan Vatan Caddesi ve onu ortada kesen Bahçe Sokak; A–H harfli sekiz bina"
+       }
       },
       "audio": {
        "cast": {
