@@ -876,7 +876,7 @@ test("mock: the voiced tickets say and show which question (or speaker) is heard
   // Maps: every ticket from b5 on has its drawing (1000 px wide, the file exists)
   const maps = await page.evaluate(() => MOCK.tests.filter(t => /^b\d+$/.test(t.id) && +t.id.slice(1) >= 5).map(t => [t.id, t.l.parts[3].map.img || null]));
   assert.ok(maps.length >= 9, "b5…b13 at least");
-  const WAIT = ["b20"]; // tickets whose drawings the author is still making (their SVG map is shown meanwhile)
+  const WAIT = []; // tickets whose drawings the author is still making (their SVG map is shown meanwhile)
   for (const [id, img] of maps) if (!WAIT.includes(id) || img) assert.ok(img && img.w === 1000 && img.h >= 560 && img.h <= 565 && fs.existsSync(path.join(ROOT, img.src)), id);
   // Cues: ordinals, a part of speakers, ranges; the book tickets (one recording) get none
   const c = await page.evaluate(() => ({ ord: [1, 2, 3, 4, 9, 14, 19, 23, 30, 35].map(n => trOrd(n, 1)), b1: mkCueTexts(mkTest("b1")).length, b6: mkCueTexts(mkTest("b6")) }));

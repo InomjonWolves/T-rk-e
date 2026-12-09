@@ -84,7 +84,8 @@ module.exports = {
             { l: "C", x: 92, y: 64, w: 70, h: 40 }, { l: "D", x: 92, y: 118, w: 70, h: 40 },
             { l: "E", x: 250, y: 6, w: 76, h: 26 }, { l: "F", x: 50, y: 6, w: 76, h: 26 },
             { l: "G", x: 14, y: 64, w: 62, h: 104 }, { l: "H", x: 306, y: 118, w: 58, h: 64 }
-          ]
+          ],
+          img: { src: "img/mock/b20-kroki.jpg", w: 1000, h: 562, alt: "Kroki: botanik park — doğuda Giriş, batıya uzanan Gül Yolu, güneye inen Göl Yolu ve sonunda Gölet; A–H harfli bahçeler ve yapılar" }
         },
         audio: A({ Tolga: "m" }, [
           L("Tolga", "Botanik Park’a hoş geldiniz! Parkın doğu kapısından girdik; şimdi Gül Yolu boyunca batıya doğru yürüyeceğiz."),
@@ -92,7 +93,7 @@ module.exports = {
           L("Tolga", "Şimdi sola, Göl Yolu’na dönüp güneye, göletin olduğu yere doğru inelim. Bu yolda sağınızda kalan ilk alan sera, ikinci alan ise dinlenme alanı; banklar ve gölgelikler orada."),
           L("Tolga", "Dinlenme alanının tam karşısında, yolun solunda çocuk oyun parkı var. Göletin doğusunda, parkın güneydoğu köşesindeki küçük binada ise kafe bulunuyor."),
           L("Tolga", "Tekrar Gül Yolu’na dönüp batıya devam edin. Yolun en sonunda, solunuzda uzanan büyük yeşil alan ağaçlık alan; sessizce yürüyüş yapmak isteyenler için harika bir yer."),
-          L("Tolga", "Ağaçlık alanın karşısında, yolun kuzeyindeki bina ise kelebek evi. Keyifli gezmeler!")
+          L("Tolga", "Ağaçlık alana varmadan önce yolun sağında, yani kuzeyinde kalan bahçe ise kelebek bahçesi. Keyifli gezmeler!")
         ]),
         qs: [
           S("Çiçek bahçesi", 0, "Gʻarbga yurganda chapdagi (janubdagi), Göl Yolu’dan oldingi joy: A."),

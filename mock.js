@@ -24289,7 +24289,13 @@ var MOCK = {
          "w": 58,
          "h": 64
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/b20-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: botanik park — doğuda Giriş, batıya uzanan Gül Yolu, güneye inen Göl Yolu ve sonunda Gölet; A–H harfli bahçeler ve yapılar"
+       }
       },
       "audio": {
        "cast": {
@@ -24318,7 +24324,7 @@ var MOCK = {
         ],
         [
          "Tolga",
-         "Ağaçlık alanın karşısında, yolun kuzeyindeki bina ise kelebek evi. Keyifli gezmeler!"
+         "Ağaçlık alana varmadan önce yolun sağında, yani kuzeyinde kalan bahçe ise kelebek bahçesi. Keyifli gezmeler!"
         ]
        ]
       },
