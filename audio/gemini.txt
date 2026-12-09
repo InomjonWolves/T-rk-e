@@ -14,6 +14,7 @@
 01go4dz8p90 Achird
 01qcyqv4up3 Leda
 01tfjp08jbh Zephyr
+0203reuwtol Gacrux
 023msqzwro7 Achird
 024hca976hy Callirrhoe
 024se7mzap4 Erinome
@@ -48,6 +49,7 @@
 04yg92xarv3 Kore
 04ykfutw6i9 Achird
 053bsrcxd4z Puck
+054w53a4o0z Gacrux
 05bv3nzlmkg Kore
 05dzmbeegty Charon
 05fsvbqcgew Zephyr
@@ -231,6 +233,7 @@
 0lngrugjbc8 Kore
 0lzek4pv0u9 Zephyr
 0lzqofx9mpf Sadaltager
+0m2rpck41nm Gacrux
 0m4dnq6biad Zephyr
 0mfg89wrfel Achird
 0mi5j3qgp61 Sadaltager
@@ -549,6 +552,7 @@
 1jhi78z4jq1 Laomedeia
 1jj3y6yhtni Charon
 1jjb9wzp91m Achird
+1jnrn3dv5ms Gacrux
 1k0ejsz96ce Kore
 1k2x2m2du0i Alnilam
 1k5v200yeyu Kore
@@ -754,6 +758,7 @@
 249bc1c2b0m Achird
 24a0k8t1aja Leda
 24a7vwvrfj6 Leda
+24curcrw0eg Gacrux
 24eii237biv Kore
 24hh7dl3d3q Kore
 24la6xjele1 Leda
@@ -779,6 +784,7 @@
 26gnj83hmyx Leda
 26goock1h5a Achird
 26lhm4h0tyb Laomedeia
+26lqn9qlif7 Gacrux
 26oo0teppgn Zephyr
 26pyu2371dn Gacrux
 26s0oq0evgc Leda
