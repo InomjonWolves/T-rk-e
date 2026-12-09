@@ -18,7 +18,7 @@ const FB_VERSION = "10.12.2";
 const FILES = [
   "index.html", "privacy.html", "shartlar.html", "biz-haqimizda.html", "hisob-ochirish.html", "styles.css", "pages.css", "firebase-config.js",
   "cat.js", "heroes.js", "content.js", "lugat.js", "grammar.js", "grammar-ex.js", "guide.js",
-  "course-core.js", "course.js", "oqish.js", "placement.js", "hikoya.js", "mock.js", "tayyorlov.js", "kirill-lex.js", "morph.js", "sync.js", "cefr.js", "qrcode.js", "mock-calib.json",
+  "course-core.js", "course.js", "oqish.js", "placement.js", "hikoya.js", "mock.js", "tayyorlov.js", "kirill-lex.js", "morph.js", "sync.js", "cefr.js", "assist-kb.js", "qrcode.js", "mock-calib.json",
   "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"
 ];
 const DIRS = ["fonts", "js", "img/mock"]; // img/mock — imtihon gapirish rasmlari (internetsiz ham)

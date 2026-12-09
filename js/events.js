@@ -14,6 +14,7 @@ function onAct(e) {
   if (act.startsWith("mk-")) { mkAct(act, b); return; }
   if (act.startsWith("pr-") && prAct(act, b)) return;
   if (act.startsWith("prem-") && premAct(act, b, e)) return;
+  if (act.startsWith("as-") && asAct(act, b, e)) return;
   if (act === "mor-check" || act === "mor-skip") { checkMor(act === "mor-skip"); return; }
   if (act === "course-retry") { route(); return; }
   if (act === "grp-join") { grpJoin(b.dataset.c); return; }
@@ -320,7 +321,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (!$("sheet").hidden) { if (!$("sheet").dataset.locked) closeSheet(); } else if (SES) quitAsk();
+  if (!$("as-panel").hidden) asClose(); else if (!$("sheet").hidden) { if (!$("sheet").dataset.locked) closeSheet(); } else if (SES) quitAsk();
 });
 /* The app's Back button (plugin App): first the window on top closes — a celebration, a sheet, the practice window
    (an unfinished one opens the «Ketmang» window, like its ✕), the welcome card, the tour — then the page history goes back;
@@ -329,6 +330,7 @@ function nativeBack(canGoBack) {
   if (!$("celebrate").hidden) { nextCelebrate(); return "celebrate"; }
   // An open window closes first — over a practice that is the «Ketmang» window: Back there means «stay»
   if (!$("sheet").hidden) { if (!$("sheet").dataset.locked) closeSheet(); return "sheet"; }
+  if (!$("as-panel").hidden) { asClose(); return "assist"; }
   // A practice: the same as its ✕ — an unfinished one asks first (quitAsk), a finished or untouched one closes
   if (SES) { quitAsk(); return SES ? "confirm" : "session"; }
   if (!$("welcome").hidden) { hideWelcome(); return "welcome"; }

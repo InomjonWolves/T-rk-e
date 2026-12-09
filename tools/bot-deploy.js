@@ -24,7 +24,7 @@ function assemble(base = process.env.RUNNER_TEMP || os.tmpdir()) {
   fs.mkdirSync(path.join(dir, "api"), { recursive: true });
   fs.mkdirSync(path.join(dir, "tools"), { recursive: true });
   const cp = (from, to) => fs.copyFileSync(path.join(ROOT, from), path.join(dir, to || from));
-  cp("bot/api/telegram.js", "api/telegram.js"); cp("bot/api/tgauth.js", "api/tgauth.js"); cp("bot/api/ai.js", "api/ai.js"); cp("bot/vercel.json", "vercel.json"); cp("bot/package.json", "package.json");
+  cp("bot/api/telegram.js", "api/telegram.js"); cp("bot/api/tgauth.js", "api/tgauth.js"); cp("bot/api/ai.js", "api/ai.js"); cp("assist-kb.js", "api/assist-kb.js"); cp("bot/vercel.json", "vercel.json"); cp("bot/package.json", "package.json");
   ["telegram.js", "telegram-bot.js", "quiz.js"].forEach(f => cp("tools/" + f));
   ["content.js", "lugat.js", "grammar-ex.js"].forEach(f => cp(f));
   return dir;

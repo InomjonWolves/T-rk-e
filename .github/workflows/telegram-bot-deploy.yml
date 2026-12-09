@@ -14,6 +14,7 @@ on:
       - "content.js"
       - "lugat.js"
       - "grammar-ex.js"
+      - "assist-kb.js"
       - ".github/workflows/telegram-bot-deploy.yml"
   workflow_dispatch:
 

@@ -17,8 +17,8 @@ const PROJECT = "t-rk-e";
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const ORIGINS = ["https://turkceyol.web.app", "https://t-rk-e.web.app", "https://localhost"];
 const BUDGET_MS = 56000;               // the function may run 60 s
-const LIMIT = { ocr: 20, write: 30, speak: 60, cert: 10 }; // a day, per learner (per running instance — a guard, not a bill)
-const THINK = { ocr: 0, write: 1024, speak: 1024 }; // thinking tokens: reading needs none, grading a little
+const LIMIT = { ocr: 20, write: 30, speak: 60, cert: 10, chat: 40 }; // a day, per learner (per running instance — a guard, not a bill)
+const THINK = { ocr: 0, write: 1024, speak: 1024, chat: 0 }; // thinking tokens: reading needs none, grading a little
 const MAX = { text: 8000, img: 3, imgB64: 2600000, audioB64: 4100000 };
 
 /* ---------- Firebase ID token ---------- */
@@ -140,6 +140,7 @@ const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const SCHEMA = {
   ocr: OBJ({ text: STR, unclear: INT, turkish: BOOL }),
   write: OBJ({ ta: INT, gr: INT, lx: INT, co: INT, sp: INT, level: { type: "STRING", enum: LEVELS }, off: BOOL, mix: LIST(STR), points: CHECK, errors: LIST(ERR), fixed: STR, model: STR, good: LIST(STR), tips: LIST(STR), summary: STR }),
+  chat: OBJ({ a: STR, go: LIST(STR), kind: { type: "STRING", enum: ["site", "turkish", "progress", "support", "other"] } }),
   speak: OBJ({ said: STR, pr: INT, fl: INT, gr: INT, lx: INT, co: INT, level: { type: "STRING", enum: LEVELS }, off: BOOL, mix: LIST(STR), points: CHECK, errors: LIST(ERR), model: STR, good: LIST(STR), tips: LIST(STR), summary: STR })
 };
 const BANDS = `Rate every criterion with an integer band from 0 to 6, the CEFR level the learner shows in it:
@@ -189,6 +190,43 @@ Criteria:
 "errors": grammar and word mistakes heard (the fragment as said → the correct form) and clearly mispronounced words (type "pron", "why" says how to say it).
 ${RULES}`
 };
+
+/* The site assistant (op "chat", js/assist.js): «Pamuk» answers questions about the site from the facts in assist-kb.js
+   (the same file the app uses for its quick answers) and about Turkish; the learner's own numbers come in b.ctx (no name,
+   no e-mail). Nothing is stored. go — routes from ASSIST.routes only. */
+let KB = null;
+function kb() {
+  if (!KB) { try { KB = require("./assist-kb.js"); } catch (e) { try { KB = require("../../assist-kb.js"); } catch (e2) { KB = { about: "", routes: {}, topics: [] }; } } }
+  return KB;
+}
+function chatSys() {
+  const K = kb();
+  return `You are Pamuk, the friendly AI assistant (a blue cat mascot) of the learning site Türkçe Yoʻl. Learners are Uzbek speakers learning Turkish and preparing for the CEFR Multilevel Turkish exam.
+${K.about}
+Answer rules:
+- Always answer in Uzbek, Latin script, with the letters oʻ gʻ and the signs ʻ ʼ (not ' or \`). Be warm, short and concrete: 1–5 sentences or a short list of at most 6 lines. Use **bold** for key words, "- " for list lines. No headings, no tables, no links.
+- Questions about the site (features, exam, prices, payment, account, technical problems): use ONLY the FACTS below. Never invent features, prices, dates, numbers or promises. If the facts do not cover it, say you are not sure and suggest writing «/savol» to @TurkceYolBot in Telegram.
+- Questions about Turkish (meaning, translation, grammar, pronunciation, which form to use): explain simply for an Uzbek speaker, compare with Uzbek where it helps, give 1–3 short Turkish examples. Write every Turkish word or sentence inside backticks, e.g. \`Teşekkür ederim\` — then the Uzbek meaning. Never put Uzbek inside backticks.
+- Writing or speaking tasks: help with ideas, a plan, useful phrases and corrections, but encourage the learner to write their own answer; say that the AI examiner in the Deneme sınavı grades it on the exam criteria.
+- Personal questions (what to do next, my level, weak skill): use the LEARNER data; recommend one or two concrete next steps on the site.
+- Anything unrelated to learning Turkish or the site (politics, medicine, finance, homework in other subjects, etc.): politely say you help only with Turkish and the site. Never use military vocabulary, never write the abbreviation TYS. Never ask for or accept passwords, card numbers or codes — payment goes only through the Telegram bot.
+- "go": up to 3 routes from ROUTES that help with this answer (most useful first); [] if none. "kind": what the question was about.
+ROUTES: ${Object.keys(K.routes).map(r => r + " (" + K.routes[r] + ")").join(", ")}
+FACTS:
+${K.topics.map(t => "- " + String(t.a).replace(/\*\*/g, "").replace(/\n/g, " ")).join("\n")}`;
+}
+function chatParts(b) {
+  const c = b.ctx && typeof b.ctx === "object" ? b.ctx : {};
+  const ctx = ["route", "lv", "xp", "streak", "plan", "ai", "course", "weak", "words", "mock"].filter(k => c[k] != null && c[k] !== "").map(k => k + ": " + clean(c[k], 80)).join("; ");
+  const msgs = (Array.isArray(b.msgs) ? b.msgs : []).slice(-8).filter(m => m && typeof m.t === "string" && m.t.trim());
+  const talk = msgs.map(m => (m.r === "a" ? "Pamuk: " : "Learner: ") + clean(m.t, m.r === "a" ? 900 : 1200)).join("\n");
+  return [{ text: `LEARNER: ${ctx || "—"}\nCONVERSATION (answer the last learner message):\n${talk}` }];
+}
+function chatTidy(o) {
+  const R = kb().routes, go = [];
+  (Array.isArray(o.go) ? o.go : []).forEach(r => { r = String(r || "").trim(); if (!r.startsWith("#")) r = "#" + r; if (R[r] && !go.includes(r) && go.length < 3) go.push(r); });
+  return { a: clean(o.a, 2400).trim() || "Kechirasiz, javob tayyorlay olmadim. Savolni boshqacha yozib koʻring.", go, kind: clean(o.kind, 10) };
+}
 
 /* ---------- Requests ---------- */
 const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, n);
@@ -274,7 +312,11 @@ async function handle(b, uid, env, f = fetch, now = Date.now()) {
   const op = b && b.op;
   if (!SCHEMA[op]) return { code: 400, body: { error: "op" } };
   let parts;
-  if (op === "ocr") {
+  if (op === "chat") {
+    const last = (Array.isArray(b.msgs) ? b.msgs : []).slice(-1)[0];
+    if (!last || last.r === "a" || typeof last.t !== "string" || !last.t.trim() || last.t.length > 1500) return { code: 400, body: { error: "text" } };
+    parts = chatParts(b);
+  } else if (op === "ocr") {
     const imgs = Array.isArray(b.images) ? b.images : [];
     if (!imgs.length || imgs.length > MAX.img || imgs.some(x => !x || !/^image\/(jpeg|png|webp|heic|heif)$/.test(x.mime) || typeof x.data !== "string" || x.data.length > MAX.imgB64)) return { code: 400, body: { error: "images" } };
     parts = [{ text: `${imgs.length} photo(s) of the candidate's handwritten text:` }, ...imgs.map(x => ({ inlineData: { mimeType: x.mime, data: x.data } }))];
@@ -288,8 +330,8 @@ async function handle(b, uid, env, f = fetch, now = Date.now()) {
   }
   if (!allow(uid, op, now)) return { code: 429, body: { error: "limit" } };
   try {
-    const { out, model, d } = await gemini(env, SYS[op], parts, SCHEMA[op], f, THINK[op]);
-    return { code: 200, body: { ok: true, model, d, r: tidy(op, out || {}, b) } };
+    const { out, model, d } = await gemini(env, op === "chat" ? chatSys() : SYS[op], parts, SCHEMA[op], f, THINK[op]);
+    return { code: 200, body: { ok: true, model, d, r: op === "chat" ? chatTidy(out || {}) : tidy(op, out || {}, b) } };
   } catch (e) {
     console.error(op, e.message, JSON.stringify(e.d || []));
     return { code: e.code || 502, body: { error: e.code === 429 ? "quota" : "ai", d: e.d } };
@@ -315,4 +357,4 @@ module.exports = async (req, res) => {
   } catch (e) { console.error(e); out = { code: 500, body: { error: "server" } }; }
   res.status(out.code).json(out.body);
 };
-Object.assign(module.exports, { certMake, certVerify, verifyIdToken, rankModels, handle, tidy, allow, writeParts, speakParts, SCHEMA, SYS, LIMIT, _reset: () => { MODELS = null; JWKS = null; USES.clear(); SICK.clear(); } });
+Object.assign(module.exports, { chatSys, chatParts, chatTidy, certMake, certVerify, verifyIdToken, rankModels, handle, tidy, allow, writeParts, speakParts, SCHEMA, SYS, LIMIT, _reset: () => { MODELS = null; JWKS = null; USES.clear(); SICK.clear(); } });

@@ -3130,3 +3130,76 @@ html.cyr .mk-q.live::after { content: "Эшиттирилмоқда"; }
 .pr-tk-i b { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; color: var(--teal-ink); background: var(--teal-soft); }
 .pr-tk-i span { font-size: 14px; font-weight: 700; line-height: 1.25; min-width: 0; }
 @media (min-width: 720px) { .pr-tk { grid-template-columns: repeat(5, minmax(0, 1fr)); } .pr-tk-i { flex-direction: column; text-align: center; padding: 12px 8px; } }
+
+/* ---------- AI yordamchi «Pamuk» (js/assist.js, 2026-12-09) ----------
+   A round button above the menu, bottom-right; its dot: green — the AI answers, grey — quick answers only, gold — thinking */
+.as-fab {
+  position: fixed; right: max(16px, calc(50% - 280px)); bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom)) + 96px); z-index: 45;
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  color: #fff; border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+  background: radial-gradient(120% 90% at 30% 15%, color-mix(in srgb, #fff 30%, transparent), transparent 55%), linear-gradient(145deg, var(--accent), var(--violet));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent), 0 10px 24px color-mix(in srgb, var(--accent) 45%, transparent), var(--shadow);
+  transition: transform 0.15s cubic-bezier(0.3, 0.7, 0.4, 1.4); animation: as-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.3) both;
+}
+.as-fab:active { transform: scale(0.92); }
+.as-fab svg { width: 24px; height: 24px; grid-area: 1 / 1; transform: translate(-6px, -4px); }
+.as-fab b { grid-area: 1 / 1; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; transform: translate(9px, 9px); }
+.as-dot { position: absolute; top: 3px; right: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--muted); border: 2px solid var(--surface-solid); }
+.as-fab[data-s="on"] .as-dot, .as-sdot[data-s="on"] { background: var(--green); }
+.as-fab[data-s="busy"] .as-dot, .as-sdot[data-s="busy"] { background: var(--gold); animation: as-pulse 1s ease-in-out infinite; }
+.as-fab[data-s="on"]::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); animation: as-ring 2.8s ease-out infinite; pointer-events: none; }
+body:has(.upd-bar) .as-fab { bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom)) + 168px); }
+@media (min-width: 1000px) { .as-fab { right: 28px; bottom: 28px; } body:has(.upd-bar) .as-fab { bottom: 96px; } }
+@keyframes as-in { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes as-pulse { 50% { transform: scale(1.35); } }
+@keyframes as-ring { 0% { transform: scale(0.95); opacity: 0.9; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
+
+/* The chat: a tall panel from the bottom on a phone, a floating window on a wide screen */
+.as-panel { position: fixed; inset: 0; z-index: 72; background: var(--veil); display: flex; align-items: flex-end; justify-content: center; animation: as-fade 0.2s ease both; }
+@keyframes as-fade { from { opacity: 0; } }
+html.as-open { overflow: hidden; }
+.as-box {
+  width: min(100%, 560px); height: min(88vh, 760px); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 28px 28px 0 0; background: var(--sheen), var(--surface-solid); border: 1px solid var(--rim-line); border-bottom: 0;
+  box-shadow: inset 0 1px 0 var(--rim), var(--shadow-lg); animation: up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom));
+}
+@media (min-width: 720px) {
+  .as-panel { align-items: flex-end; justify-content: flex-end; padding: 0 24px 24px; background: color-mix(in srgb, var(--veil) 50%, transparent); }
+  .as-box { width: 410px; height: min(680px, calc(100vh - 48px)); border-radius: 28px; border-bottom: 1px solid var(--rim-line); padding-bottom: 0; }
+}
+.as-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 10px 14px; border-bottom: 1px solid var(--line); }
+.as-ava { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: linear-gradient(145deg, var(--accent-soft), var(--violet-soft)); }
+.as-ava svg { width: 48px; height: 48px; margin-top: 6px; }
+.as-ttl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.as-ttl b { font-size: 16px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.as-ttl small { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.as-sdot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.as-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 10px; }
+.as-msg { max-width: 88%; padding: 10px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.as-msg.u { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 6px; white-space: pre-wrap; }
+.as-msg.a { align-self: flex-start; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.as-msg.a.err { background: var(--orange-soft); }
+.as-msg p { margin: 0 0 6px; } .as-msg p:last-child { margin-bottom: 0; }
+.as-msg ul { margin: 4px 0 6px; padding-left: 18px; } .as-msg li { margin: 2px 0; }
+.as-msg b { font-weight: 800; }
+.as-tr { display: inline-flex; align-items: center; gap: 4px; margin: 1px 0; padding: 1px 8px; border-radius: 999px; font: inherit; font-weight: 700; color: var(--violet-ink); background: var(--violet-soft); border: 0; cursor: pointer; }
+.as-tr svg { width: 14px; height: 14px; }
+.as-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.as-go { min-height: 38px; padding: 0 12px; font-size: 13.5px; }
+.as-go svg { width: 14px; height: 14px; }
+.as-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; border-radius: 999px; border: 1px dashed var(--line-2); background: none; color: var(--accent-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 36px; }
+.as-more svg { width: 15px; height: 15px; }
+.as-src { display: block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.as-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.as-chips .chip { white-space: normal; text-align: left; min-height: 38px; font-size: 13.5px; }
+.as-typing { display: flex; gap: 4px; padding: 14px 16px; }
+.as-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: as-dots 1.1s ease-in-out infinite; }
+.as-typing i:nth-child(2) { animation-delay: 0.15s; } .as-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes as-dots { 0%, 80%, 100% { opacity: 0.3; transform: none; } 40% { opacity: 1; transform: translateY(-4px); } }
+.as-form { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.as-form textarea { flex: 1; min-height: 44px; max-height: 120px; resize: none; padding: 11px 14px; border-radius: 22px; font: inherit; font-size: 15px; line-height: 1.35; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-2); }
+.as-send { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, var(--accent), var(--violet)); cursor: pointer; }
+.as-send svg { width: 20px; height: 20px; }
+.as-err { padding: 16px; }
+@media (prefers-reduced-motion: reduce) { .as-fab, .as-fab::after, .as-dot, .as-sdot, .as-typing i, .as-box, .as-panel { animation: none !important; } }
