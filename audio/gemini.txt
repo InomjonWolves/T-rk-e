@@ -111,6 +111,7 @@
 09mpp20ujyv Leda
 09n77w1o186 Zephyr
 09onkk7olxs Puck
+09ta16dblth Aoede
 0a7d588bdzj Kore
 0a9ml2p44n6 Leda
 0ab12scnda2 Puck
@@ -348,6 +349,8 @@
 0teb1kvejfg Autonoe
 0tht2rl7fv7 Zephyr
 0tlmqxc307j Achird
+0tma4f8osyw Sulafat
+0trjajik955 Laomedeia
 0ts7g0eh0r1 Despina
 0tvgtjw0s7e Achird
 0twq9b5t4k0 Sulafat
@@ -533,6 +536,7 @@
 1bokon3ltuq Sadachbia
 1brr9uf259a Alnilam
 1bt8ixg5b19 Leda
+1bxrtoq9f4w Iapetus
 1c1hl6o8itb Kore
 1capt6k5wo9 Kore
 1cfgqe14oww Kore
@@ -800,6 +804,7 @@
 21e22zwe5cc Fenrir
 21guwhjthsd Aoede
 21j3aovh24i Kore
+21r5gfgolye Zephyr
 21tl9k8hmoe Zephyr
 21ys9ouqg5z Kore
 2203lsr4pq2 Puck
@@ -917,6 +922,7 @@
 2bfgsmgo5no Sadaltager
 2bno7clkm76 Puck
 2bv2lqsbf4p Puck
+2c447c13yu7 Sadaltager
 2c5duo08p9p Leda
 2c8x6r7n27x Kore
 2cbh9re1ns7 Rasalgethi
@@ -965,3 +971,4 @@
 2gict0r6g2a Laomedeia
 2gjlfk3ie6j Gacrux
 2gjme3gi2gf Leda
+2gnt1dz4quy Aoede
