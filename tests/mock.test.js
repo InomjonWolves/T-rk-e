@@ -782,9 +782,9 @@ test("mock: tests taken off the site leave nothing behind — the old sample and
   assert.equal(await page.locator(".mk-dn-best").count(), 0, "no best score from the old tests");
   await page.evaluate(() => { location.hash = "#mock"; });
   await page.waitForSelector(".mk-cards");
-  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12"], ["b1"], ["b1"], ["b1|r|0.0"]]);
+  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "b13"], ["b1"], ["b1"], ["b1|r|0.0"]]);
   assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
-  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]);
+  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]);
   assert.deepEqual(errors, []);
   await page.close();
 });

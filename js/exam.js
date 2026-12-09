@@ -974,7 +974,16 @@ const MK_PICS = {
     <rect class="pc-steel" x="62" y="52" width="60" height="4"/><circle class="pc-wheel" cx="60" cy="54" r="8"/><circle class="pc-wheel" cx="124" cy="54" r="8"/>${pcP(92, 52, "shirt2", 8)}${pcP(140, 50, "shirt", 8)}`],
   kalabalikyalniz: ["Kalabalık bir kafede arkadaş grupları gülerek sohbet ederken köşedeki bir masada tek başına oturup telefonuna bakan genç bir kadın", () => MK_PICS.kalabalikyalniz[5](), "img/mock/b12-kalabalikyalniz.jpg", 900, 506, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-floor" y="92" width="200" height="38"/>
     ${[[30, 80], [90, 84]].map(([x, y]) => `<rect class="pc-table" x="${x - 18}" y="${y}" width="36" height="6"/>${pcP(x - 12, y - 26, "shirt", 6)}${pcP(x + 12, y - 26, "shirt2", 6)}`).join("")}
-    <rect class="pc-table" x="150" y="88" width="30" height="6"/>${pcP(164, 62, "shirt2", 7)}<rect class="pc-lapb" x="170" y="76" width="5" height="8" rx="1"/>`]
+    <rect class="pc-table" x="150" y="88" width="30" height="6"/>${pcP(164, 62, "shirt2", 7)}<rect class="pc-lapb" x="170" y="76" width="5" height="8" rx="1"/>`],
+  // Ticket 13 (2026-12-09): drawings until the author's photos come
+  kahvehane: ["Geleneksel bir kahvehanede ince belli bardaklarda çay içip tavla oynayan ve sohbet eden yaşlı adamlar", () => MK_PICS.kahvehane[5](), null, 900, 600, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-floor" y="96" width="200" height="34"/><rect class="pc-win" x="140" y="12" width="46" height="40" rx="3"/>
+    <rect class="pc-table" x="50" y="78" width="100" height="6"/><rect class="pc-board" x="78" y="70" width="44" height="8" rx="1"/>${pcP(40, 52, "shirt", 8)}${pcP(160, 52, "shirt2", 8)}
+    ${[66, 134].map(x => `<rect class="pc-white" x="${x}" y="66" width="5" height="12" rx="1"/>`).join("")}`],
+  modernkafe: ["Modern bir kafede dizüstü bilgisayarlarıyla çalışan ve telefonlarına bakan gençler", () => MK_PICS.modernkafe[5](), null, 900, 600, () => `<rect class="pc-room" width="200" height="130"/><rect class="pc-floor" y="96" width="200" height="34"/>
+    ${[[50, 80], [140, 80]].map(([x, y]) => `<rect class="pc-table" x="${x - 26}" y="${y}" width="52" height="6"/><rect class="pc-lap" x="${x - 12}" y="${y - 16}" width="24" height="16" rx="2"/><rect class="pc-lapb" x="${x - 9}" y="${y - 13}" width="18" height="10"/>${pcP(x + 30, y - 28, "shirt2", 7)}`).join("")}`],
+  ebru: ["Yaşlı bir ebru ustası suyun üzerindeki renkli boyalarla desen yaparken genç bir kadın onu dikkatle izliyor", () => MK_PICS.ebru[5](), null, 900, 506, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-table" x="40" y="80" width="120" height="8"/>
+    <rect class="pc-steel2" x="60" y="68" width="80" height="12" rx="2"/>${[[72, "f1"], [88, "sky"], [104, "tom"], [120, "f2"]].map(([x, c]) => `<circle class="pc-${c}" cx="${x}" cy="74" r="4"/>`).join("")}
+    ${pcP(46, 44, "shirt", 8)}${pcP(156, 46, "shirt2", 8)}`]
 };
 // [label, drawing, photo?, width, height]: a photo (the author's own, 2026-12-05) is shown when there is one; if it cannot be
 // loaded (offline, not cached yet) the drawing takes its place
