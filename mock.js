@@ -13915,7 +13915,13 @@ var MOCK = {
          "w": 52,
          "h": 26
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/b12-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: Göl Parkı — ortada Göl, çevresinde yürüyüş yolu, güneyde Giriş; A–H harfli binalar, B bir kuş gözlem kulesi"
+       }
       },
       "audio": {
        "cast": {
@@ -13944,7 +13950,7 @@ var MOCK = {
         ],
         [
          "Oya",
-         "Sinemanın hemen güneyindeki alan ise çocuk oyun alanı. Oradan girişe dönmek için yolu izlemeniz yeterli."
+         "Sinemanın hemen güneyindeki bina çocuk kütüphanesi; onun arkasında da çocuk oyun alanı var. Oradan girişe dönmek için yolu izlemeniz yeterli."
         ]
        ]
       },
@@ -13970,9 +13976,9 @@ var MOCK = {
         "e": "Shimoli-sharqiy burchakdan janubga yurganda chapdagi (sharqdagi) birinchi bino: F."
        },
        {
-        "q": "Çocuk oyun alanı",
+        "q": "Çocuk kütüphanesi",
         "a": 6,
-        "e": "Kinoteatrning darhol janubida: G. Ortiqcha: A, C, D."
+        "e": "Kinoteatrning darhol janubidagi bino: G; bolalar maydonchasi uning orqasida. Ortiqcha: A, C, D."
        }
       ]
      },

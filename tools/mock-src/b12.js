@@ -82,7 +82,8 @@ module.exports = {
             { l: "D", x: 6, y: 46, w: 52, h: 50 }, { l: "E", x: 6, y: 104, w: 52, h: 50 },
             { l: "F", x: 312, y: 46, w: 52, h: 50 }, { l: "G", x: 312, y: 104, w: 52, h: 50 },
             { l: "H", x: 96, y: 170, w: 52, h: 26 }
-          ]
+          ],
+          img: { src: "img/mock/b12-kroki.jpg", w: 1000, h: 562, alt: "Kroki: Göl Parkı — ortada Göl, çevresinde yürüyüş yolu, güneyde Giriş; A–H harfli binalar, B bir kuş gözlem kulesi" }
         },
         audio: A({ Oya: "f" }, [
           L("Oya", "Göl Parkı’na hoş geldiniz! Ana giriş parkın güneyinde. İçeri girer girmez solunuzda kalan küçük bina bisiklet kiralama noktası."),
@@ -90,14 +91,14 @@ module.exports = {
           L("Oya", "Köşeden kuzeye döndüğünüzde solunuzdaki ilk bina kafemiz. Kafeyi geçtikten sonra yine solunuzda kalan bina el sanatları atölyesi, ancak kış aylarında kapalı."),
           L("Oya", "Kuzeybatı köşesinden sağa, yani doğuya dönün. Solunuzda yan yana üç bina göreceksiniz; ortadaki, en yüksek olanı kuş gözlem kulesi."),
           L("Oya", "Yolun sonunda tekrar sağa dönüp güneye yürüyün. Solunuzdaki ilk bina açık hava sineması; yaz akşamları burada film gösteriliyor."),
-          L("Oya", "Sinemanın hemen güneyindeki alan ise çocuk oyun alanı. Oradan girişe dönmek için yolu izlemeniz yeterli.")
+          L("Oya", "Sinemanın hemen güneyindeki bina çocuk kütüphanesi; onun arkasında da çocuk oyun alanı var. Oradan girişe dönmek için yolu izlemeniz yeterli.")
         ]),
         qs: [
           S("Bisiklet kiralama", 7, "Kirishdan kirgach darhol chapdagi (gʻarbdagi) kichik bino: H."),
           S("Kafe", 4, "Gʻarbiy burchakdan shimolga burilganda chapdagi birinchi bino: E. D — hunarmandlik ustaxonasi (yopiq)."),
           S("Kuş gözlem kulesi", 1, "Shimoliy yoʻlda chapdagi uch binoning oʻrtadagisi, eng balandi: B."),
           S("Açık hava sineması", 5, "Shimoli-sharqiy burchakdan janubga yurganda chapdagi (sharqdagi) birinchi bino: F."),
-          S("Çocuk oyun alanı", 6, "Kinoteatrning darhol janubida: G. Ortiqcha: A, C, D.")
+          S("Çocuk kütüphanesi", 6, "Kinoteatrning darhol janubidagi bino: G; bolalar maydonchasi uning orqasida. Ortiqcha: A, C, D.")
         ]
       },
       {
