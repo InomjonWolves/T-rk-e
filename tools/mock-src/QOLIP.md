@@ -3,7 +3,7 @@
 Manba: 10 testli deneme kitobi (2026-12-09 da koʻrib chiqildi; kitob repoda saqlanmaydi).
 Mualliflar manba sifatida foydalanishga ruxsat bergan (2026-12-09, foydalanuvchi aytdi): gʻoya, mavzu va faktlar
 olinadi, lekin matnlar, suhbatlar, savollar va namunaviy javoblar qayta yoziladi va qiyinroq qilinadi —
-kitob toʻgʻridan-toʻgʻri koʻchirilmaydi (`tools/mock-src/bN.js`). Bilet ↔ kitob testi: b11 ↔ 1-test, b12 ↔ 2-test, b13 ↔ 3-test, b14 ↔ 4-test.
+kitob toʻgʻridan-toʻgʻri koʻchirilmaydi (`tools/mock-src/bN.js`). Bilet ↔ kitob testi: b11 ↔ 1-test, b12 ↔ 2-test, b13 ↔ 3-test, b14 ↔ 4-test, b15 ↔ 5-test.
 
 ## Format (b1–b10 bilan bir xil)
 - **Tinglash (35):** 1 — gapni tugatish A/B/C (8); 2 — Doğru/Yanlış (6, bitta maʼruza/hikoya);
