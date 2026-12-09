@@ -19072,6 +19072,12 @@ var MOCK = {
          "r": 11
         }
        ],
+       "img": {
+        "src": "img/mock/b16-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: kampüs — doğuda Kampüs Yolu ve Giriş, kuzeyde Park Yolu, batıya giden yolun ortasında Havuz; A–H harfli binalar"
+       },
        "boxes": [
         {
          "l": "A",
@@ -19923,7 +19929,7 @@ var MOCK = {
         "prep": 10,
         "talk": 45,
         "kw": "resim|yurt|oda|ev|arkadaş|ranza|masa|mutfak|yemek|ders|kalabalık|rahat|birinci|ikinci|farklı",
-        "m": "Birinci resimde bir öğrenci yurdunun odası görüyorum. Odada iki ranza ve küçük çalışma masaları var; öğrencilerden biri ders çalışıyor, diğeri dinleniyor. Oda düzenli ama oldukça küçük. İkinci resimde ise birkaç arkadaşın birlikte kiraladığı bir ev var. Mutfakta birlikte yemek pişiriyor ve gülüşüyorlar. Birinci yer daha disiplinli görünüyor, ikincisi ise daha özgür ve samimi."
+        "m": "Birinci resimde bir öğrenci yurdunun odası görüyorum. Odada iki ranza ve küçük çalışma masaları var; öğrencilerden biri masada bilgisayarla ders çalışıyor, diğeri üst ranzada uzanmış kitap okuyor. Oda düzenli ama oldukça küçük. İkinci resimde ise birkaç arkadaşın birlikte kiraladığı bir ev var. Mutfakta birlikte yemek pişiriyor ve gülüşüyorlar. Birinci yer daha disiplinli görünüyor, ikincisi ise daha özgür ve samimi."
        },
        {
         "q": "Öğrenciyken nerede kalmayı tercih edersiniz (ederdiniz)? Neden?",

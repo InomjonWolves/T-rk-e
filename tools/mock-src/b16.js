@@ -80,6 +80,7 @@ module.exports = {
           gate: { t: "Giriş", x: 312, y: 92, w: 26, h: 16 },
           paths: [[312, 100, 22, 100]],
           marks: [{ t: "Havuz", x: 180, y: 100, r: 11 }],
+          img: { src: "img/mock/b16-kroki.jpg", w: 1000, h: 562, alt: "Kroki: kampüs — doğuda Kampüs Yolu ve Giriş, kuzeyde Park Yolu, batıya giden yolun ortasında Havuz; A–H harfli binalar" },
           boxes: [
             { l: "A", x: 240, y: 32, w: 66, h: 56 }, { l: "B", x: 240, y: 112, w: 66, h: 56 },
             { l: "C", x: 118, y: 32, w: 46, h: 56 }, { l: "D", x: 118, y: 112, w: 46, h: 56 },
@@ -341,7 +342,7 @@ module.exports = {
         d: "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
         qs: [
           { q: "Resimlerde ne görüyorsunuz? Karşılaştırın.", prep: 10, talk: 45, kw: "resim|yurt|oda|ev|arkadaş|ranza|masa|mutfak|yemek|ders|kalabalık|rahat|birinci|ikinci|farklı",
-            m: "Birinci resimde bir öğrenci yurdunun odası görüyorum. Odada iki ranza ve küçük çalışma masaları var; öğrencilerden biri ders çalışıyor, diğeri dinleniyor. Oda düzenli ama oldukça küçük. İkinci resimde ise birkaç arkadaşın birlikte kiraladığı bir ev var. Mutfakta birlikte yemek pişiriyor ve gülüşüyorlar. Birinci yer daha disiplinli görünüyor, ikincisi ise daha özgür ve samimi." },
+            m: "Birinci resimde bir öğrenci yurdunun odası görüyorum. Odada iki ranza ve küçük çalışma masaları var; öğrencilerden biri masada bilgisayarla ders çalışıyor, diğeri üst ranzada uzanmış kitap okuyor. Oda düzenli ama oldukça küçük. İkinci resimde ise birkaç arkadaşın birlikte kiraladığı bir ev var. Mutfakta birlikte yemek pişiriyor ve gülüşüyorlar. Birinci yer daha disiplinli görünüyor, ikincisi ise daha özgür ve samimi." },
           { q: "Öğrenciyken nerede kalmayı tercih edersiniz (ederdiniz)? Neden?", kw: "yurt|ev|arkadaş|tercih|ucuz|güvenli|özgür|sessiz|çünkü|aile",
             m: "Ben öğrenciyken arkadaşlarımla ev tutmayı tercih ederdim. Yurtlar daha ucuz ve güvenli, ama kurallar çok katı. Evde hem daha özgür olur hem de yemek yapmayı ve sorumluluk almayı öğrenirsiniz." },
           { q: "Sizce aileden ayrı yaşamak gençlere ne kazandırır?", kw: "ayrı|aile|sorumluluk|bağımsız|para|karar|öz güven|bence|çünkü|öğren",
