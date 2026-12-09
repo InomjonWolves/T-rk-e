@@ -983,7 +983,14 @@ const MK_PICS = {
     ${[[50, 80], [140, 80]].map(([x, y]) => `<rect class="pc-table" x="${x - 26}" y="${y}" width="52" height="6"/><rect class="pc-lap" x="${x - 12}" y="${y - 16}" width="24" height="16" rx="2"/><rect class="pc-lapb" x="${x - 9}" y="${y - 13}" width="18" height="10"/>${pcP(x + 30, y - 28, "shirt2", 7)}`).join("")}`],
   ebru: ["Yaşlı bir ebru ustası suyun üzerindeki renkli boyalarla desen yaparken genç bir kadın onu dikkatle izliyor", () => MK_PICS.ebru[5](), "img/mock/b13-ebru.jpg", 900, 506, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-table" x="40" y="80" width="120" height="8"/>
     <rect class="pc-steel2" x="60" y="68" width="80" height="12" rx="2"/>${[[72, "f1"], [88, "sky"], [104, "tom"], [120, "f2"]].map(([x, c]) => `<circle class="pc-${c}" cx="${x}" cy="74" r="4"/>`).join("")}
-    ${pcP(46, 44, "shirt", 8)}${pcP(156, 46, "shirt2", 8)}`]
+    ${pcP(46, 44, "shirt", 8)}${pcP(156, 46, "shirt2", 8)}`],
+  // Ticket 14 (2026-12-09): drawings until the author's photos come
+  trenyolu: ["Bir tren kompartımanında pencereden yeşil tepelere bakan, kitap okuyan ve çay içen yolcular", () => MK_PICS.trenyolu[5](), null, 900, 600, () => `<rect class="pc-room" width="200" height="130"/><rect class="pc-frame" x="30" y="14" width="140" height="56" rx="6"/><rect class="pc-sky" x="34" y="18" width="132" height="48"/>
+    <ellipse class="pc-hill2" cx="80" cy="70" rx="70" ry="22"/><ellipse class="pc-hill" cx="150" cy="72" rx="60" ry="18"/><rect class="pc-floor" y="100" width="200" height="30"/>${pcP(60, 74, "shirt", 8)}${pcP(140, 74, "shirt2", 8)}`],
+  havalimani: ["Kalabalık bir havalimanında bavullarıyla uzun bir kuyrukta bekleyen yorgun yolcular", () => MK_PICS.havalimani[5](), null, 900, 600, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-win" x="10" y="10" width="180" height="40" rx="3"/><rect class="pc-floor" y="96" width="200" height="34"/>
+    ${[30, 62, 94, 126, 158].map((x, i) => pcP(x, 62, i % 2 ? "shirt2" : "shirt", 7) + `<rect class="pc-steel2" x="${x + 8}" y="86" width="10" height="14" rx="2"/>`).join("")}`],
+  teleskop: ["Gece açık havada teleskopla gökyüzüne bakan çocuklar ve onlara yıldızları gösteren bir öğretmen", () => MK_PICS.teleskop[5](), null, 900, 506, () => `<rect class="pc-board" width="200" height="130"/>${[[20, 14], [60, 30], [100, 10], [150, 24], [180, 40], [40, 48]].map(([x, y]) => `<circle class="pc-white" cx="${x}" cy="${y}" r="1.6"/>`).join("")}
+    <rect class="pc-grass" y="100" width="200" height="30"/><rect class="pc-steel2" x="88" y="56" width="34" height="8" rx="3" transform="rotate(-25 105 60)"/><rect class="pc-steel2" x="102" y="62" width="3" height="38"/>${pcP(80, 70, "shirt", 7)}${pcP(140, 62, "shirt2", 9)}${pcP(166, 74, "shirt", 6)}`]
 };
 // [label, drawing, photo?, width, height]: a photo (the author's own, 2026-12-05) is shown when there is one; if it cannot be
 // loaded (offline, not cached yet) the drawing takes its place

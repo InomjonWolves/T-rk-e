@@ -97,7 +97,7 @@ test("audio: the text list covers every word, dialogs and readings; site config 
   // eight speaking models and the three writing models (2026-12-07 — heard from the writing review), the long ones too
   assert.ok(g("mk:b1:sm").lines.length === 11 && g("mk:b1:sm").lines.every(([w]) => w === "Aday"), "model answers, the long ones too");
   const ids = list.groups.map(x => x.id), sq = ids.filter(i => /^mk:b\d+:sq$/.test(i)), sm = ids.filter(i => /^mk:b\d+:sm$/.test(i));
-  assert.ok(sq.length === 13 && Math.max(...sq.map(i => ids.indexOf(i))) < Math.min(...sm.map(i => ids.indexOf(i))), "every ticket's questions before the models");
+  assert.ok(sq.length === 14 && Math.max(...sq.map(i => ids.indexOf(i))) < Math.min(...sm.map(i => ids.indexOf(i))), "every ticket's questions before the models");
   assert.ok(ids.findIndex(i => !/^mk:/.test(i)) > Math.max(...sm.map(i => ids.indexOf(i))), "the exam first");
   assert.ok(!list.groups.some(x => /^mk:1:/.test(x.id)), "no texts of the tests' old sample");
   const keys = new Set(list.map(([v, t]) => gen.audioKey(t, v)));
@@ -109,7 +109,8 @@ test("audio: the text list covers every word, dialogs and readings; site config 
   const uz = list.filter(([, t]) => t.toLocaleLowerCase("tr").split(/[^a-zçğıöşüâîûʻʼ]+/).some(w => UZ_ONLY.has(w)));
   assert.deepEqual(uz.map(x => x[1]), [], "Uzbek words in a text read by the Turkish voice");
   const chars = list.reduce((s, x) => s + x[1].length, 0);
-  assert.ok(chars < 300000, `${chars} characters — keep it inside the free tier`);
+  // Gemini's free tier counts requests, not characters; this only catches a list that suddenly balloons (20 tickets ≈ 380 000)
+  assert.ok(chars < 450000, `${chars} characters — keep the list in check`);
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   assert.match(sw, /\\\/audio\\\//, "the service worker leaves audio ranges to the network");
   const fb = JSON.parse(fs.readFileSync(path.join(ROOT, "firebase.json"), "utf8"));
