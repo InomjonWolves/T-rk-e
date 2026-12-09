@@ -98,6 +98,7 @@
 09c8w8zi8gb Callirrhoe
 09destnsniq Kore
 09f0dowgk53 Zephyr
+09f3ypfmes9 Laomedeia
 09fvb03cmmy Erinome
 09mpp20ujyv Leda
 09n77w1o186 Zephyr
@@ -317,6 +318,7 @@
 0sv8eay5iz9 Schedar
 0sw7stscy8n Sadachbia
 0t077vwi0xb Charon
+0t1brhuadf3 Zephyr
 0t2xcip19a8 Laomedeia
 0t2zs62i8y7 Zephyr
 0t64vgw2whj Callirrhoe
@@ -541,6 +543,7 @@
 1i5a7jibvyb Zephyr
 1i604fr8wfd Laomedeia
 1i8kqpjv4nr Kore
+1ic34odoxep Laomedeia
 1ifiv44yue5 Kore
 1ij7xviceiy Rasalgethi
 1imdsf2ky5q Leda
@@ -587,6 +590,7 @@
 1ln7bgwf532 Charon
 1lo3vxww95i Kore
 1lr6ypl15cs Achird
+1lrmxicr7nn Zephyr
 1lttjp5f0kt Aoede
 1lw8asy1vew Schedar
 1lwspcfke7k Achird
