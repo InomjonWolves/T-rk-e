@@ -19991,6 +19991,1285 @@ var MOCK = {
      }
     ]
    }
+  },
+  {
+   "id": "b17",
+   "tr": "17. Bilet",
+   "uz": "17-bilet · Muloqot va kelajak",
+   "l": {
+    "min": 40,
+    "parts": [
+     {
+      "t": "1-qism · Savol va javob",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Savolni tinglang va mos javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Bugün hava gerçekten çok güzelmiş.",
+         "Biraz yorgunum ama iyiyim, sağ ol.",
+         "Yarın akşam sinemaya gideceğim."
+        ],
+        "a": 1,
+        "e": "Savol: «Bugün nasılsın?» (bugun qalaysan?) — B: biroz charchadim, lekin yaxshiman, rahmat.",
+        "audio": {
+         "cast": {
+          "Ayşe": "f"
+         },
+         "lines": [
+          [
+           "Ayşe",
+           "Bugün nasılsın?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Akşam yemeğini saat sekizde yeriz.",
+         "Çok lezzetliydi, ellerine sağlık.",
+         "Bu lokantayı bir arkadaşım önerdi."
+        ],
+        "a": 1,
+        "e": "Savol: «Yemekler nasıldı?» (taomlar qanday edi?) — B: juda mazali edi, qoʻlingiz dard koʻrmasin.",
+        "audio": {
+         "cast": {
+          "Can": "m"
+         },
+         "lines": [
+          [
+           "Can",
+           "Yemekler nasıldı?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Evet, öğleden sonra dişçiye gideceğim.",
+         "Randevu almak bazen çok zor oluyor.",
+         "Doktorum çok ilgili bir insandır."
+        ],
+        "a": 0,
+        "e": "Savol: «Bugün bir randevun var mı?» (bugun biror uchrashuving bormi?) — A: ha, tushdan keyin tish shifokoriga boraman.",
+        "audio": {
+         "cast": {
+          "Oya": "f"
+         },
+         "lines": [
+          [
+           "Oya",
+           "Bugün bir randevun var mı?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Köyde dedemin yanında kalacağım.",
+         "Geçen yaz hava çok sıcaktı.",
+         "Yaz tatili haziranda başlıyor."
+        ],
+        "a": 0,
+        "e": "Savol: «Bu yaz nereye gitmeyi düşünüyorsun?» (bu yoz qayerga borishni oʻylayapsan?) — A: qishloqda bobomning yonida qolaman.",
+        "audio": {
+         "cast": {
+          "Cem": "m"
+         },
+         "lines": [
+          [
+           "Cem",
+           "Bu yaz nereye gitmeyi düşünüyorsun?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Dosyanın rengi kırmızıydı.",
+         "Dosyaları dün düzenledim.",
+         "Tabii, hemen veriyorum."
+        ],
+        "a": 2,
+        "e": "Savol: «Şu dosyayı bana uzatır mısın?» (anavi papkani uzatib yuborasanmi?) — C: albatta, hozir beraman.",
+        "audio": {
+         "cast": {
+          "Ece": "f"
+         },
+         "lines": [
+          [
+           "Ece",
+           "Şu dosyayı bana uzatır mısın?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Kahve bu sabah çok sertti.",
+         "Bir çay alırsam sevinirim.",
+         "Kafeterya ikinci katta."
+        ],
+        "a": 1,
+        "e": "Savol: «Bir şey içer misin?» (biror narsa ichasanmi?) — B: bir choy olsam xursand boʻlaman.",
+        "audio": {
+         "cast": {
+          "Tolga": "m"
+         },
+         "lines": [
+          [
+           "Tolga",
+           "Bir şey içer misin?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Otobüs yolda bozuldu, kusura bakma.",
+         "Ders her gün saat dokuzda bitiyor.",
+         "Bu dersi gerçekten çok seviyorum."
+        ],
+        "a": 0,
+        "e": "Savol: «Neden derse geç kaldın?» (nega darsga kechikding?) — A: avtobus yoʻlda buzildi, kechirasan.",
+        "audio": {
+         "cast": {
+          "Gül": "f"
+         },
+         "lines": [
+          [
+           "Gül",
+           "Neden derse geç kaldın?"
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Duyduğunuz soruya uygun cevap:",
+        "o": [
+         "Doğum günüm aslında martta.",
+         "Pastayı almayı sakın unutma.",
+         "Çok teşekkür ederim, çok incesin!"
+        ],
+        "a": 2,
+        "e": "Gap: «Doğum günün kutlu olsun!» (tugʻilgan kuning muborak!) — C: katta rahmat, juda nozik odamsan!",
+        "audio": {
+         "cast": {
+          "Kaan": "m"
+         },
+         "lines": [
+          [
+           "Kaan",
+           "Doğum günün kutlu olsun!"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Doğru / Yanlış",
+      "k": "mc",
+      "lv": "B2",
+      "o": [
+       "Doğru",
+       "Yanlış"
+      ],
+      "d": "Tinglang: har bir gap toʻgʻrimi (Doğru) yoki notoʻgʻrimi (Yanlış)?",
+      "audio": {
+       "cast": {
+        "Spiker": "f"
+       },
+       "lines": [
+        [
+         "Spiker",
+         "Bir arkadaşınız «İyiyim» derken gözlerini kaçırıyor ve kollarını kavuşturuyorsa, sözlerinden çok bedenine inanırsınız. Beden dili, büyük ölçüde farkında olmadan kullandığımız bir iletişim yoludur."
+        ],
+        [
+         "Spiker",
+         "Beden dili yalnızca yüz ifadelerinden ibaret değildir. Duruşumuz, el hareketlerimiz, ses tonumuz, hatta konuşurken karşımızdakiyle aramızda bıraktığımız mesafe de bu dilin bir parçasıdır."
+        ],
+        [
+         "Spiker",
+         "Beynimiz bu işaretleri inanılmaz bir hızla işler. Araştırmalar, bir yüze baktığımızda o kişinin güvenilir olup olmadığına dair ilk izlenimimizi saniyenin onda biri kadar kısa bir sürede oluşturduğumuzu gösteriyor."
+        ],
+        [
+         "Spiker",
+         "Bu yeteneği öğrenmeye çok erken başlarız. Bebekler daha birkaç aylıkken annelerinin gülümseyen yüzünü kızgın bir yüzden ayırt edebilir."
+        ],
+        [
+         "Spiker",
+         "Sık duyulan bir iddiaya göre iletişimin yüzde doksan üçü sözsüzdür. Oysa bu rakam, yalnızca duygulardan söz edilen çok özel bir deneyden çıkarılmıştır ve günlük konuşmaların tamamı için geçerli değildir."
+        ],
+        [
+         "Spiker",
+         "Beden dili öğrenmede de önemlidir. Konuşurken elleriyle anlattığını destekleyen öğretmenlerin öğrencileri, konuyu daha iyi anlıyor ve daha uzun süre hatırlıyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Beden dilinin büyük bölümünü bilinçli olarak kontrol ederiz.",
+        "a": 1,
+        "e": "Yanlış: koʻp qismini sezmagan holda ishlatamiz."
+       },
+       {
+        "q": "Ses tonu ve kişiler arasındaki mesafe de beden dilinin bir parçasıdır.",
+        "a": 0,
+        "e": "Doğru: tana holati, qoʻl harakati, ovoz ohangi, masofa ham."
+       },
+       {
+        "q": "İlk izlenimimizi oluşturmak için bir kişiyi uzun süre gözlemlememiz gerekir.",
+        "a": 1,
+        "e": "Yanlış: soniyaning oʻndan birida shakllanadi."
+       },
+       {
+        "q": "Bebekler yüz ifadelerini ancak okul çağına geldiklerinde ayırt edebilir.",
+        "a": 1,
+        "e": "Yanlış: bir necha oylik chaqaloq ham farqlaydi."
+       },
+       {
+        "q": "Konuşmacıya göre «yüzde doksan üç» iddiası her konuşma için geçerli değildir.",
+        "a": 0,
+        "e": "Doğru: bu raqam faqat his-tuygʻular haqidagi maxsus tajribadan olingan."
+       },
+       {
+        "q": "Öğretmenin el hareketleri öğrencilerin konuyu hatırlamasına yardımcı olabilir.",
+        "a": 0,
+        "e": "Doğru: tushunish va eslab qolish yaxshilanadi."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Kim nima haqida?",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Har bir notiqqa mos sarlavhani tanlang (A–F). Ikkitasi ortiqcha.",
+      "o": [
+       "Beklemenin insana sabrı öğretmesi",
+       "Bir gülümsemenin umut vermesi",
+       "Günlük alışkanlıkların huzur vermesi",
+       "Kokuların eski anıları canlandırması",
+       "Ezbere dayalı eğitimin eleştirisi",
+       "Toplumun başarıya yüklediği baskı"
+      ],
+      "audio": {
+       "cast": {
+        "Selma": "f",
+        "Burak": "m",
+        "Leyla": "f",
+        "Emre": "m"
+       },
+       "lines": [
+        [
+         "Selma",
+         "Geçen hafta bir pazarda ayva reçeli kokusu duydum ve bir anda kendimi on yaşında, babaannemin mutfağında buldum. Bakır tencereyi, pencereden giren güneşi, hatta onun mavi önlüğünü bile hatırladım. Yıllardır aklıma gelmeyen bir sahne, tek bir kokuyla bütün ayrıntılarıyla geri geldi."
+        ],
+        [
+         "Burak",
+         "Her sabah aynı saatte kalkıyor, aynı fincanda kahvemi içip yirmi dakika yürüyorum. Arkadaşlarım bunun sıkıcı olduğunu söylüyor, ama ben öyle düşünmüyorum. Günün geri kalanı ne kadar karmaşık olursa olsun, o sabah saatleri bana ayaklarımın yere bastığını hissettiriyor."
+        ],
+        [
+         "Leyla",
+         "Hemşireyim. Ameliyat öncesi çok korkan yaşlı bir hasta vardı; hiçbir açıklama onu sakinleştiremiyordu. Bir sabah ona sadece gülümseyip elini tuttum. Sonra bana, o gülümsemeyi görünce her şeyin yoluna gireceğine inandığını söyledi. O günden beri gülümsemenin bir ilaç kadar güçlü olabileceğini biliyorum."
+        ],
+        [
+         "Emre",
+         "Ailemde herkes doktor ya da mühendis olmamı bekliyordu. Mahallede bile sınav sonucum konuşulurdu. Üniversiteyi bitirdim ama mutsuzdum. Otuz yaşında marangozluğa başladım. Şimdi çok mutluyum, ama akrabalarım hâlâ bunu bir başarısızlık olarak görüyor. Bence bizde başarı, kişinin kendisinden çok çevrenin onayıyla ölçülüyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "1. konuşmacı (Selma)",
+        "a": 3,
+        "e": "Murabbo hidi bolalik xotirasini qaytargan: D."
+       },
+       {
+        "q": "2. konuşmacı (Burak)",
+        "a": 2,
+        "e": "Har kungi bir xil tartib xotirjamlik beradi: C."
+       },
+       {
+        "q": "3. konuşmacı (Leyla)",
+        "a": 1,
+        "e": "Tabassum bemorga umid bergan: B."
+       },
+       {
+        "q": "4. konuşmacı (Emre)",
+        "a": 5,
+        "e": "Muvaffaqiyatni atrofdagilar baholaydi — jamiyat bosimi: F. E — imtihon tilga olingan, lekin taʼlim tanqid qilinmagan. Ortiqcha: A va E."
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Kroki",
+      "k": "mc",
+      "lv": "B1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "d": "Tinglang va krokida har bir joyning harfini toping (A–H). Uchtasi ortiqcha.",
+      "map": {
+       "w": 370,
+       "h": 200,
+       "gate": {
+        "t": "Giriş",
+        "x": 170,
+        "y": 0,
+        "w": 30,
+        "h": 16
+       },
+       "paths": [
+        [
+         185,
+         16,
+         185,
+         107
+        ],
+        [
+         30,
+         120,
+         340,
+         120
+        ]
+       ],
+       "marks": [
+        {
+         "t": "Şadırvan",
+         "x": 185,
+         "y": 120,
+         "r": 13
+        }
+       ],
+       "boxes": [
+        {
+         "l": "A",
+         "x": 110,
+         "y": 24,
+         "w": 60,
+         "h": 60
+        },
+        {
+         "l": "B",
+         "x": 200,
+         "y": 24,
+         "w": 60,
+         "h": 60
+        },
+        {
+         "l": "C",
+         "x": 20,
+         "y": 44,
+         "w": 76,
+         "h": 62
+        },
+        {
+         "l": "D",
+         "x": 274,
+         "y": 44,
+         "w": 76,
+         "h": 62
+        },
+        {
+         "l": "E",
+         "x": 20,
+         "y": 136,
+         "w": 76,
+         "h": 56
+        },
+        {
+         "l": "F",
+         "x": 110,
+         "y": 136,
+         "w": 60,
+         "h": 56
+        },
+        {
+         "l": "G",
+         "x": 200,
+         "y": 136,
+         "w": 60,
+         "h": 56
+        },
+        {
+         "l": "H",
+         "x": 274,
+         "y": 136,
+         "w": 76,
+         "h": 56
+        }
+       ]
+      },
+      "audio": {
+       "cast": {
+        "Kaan": "m"
+       },
+       "lines": [
+        [
+         "Kaan",
+         "Tarihî külliyemize hoş geldiniz! Kuzeydeki ana kapıdan girdik; şimdi güneye, avlunun ortasındaki şadırvana doğru yürüyoruz."
+        ],
+        [
+         "Kaan",
+         "Kapıdan girer girmez solunuzda kalan bina misafirhane; uzaktan gelen ziyaretçiler eskiden burada ağırlanırdı. Sağınızdaki bina ise eski medrese; bugün kütüphane olarak kullanılıyor."
+        ],
+        [
+         "Kaan",
+         "Şadırvana geldiğimizde, yolun güneyinde yan yana iki bina göreceksiniz. Bunlardan sağdaki, yani batıdaki, türbe. Külliyeyi yaptıran kişi burada yatıyor."
+        ],
+        [
+         "Kaan",
+         "Şimdi şadırvandan batıya dönüyoruz. Yolun sonunda sağınızda kalan bina, eskiden külliyede çalışan görevlilerin odalarıydı."
+        ],
+        [
+         "Kaan",
+         "Görevli odalarının tam karşısında, yolun güneyinde ise gül bahçesi var. Baharda burası gerçekten görülmeye değer."
+        ],
+        [
+         "Kaan",
+         "Son olarak şadırvana dönüp doğuya, yolun en sonuna kadar yürüyün. Solunuzda kalan zarif yapı köşk; padişahların dinlenmek için kullandığı söyleniyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Misafirhane",
+        "a": 1,
+        "e": "Shimoldan janubga yurganda darhol chapdagi (sharqdagi) bino: B. A — oʻngdagi, eski madrasa."
+       },
+       {
+        "q": "Türbe",
+        "a": 5,
+        "e": "Shadirvondan janubdagi ikki binoning oʻngdagisi (gʻarbdagisi): F."
+       },
+       {
+        "q": "Görevli odaları",
+        "a": 2,
+        "e": "Gʻarbga yurganda yoʻl oxirida oʻngda (shimolda): C."
+       },
+       {
+        "q": "Gül bahçesi",
+        "a": 4,
+        "e": "Xizmatchilar xonalari roʻparasida, janubda: E."
+       },
+       {
+        "q": "Köşk",
+        "a": 3,
+        "e": "Sharqqa yurganda yoʻl oxirida chapda (shimolda): D. Ortiqcha: A, G, H."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Suhbatlar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Suhbatlarni tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
+      "qs": [
+       {
+        "q": "Burak’ın çocukken sirke duyduğu ilgi neyin göstergesidir?",
+        "o": [
+         "Tehlikeli maceralara olan tutkusunun",
+         "Kalabalık bir aileye ait olma özleminin",
+         "Hayvan terbiyecisi olma merakının"
+        ],
+        "a": 1,
+        "e": "«Beni çeken aslanlar değil, o kalabalık aileydi»: B.",
+        "h": "1-suhbat · Sirk orzusi",
+        "audio": {
+         "cast": {
+          "Sunucu": "f",
+          "Burak": "m"
+         },
+         "lines": [
+          [
+           "Sunucu",
+           "Burak Bey, yeni romanınız bir sirk ailesini anlatıyor. Sirke ilginiz nereden geliyor?"
+          ],
+          [
+           "Burak",
+           "Çocukken şehrimize her yaz bir sirk gelirdi. Herkes aslanları ve cambazları konuşurdu, ama beni çeken şey onlar değildi. Gösteriden sonra karavanların etrafında birlikte yemek yiyen, gülen, birbirine yardım eden o kalabalık aileye hayrandım."
+          ],
+          [
+           "Sunucu",
+           "Neden bu kadar etkilendiniz?"
+          ],
+          [
+           "Burak",
+           "Ben bir apartman dairesinde, tek çocuk olarak büyüdüm. Annem de babam da çok çalışırdı; akşamları ev çok sessizdi. O sirk ailesi, benim hiç sahip olmadığım bir aidiyet duygusunu temsil ediyordu."
+          ],
+          [
+           "Sunucu",
+           "Peki o hayali hiç gerçekleştirebildiniz mi?"
+          ],
+          [
+           "Burak",
+           "Hayır, hiç bir sirkte çalışmadım. Ama otuz yıl sonra o kalabalık sofrayı romanımda kurdum. Sanırım yazmak, benim karavanım oldu."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Burak’ın hayali ile yaşadığı hayat arasındaki ilişki nedir?",
+        "o": [
+         "Sirkte çalışarak hayalini tamamen gerçekleştirmiştir.",
+         "Hayalini hiç hatırlamadan bambaşka bir hayat kurmuştur.",
+         "Hiç sirkte çalışmamış, ama hayalini romanında yaşatmıştır."
+        ],
+        "a": 2,
+        "e": "«Hiç bir sirkte çalışmadım. Ama… o kalabalık sofrayı romanımda kurdum»: C."
+       },
+       {
+        "q": "Şef Mehmet Bey’e göre gastronominin temel unsuru nedir?",
+        "o": [
+         "Pahalı ve gösterişli mutfak aletleri",
+         "Mevsiminde yetişmiş kaliteli ürün",
+         "Şefin karmaşık pişirme teknikleri"
+        ],
+        "a": 1,
+        "e": "«İyi bir yemeğin yüzde sekseni üründür»: B.",
+        "h": "2-suhbat · Oshpaz va tabiat",
+        "audio": {
+         "cast": {
+          "Sunucu": "f",
+          "Mehmet Bey": "m"
+         },
+         "lines": [
+          [
+           "Sunucu",
+           "Mehmet Bey, restoranınız yalnızca yerel ürün kullanmasıyla tanınıyor. Gastronominin sırrı sizce ne?"
+          ],
+          [
+           "Mehmet Bey",
+           "Bence iyi bir yemeğin yüzde sekseni üründür. En iyi teknik bile, tadı olmayan bir domatesi lezzetli yapamaz. Şefin görevi, iyi bir ürünü bozmadan sofraya taşımaktır."
+          ],
+          [
+           "Sunucu",
+           "Menünüzü neden her ay değiştiriyorsunuz?"
+          ],
+          [
+           "Mehmet Bey",
+           "Çünkü yalnızca mevsiminde yetişen ürünleri kullanıyorum. Ocak ayında domates kullanmıyorum; o domates bir serada, tadını kaybederek büyümüştür. Doğanın takvimine uymak, hem lezzeti hem de çevreyi korur."
+          ],
+          [
+           "Sunucu",
+           "Yani doğa olmadan gastronomi olmaz mı?"
+          ],
+          [
+           "Mehmet Bey",
+           "Kesinlikle. Toprak yorulursa ürün de yorulur. Bu yüzden ürünlerimi aldığım köylülerle birlikte, toprağı dinlendiren eski tarım yöntemlerini yeniden canlandırmaya çalışıyoruz."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Mehmet Bey menüsünü neden her ay değiştirmektedir?",
+        "o": [
+         "Müşterileri her ay yeni tatlarla şaşırtmak için",
+         "Yalnızca mevsimindeki ürünleri kullandığı için",
+         "Sera ürünleri her yıl daha pahalı olduğu için"
+        ],
+        "a": 1,
+        "e": "«Yalnızca mevsiminde yetişen ürünleri kullanıyorum»: B."
+       },
+       {
+        "q": "Selin Hanım’a göre erteleme davranışının asıl nedeni nedir?",
+        "o": [
+         "Kişinin tembel ve disiplinsiz olması",
+         "Görevin yarattığı olumsuz duygudan kaçmak",
+         "Yapılacak işlerin sayısının çok fazla olması"
+        ],
+        "a": 1,
+        "e": "«Erteleme bir zaman sorunu değil, bir duygu sorunu… o hoş olmayan duygudan kaçıyoruz»: B.",
+        "h": "3-suhbat · «Ertaga qilaman»",
+        "audio": {
+         "cast": {
+          "Gül": "f",
+          "Selin Hanım": "f"
+         },
+         "lines": [
+          [
+           "Gül",
+           "Selin Hanım, hepimiz yapmamız gereken işleri son dakikaya bırakıyoruz. Bu tembellik mi?"
+          ],
+          [
+           "Selin Hanım",
+           "Çoğu zaman hayır. Araştırmalar, ertelemenin bir zaman yönetimi sorunu değil, bir duygu sorunu olduğunu gösteriyor. Bir görev bize sıkıntı, kaygı ya da başarısız olma korkusu veriyorsa, o hoş olmayan duygudan kaçmak için işi erteliyoruz."
+          ],
+          [
+           "Gül",
+           "Ama erteleyince rahatlamıyoruz ki."
+          ],
+          [
+           "Selin Hanım",
+           "Kısa bir süre rahatlıyoruz, sonra suçluluk duygusu geliyor ve iş daha da ağır görünmeye başlıyor. Bu bir kısır döngü."
+          ],
+          [
+           "Gül",
+           "Peki bu döngüyü nasıl kırabiliriz?"
+          ],
+          [
+           "Selin Hanım",
+           "Bütün işi düşünmek yerine, çok küçük bir ilk adım belirleyin. «Raporu yazacağım» demek yerine «Raporun başlığını yazacağım» deyin. Başlamak çoğu zaman en zor kısımdır; bir kez başladığınızda devam etmek kolaylaşır."
+          ]
+         ]
+        }
+       },
+       {
+        "q": "Selin Hanım ertelemeyle mücadele için ne öneriyor?",
+        "o": [
+         "İşi çok küçük bir ilk adımla başlatmak",
+         "Bütün işleri tek bir günde bitirmek",
+         "Önemli işleri gece geç saatlere bırakmak"
+        ],
+        "a": 0,
+        "e": "«Çok küçük bir ilk adım belirleyin»: A."
+       }
+      ]
+     },
+     {
+      "t": "6-qism · Maʼruza",
+      "k": "mc",
+      "lv": "C1",
+      "d": "Tinglang va toʻgʻri javobni tanlang (A, B yoki C).",
+      "audio": {
+       "cast": {
+        "Elif Hoca": "f"
+       },
+       "lines": [
+        [
+         "Elif Hoca",
+         "Bugünkü konumuz, insanlık tarihinin en büyük dönüşümlerinden biri: matbaa. On beşinci yüzyılın ortasında Gutenberg’in hareketli harflerle baskı yapmaya başlaması, kitapları el yazmasına göre çok daha hızlı ve ucuz çoğaltmayı mümkün kıldı. Bilgi, ilk kez dar bir çevrenin tekelinden çıktı."
+        ],
+        [
+         "Elif Hoca",
+         "Osmanlı topraklarında matbaanın hikâyesi ise genellikle yanlış anlatılır. Aslında İstanbul’da on beşinci yüzyılın sonundan itibaren farklı topluluklar kendi dillerinde kitap basıyordu. Türkçe ve Arapça harflerle basılan ilk kitap ise ancak 1729’da, İbrahim Müteferrika’nın matbaasında çıktı."
+        ],
+        [
+         "Elif Hoca",
+         "Müteferrika’nın bastığı ilk eser bir sözlüktü. Matbaasında yalnızca birkaç düzine eser basabildi; bunlar arasında tarih, coğrafya ve dil kitapları vardı. Dinî kitapların basılmasına ise izin verilmemişti."
+        ],
+        [
+         "Elif Hoca",
+         "Peki neden bu kadar geç kalındı? Bu soruya tek bir cevap vermek zor. Bazı tarihçiler hattatların karşı çıkışını öne çıkarır; el yazması bir kitap, aynı zamanda bir sanat eseriydi ve güzel yazı derin bir saygı görüyordu. Diğerleri, kâğıdın pahalılığına ve okuryazar sayısının azlığına, yani yeterli talep olmamasına dikkat çeker."
+        ],
+        [
+         "Elif Hoca",
+         "Bence asıl ders şu: bir teknolojinin yayılması, yalnızca icat edilmesine değil, toplumun ona ihtiyaç duyup duymadığına, ekonomik koşullara ve kültürel değerlere bağlıdır. Bugün yeni teknolojiler karşısında da aynı soruları sormamız gerekiyor."
+        ]
+       ]
+      },
+      "qs": [
+       {
+        "q": "Konuşmacıya göre Gutenberg’in matbaasının en önemli sonucu nedir?",
+        "o": [
+         "El yazması kitapların tamamen yasaklanması",
+         "Bilginin hızla ve ucuza çoğaltılabilmesi",
+         "Kitapların yalnızca saraylarda basılması"
+        ],
+        "a": 1,
+        "e": "«Çok daha hızlı ve ucuz çoğaltmayı mümkün kıldı»: B."
+       },
+       {
+        "q": "Müteferrika’dan önce Osmanlı topraklarındaki durum nasıldı?",
+        "o": [
+         "Hiçbir şehirde tek bir kitap bile basılmıyordu.",
+         "Farklı topluluklar kendi dillerinde kitap basıyordu.",
+         "Bütün kitaplar Avrupa’dan satın alınıp getiriliyordu."
+        ],
+        "a": 1,
+        "e": "«Farklı topluluklar kendi dillerinde kitap basıyordu»: B. A — maʼruzachi aynan shu notoʻgʻri fikrni rad etadi."
+       },
+       {
+        "q": "Müteferrika matbaasında basılan ilk eser hangisidir?",
+        "o": [
+         "Bir tarih kitabı",
+         "Bir dinî eser",
+         "Bir sözlük"
+        ],
+        "a": 2,
+        "e": "«Bastığı ilk eser bir sözlüktü»: C."
+       },
+       {
+        "q": "Müteferrika matbaasında hangi tür kitapların basılmasına izin verilmemişti?",
+        "o": [
+         "Coğrafya kitaplarının",
+         "Dinî kitapların",
+         "Dil kitaplarının"
+        ],
+        "a": 1,
+        "e": "«Dinî kitapların basılmasına ise izin verilmemişti»: B."
+       },
+       {
+        "q": "Konuşmacı gecikmenin nedenleri konusunda ne düşünmektedir?",
+        "o": [
+         "Tek bir nedene bağlanamayacak kadar karmaşık olduğunu",
+         "Tamamen hattatların karşı çıkmasından kaynaklandığını",
+         "Yalnızca kâğıdın pahalılığıyla açıklanabileceğini"
+        ],
+        "a": 0,
+        "e": "«Bu soruya tek bir cevap vermek zor» — bir necha sabab sanaladi: A."
+       },
+       {
+        "q": "Konuşmacının vardığı genel sonuç nedir?",
+        "o": [
+         "Bir teknolojinin icadı onun yayılması için yeterlidir.",
+         "Teknolojinin yayılması ihtiyaca, ekonomiye ve kültüre bağlıdır.",
+         "Yeni teknolojilere her zaman karşı çıkılmalıdır."
+        ],
+        "a": 1,
+        "e": "«Toplumun ona ihtiyaç duyup duymadığına, ekonomik koşullara ve kültürel değerlere bağlıdır»: B."
+       }
+      ]
+     }
+    ]
+   },
+   "r": {
+    "min": 60,
+    "parts": [
+     {
+      "t": "1-qism · Boʻsh joylar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Boʻsh joylarni (1–6) soʻzlar bilan toʻldiring (A–H). Ikkitasi ortiqcha.",
+      "title": "Gaziantep: Bir Şehrin Sofrası",
+      "text": "Gaziantep, yüzlerce yöresel yemeğiyle Türkiye’nin gastronomi başkentlerinden biri sayılır. Şehir, 2015 yılında UNESCO Yaratıcı Şehirler Ağı’na gastronomi alanında (1) ___. Bu unvanın ardında, yüzyıllar boyunca İpek Yolu üzerinde farklı kültürlerin mutfaklarının bir araya (2) ___ zengin bir birikim yatar.\n\nŞehrin en ünlü tatlısı baklavadır. İnce açılmış onlarca kat yufka, bol tereyağı ve bölgenin meşhur fıstığıyla hazırlanan Antep baklavası, 2013 yılında Avrupa Birliği’nde coğrafi işaretle tescil edilen ilk Türk ürünü (3) ___.\n\nGaziantep’te kahvaltı da başlı başına bir deneyimdir. Sabahın erken saatlerinde fırınlardan yükselen katmer kokusu, şehrin gündelik ritminin bir parçasıdır. Kaymak ve fıstıkla (4) ___ bu ince hamur tatlısı, genellikle sıcak sıcak yenir.\n\nYöre mutfağında baharatın yeri ayrıdır. Pul biber, isot ve kekik, yemeklere hem renk hem de derinlik (5) ___. Ancak ustalara göre iyi bir yemeğin sırrı, baharatın miktarında değil, dengesinde gizlidir.\n\nBugün şehirde açılan gastronomi müzesi ve mutfak okulları, bu mirasın yeni kuşaklara (6) ___ amaçlıyor.",
+      "o": [
+       "seçildi",
+       "gelmesiyle oluşan",
+       "olmuştur",
+       "hazırlanan",
+       "katar",
+       "aktarılmasını",
+       "gelmesini",
+       "unutulmasını"
+      ],
+      "qs": [
+       {
+        "q": "1. boşluk",
+        "a": 0,
+        "e": "«Ağı’na … seçildi» — tarmoqqa tanlandi."
+       },
+       {
+        "q": "2. boşluk",
+        "a": 1,
+        "e": "«Bir araya gelmesiyle oluşan bir birikim» — kelishidan hosil boʻlgan. «Gelmesini» bu yerda grammatik emas."
+       },
+       {
+        "q": "3. boşluk",
+        "a": 2,
+        "e": "«İlk Türk ürünü olmuştur» — birinchi turk mahsuloti boʻlgan."
+       },
+       {
+        "q": "4. boşluk",
+        "a": 3,
+        "e": "«Kaymak ve fıstıkla hazırlanan bu tatlı» — tayyorlanadigan."
+       },
+       {
+        "q": "5. boşluk",
+        "a": 4,
+        "e": "«Renk ve derinlik katar» — rang va chuqurlik qoʻshadi."
+       },
+       {
+        "q": "6. boşluk",
+        "a": 5,
+        "e": "«Yeni kuşaklara aktarılmasını amaçlıyor» — yetkazilishini. Ortiqcha: «gelmesini», «unutulmasını»."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Eʼlonlar",
+      "k": "mc",
+      "lv": "B1",
+      "d": "Har bir eʼlonga (7–14) mos vaziyatni tanlang (A–J). Ikkitasi ortiqcha.",
+      "o": [
+       "Üniversiteye yürüyerek gidebileceğim, eşyalı ve uygun fiyatlı küçük bir daire arıyorum.",
+       "Evden çalışan bir ressamım; bol ışık alan, yüksek tavanlı bir yere ihtiyacım var.",
+       "İki çocuğumuz ve bir köpeğimiz var; bahçeli bir ev arıyoruz.",
+       "Yaşlı annem merdiven çıkamıyor; ona uygun bir daire bulmamız gerekiyor.",
+       "Yazın yalnızca üç ay kalacağım; kısa süreli kiralık bir yer arıyorum.",
+       "Arabam yok; metroya ve markete çok yakın bir ev istiyorum.",
+       "Emekliliğimi deniz manzaralı ve sessiz bir yerde geçirmek istiyorum.",
+       "Faturalarla uğraşmak istemiyorum; her şeyin kiraya dahil olduğu bir oda arıyorum.",
+       "Kendi işimi kurmak için ana cadde üzerinde bir dükkân arıyorum.",
+       "Bir arkadaşımla birlikte oturacağımız üç odalı bir daire arıyoruz."
+      ],
+      "qs": [
+       {
+        "q": "Eski bir tütün deposundan dönüştürülmüş, dört metre tavan yüksekliği olan loft daire. Kuzeye bakan büyük pencereleri sayesinde gün boyu dengeli ışık alıyor; atölye olarak kullanmaya çok uygun.",
+        "a": 1,
+        "e": "Baland shift, yorugʻ, ustaxona uchun qulay: B."
+       },
+       {
+        "q": "Şehir merkezine yirmi dakika uzaklıkta, iki yüz metrekare bahçe içinde müstakil ev. Evcil hayvan kabul edilir; yakınında ilkokul ve oyun parkı bulunuyor.",
+        "a": 2,
+        "e": "Bogʻli uy, uy hayvoniga ruxsat, maktab yaqin: C."
+       },
+       {
+        "q": "Haziran–ağustos dönemi için eşyalı stüdyo daire. Haftalık ya da aylık ödeme seçeneği var; uzun süreli kiralama yapılmamaktadır.",
+        "a": 4,
+        "e": "Faqat yoz oylari uchun: E."
+       },
+       {
+        "q": "Sitemizin giriş katındaki daire, basamaksız girişi ve geniş kapılarıyla tekerlekli sandalye kullanımına da uygundur. Bina görevlisi gün boyu hizmet veriyor.",
+        "a": 3,
+        "e": "Zinapoyasiz, birinchi qavat: D."
+       },
+       {
+        "q": "Öğrenci ve çalışanlara uygun, ortak mutfaklı bir dairede tek kişilik oda. Bütün faturalar ve hızlı internet aylık ücrete dahildir; ek ödeme yoktur.",
+        "a": 7,
+        "e": "Hamma toʻlovlar ijaraga kirgan xona: H."
+       },
+       {
+        "q": "Metro istasyonuna iki dakika, büyük bir süpermarketin tam karşısında. Otopark yok; ancak toplu taşımayla şehrin her yerine kolayca ulaşılıyor.",
+        "a": 5,
+        "e": "Metro va doʻkon yonida, mashina shart emas: F."
+       },
+       {
+        "q": "Kampüsün ana kapısına beş dakikalık yürüme mesafesinde, tamamen eşyalı bir artı bir daire. Öğrencilere indirimli kira uygulanıyor.",
+        "a": 0,
+        "e": "Universitet yonida, jihozlangan, arzon: A."
+       },
+       {
+        "q": "Kıyıdan yüz metre yukarıda, yalnızca altı dairelik sakin bir binada balkonlu daire. Her odadan koy manzarası görünüyor; çevrede gürültü yapan işletme yok.",
+        "a": 6,
+        "e": "Dengiz manzarasi, sokin: G. Ortiqcha: I (doʻkon) va J (uch xonali)."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Sarlavhalar",
+      "k": "mc",
+      "lv": "B2",
+      "d": "Har bir xatboshiga (I–VI) mos sarlavhani tanlang (A–H). Ikkitasi ortiqcha.",
+      "title": "Taşın Şiiri: Mardin",
+      "o": [
+       "Gölgeyi Hesaba Katan Sokaklar",
+       "Denize Kıyısı Olan Bir Liman",
+       "İnce Bir Tel Üzerinde Ustalık",
+       "Kesildikçe Sertleşen Taş",
+       "Ticaret Yollarının Kavşağında",
+       "Dillerin ve İnançların Buluştuğu Şehir",
+       "Kayak Merkezlerinin Yükselişi",
+       "Turizmle Gelen Koruma Tartışması"
+      ],
+      "qs": [
+       {
+        "q": "Mardin’in evleri, çevredeki dağlardan çıkarılan sarımsı bir kireç taşıyla yapılır. Bu taş, ocaktan ilk çıktığında o kadar yumuşaktır ki ustalar onu bıçakla oyar gibi işleyebilir. Ancak havayla temas ettikçe sertleşir ve yüzyıllara dayanan bir yapı malzemesine dönüşür.",
+        "a": 3,
+        "e": "Kesilgach havoda qotadigan tosh: D.",
+        "h": "I. paragraf"
+       },
+       {
+        "q": "Şehrin sokaklarında aynı gün içinde Türkçe, Kürtçe, Arapça ve Süryanice duymak mümkündür. Camilerin minareleri ile kiliselerin çan kuleleri yan yana yükselir. Yüzyıllardır farklı toplulukların bir arada yaşadığı Mardin, bu yönüyle bir hoşgörü örneği olarak anılır.",
+        "a": 5,
+        "e": "Tillar va dinlar uchrashadigan shahar: F.",
+        "h": "II. paragraf"
+       },
+       {
+        "q": "Eski şehirde evler yamaç boyunca basamak basamak sıralanır; çoğu zaman bir evin damı, üstteki evin avlusu olur. Dar sokakların üzeri yer yer «abbara» denen kemerli geçitlerle örtülüdür. Bu geçitler, yazın kavurucu güneşine karşı serin bir gölge sağlar.",
+        "a": 0,
+        "e": "Soyani hisobga olgan tor koʻchalar: A.",
+        "h": "III. paragraf"
+       },
+       {
+        "q": "Mardin’in en ünlü el sanatlarından biri telkâridir. Ustalar, saç teli inceliğindeki gümüş telleri büküp birbirine lehimleyerek dantel gibi süslemeler yapar. Tek bir broşun tamamlanması bazen günler sürer ve bu sabır gerektiren sanat, babadan oğula aktarılarak yaşatılır.",
+        "a": 2,
+        "e": "Ingichka sim ustidagi mahorat — telkari: C.",
+        "h": "IV. paragraf"
+       },
+       {
+        "q": "Mardin, tarih boyunca Mezopotamya’yı Anadolu’ya bağlayan kervan yollarının üzerinde yer aldı. Baharat, kumaş ve değerli taşlar taşıyan kervanlar, şehrin hanlarında konaklardı. Bu ticaret, Mardin’e yalnızca zenginlik değil, farklı kültürlerin izlerini de getirdi.",
+        "a": 4,
+        "e": "Savdo yoʻllari chorrahasi: E.",
+        "h": "V. paragraf"
+       },
+       {
+        "q": "Son yıllarda turist sayısının hızla artması, şehre ekonomik bir canlılık getirdi. Ancak bazı tarihî evlerin otele dönüştürülürken özgün dokusunu kaybetmesi, uzmanları endişelendiriyor. Kimileri turizmin mirası koruduğunu savunurken, kimileri onu bir dekora dönüştürdüğünü düşünüyor.",
+        "a": 7,
+        "e": "Turizm bilan kelgan muhofaza bahsi: H. Ortiqcha: B va G.",
+        "h": "VI. paragraf"
+       }
+      ]
+     },
+     {
+      "t": "4-qism · Matn",
+      "k": "mc",
+      "lv": "C1",
+      "o": [
+       "Doğru",
+       "Yanlış",
+       "Verilmemiş"
+      ],
+      "d": "21–24: toʻgʻri javobni tanlang. 25–29: Doğru (matnga mos), Yanlış (zid) yoki Verilmemiş (aytilmagan).",
+      "title": "Z Kuşağı İş Başında",
+      "text": "Kabaca 1997 ile 2012 yılları arasında doğanları kapsayan Z kuşağı, internetin ve akıllı telefonların olmadığı bir dünyayı hiç tanımayan ilk kuşaktır. Bu kuşak bugün iş hayatına hızla giriyor ve beraberinde iş kültürüne dair pek çok varsayımı da sorgulamaya açıyor.\n\nAraştırmalar, Z kuşağının bir işi seçerken maaş kadar, o işin bir anlamı olup olmadığına da önem verdiğini gösteriyor. Bu kuşaktan pek çok kişi, değerleriyle çelişen bir şirkette yüksek maaşla çalışmaktansa, daha az kazanıp inandığı bir işte çalışmayı tercih edebileceğini söylüyor. Esnek çalışma saatleri ve uzaktan çalışma imkânı da onlar için bir ayrıcalık değil, olağan bir beklenti.\n\nZ kuşağı aynı zamanda geri bildirime alışkın bir kuşak. Sosyal medyada yaptıkları her paylaşıma anında tepki alarak büyüdükleri için, yılda bir yapılan performans değerlendirmeleri onlara fazlasıyla yavaş geliyor. Düzenli ve yapıcı geri bildirim alamadıklarında motivasyonlarının hızla düştüğü görülüyor.\n\nBu kuşağın belki de en dikkat çekici özelliği, ruh sağlığı konusundaki açıklığı. Önceki kuşakların çoğu zaman sakladığı tükenmişlik ya da kaygı gibi sorunları açıkça konuşuyor, işverenlerden bu konuda destek bekliyorlar. Son yıllarda gündeme gelen «sessiz istifa» kavramı da, yani yalnızca iş tanımındaki görevleri yapıp fazlasını reddetme eğilimi, kimilerine göre bu kuşağın iş ile özel hayat arasına çizdiği sınırın bir yansıması.\n\nİşverenler bu beklentilere farklı biçimlerde uyum sağlamaya çalışıyor. Bazı şirketler deneyimli çalışanlarla gençleri bir araya getiren mentorluk programları kuruyor; bazıları maaş aralıklarını şeffaf biçimde ilan ediyor. Çünkü Z kuşağı, kendini geliştiremediği bir iş yerinden ayrılmakta önceki kuşaklara göre çok daha az tereddüt ediyor.\n\nYine de bir uyarıyı göz ardı etmemek gerekir: bir kuşağı tek bir kalıba sokmak yanıltıcıdır. Aynı yıllarda doğan iki kişinin beklentileri, ailesine, yaşadığı yere ve ekonomik koşullarına göre birbirinden çok farklı olabilir. Kuşak araştırmaları bir eğilimi gösterebilir, ama tek tek bireyleri açıklamaz.",
+      "qs": [
+       {
+        "q": "Metne göre Z kuşağı iş seçerken neye önem vermektedir?",
+        "o": [
+         "Yalnızca maaşın yüksekliğine",
+         "Maaş kadar işin anlamlı olmasına",
+         "Yalnızca şirketin büyüklüğüne",
+         "İş yerinin evine yakınlığına"
+        ],
+        "a": 1,
+        "e": "«Maaş kadar, o işin bir anlamı olup olmadığına da önem verdiğini»: B."
+       },
+       {
+        "q": "Yıllık performans değerlendirmeleri Z kuşağına neden yetersiz gelmektedir?",
+        "o": [
+         "Anında tepki almaya alışkın oldukları için",
+         "Değerlendirmeler çok sert yapıldığı için",
+         "Bu değerlendirmeleri hiç önemsemedikleri için",
+         "Değerlendirmeler maaşı etkilemediği için"
+        ],
+        "a": 0,
+        "e": "Ijtimoiy tarmoqlarda darhol munosabat olishga oʻrganganlar: A."
+       },
+       {
+        "q": "Metinde «sessiz istifa» nasıl tanımlanmaktadır?",
+        "o": [
+         "İşten kimseye haber vermeden ayrılıp gitmek",
+         "Toplantılarda hiçbir konuda söz almamak",
+         "Tanımlı görevleri yapıp fazlasını reddetmek",
+         "Maaş artışı istemeden çalışmayı sürdürmek"
+        ],
+        "a": 2,
+        "e": "«Yalnızca iş tanımındaki görevleri yapıp fazlasını reddetme eğilimi»: C."
+       },
+       {
+        "q": "Yazarın son paragraftaki uyarısı nedir?",
+        "o": [
+         "Kuşak araştırmalarının tamamen yanlış olduğu",
+         "Z kuşağının önceki kuşaklardan daha başarılı olduğu",
+         "İşverenlerin bu kuşağı işe almaması gerektiği",
+         "Bir kuşağı tek bir kalıba sokmanın yanıltıcı olduğu"
+        ],
+        "a": 3,
+        "e": "«Bir kuşağı tek bir kalıba sokmak yanıltıcıdır»: D."
+       },
+       {
+        "q": "Z kuşağı için uzaktan çalışma imkânı olağan bir beklentidir.",
+        "a": 0,
+        "e": "Doğru: «bir ayrıcalık değil, olağan bir beklenti»."
+       },
+       {
+        "q": "Z kuşağı, ruh sağlığı sorunlarını önceki kuşaklara göre daha çok gizlemektedir.",
+        "a": 1,
+        "e": "Yanlış: ochiq gapiradi."
+       },
+       {
+        "q": "Mentorluk programları, Z kuşağının işten ayrılma oranını yarı yarıya azaltmıştır.",
+        "a": 2,
+        "e": "Verilmemiş: raqam aytilmagan."
+       },
+       {
+        "q": "Bazı şirketler maaş aralıklarını açıkça paylaşmaya başlamıştır.",
+        "a": 0,
+        "e": "Doğru: «maaş aralıklarını şeffaf biçimde ilan ediyor»."
+       },
+       {
+        "q": "Yazara göre aynı yıllarda doğan herkesin iş beklentileri aynıdır.",
+        "a": 1,
+        "e": "Yanlış: oila, joy va iqtisodiy sharoitga koʻra juda farq qiladi."
+       }
+      ]
+     },
+     {
+      "t": "5-qism · Matn va xatboshilar",
+      "k": "mc",
+      "lv": "C1",
+      "o": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "d": "30–32: toʻgʻri javobni tanlang. 33–35: gap qaysi xatboshida (A–E)? Ikkitasi ortiqcha.",
+      "title": "Sofradaki Devrim: Geleceğin Proteinleri",
+      "text": "A) Dünya nüfusunun yüzyılın ortasında on milyara yaklaşması bekleniyor. Bu kadar insanı beslemek, özellikle protein ihtiyacı açısından büyük bir sorun. Üstelik bugünkü hayvancılık, küresel sera gazı salımlarının önemli bir bölümünden sorumlu; tarım arazilerinin büyük kısmı da ya hayvanların otlatılmasına ya da onlar için yem yetiştirilmesine ayrılıyor. Bu tablo, bilim insanlarını yeni protein kaynakları aramaya yöneltiyor.\n\nB) Bu arayışın en çok konuşulan ürünü, laboratuvarda üretilen et. Bir hayvandan alınan az sayıda hücre, besin dolu tanklarda çoğaltılarak gerçek et dokusuna dönüştürülüyor. 2013 yılında tanıtılan ilk laboratuvar hamburgerinin maliyeti yüz binlerce doları bulmuştu; o günden bu yana maliyet hızla düşse de, bu ürünler hâlâ sıradan etle rekabet edebilecek fiyatlara ulaşabilmiş değil. Bazı ülkeler ise bu etin satışına izin vermeye başladı.\n\nC) Daha az konuşulan ama çok daha eski bir seçenek ise böcekler. Çekirge ve bazı larvalar gibi böcekler, yüksek oranda protein içeriyor ve aynı miktarda besin için sığırlara göre çok daha az yem, su ve alan gerektiriyor. Asya, Afrika ve Latin Amerika’nın pek çok bölgesinde böcekler yüzyıllardır geleneksel mutfağın bir parçası. Avrupa Birliği de son yıllarda bazı böcek türlerinin gıda olarak satışına onay verdi.\n\nD) Bugün market raflarında en çok karşılaşılan alternatif ise bitki bazlı ürünler. Bezelye ya da soyadan elde edilen proteinlerle hazırlanan bu ürünler, etin tadını ve dokusunu taklit etmeye çalışıyor. Ancak eleştirmenler, bu ürünlerin bir kısmının çok sayıda katkı maddesi içeren, aşırı işlenmiş gıdalar olduğuna dikkat çekiyor ve sağlıklı olduklarının sorgusuz kabul edilmemesi gerektiğini söylüyor.\n\nE) Teknik sorunlar kadar belki de daha büyük engel, alışkanlıklarımız. Yemek, yalnızca bir beslenme meselesi değil; kültürün, kimliğin ve aile geleneklerinin bir parçası. Pek çok insan için bayram sofrasındaki etin yerine laboratuvarda üretilmiş bir ürünü ya da bir böcek yemeğini koymak, kabul edilmesi zor bir değişim. Uzmanlara göre bu yeni proteinlerin geleceği, laboratuvarlardan çok sofralarda belirlenecek.",
+      "qs": [
+       {
+        "q": "A paragrafına göre yeni protein kaynakları neden aranmaktadır?",
+        "o": [
+         "Etin tadının giderek bozulması nedeniyle",
+         "Artan nüfus ve hayvancılığın çevresel yükü nedeniyle",
+         "Hayvancılıkla uğraşan insan sayısının artması nedeniyle",
+         "Tarım arazilerinin tamamen boş kalması nedeniyle"
+        ],
+        "a": 1,
+        "e": "Aholi oʻsishi va chorvachilikning ekologik yuki: B."
+       },
+       {
+        "q": "B paragrafına göre laboratuvar etinin bugünkü durumu nedir?",
+        "o": [
+         "Fiyatı sıradan etten çok daha ucuzdur.",
+         "Maliyeti düşse de fiyatı hâlâ rekabetçi değildir.",
+         "Bütün ülkelerde satışı tamamen yasaktır.",
+         "Üretimine 2013 yılında son verilmiştir."
+        ],
+        "a": 1,
+        "e": "«Maliyet hızla düşse de… rekabet edebilecek fiyatlara ulaşabilmiş değil»: B."
+       },
+       {
+        "q": "D paragrafına göre bitki bazlı ürünlere yöneltilen eleştiri nedir?",
+        "o": [
+         "Bir kısmının aşırı işlenmiş gıdalar olması",
+         "Hiçbir markette bulunamaması",
+         "Etten daha fazla sera gazına yol açması",
+         "Yalnızca böceklerden üretilmesi"
+        ],
+        "a": 0,
+        "e": "«Aşırı işlenmiş gıdalar olduğuna dikkat çekiyor»: A."
+       },
+       {
+        "q": "Bazı bölgelerde yüzyıllardır sofraların parçası olan bir protein kaynağı",
+        "a": 2,
+        "e": "C xatbosh — hasharotlar."
+       },
+       {
+        "q": "Yemeğin kültür ve kimlikle bağı nedeniyle değişime direnç",
+        "a": 4,
+        "e": "E xatbosh — madaniyat va odatlar."
+       },
+       {
+        "q": "Hayvancılığın arazi kullanımı ve sera gazı salımıyla ilgili yükü",
+        "a": 0,
+        "e": "A xatbosh. Ortiqcha: B va D."
+       }
+      ]
+     }
+    ]
+   },
+   "w": {
+    "min": 60,
+    "ctx": "Şehir Kütüphanesi Müdürlüğünden bir e-posta aldınız:\n\n«Sayın Üyemiz,\n\n“Dijital Kütüphane” programı kapsamında e-kitap ve sesli kitap koleksiyonumuzu genişletiyoruz. Programa dijital üyelik, telefon uygulaması, kütüphanede sessiz dijital çalışma alanları ve tablet ödünç verme hizmeti eklemeyi planlıyoruz. Kullanıcılarımız için eğitim oturumları da düzenleyeceğiz.\n\nBu hizmetlerle ilgili önerilerinizi ve çalışma saatleri konusundaki görüşlerinizi bizimle paylaşmanızı rica ederiz.\n\nŞehir Kütüphanesi Müdürlüğü»",
+    "tasks": [
+     {
+      "id": "1.1",
+      "t": "1.1-topshiriq · Doʻstga xat",
+      "min": 45,
+      "max": 60,
+      "lv": "A2",
+      "ctx": 1,
+      "d": "Kutubxonaga birga boradigan doʻstingiz Kerem’ga xat yozing: yangilik haqida nima his qilyapsiz va 1–2 ta aniq taklif.",
+      "tr": "Kütüphaneye birlikte gittiğiniz arkadaşınız Kerem’e kısa bir e-posta yazınız. Bu haberle ilgili duygularınızı belirtiniz ve bir iki somut öneri yazınız.",
+      "m": "Merhaba Kerem, kütüphaneden gelen e-postayı okudun mu? Artık sesli kitapları da telefondan dinleyebileceğiz, buna çok sevindim! Otobüste giderken kitap dinlemek harika olur. Bence uygulama çevrim dışı da çalışmalı ve tablet ödünç verme süresi en az iki hafta olmalı. Sen de kütüphaneye görüşlerini yazacak mısın? Görüşürüz!",
+      "need": [
+       [
+        "Salomlashish",
+        "merhaba|selam|sevgili|canım|kerem"
+       ],
+       [
+        "His-tuygʻu",
+        "sevin|mutlu|heyecan|harika|güzel"
+       ],
+       [
+        "Taklif",
+        "bence|olmalı|çalışmalı|gerek|isterim"
+       ],
+       [
+        "Savol",
+        "değil mi|sence|sen de|mısın|okudun mu"
+       ],
+       [
+        "Xayrlashish",
+        "görüşürüz|görüşmek üzere|sevgiler|kendine iyi bak|hoşça kal"
+       ]
+      ]
+     },
+     {
+      "id": "1.2",
+      "t": "1.2-topshiriq · Rasmiy xat",
+      "min": 120,
+      "max": 150,
+      "lv": "B1",
+      "ctx": 1,
+      "d": "Şehir Kütüphanesi Müdürlüğüga rasmiy xat yozing: dastur haqidagi fikringiz va nima qilish kerakligi boʻyicha takliflaringiz (foydalanish qulayligi, kirish imkoniyati, ish vaqti).",
+      "tr": "Şehir Kütüphanesi Müdürlüğüne resmî bir e-posta yazınız. Programla ilgili duygularınızı ve düşüncelerinizi belirtiniz; kullanım kolaylığı, erişilebilirlik ve çalışma saatleri konusunda neler yapılması gerektiğini açıklayınız.",
+      "m": "Sayın Şehir Kütüphanesi Müdürlüğü,\n\n“Dijital Kütüphane” programını büyük bir memnuniyetle öğrendim. Beş yıldır kütüphanenizin düzenli bir üyesiyim ve bu programın özellikle işten dolayı kütüphaneye gelemeyen okurlar için büyük bir kolaylık sağlayacağını düşünüyorum.\n\nAncak bazı önerilerim var. Öncelikle uygulamanın görme engelli kullanıcılar için sesli menüyle ve büyük yazı seçeneğiyle tasarlanmasını rica ediyorum. Ayrıca indirilen kitapların internet bağlantısı olmadan da okunabilmesi çok önemli, çünkü pek çok okur kitaplarını toplu taşımada okuyor. Tablet ödünç verme hizmetinde ise kendi cihazı olmayan öğrencilere ve yaşlılara öncelik verilmesini öneriyorum. Eğitim oturumlarının da özellikle teknolojiye yabancı yaşlı üyeler için düzenlenmesi faydalı olacaktır.\n\nÇalışma saatleri konusunda da bir talebim var: dijital çalışma alanlarının hafta içi akşam dokuza kadar, hafta sonları ise en az öğleden sonraya kadar açık olması, çalışanların da bu hizmetlerden yararlanmasını sağlayacaktır.\n\nİlginiz için şimdiden teşekkür ederim.\n\nSaygılarımla,\nLeyla Kaya",
+      "need": [
+       [
+        "Rasmiy murojaat",
+        "sayın|değerli|müdürlüğü"
+       ],
+       [
+        "Fikr",
+        "memnun|sevin|kolaylık|olumlu|ancak"
+       ],
+       [
+        "Takliflar",
+        "öneriyorum|rica ediyorum|önemli|öncelik|olması"
+       ],
+       [
+        "Ish vaqti",
+        "saat|akşam|hafta sonu|hafta içi|açık"
+       ],
+       [
+        "Rasmiy yakun",
+        "saygılarımla|iyi çalışmalar|teşekkür ederim"
+       ]
+      ]
+     },
+     {
+      "id": "2",
+      "t": "2-topshiriq · Forumga post (blog)",
+      "min": 180,
+      "max": 200,
+      "lv": "B2",
+      "d": "Forumga post yozing: «Katta shaharlardagi „issiqlik oroli“ hodisasining asosiy sabablari va oqibatlari». Fikringizni dalil va misollar bilan asoslang.",
+      "tr": "Şehir ve çevre üzerine bir çevrim içi forumda tartışma gönderisi hazırlıyorsunuz. Konu şu: “Büyük şehirlerde görülen ‘kentsel ısı adası’ olgusunun başlıca nedenleri ve sonuçları nelerdir?” Görüşlerinizi gerekçeler ve örneklerle birlikte post (blog yazısı) olarak yazınız.",
+      "m": "Şehir neden köyden daha sıcak?\n\nMerhaba arkadaşlar! Geçen yaz bir akşam şehir merkezinden köyümüze gittiğimde sıcaklığın birkaç derece birden düştüğünü fark ettim. Bunun adı «kentsel ısı adası» ve bu konuda düşüncelerimi paylaşmak istiyorum.\n\nBence bu olgunun en önemli nedeni, şehirlerin betonla ve asfaltla kaplanması. Bu malzemeler gün boyunca güneşin ısısını emiyor ve geceleri yavaş yavaş geri veriyor; bu yüzden şehirler gece bile serinlemiyor. Örneğin bizim mahallede ağaç neredeyse kalmadı; bütün bahçeler otoparka dönüştü. Ayrıca klimalar, arabalar ve fabrikalar da şehre ek ısı veriyor. Yüksek binalar ise rüzgârın geçişini engelliyor.\n\nBu durumun sonuçları sanıldığından daha ciddi. Sıcak dalgaları sırasında özellikle yaşlılar ve küçük çocuklar sağlık sorunları yaşıyor. İnsanlar daha çok klima kullandığı için elektrik tüketimi artıyor; bu da yeni bir kısır döngü yaratıyor, çünkü klimalar dışarıya daha fazla sıcak hava veriyor.\n\nÖte yandan bu sorunun çözümleri de var. Şehirlere daha çok park ve ağaç eklemek, çatıları açık renklere boyamak ya da yeşil çatılar yapmak sıcaklığı belirgin biçimde düşürebilir. Belediyeler yeni binalarda bu kuralları zorunlu hâle getirmeli.\n\nSonuç olarak ısı adaları, şehirlerimizi doğaya rağmen değil, doğayla birlikte planlamamız gerektiğini gösteriyor. Siz yaşadığınız şehirde bu farkı hissediyor musunuz?",
+      "need": [
+       [
+        "Mavzu",
+        "ısı|sıcak|şehir|beton|asfalt"
+       ],
+       [
+        "Oʻz fikringiz",
+        "bence|bana göre|kanaatimce|düşünüyorum|inanıyorum"
+       ],
+       [
+        "Sabablar",
+        "neden|çünkü|yüzünden|sebep|örneğin"
+       ],
+       [
+        "Oqibatlar",
+        "sonuç|sağlık|tüketim|artıyor|yaşlı"
+       ],
+       [
+        "Oʻquvchiga murojaat",
+        "siz|sizce|yorum|arkadaşlar"
+       ],
+       [
+        "Xulosa",
+        "sonuç olarak|kısacası|özetle|sonuçta"
+       ]
+      ]
+     }
+    ]
+   },
+   "s": {
+    "parts": [
+     {
+      "t": "1.1-qism · Oʻzingiz haqingizda",
+      "prep": 5,
+      "talk": 30,
+      "lv": "B1",
+      "d": "Har bir savolga 30 soniya ichida, toʻliq gaplar bilan javob bering.",
+      "qs": [
+       {
+        "q": "Kütüphaneye gider misiniz? Neden?",
+        "kw": "kütüphane|kitap|sessiz|ders|çalış|ödünç|okumak|genellikle|bazen|çünkü",
+        "m": "Sınav dönemlerinde kütüphaneye sık sık gidiyorum, çünkü evde dikkatim çok kolay dağılıyor. Kütüphanenin sessiz ortamında çok daha verimli çalışıyorum. Bazen de oradan roman ödünç alıyorum."
+       },
+       {
+        "q": "Sabah rutininiz nasıldır?",
+        "kw": "sabah|kalk|kahvaltı|saat|duş|yürü|kahve|çay|her gün|genellikle",
+        "m": "Genellikle sabah yedide kalkıyorum. Önce bir bardak su içip kısa bir duş alıyorum, sonra ailemle birlikte kahvaltı yapıyorum. Evden çıkmadan önce günün planını telefonuma not ediyorum."
+       },
+       {
+        "q": "Yaşadığınız bölgenin en sevdiğiniz yöresel yemeği hangisidir?",
+        "kw": "yemek|yöresel|pilav|lezzet|tarif|annem|bayram|sev|özellikle|çünkü",
+        "m": "Bölgemizin en sevdiğim yöresel yemeği pilav. Özellikle düğünlerde ve bayramlarda büyük kazanlarda pişiriliyor. Bence onu özel yapan, herkesin aynı sofrada buluşmasına vesile olması."
+       }
+      ]
+     },
+     {
+      "t": "1.2-qism · Ikki rasm",
+      "prep": 5,
+      "talk": 30,
+      "pics": [
+       "yuzyuze",
+       "goruntulu"
+      ],
+      "lv": "B1",
+      "d": "Rasmlarni solishtiring: 1-savolga 45, qolganlariga 30 soniya.",
+      "qs": [
+       {
+        "q": "Resimlerde ne görüyorsunuz? Karşılaştırın.",
+        "prep": 10,
+        "talk": 45,
+        "kw": "resim|arkadaş|park|sohbet|yüz yüze|tablet|ekran|görüntülü|büyükanne|aile|uzak|gül|birinci|ikinci|farklı",
+        "m": "Birinci resimde parkta bir bankta oturup sohbet eden birkaç arkadaş görüyorum. Birbirlerine bakarak gülüyorlar, biri eliyle bir şey anlatıyor. İkinci resimde ise evde tabletten görüntülü konuşan bir aile var; ekranda büyükanne ve büyükbaba görünüyor. Birinci resimde insanlar aynı yerdeler ve birbirlerine dokunabiliyorlar, ikincisinde ise uzakta olsalar da teknoloji sayesinde birbirlerini görebiliyorlar."
+       },
+       {
+        "q": "Uzakta yaşayan akrabalarınızla nasıl iletişim kurarsınız?",
+        "kw": "telefon|görüntülü|mesaj|ziyaret|bayram|hafta|akraba|genellikle|bazen|uzak",
+        "m": "Genellikle haftada bir kez görüntülü arama yapıyorum. Özellikle büyükannemle konuşurken onun yüzünü görmek bana çok iyi geliyor. Bayramlarda ise mutlaka ziyaretlerine gidiyoruz."
+       },
+       {
+        "q": "Sizce görüntülü konuşmalar yüz yüze görüşmelerin yerini tutabilir mi?",
+        "kw": "görüntülü|yüz yüze|sarıl|dokun|duygu|beden dili|bence|çünkü|tam|yerini",
+        "m": "Bence tam olarak tutamaz. Görüntülü konuşma uzaktaki insanları yakın hissettiriyor, ama birine sarılmak ya da aynı sofrada oturmak çok farklı. Ayrıca ekranda beden dilini tam olarak anlamak zor."
+       }
+      ]
+     },
+     {
+      "t": "2-qism · Rasm va savollar",
+      "prep": 60,
+      "talk": 120,
+      "pics": [
+       "mutfakusta"
+      ],
+      "lv": "B2",
+      "d": "1 daqiqa tayyorlaning, 2 daqiqa uchala savolga javob bering.",
+      "qs": [
+       {
+        "q": "Resme bakın ve aşağıdaki soruları cevaplayın.",
+        "cues": [
+         "Sizce yöresel yemekler neden önemlidir?",
+         "Siz hangi yemeği yapmayı biliyorsunuz? Bunu kimden öğrendiniz?",
+         "Hazır yiyecekler yöresel mutfakları tehdit ediyor mu?"
+        ],
+        "kw": "yemek|yöresel|aşçı|şef|sebze|taze|tarif|anne|kültür|gelenek|hazır|fast food|mutfak|öğren",
+        "m": "Resimde bir restoran mutfağında çalışan bir aşçı ve onun yanında genç bir çırak görüyorum. Tezgâhta taze sebzeler ve baharatlar var. Aşçı, çırağına bir yemeğin nasıl hazırlanacağını gösteriyor; ikisi de çok dikkatli görünüyor.\n\nBence yöresel yemekler çok önemli, çünkü bir bölgenin tarihini, iklimini ve kültürünü yansıtıyorlar. Bir yemeğin tarifi, kuşaktan kuşağa aktarılan bir hatıra gibi. Ayrıca yöresel yemekler turistleri çekiyor ve yerel ekonomiye katkı sağlıyor.\n\nBen en iyi mercimek çorbası yapmayı biliyorum. Bunu küçükken annemden öğrendim. Hâlâ onun gibi yapamıyorum ama her seferinde biraz daha yaklaştığımı düşünüyorum.\n\nBence hazır yiyecekler yöresel mutfaklar için gerçek bir tehdit. Özellikle gençler, hızlı ve kolay olduğu için hazır yemekleri tercih ediyor ve geleneksel tarifleri öğrenmiyor. Ancak son yıllarda sosyal medyada eski tarifleri paylaşan pek çok genç aşçı da var. Bu yüzden okullarda yemek atölyeleri düzenlenirse ve aileler çocuklarını mutfağa davet ederse, bu miras yaşamaya devam edebilir."
+       }
+      ]
+     },
+     {
+      "t": "3-qism · Munozara",
+      "prep": 60,
+      "talk": 120,
+      "lv": "C1",
+      "d": "Ikki tomonni muhokama qilib, oʻz fikringizni ayting.",
+      "qs": [
+       {
+        "q": "«Ezbere dayalı sınavlar kaldırılmalı mı?»",
+        "pro": [
+         "Ezber, eleştirel düşünmeyi ve yaratıcılığı geliştirmez.",
+         "Ezberlenen bilgiler sınavdan sonra kısa sürede unutulur.",
+         "Sınav kaygısı öğrencilerin ruh sağlığını olumsuz etkiler."
+        ],
+        "con": [
+         "Bazı temel bilgilerin ezberlenmesi gerekir; örneğin çarpım tablosu.",
+         "Sınavlar herkesi aynı ölçütle değerlendiren adil bir yoldur.",
+         "Alternatif değerlendirme yöntemleri daha öznel olabilir."
+        ],
+        "kw": "ezber|sınav|düşünme|yaratıcı|unut|kaygı|temel|adil|ölçüt|proje|değerlendirme|öğrenci|bence|öte yandan",
+        "m": "Ezbere dayalı sınavlar, eğitim tartışmalarının en eski konularından biri. Bu sınavların kaldırılmasını savunanlar, ezberin eleştirel düşünmeyi ve yaratıcılığı geliştirmediğini söylüyor. Gerçekten de pek çok öğrenci, sınavdan bir gün önce ezberlediği bilgileri birkaç hafta sonra tamamen unutuyor. Üstelik yalnızca tek bir sınavın sonucuna bağlı bir sistem, öğrencilerde ciddi bir kaygıya yol açıyor ve ruh sağlıklarını olumsuz etkiliyor.\n\nÖte yandan sınavları savunanların da haklı olduğu noktalar var. Bazı temel bilgilerin ezberlenmesi gerçekten gerekli; çarpım tablosunu ya da bir dilin temel kelimelerini bilmeden ileri düzeyde düşünmek mümkün değil. Ayrıca sınavlar, herkesi aynı ölçütle değerlendiren ve kişisel ilişkilerden bağımsız, görece adil bir yöntem. Proje ve sunum gibi alternatif yöntemler ise öğretmenin kişisel yargısına daha açık olabilir.\n\nBence çözüm sınavları tamamen kaldırmak değil, onların ne ölçtüğünü değiştirmek. Sınavlar bilgiyi ezberleyip tekrar etmeyi değil, o bilgiyi yeni bir durumda kullanabilmeyi ölçmeli. Bunun yanında öğrencinin yıl boyunca hazırladığı projeler de değerlendirmeye katılırsa, hem daha adil hem de daha anlamlı bir sistem kurulabilir."
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 };

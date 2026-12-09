@@ -1004,7 +1004,14 @@ const MK_PICS = {
   ogrencievi: ["Birlikte kiraladıkları evin mutfağında yemek pişirip gülüşen genç arkadaşlar", () => MK_PICS.ogrencievi[5](), "img/mock/b16-ogrencievi.jpg", 900, 600, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-floor" y="100" width="200" height="30"/><rect class="pc-table" x="40" y="76" width="120" height="8"/>
     <rect class="pc-steel2" x="86" y="64" width="28" height="12" rx="3"/>${pcP(50, 46, "shirt", 8)}${pcP(100, 40, "shirt2", 8)}${pcP(150, 46, "shirt", 8)}`],
   uykusuz: ["Gece yarısından sonra karanlık odasında yatağında telefonuna bakan bir genç", () => MK_PICS.uykusuz[5](), "img/mock/b16-uykusuz.jpg", 900, 506, () => `<rect class="pc-board" width="200" height="130"/><rect class="pc-wall" x="30" y="70" width="140" height="30" rx="6"/><rect class="pc-white" x="40" y="62" width="40" height="14" rx="6"/>
-    ${pcP(64, 56, "shirt2", 8)}<rect class="pc-sky" x="84" y="54" width="10" height="16" rx="2"/><rect class="pc-frame" x="160" y="20" width="26" height="14" rx="3"/>`]
+    ${pcP(64, 56, "shirt2", 8)}<rect class="pc-sky" x="84" y="54" width="10" height="16" rx="2"/><rect class="pc-frame" x="160" y="20" width="26" height="14" rx="3"/>`],
+  // Ticket 17 (2026-12-09): drawings until the author's photos come
+  yuzyuze: ["Parkta bir bankta oturup gülerek yüz yüze sohbet eden arkadaşlar", () => MK_PICS.yuzyuze[5](), null, 900, 600, () => `<rect class="pc-sky" width="200" height="130"/><rect class="pc-grass" y="96" width="200" height="34"/>${pcTree(26, 60, 16)}${pcTree(176, 56, 18)}
+    <rect class="pc-table" x="50" y="84" width="100" height="6"/>${pcP(70, 56, "shirt", 8)}${pcP(100, 54, "shirt2", 8)}${pcP(130, 56, "shirt", 8)}`],
+  goruntulu: ["Evde tabletten büyükanne ve büyükbabasıyla görüntülü konuşan bir aile", () => MK_PICS.goruntulu[5](), null, 900, 600, () => `<rect class="pc-room" width="200" height="130"/><rect class="pc-floor" y="104" width="200" height="26"/>
+    <rect class="pc-frame" x="80" y="40" width="48" height="36" rx="4"/><rect class="pc-sky" x="84" y="44" width="40" height="28" rx="2"/>${pcP(96, 54, "shirt2", 4)}${pcP(112, 54, "shirt", 4)}${pcP(48, 58, "shirt", 8)}${pcP(160, 60, "shirt2", 7)}`],
+  mutfakusta: ["Bir restoran mutfağında taze sebzelerle çırağına yemek yapmayı gösteren bir aşçı", () => MK_PICS.mutfakusta[5](), null, 900, 506, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-table" x="20" y="80" width="160" height="8"/>
+    ${[40, 56, 72, 88].map((x, i) => `<circle class="pc-${["tom", "f2", "f1", "tom"][i]}" cx="${x}" cy="75" r="5"/>`).join("")}<rect class="pc-steel2" x="120" y="66" width="30" height="14" rx="3"/>${pcP(70, 44, "white", 9)}${pcP(150, 48, "shirt", 8)}`]
 };
 // [label, drawing, photo?, width, height]: a photo (the author's own, 2026-12-05) is shown when there is one; if it cannot be
 // loaded (offline, not cached yet) the drawing takes its place
