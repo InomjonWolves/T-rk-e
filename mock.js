@@ -22992,7 +22992,13 @@ var MOCK = {
          "w": 60,
          "h": 30
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/b19-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: festival alanı — güneybatıda Giriş, kuzeye uzanan Çınar Yolu, doğuya dönen Festival Yolu ve ortada Sahne; A–H harfli çadırlar"
+       }
       },
       "audio": {
        "cast": {

@@ -84,7 +84,8 @@ module.exports = {
             { l: "C", x: 136, y: 4, w: 60, h: 26 }, { l: "D", x: 226, y: 4, w: 60, h: 26 },
             { l: "E", x: 300, y: 58, w: 60, h: 40 }, { l: "F", x: 136, y: 58, w: 60, h: 30 },
             { l: "G", x: 300, y: 136, w: 60, h: 40 }, { l: "H", x: 226, y: 58, w: 60, h: 30 }
-          ]
+          ],
+          img: { src: "img/mock/b19-kroki.jpg", w: 1000, h: 562, alt: "Kroki: festival alanı — güneybatıda Giriş, kuzeye uzanan Çınar Yolu, doğuya dönen Festival Yolu ve ortada Sahne; A–H harfli çadırlar" }
         },
         audio: A({ Ece: "f" }, [
           L("Ece", "Kültür ve Doğa Festivali’ne hoş geldiniz! Şu anda alanın güneybatı köşesindeki girişteyiz. Önce Çınar Yolu boyunca kuzeye doğru yürüyeceğiz."),
