@@ -70,6 +70,7 @@
 07e26hsos3e Aoede
 07feljmp9za Leda
 07kza6m22fo Leda
+07l8vwyvuj4 Puck
 07mdzf02yzc Erinome
 07oekre6t63 Laomedeia
 07sguyextv1 Zephyr
@@ -162,6 +163,7 @@
 0g1t1w88u1f Orus
 0g3e52ncx5d Zephyr
 0g3u2oyjvmz Puck
+0g7qh8tw56o Sulafat
 0g8mg8ihleh Algenib
 0g8ozcj0l8u Sadaltager
 0ga4tc08cb6 Alnilam
@@ -318,6 +320,7 @@
 0t2xcip19a8 Laomedeia
 0t2zs62i8y7 Zephyr
 0t64vgw2whj Callirrhoe
+0tht2rl7fv7 Zephyr
 0tlmqxc307j Achird
 0ts7g0eh0r1 Despina
 0tvgtjw0s7e Achird
@@ -552,9 +555,11 @@
 1jhi78z4jq1 Laomedeia
 1jj3y6yhtni Charon
 1jjb9wzp91m Achird
+1jnr257d2is Sulafat
 1jnrn3dv5ms Gacrux
 1k0ejsz96ce Kore
 1k2x2m2du0i Alnilam
+1k4xal1573g Puck
 1k5v200yeyu Kore
 1k6iv4q3zdy Aoede
 1k7uwvkacnh Gacrux
@@ -685,9 +690,11 @@
 1w2qxsltvr1 Achird
 1w4creqhidn Achird
 1w54iqk215g Kore
+1w87olzcxkb Sulafat
 1w8bsspbtzo Iapetus
 1wa7p9o3b7a Puck
 1wabwte0oh9 Achird
+1wb1b2h3lqe Laomedeia
 1wm6jmr5man Kore
 1wnnucebcqj Rasalgethi
 1wpx6kevtvr Rasalgethi
@@ -718,6 +725,7 @@
 1zj2tm4et2w Sadachbia
 1zjwraf6qlh Charon
 1zyjp2566md Kore
+205bvuqtr9c Puck
 2061ykngluk Despina
 208n0c93kyz Kore
 20b3jqbrxac Puck
