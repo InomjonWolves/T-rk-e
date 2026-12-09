@@ -78,6 +78,7 @@ module.exports = {
           gate: { t: "Giriş", x: 0, y: 142, w: 22, h: 16 },
           paths: [[22, 150, 358, 150], [20, 50, 358, 50], [185, 50, 185, 150]],
           marks: [{ t: "Güneş Saati", x: 185, y: 100, r: 14 }],
+          img: { src: "img/mock/b14-kroki.jpg", w: 1000, h: 562, alt: "Kroki: Keşif Parkı — batıda Giriş, iki paralel yol, ortada onları birleştiren yolda Güneş Saati; A–H harfli binalar" },
           boxes: [
             { l: "A", x: 50, y: 160, w: 90, h: 36 }, { l: "B", x: 230, y: 160, w: 90, h: 36 },
             { l: "C", x: 50, y: 62, w: 115, h: 76 }, { l: "D", x: 205, y: 62, w: 100, h: 76 },

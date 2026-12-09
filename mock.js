@@ -16464,6 +16464,12 @@ var MOCK = {
          "r": 14
         }
        ],
+       "img": {
+        "src": "img/mock/b14-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: Keşif Parkı — batıda Giriş, iki paralel yol, ortada onları birleştiren yolda Güneş Saati; A–H harfli binalar"
+       },
        "boxes": [
         {
          "l": "A",
