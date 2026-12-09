@@ -25,11 +25,11 @@ test("mock: four sections, valid answers, explanations, speakers with voices, ta
   for (const t of MOCK.tests) {
     assert.match(t.id, /^[a-z0-9]+$/);
     assert.ok(t.tr && t.uz);
-    // The multilevel exam's frame: listening 40 minutes, reading 60, writing 60 (three tasks), 35 questions each.
+    // The multilevel exam's frame: listening 45 minutes, reading 60, writing 60 (three tasks), 35 questions each.
     // A test may come section by section (the rest later): only a draft or a test with some sections lacks one
     assert.ok(t.l || t.r || t.w || t.s, t.id);
     if (!t.draft && t.id === "1") assert.ok(t.l && t.r && t.w && t.s, "the sample test is whole");
-    if (t.l) assert.equal(t.l.min, 40, t.id);
+    if (t.l) assert.equal(t.l.min, 45, t.id);
     if (t.r) assert.equal(t.r.min, 60, t.id);
     if (t.w) assert.deepEqual([t.w.min, t.w.tasks.length], [60, 3], t.id);
     for (const sec of ["l", "r"]) {
@@ -115,7 +115,7 @@ test("mock: the full test from the home page — always strict, sections in orde
   await page.waitForSelector(".mk-bar #mk-time");
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("mk-run")), true);
   assert.equal(await page.isVisible(".nav"), false);
-  assert.match(await page.textContent("#mk-time"), /^(40:00|39:5\d)$/);
+  assert.match(await page.textContent("#mk-time"), /^(45:00|44:5\d)$/);
   await page.waitForSelector(".mk-cond");
   assert.equal(await page.locator('[data-act="mk-play"]').count(), 0, "no play buttons in the stream");
   await page.waitForFunction(() => MK.cond && MK.cond.done, null, { timeout: 20000 });
@@ -169,7 +169,7 @@ test("mock: the full test from the home page — always strict, sections in orde
   assert.equal(await page.textContent("#mk-cc-1-1"), String(GOOD["1.1"].length), "characters counted too");
   assert.equal(await page.evaluate(() => document.querySelector("#mk-wc-1-1").classList.contains("ok")), true);
   await page.evaluate(g => { MK.ans.w["1.2"] = g["1.2"]; MK.ans.w["2"] = g["2"]; MK.pi = 2; mkRender(); }, GOOD);
-  await page.evaluate(s => { MK_READ_MS = 0; let n = 0; window.__say = () => (n++ ? "" : s); }, SPOKEN);
+  await page.evaluate(s => { MK_READ_MS = 0; let n = 0; window.__say = () => (n++ ? "" : s); window.__bells = 0; const b0 = beep; beep = (k, f) => { if (k === "bell" && f) __bells++; return b0(k, f); }; }, SPOKEN);
   await page.click('[data-act="mk-end"]');
   await page.waitForSelector(".mk-speak");
   await calm(page);
@@ -181,6 +181,7 @@ test("mock: the full test from the home page — always strict, sections in orde
   assert.equal(await page.locator('[data-act="mk-sp-talk"], [data-act="mk-sp-stop"], [data-act="mk-sp-again"]').count(), 0);
   await page.evaluate(() => { MK.sp.until = Date.now(); });
   await page.waitForFunction(() => MK.sp.st === "talk" && MK_MIC && MK_MIC.text.length > 20, null, { timeout: 5000 });
+  assert.equal(await page.evaluate(() => __bells), 1, "a bell rings as the recording starts (even with sound effects off)");
   assert.equal(await page.locator('[data-act="mk-sp-stop"]').count(), 0);
   await page.evaluate(() => { MK.sp.until = Date.now(); });
   await page.waitForFunction(() => MK.sp.i === 1 && MK.sp.st !== "wait", null, { timeout: 6000 });
@@ -582,7 +583,7 @@ test("mock: the AI examiner — the choice, a handwritten page read from a photo
   await page.evaluate(() => { MK = null; localStorage.removeItem("ty-mock-run"); mkStart("1", "s"); });
   await page.waitForSelector(".mk-intro .mk-aisw");
   assert.equal(await page.locator(".mk-intro .notice").count(), 0, "the examiner needs no speech recognition");
-  await page.evaluate(() => { MK_READ_MS = 0; });
+  await page.evaluate(() => { MK_READ_MS = 0; MK_BELL_MS = 0; });
   await page.click('[data-act="mk-go"]');
   await page.waitForSelector(".mk-speak");
   const n = await page.evaluate(() => mkTurns(mkTest("1")).length);
@@ -783,7 +784,7 @@ test("mock: tests taken off the site leave nothing behind — the old sample and
   await page.evaluate(() => { location.hash = "#mock"; });
   await page.waitForSelector(".mk-cards");
   assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16", "b17", "b18", "b19", "b20"], ["b1"], ["b1"], ["b1|r|0.0"]]);
-  assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
+  assert.match(await page.textContent(".mk-card"), /Mock 1/);
   assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]);
   assert.deepEqual(errors, []);
   await page.close();

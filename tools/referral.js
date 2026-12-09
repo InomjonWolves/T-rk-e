@@ -7,7 +7,7 @@
 // is what the app shows; only this job writes either. Secret: PUSH_SERVICE_ACCOUNT. DRY=1 — print, write nothing.
 const { accessToken, PROJECT } = require("./push.js");
 const REF_N = 5, REF_DAYS = 30, REF_XP = 30, REF_SLACK = 2, DAY = 864e5;
-const PRICE = { pro: 49000, max: 99000 }; // the same as js/premium.js
+const PRICE = { pro: 39000, max: 89000 }; // the same as js/premium.js
 
 // Firestore REST values → plain JS (maps nested, timestamps as ms)
 function val(v) {

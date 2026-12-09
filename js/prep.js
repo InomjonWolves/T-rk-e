@@ -25,7 +25,10 @@ function prRun(id) {
 /* ---------- The list ---------- */
 // The ten Deneme sınavı tickets and the exam word pack for each one's topic (lugat.js, ex-…)
 const PR_TICKETS = [[1, "Mahalla va park", "ex-cevre"], [2, "Mehmonxona", "ex-seyahat"], [3, "Kasalxona", "ex-saglik"], [4, "Avtobusda safar", "ex-seyahat"], [5, "Taʼlim", "ex-egitim"],
-  [6, "Sunʼiy intellekt", "ex-dijital"], [7, "Zamonaviy kasblar", "ex-meslek"], [8, "Raqamli dunyo", "ex-dijital"], [9, "Fan va innovatsiya", "ex-bilim"], [10, "Aqlli shahar", "ex-sehir"]];
+  [6, "Sunʼiy intellekt", "ex-dijital"], [7, "Zamonaviy kasblar", "ex-meslek"], [8, "Raqamli dunyo", "ex-dijital"], [9, "Fan va innovatsiya", "ex-bilim"], [10, "Aqlli shahar", "ex-sehir"],
+  [11, "Sogʻliq va tibbiyot", "ex-saglik"], [12, "Inson va jamiyat", "ex-tartisma"], [13, "Madaniyat va anʼanalar", "ex-kultur"], [14, "Kashfiyot va adolat", "ex-bilim"],
+  [15, "Meros va kundalik hayot", "ex-kultur"], [16, "Bilim, tana va sanʼat", "ex-saglik"], [17, "Muloqot va kelajak", "ex-tartisma"], [18, "Sanʼat, fan va jamiyat", "ex-kultur"],
+  [19, "Shahar, tabiat va madaniyat", "ex-cevre"], [20, "Fan, sayohat va media", "ex-seyahat"]];
 function viewPrepList() {
   if (!prReady()) return `${topbar()}${catLoader()}`;
   const us = PREP.units, done = us.filter(u => prBest(u.id) != null).length;
@@ -35,8 +38,8 @@ function viewPrepList() {
     <h1>Imtihon yoʻli</h1>
     <p class="sub">Multilevel imtihonining har bir qismi uchun alohida dars: qanday ishlash kerak, kerakli iboralar, soʻzlar va imtihon formatidagi mashq. Darslar bepul — tayyor boʻlgach, Deneme sınavida oʻzingizni sinang.</p></div>
   <button class="lrow glass" data-act="pr-lug"><span class="lrow-ico teal-t">${ICON.cards}</span><span class="lrow-txt"><b>Imtihon lugʻati</b><small>${LPACKS.filter(p => p.ex).length} mavzu: yoʻl tushuntirish, xat iboralari, sogʻliq, taʼlim, munozara…</small></span>${ICON.chev}</button>
-  <section class="section pr-tk-sec"><div class="section-head"><h2>10 bilet mavzulari</h2></div>
-    <p class="muted pr-tk-note">Har bir Deneme sınavı bileti bitta mavzu atrofida. Mavzu soʻzlarini oldindan oʻrganing — imtihonda matn va suhbatlar tanish boʻladi.</p>
+  <section class="section pr-tk-sec"><div class="section-head"><h2>Mock mavzulari</h2></div>
+    <p class="muted pr-tk-note">Har bir Mock bitta mavzu atrofida. Mavzu soʻzlarini oldindan oʻrganing — imtihonda matn va suhbatlar tanish boʻladi.</p>
     <div class="pr-tk">${PR_TICKETS.map(([n, uz, id]) => `<a class="pr-tk-i glass" href="#lugat-${id}"><b>${n}</b><span>${esc(uz)}</span></a>`).join("")}</div></section>
   ${Object.keys(PR_SEC).map(s => {
     const k = PR_SEC[s], list = us.filter(u => u.s === s), d = list.filter(u => (prBest(u.id) || 0) >= 60).length;

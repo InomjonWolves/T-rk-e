@@ -47,11 +47,11 @@ var MOCK = {
  "tests": [
   {
    "id": "b1",
-   "tr": "1. Bilet",
-   "uz": "1-bilet",
+   "tr": "Mock 1",
+   "uz": "1-Mock",
    "free": true,
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -1102,11 +1102,11 @@ var MOCK = {
   },
   {
    "id": "b2",
-   "tr": "2. Bilet",
-   "uz": "2-bilet",
+   "tr": "Mock 2",
+   "uz": "2-Mock",
    "free": true,
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -2164,11 +2164,11 @@ var MOCK = {
   },
   {
    "id": "b3",
-   "tr": "3. Bilet",
-   "uz": "3-bilet",
+   "tr": "Mock 3",
+   "uz": "3-Mock",
    "free": true,
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -3215,11 +3215,11 @@ var MOCK = {
   },
   {
    "id": "b4",
-   "tr": "4. Bilet",
-   "uz": "4-bilet",
+   "tr": "Mock 4",
+   "uz": "4-Mock",
    "free": true,
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -4250,10 +4250,10 @@ var MOCK = {
   },
   {
    "id": "b5",
-   "tr": "5. Bilet",
-   "uz": "5-bilet · Taʼlim",
+   "tr": "Mock 5",
+   "uz": "5-Mock · Taʼlim",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -5581,10 +5581,10 @@ var MOCK = {
   },
   {
    "id": "b6",
-   "tr": "6. Bilet",
-   "uz": "6-bilet · Sunʼiy intellekt",
+   "tr": "Mock 6",
+   "uz": "6-Mock · Sunʼiy intellekt",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -6912,10 +6912,10 @@ var MOCK = {
   },
   {
    "id": "b7",
-   "tr": "7. Bilet",
-   "uz": "7-bilet · Zamonaviy kasblar",
+   "tr": "Mock 7",
+   "uz": "7-Mock · Zamonaviy kasblar",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -8233,10 +8233,10 @@ var MOCK = {
   },
   {
    "id": "b8",
-   "tr": "8. Bilet",
-   "uz": "8-bilet · Raqamli dunyo",
+   "tr": "Mock 8",
+   "uz": "8-Mock · Raqamli dunyo",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -9548,10 +9548,10 @@ var MOCK = {
   },
   {
    "id": "b9",
-   "tr": "9. Bilet",
-   "uz": "9-bilet · Fan va innovatsiya",
+   "tr": "Mock 9",
+   "uz": "9-Mock · Fan va innovatsiya",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -10855,10 +10855,10 @@ var MOCK = {
   },
   {
    "id": "b10",
-   "tr": "10. Bilet",
-   "uz": "10-bilet · Aqlli shahar",
+   "tr": "Mock 10",
+   "uz": "10-Mock · Aqlli shahar",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -12176,10 +12176,10 @@ var MOCK = {
   },
   {
    "id": "b11",
-   "tr": "11. Bilet",
-   "uz": "11-bilet · Sogʻliq va tibbiyot",
+   "tr": "Mock 11",
+   "uz": "11-Mock · Sogʻliq va tibbiyot",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -13477,10 +13477,10 @@ var MOCK = {
   },
   {
    "id": "b12",
-   "tr": "12. Bilet",
-   "uz": "12-bilet · Inson va jamiyat",
+   "tr": "Mock 12",
+   "uz": "12-Mock · Inson va jamiyat",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -14792,10 +14792,10 @@ var MOCK = {
   },
   {
    "id": "b13",
-   "tr": "13. Bilet",
-   "uz": "13-bilet · Madaniyat va anʼanalar",
+   "tr": "Mock 13",
+   "uz": "13-Mock · Madaniyat va anʼanalar",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -16095,10 +16095,10 @@ var MOCK = {
   },
   {
    "id": "b14",
-   "tr": "14. Bilet",
-   "uz": "14-bilet · Kashfiyot va adolat",
+   "tr": "Mock 14",
+   "uz": "14-Mock · Kashfiyot va adolat",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -17394,10 +17394,10 @@ var MOCK = {
   },
   {
    "id": "b15",
-   "tr": "15. Bilet",
-   "uz": "15-bilet · Meros va kundalik hayot",
+   "tr": "Mock 15",
+   "uz": "15-Mock · Meros va kundalik hayot",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -18698,10 +18698,10 @@ var MOCK = {
   },
   {
    "id": "b16",
-   "tr": "16. Bilet",
-   "uz": "16-bilet · Bilim, tana va sanʼat",
+   "tr": "Mock 16",
+   "uz": "16-Mock · Bilim, tana va sanʼat",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -19994,10 +19994,10 @@ var MOCK = {
   },
   {
    "id": "b17",
-   "tr": "17. Bilet",
-   "uz": "17-bilet · Muloqot va kelajak",
+   "tr": "Mock 17",
+   "uz": "17-Mock · Muloqot va kelajak",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -21279,10 +21279,10 @@ var MOCK = {
   },
   {
    "id": "b18",
-   "tr": "18. Bilet",
-   "uz": "18-bilet · Sanʼat, fan va jamiyat",
+   "tr": "Mock 18",
+   "uz": "18-Mock · Sanʼat, fan va jamiyat",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -22568,10 +22568,10 @@ var MOCK = {
   },
   {
    "id": "b19",
-   "tr": "19. Bilet",
-   "uz": "19-bilet · Shahar, tabiat va madaniyat",
+   "tr": "Mock 19",
+   "uz": "19-Mock · Shahar, tabiat va madaniyat",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",
@@ -23865,10 +23865,10 @@ var MOCK = {
   },
   {
    "id": "b20",
-   "tr": "20. Bilet",
-   "uz": "20-bilet · Fan, sayohat va media",
+   "tr": "Mock 20",
+   "uz": "20-Mock · Fan, sayohat va media",
    "l": {
-    "min": 40,
+    "min": 45,
     "parts": [
      {
       "t": "1-qism · Savol va javob",

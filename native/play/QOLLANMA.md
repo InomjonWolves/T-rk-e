@@ -212,7 +212,7 @@ Tasdiqlangach: **Production → Create new release** → oxirgi AAB → bosqichm
 
 Play qoidasi: ilova ichida raqamli xizmat (premium) faqat **Google Play Billing** orqali sotiladi; tashqi toʻlovga (karta, Telegram) yoʻnaltirish taqiqlanadi. Shuning uchun ilovada hozir toʻlov havolasi yoʻq — saytda olingan premium ilovada ham ishlaydi.
 
-1. **Siz:** YaTT/MChJ → Play Console → **Settings → Payments profile** (bank hisobi) → **Monetize → Products → Subscriptions** → `premium_month`, narx 49 000 UZS, muddat 1 oy.
+1. **Siz:** YaTT/MChJ → Play Console → **Settings → Payments profile** (bank hisobi) → **Monetize → Products → Subscriptions** → `premium_month`, narx 39 000 UZS (Pro) va 89 000 UZS (Max), muddat 1 oy.
 2. **Claude:** Capacitor xarid plagini + «Google Play orqali sotib olish» tugmasi; server (Vercel) xaridni Google Play Developer API orqali tekshirib `prem/{uid}` ga yozadi (xizmat hisobiga Play Console'da ruxsat kerak).
 3. Data safety → «Purchase history» qatori allaqachon bor; Content rating → Digital purchases: **Yes**.
 

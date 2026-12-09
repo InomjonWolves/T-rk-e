@@ -500,10 +500,12 @@ const SFX = {
   no: [[0, 233, 0.16, "triangle", 0.17, 175], [0.13, 175, 0.24, "triangle", 0.13, 131]],
   combo: [[0, 1047, 0.09, "sine", 0.13], [0.065, 1319, 0.09, "sine", 0.13], [0.13, 1568, 0.26, "sine", 0.14]],
   done: [[0, 523, 0.14, "triangle", 0.15], [0.11, 659, 0.14, "triangle", 0.15], [0.22, 784, 0.14, "triangle", 0.15], [0.34, 1047, 0.5, "sine", 0.15], [0.34, 784, 0.5, "sine", 0.08]],
+  // The exam's «recording starts» bell: a struck bell — a bright partial over a warm one, ringing out
+  bell: [[0, 1318, 0.9, "sine", 0.2], [0, 2637, 0.5, "sine", 0.06], [0, 659, 1.1, "sine", 0.09], [0.004, 3951, 0.18, "triangle", 0.03]],
   fanfare: [[0, 392, 0.13, "triangle", 0.14], [0.12, 523, 0.13, "triangle", 0.14], [0.24, 659, 0.13, "triangle", 0.14], [0.36, 784, 0.2, "triangle", 0.15], [0.56, 659, 0.12, "triangle", 0.12], [0.68, 1047, 0.7, "sine", 0.16], [0.68, 784, 0.7, "sine", 0.09], [0.68, 523, 0.7, "sine", 0.07]]
 };
-function beep(name) {
-  if (S.sfx === false || !SFX[name]) return;
+function beep(name, force) {
+  if ((S.sfx === false && !force) || !SFX[name]) return;
   const c = sfxCtx(); if (!c) return;
   try {
     const t0 = c.currentTime + 0.01;

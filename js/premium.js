@@ -1,8 +1,9 @@
 /* Türkçe Yoʻl — Premium (2026-12-08): the Deneme sınavı is paid, the course stays free. One of the app's scripts (js/,
    loaded in order by index.html).
 
-   Two plans for 30 days (PLANS): Pro 49 000 soʻm — tickets 1–5; Max 99 000 soʻm — all 20 (the ones not out yet are listed locked, «tez
-   orada», and added one by one). Until payments are automatic (Payme/Click, Play Billing), the learner pays by card
+   Two plans for 30 days (PLANS, 2026-12-09): Pro 39 000 soʻm — Mocks 1–10 and the examiner for one Mock a day; Max 89 000 soʻm
+   — all 20 Mocks, the examiner without a limit and every extra (certificate, explanations, «Xatolar ustida ishlash»).
+   Without a plan there is no AI examiner (premAi below). Until payments are automatic (Payme/Click, Play Billing), the learner pays by card
    through the Telegram bot: the pay button writes premreq/{uid} = {c: payment code, p: plan, n: name, e: e-mail} and opens
    t.me/TurkceYolBot?start=prem_<code>_<plan>; the bot gives the card and the steps, forwards the receipt to the admin with
    the code, and passes the admin's /ok or /no reply back; the admin grants on #admin («Tarif soʻrovlari») → prem/{uid} =
@@ -14,23 +15,69 @@
    The Android app shows no outside payment (Google Play's payments policy: digital goods sold in an app go through Play
    Billing — that is the next step); a plan bought on the site opens there too. */
 const PREM_DAYS = 30, PREM_BOT = "https://t.me/TurkceYolBot", PREM_FREE = "b1", MK_TOTAL = 20;
-/* Two plans (2026-12-08): Pro — tickets 1–5 and everything around them; Max — all 20 tickets and every feature (11–20 come one by one, each
-   opens for Max the day it is added). `n` — the highest ticket number the plan opens (ticket ids are b1, b2…). */
+/* Two plans (2026-12-09): Pro — Mocks 1–10, the score, and the AI examiner for one Mock in 24 hours; Max — all 20 Mocks, the
+   examiner without a limit and every extra. `n` — the highest Mock number the plan opens (ids are b1, b2…); `minus` — what the
+   plan leaves out (shown crossed out, so the difference is plain). */
 const PLANS = {
-  pro: { name: "Pro", price: "49 000 soʻm", sum: 49000, n: 5, tag: "Boshlash uchun", plus: [
-    "1–5-biletlar: toʻliq sinov haqiqiy vaqt va tartib bilan",
-    "AI imtihonchi: yozish va gapirishga CEFR boʻyicha baho, xatolar roʻyxati va tuzatilgan matn",
+  pro: { name: "Pro", price: "39 000 soʻm", sum: 39000, n: 10, tag: "Boshlash uchun", plus: [
+    "1–10-Mocklar: toʻliq sinov haqiqiy vaqt va tartib bilan",
+    "0–75 ball va taxminiy CEFR darajasi",
+    "AI imtihonchi — 24 soatda faqat 1 ta Mock uchun"], minus: [
+    "11–20-Mocklar",
+    "Har savolga izoh va «Xatolar ustida ishlash»",
+    "Sinov sertifikati (PDF)"] },
+  max: { name: "Max", price: "89 000 soʻm", sum: 89000, n: 20, tag: "Tavsiya etiladi", plus: [
+    "1–20-Mocklar — hammasi ochiq",
+    "AI imtihonchi cheklovsiz — har bir Mock, har kuni",
     "Qoʻlda yozganingizni rasmga olib tekshirtirish",
-    "0–75 ball, daraja va QR kodli sinov sertifikati (PDF)",
-    "Har bir savolga izoh va «Xatolar ustida ishlash»",
-    "Natijalar tarixi va oʻsish grafigi, boʻlimlarni alohida mashq qilish"] },
-  max: { name: "Max", price: "99 000 soʻm", sum: 99000, n: 20, tag: "20 ta bilet", plus: [
-    "Barcha imkoniyatlar: Pro dagi hammasi va keyin qoʻshiladiganlari",
-    "20 ta bilet: 1–10 hozir, 11–20 navbat bilan qoʻshiladi",
-    "Har yangi bilet chiqishi bilan darhol ochiladi",
-    "Har biletni qayta-qayta topshirib, oʻsishingizni kuzatish",
+    "Har savolga izoh va «Xatolar ustida ishlash»",
+    "QR kodli sinov sertifikati (PDF)",
     "Toʻlov va savollar boʻyicha Telegramda birinchi navbatda yordam"] }
 };
+/* What the AI examiner gives, next to the site's own check — told wherever the learner chooses or is stopped */
+const AI_GIVES = [
+  ["Har mezon boʻyicha CEFR darajasi", "topshiriq, grammatika, lugʻat, bogʻlanish, imlo (gapirishda — talaffuz va ravonlik)"],
+  ["Har bir xato: notoʻgʻri → toʻgʻri", "va nima uchun xato ekani oʻzbekcha"],
+  ["Tuzatilgan matn", "faqat xatolari tuzatilgan oʻz matningiz — farqi belgilangan"],
+  ["C1 darajadagi javob", "aynan sizning fikrlaringiz asosida yozilgan namuna"],
+  ["Mavzudan chetlashish va aralash til", "yodlangan qolip, oʻzbekcha yoki ruscha soʻzlar topiladi"]];
+function aiGivesHTML(cls) {
+  return `<div class="ai-gives${cls ? " " + cls : ""}"><b class="ai-gives-h">${ICON.spark}AI imtihonchi nima beradi?</b>
+    <ul>${AI_GIVES.map(([a, b]) => `<li>${ICON.check}<span><b>${a}</b><small>${b}</small></span></li>`).join("")}</ul>
+    <p class="ai-gives-vs"><b>Oddiy tekshiruv</b> esa faqat soʻz soni, kalit soʻzlar va bogʻlovchilarni sanaydi: ball taxminiy, xatolaringiz koʻrsatilmaydi.</p></div>`;
+}
+/* The examiner by plan: Max — always; Pro — one Mock in 24 hours (S.aiDay = {t: when it was first used, r: that run};
+   the same run may use it in both writing and speaking); no plan — never. Kept on the device and synced (sync.js
+   LATEST) — bot/api/ai.js does not check plans yet. */
+const AI_GAP = 864e5;
+const premMax = () => !mkPremOn() || premAdm() || premPlan() === "max";
+const aiNext = () => { const d = S.aiDay; return d && d.t ? d.t + AI_GAP : 0; };
+function premAi(run) {
+  if (premMax()) return true;
+  if (premPlan() !== "pro") return false;
+  const d = S.aiDay;
+  return !d || !d.t || Date.now() >= d.t + AI_GAP || (!!run && d.r === run);
+}
+function premAiTake(run) {
+  if (premMax() || premPlan() !== "pro") return;
+  const d = S.aiDay;
+  if (d && d.r === run && Date.now() < d.t + AI_GAP) return;
+  S.aiDay = { t: Date.now(), r: run }; save();
+}
+// «10.12 soat 14:30 (5 soat 12 daqiqadan keyin)»
+function aiNextTxt() {
+  const t = aiNext(), d = new Date(t), left = Math.max(0, t - Date.now()), h = Math.floor(left / 36e5), m = Math.ceil(left % 36e5 / 6e4);
+  return `${d.getDate()}.${String(d.getMonth() + 1).padStart(2, "0")} soat ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} (${h ? h + " soat " : ""}${m} daqiqadan keyin)`;
+}
+// Where the examiner is closed: why, when it opens again, and Max
+function aiLockHTML() {
+  const pro = premPlan() === "pro";
+  return `<div class="mk-ai-card ai-lock"><span class="mk-ai-ico">${ICON.lock}</span><div>
+    <b>${pro ? "AI imtihonchi bugun ishlatildi" : "AI imtihonchi — Max tarifida"}</b>
+    <p class="muted">${pro ? `Pro tarifida AI 24 soatda faqat bitta Mockni tekshiradi. Keyingi AI tekshiruv: <b>${aiNextTxt()}</b>. Hozir javoblaringiz oddiy tekshiruv bilan baholanadi.` : "Bu tarifda javoblaringiz oddiy tekshiruv bilan baholanadi."}</p></div></div>
+    ${aiGivesHTML("ai-gives-lock")}
+    ${premAdm() ? "" : `<button class="btn btn-grad btn-block ai-max-go" data-act="prem-open" data-p="max">${ICON.crown}Max — AI imtihonchi cheklovsiz · ${PLANS.max.price}</button>`}`;
+}
 const PREM_PRICE = PLANS.pro.price;
 /* Referrals: refstat/{uid} = { r — friends who came by my link, n — of them started learning, paid } (tools/referral.js
    writes it every 6 hours and gives the Pro month itself). The card asks at the end of a task (refCard) */
@@ -45,7 +92,7 @@ function refCard() {
   if (typeof USER === "undefined" || !USER || !db) return "";
   return `<div class="glass pad ref-card"><span class="ref-ico">${ICON.users}</span><div class="ref-txt"><b>${REF_N} doʻst = 1 oy Pro</b><small>Havolangiz orqali kelgan doʻstlar mashq boshlasa, Pro tarifi sizga bepul.</small>${refProgress()}</div><button class="btn btn-grad ref-go" data-act="fr-share">${ICON.heart}Taklif qilish</button></div>`;
 }
-let PREM = null, PREM_REQ = null, ADMIN_PREM = null, PREM_O = {}, PREM_SEL = "pro";
+let PREM = null, PREM_REQ = null, ADMIN_PREM = null, PREM_O = {}, PREM_SEL = "max";
 const mkPremOn = () => !!(window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey) && window.PREMIUM !== false;
 const premKey = () => "ty-prem:" + (typeof USER !== "undefined" && USER ? USER.uid : "");
 const premAdm = () => !!(typeof ADMIN !== "undefined" && ADMIN);
@@ -61,7 +108,7 @@ function premPlan() {
 }
 const isPrem = () => !mkPremOn() || premAdm() || !!premPlan();
 const mkNum = id => { const m = /^b(\d+)$/.exec(String(id || "")); return m ? +m[1] : 0; };
-// May this learner take this ticket? Pro — up to ticket 4, Max — all
+// May this learner take this Mock? Pro — up to Mock 10, Max — all
 function mkCan(id) {
   if (!mkPremOn() || premAdm()) return true;
   const p = premPlan();
@@ -95,7 +142,7 @@ function mkGate(id, which) {
   const one = id && id !== "auto";
   if (one ? mkCan(id) : isPrem()) return true;
   if (premTrial() && (!one || id === PREM_FREE) && (which === "l" || which === "all")) return true;
-  premSheet(one ? id : null, { plan: mkNum(id) > PLANS.pro.n ? "max" : undefined });
+  premSheet(one ? id : null, { plan: "max" });
   return false;
 }
 function premPlanCard(k, cur) {
@@ -104,6 +151,7 @@ function premPlanCard(k, cur) {
     <span class="prem-plan-top"><b>${p.name}</b><em>${cur === k ? "Joriy tarif" : p.tag}</em></span>
     <span class="prem-plan-price"><b>${sum}</b> ${cur2} / ${PREM_DAYS} kun</span>
     ${p.plus.map(x => `<span class="prem-li">${ICON.check}<span>${x}</span></span>`).join("")}
+    ${(p.minus || []).map(x => `<span class="prem-li prem-no">${ICON.x}<span><s>${x}</s></span></span>`).join("")}
   </button>`;
 }
 /* The offer: both plans side by side, the chosen one's payment button. o.after = {v} — opened when the free listening
@@ -116,14 +164,15 @@ function premBody(id, o) {
       <p class="prem-score">Natijangiz: <b>${mkN(a.v)}</b> / 75 · ${mkLevel(a.v)}</p>
       <p class="prem-lead">Oʻqish, yozish va gapirish boʻlimlarini topshirib, umumiy ball va sinov sertifikatini olish uchun tarif tanlang.</p>`
     : `<span class="prem-ico">${ICON.crown}</span>
-      <h2>${o.soon ? `${o.soon}-bilet tez orada` : `Deneme sınavı · Premium`}</h2>
-      <p class="prem-lead">${o.soon ? "Yangi biletlar navbat bilan qoʻshiladi va Max tarifida har biri chiqishi bilan ochiladi." : "Kurs, lugʻat va mashqlar doim bepul. Toʻliq imtihon, AI imtihonchi va sertifikat — tarif bilan."}</p>`;
+      <h2>${o.soon ? `${o.soon}-Mock tez orada` : `Deneme sınavı · Premium`}</h2>
+      <p class="prem-lead">${o.soon ? "Yangi Mocklar navbat bilan qoʻshiladi va Max tarifida har biri chiqishi bilan ochiladi." : "Kurs, lugʻat va mashqlar doim bepul. Toʻliq imtihon — tarif bilan; AI imtihonchi cheklovsiz — faqat Max tarifida."}</p>`;
   const req = PREM_REQ && PREM_REQ.c ? `<p class="prem-wait">${ICON.clock}Soʻrovingiz yuborilgan${PREM_REQ.p ? ` (${(PLANS[PREM_REQ.p] || PLANS.pro).name})` : ""} — chekni botga yuboring va tasdiqlanishini kuting.</p>` : "";
   return `${head}
-    <div class="prem-plans" role="radiogroup" aria-label="Tarif">${premPlanCard("pro", cur)}${premPlanCard("max", cur)}</div>
+    <div class="prem-plans" role="radiogroup" aria-label="Tarif">${premPlanCard("max", cur)}${premPlanCard("pro", cur)}</div>
+    ${aiGivesHTML()}
     ${refCard()}
     ${until && until < Date.now() ? `<p class="notice">Tarifingiz ${premDate(until)} da tugagan. Davom etish uchun yana toʻlang.</p>` : ""}
-    ${premTrial() && !a ? `<button class="btn btn-soft btn-block" data-act="mk-start" data-id="${PREM_FREE}" data-s="all">${ICON.ear}1-biletning tinglash boʻlimini bepul sinab koʻrish</button>` : ""}
+    ${premTrial() && !a ? `<button class="btn btn-soft btn-block" data-act="mk-start" data-id="${PREM_FREE}" data-s="all">${ICON.ear}1-Mockning tinglash boʻlimini bepul sinab koʻrish</button>` : ""}
     ${IS_NATIVE ? `<p class="notice">Ilova ichida tariflar Google Play orqali tez orada sotiladi. Tarif hisobingizda faol boʻlsa, u shu yerda ham ochiladi.</p>` : `<a class="btn btn-grad btn-block" data-act="prem-pay" href="${PREM_BOT}?start=prem_${code}_${PREM_SEL}" target="_blank" rel="noopener">${ICON.chat}${sel.name} · ${sel.price} — toʻlash</a>
     <small class="prem-via">Telegram bot orqali, karta bilan (Click, Payme, bank ilovasi)</small>
     <ol class="prem-how"><li>Tugmani bosing — bot karta raqamini va toʻlov kodini beradi</li><li>Ilovangizdan aynan <b>${sel.price}</b> oʻtkazing</li><li>Chek rasmini botga yuboring, izohiga kodni yozing</li><li>Admin tasdiqlagach, «Tekshirish»ni bosing — tarif shu hisobda ochiladi</li></ol>
@@ -133,13 +182,13 @@ function premBody(id, o) {
 }
 function premSheet(id, o) {
   PREM_O = Object.assign({ id }, o || {});
-  PREM_SEL = PREM_O.plan || (premPlan() === "pro" && !PREM_O.after ? "max" : "pro");
+  PREM_SEL = PREM_O.plan === "pro" ? "pro" : "max";
   openSheet(`<div class="prem-sheet">${premBody(id, PREM_O)}</div>`);
 }
 // The same offer on a page (#mock-fix, the result after the free section)
 function premCard(o) {
   PREM_O = Object.assign({}, o || {});
-  if (PREM_O.plan) PREM_SEL = PREM_O.plan;
+  PREM_SEL = PREM_O.plan === "pro" ? "pro" : "max";
   return `<div class="glass pad prem-sheet prem-card">${premBody(o && o.id, o)}</div>`;
 }
 // The plan line on the exam list: the offer, or the active plan (with a reminder in its last 3 days, an upgrade from Pro)
@@ -148,10 +197,10 @@ function premLine() {
   const p = premPlan();
   if (p) {
     const left = Math.ceil((premUntil() - Date.now()) / 864e5);
-    return `<div class="prem-on">${ICON.crown}<span>${PLANS[p].name} faol · ${premDate(premUntil())} gacha${left <= 3 ? ` · ${left} kun qoldi` : ""}</span>${left <= 3 ? `<button class="btn btn-soft" data-act="prem-open" data-p="${p}">Uzaytirish</button>` : p === "pro" ? `<button class="btn btn-soft" data-act="prem-open" data-p="max">Max — 20 bilet</button>` : ""}</div>`;
+    return `<div class="prem-on">${ICON.crown}<span>${PLANS[p].name} faol · ${premDate(premUntil())} gacha${left <= 3 ? ` · ${left} kun qoldi` : ""}</span>${left <= 3 ? `<button class="btn btn-soft" data-act="prem-open" data-p="${p}">Uzaytirish</button>` : p === "pro" ? `<button class="btn btn-soft" data-act="prem-open" data-p="max">Max — cheklovsiz AI</button>` : ""}</div>`;
   }
   if (premAdm()) return "";
-  return `<button class="prem-get glass" data-act="prem-open">${ICON.crown}<span><b>Pro va Max tariflari</b><small>${PLANS.pro.price} va ${PLANS.max.price} / 30 kun${premTrial() ? " · 1-biletning tinglash boʻlimi bepul" : " · 4 yoki 20 ta bilet, AI imtihonchi"}</small></span>${ICON.chev}</button>`;
+  return `<button class="prem-get glass" data-act="prem-open">${ICON.crown}<span><b>Pro va Max tariflari</b><small>${PLANS.pro.price} va ${PLANS.max.price} / 30 kun${premTrial() ? " · 1-Mockning tinglash boʻlimi bepul" : " · 10 yoki 20 ta Mock, AI imtihonchi"}</small></span>${ICON.chev}</button>`;
 }
 async function premPay() {
   if (!USER || !db) return;
@@ -209,7 +258,7 @@ function premAdminHtml() {
   </section>`;
 }
 /* Granting: the same plan again — 30 days from where it ends; another plan — 30 days from now plus what is left of the old
-   one, turned by price (20 days of Pro left → 20 × 29/99 ≈ 6 days of Max) */
+   one, turned by price (20 days of Pro left → 20 × 39/89 ≈ 9 days of Max) */
 function premUntilNew(was, wasPlan, plan, now) {
   const left = Math.max(0, was - now), days = PREM_DAYS * 864e5;
   if (!left) return now + days;

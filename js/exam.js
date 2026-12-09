@@ -130,7 +130,7 @@ function mkStart(id, which) {
   Object.values(MK_RECS).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); MK_RECS = {}; MK_BLOBS = {}; MK_AIP = {};
   // The full test is always strict, like the real exam; a single section follows the learner's switch
   // MK.trial — the free try (ticket 1's listening; the offer opens instead of the reading section)
-  MK = { id, secs, trial: mkCan(id) ? 0 : 1, full: which === "all" && mkWhole(t), strict: which === "all" || !!S.mkStrict, si: 0, pi: 0, phase: "intro", left: 0, t: 0, started: 0, ans: { l: {}, r: {}, w: {}, s: {} }, ord: {}, plays: {}, used: {}, score: {}, xp: {}, sp: { i: 0, st: "ready" }, res: null };
+  MK = { id, rid: Date.now().toString(36), secs, trial: mkCan(id) ? 0 : 1, full: which === "all" && mkWhole(t), strict: which === "all" || !!S.mkStrict, si: 0, pi: 0, phase: "intro", left: 0, t: 0, started: 0, ans: { l: {}, r: {}, w: {}, s: {} }, ord: {}, plays: {}, used: {}, score: {}, xp: {}, sp: { i: 0, st: "ready" }, res: null };
   // Options of a question with its own choices come in a new order every run (shared A–F options keep theirs)
   ["l", "r"].forEach(sec => mkQs(t, sec).forEach(x => { if (x.q.o) MK.ord[sec + x.k] = shuffle(x.q.o.map((_, i) => i)); }));
   mkSave();
@@ -142,6 +142,8 @@ function mkBegin() {
   // The one free listening section is used once it begins
   if (sec === "l" && MK.trial && !S.mkTry) { S.mkTry = MK.id; save(); }
   if (sec === "w" || sec === "s") MK.ai = mkAiCan() && S.aiOk === true && (sec === "w" || mkRecAble());
+  // Pro: this run takes the day's one AI-checked Mock
+  if (MK.ai) premAiTake(mkRunKey());
   if (sec === "s") MK.sp = { i: 0, st: "ready" };
   else { MK.left = mkSecMin(t, sec) * 60; MK.dl = Date.now() + MK.left * 1000; }
   MK.cond = null; MK_MTEST = null;
@@ -282,7 +284,7 @@ function mkPick(which) {
 /* The home page's first block: the full mock exam (always strict); one section on its own starts from #mock (2026-12-01:
    the four skill tiles left the home page — the Deneme card lists the same sections). Works before mock.js is loaded:
    counts and times come from MOCK_INFO, the scores from S.mk */
-const MOCK_INFO = { l: [35, 40, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
+const MOCK_INFO = { l: [35, 45, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
 function mkBest(sec) { let b = null; Object.entries(S.mk || {}).filter(([id]) => !mkGone(id)).map(e => e[1]).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
 function mkHomeHub() {
   // Compact (2026-12-04): the sections on one line, the button and the results link in one row — the plan fits the first screen too
@@ -319,8 +321,8 @@ function mkSoonCards() {
   const from = mkSoonFrom();
   if (from > MK_TOTAL) return "";
   let h = "";
-  for (let n = from; n <= MK_TOTAL; n++) h += `<button class="mk-soon-n" data-act="mk-soon" data-n="${n}" aria-label="${n}-bilet, tez orada">${ICON.lock}<b>${n}</b></button>`;
-  return `<div class="glass pad mk-soon"><div class="mk-soon-head"><b>${from}–${MK_TOTAL}-biletlar</b><span class="tag violet-t">Max · tez orada</span></div><div class="mk-soon-grid">${h}</div></div>`;
+  for (let n = from; n <= MK_TOTAL; n++) h += `<button class="mk-soon-n" data-act="mk-soon" data-n="${n}" aria-label="${n}-Mock, tez orada">${ICON.lock}<b>${n}</b></button>`;
+  return `<div class="glass pad mk-soon"><div class="mk-soon-head"><b>${from}–${MK_TOTAL}-Mocklar</b><span class="tag violet-t">Max · tez orada</span></div><div class="mk-soon-grid">${h}</div></div>`;
 }
 function viewMockList() {
   if (!mkReady()) return `${topbar()}${catLoader()}`;
@@ -335,10 +337,10 @@ function viewMockList() {
   </div>
   ${premLine()}
   ${mkFixCard()}
-  <section class="section"><div class="section-head"><h2>Biletlar</h2><span class="muted">${Math.max(MK_TOTAL, mkListed().length)} ta</span></div>
+  <section class="section"><div class="section-head"><h2>Mocklar</h2><span class="muted">${Math.max(MK_TOTAL, mkListed().length)} ta</span></div>
     <div class="mk-cards">${mkListed().map(mkMockCard).join("")}</div>
     ${mkSoonCards()}
-    <p class="muted mk-more-soon">${mkSoonFrom() <= MK_TOTAL ? `${mkSoonFrom()}–${MK_TOTAL}-biletlar navbat bilan qoʻshiladi — Max tarifida har biri chiqishi bilan ochiladi.` : "Yangi biletlar qoʻshib borilmoqda."}</p></section>
+    <p class="muted mk-more-soon">${mkSoonFrom() <= MK_TOTAL ? `${mkSoonFrom()}–${MK_TOTAL}-Mocklar navbat bilan qoʻshiladi — Max tarifida har biri chiqishi bilan ochiladi.` : "Yangi Mocklar qoʻshib borilmoqda."}</p></section>
   <details class="glass mk-how"><summary><b>Qanday baholanadi?</b></summary>
     <div class="mk-how-body">
       <p>Har bir boʻlim <b>0–${sc.max}</b> ball bilan baholanadi, umumiy ball — toʻrt boʻlimning oʻrtachasi.</p>
@@ -434,8 +436,8 @@ function mkRunHTML(t) {
     const parts = sec === "w" ? t.w.tasks : t[sec].parts, n = mkSecCount(t, sec);
     const rec = sec === "l" && t.l.parts.every(p => p.audio && p.audio.once);
     // The examiner is chosen here for the whole run: the writing and speaking that come later start by themselves
-    const aiSec = MK.secs.slice(MK.si).find(s => s === "w" || s === "s"), aiQ = !!aiSec && S.aiOk === undefined && mkAiUser() && mkAiURL();
-    const st = MK.strict, rules = { l: rec ? `Bitta yozuv: har matn ikki marta aytiladi, oldidan savollarni oʻqishga vaqt beriladi. ${st ? "Yozuv toʻxtamaydi va qaytarilmaydi." : "Mashqda qismni ikki marta tinglash mumkin."}` : st ? `Audio oʻzi ketma-ket ijro etiladi (har biri ${MK_PLAYS} marta), toʻxtatib boʻlmaydi.` : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. Savollarni oldindan oʻqib oling.`, r: "Qismlar orasida bemalol oʻting, javobni oxirigacha oʻzgartirsa boʻladi." + (st ? " Chiqib ketsangiz ham vaqt yuradi." : ""), w: "Klaviaturada yozing" + (mkAiURL() && mkAiUser() ? " yoki qoʻlda yozib, rasmini yuklang" : "") + "." + (st ? " Chiqib ketsangiz ham vaqt yuradi." : ""), s: "Savol oʻqiladi, keyin tayyorlanish va gapirish vaqti oʻzi boshlanadi." + (st ? " Toʻxtatib boʻlmaydi." : " Mashqda «Tayyorman» va «Tugatdim» tugmalari bor.") }[sec];
+    const aiSec = MK.secs.slice(MK.si).find(s => s === "w" || s === "s"), aiQ = !!aiSec && S.aiOk === undefined && mkAiCan();
+    const st = MK.strict, rules = { l: rec ? `Bitta yozuv: har matn ikki marta aytiladi, oldidan savollarni oʻqishga vaqt beriladi. ${st ? "Yozuv toʻxtamaydi va qaytarilmaydi." : "Mashqda qismni ikki marta tinglash mumkin."}` : st ? `Audio oʻzi ketma-ket ijro etiladi (har biri ${MK_PLAYS} marta), toʻxtatib boʻlmaydi.` : `Har bir audioni ${MK_PLAYS} marta tinglash mumkin. Savollarni oldindan oʻqib oling.`, r: "Qismlar orasida bemalol oʻting, javobni oxirigacha oʻzgartirsa boʻladi." + (st ? " Chiqib ketsangiz ham vaqt yuradi." : ""), w: "Klaviaturada yozing" + (mkAiCan() ? " yoki qoʻlda yozib, rasmini yuklang" : "") + "." + (st ? " Chiqib ketsangiz ham vaqt yuradi." : ""), s: "Savol oʻqiladi, keyin tayyorlanish va gapirish vaqti oʻzi boshlanadi." + (st ? " Toʻxtatib boʻlmaydi." : " Mashqda «Tayyorman» va «Tugatdim» tugmalari bor.") }[sec];
     return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Deneme sınavı</a></div>
     ${mkRoad()}
     ${mkSecDone()}
@@ -1132,14 +1134,21 @@ function mkSpPrep() {
   if (x.prep > 0) { MK.sp.st = "prep"; MK.sp.until = Date.now() + x.prep * 1000; mkSave(); mkRender(); }
   else mkSpTalk();
 }
+/* As in the real exam a bell tells the learner the recording starts (always heard — the «sound effects» setting does
+   not silence it); the microphone opens once it has rung, so the bell is not in the answer */
+let MK_BELL_MS = 750;
 function mkSpTalk() {
-  const x = mkTurns(mkTest(MK.id))[MK.sp.i];
-  MK_SP_N++; ttsCancel();
-  MK.sp.st = "talk"; MK.sp.until = Date.now() + x.talk * 1000;
-  // With the examiner the recording is the answer: speech recognition only where it cannot take the microphone away
-  if (MK.ai) { mkRecStart(MK.sp.i, true); if (!mkRecRisk()) mkMicStart(); }
-  else { mkMicStart(); if (mkRecWanted() && !MK_RECOFF) mkRecStart(MK.sp.i); }
+  const x = mkTurns(mkTest(MK.id))[MK.sp.i], i = MK.sp.i, run = ++MK_SP_N;
+  ttsCancel();
+  MK.sp.st = "talk"; MK.sp.until = Date.now() + MK_BELL_MS + x.talk * 1000;
+  beep("bell", true);
   mkRender();
+  setTimeout(() => {
+    if (run !== MK_SP_N || !MK || MK.sp.i !== i || MK.sp.st !== "talk") return;
+    // With the examiner the recording is the answer: speech recognition only where it cannot take the microphone away
+    if (MK.ai) { mkRecStart(i, true); if (!mkRecRisk()) mkMicStart(); }
+    else { mkMicStart(); if (mkRecWanted() && !MK_RECOFF) mkRecStart(i); }
+  }, MK_BELL_MS);
 }
 function mkSpStop() {
   const i = MK.sp.i;
@@ -1253,7 +1262,9 @@ const mkRecAudio = i => MK_RECS[i] ? `<div class="mk-myrec"><small>${ICON.ear}Ja
 const MK_BANDLV = ["—", "A1", "A2", "B1", "B2", "C1", "C2"];
 const mkAiURL = () => window.AI_URL || "";
 const mkAiUser = () => !!(USER && auth && auth.currentUser && !needsVerify(auth.currentUser));
-const mkAiCan = () => !!mkAiURL() && mkAiUser() && navigator.onLine !== false;
+// This run, for Pro's one AI-checked Mock a day
+const mkRunKey = () => MK ? MK.id + "|" + (MK.rid || MK.started || "") : "";
+const mkAiCan = () => !!mkAiURL() && mkAiUser() && navigator.onLine !== false && premAi(mkRunKey());
 const mkAiFor = sec => (sec === "w" || sec === "s") && MK && MK.ai;
 // The level a band (0–6, fractions too) stands for
 const mkBandLv = b => MK_BANDLV[Math.max(0, Math.min(6, Math.round(b)))];
@@ -1278,14 +1289,18 @@ const mkAiWhy = e => e && e.code === 429 ? (e.kind === "limit" ? "Bugungi AI tek
 function mkAiIntro(sec) {
   if (sec !== "w" && sec !== "s" || !mkAiURL()) return "";
   const what = sec === "w" ? "matningizni (yoki qoʻlyozma rasmini)" : "ovozli javobingizni";
+  if (mkAiUser() && !premAi(mkRunKey())) return aiLockHTML();
   if (!mkAiUser()) return `<div class="mk-ai-card"><span class="mk-ai-ico">${ICON.spark}</span><div><b>AI imtihonchi</b><p class="muted">Hisobga kirsangiz, ${sec === "w" ? "yozganingizni" : "gapirganingizni"} sunʼiy intellekt imtihon mezonlari boʻyicha tekshiradi: daraja, xatolar va tuzatishlar${sec === "w" ? ", qoʻlda yozganni rasmga olib yuborish" : ", mavzu qanchalik ochilgani, talaffuz"}. Hozir — oddiy tekshiruv.</p><button class="btn btn-soft" data-act="guest-signup">Hisobga kirish</button></div></div>`;
   const on = S.aiOk === true;
   return `<button class="set-row mk-aisw" data-act="mk-ai" role="switch" aria-checked="${on}"><span><b>${ICON.spark}AI imtihonchi</b><small>${what} sunʼiy intellekt (Google Gemini) imtihon mezonlari boʻyicha tekshiradi: daraja, xatolar, tuzatishlar va maslahat. Javob ismingizsiz yuboriladi va saqlanmaydi; javobingizda shaxsiy maʼlumot yozmang.</small></span><span class="switch"></span></button>`;
 }
 // The first time: the examiner explained, and the learner chooses
 function mkAiAsk(sec) {
+  const pro = mkPremOn() && !premMax();
   return `<div class="mk-ai-card"><span class="mk-ai-ico">${ICON.spark}</span><div><b>AI imtihonchi bilan tekshirilsinmi?</b>
-    <p class="muted">${sec === "w" ? "Matningizni (yoki qoʻlda yozganingiz rasmini)" : "Ovozli javoblaringizni"} sunʼiy intellekt (Google Gemini) imtihon mezonlari boʻyicha baholaydi: har bir mezon boʻyicha daraja, ${sec === "w" ? "xatolar va tuzatilgan matn" : "mavzu qanchalik ochilgani, xatolar va talaffuz"}, maslahatlar. Javob ismingizsiz yuboriladi va saqlanmaydi; unda shaxsiy maʼlumot yozmang. Tanlovni keyin bu sahifada oʻzgartirishingiz mumkin.</p></div></div>
+    <p class="muted">${sec === "w" ? "Matningizni (yoki qoʻlda yozganingiz rasmini)" : "Ovozli javoblaringizni"} sunʼiy intellekt (Google Gemini) imtihon mezonlari boʻyicha baholaydi. Javob ismingizsiz yuboriladi va saqlanmaydi; unda shaxsiy maʼlumot yozmang. Tanlovni keyin bu sahifada oʻzgartirishingiz mumkin.</p>
+    ${pro ? `<p class="notice ai-pro-note">Pro tarifida AI 24 soatda bitta Mockni tekshiradi — «AI bilan» tanlasangiz, bugungi tekshiruv shu Mock uchun ishlatiladi. Max tarifida — cheklovsiz.</p>` : ""}</div></div>
+    ${aiGivesHTML("ai-gives-ask")}
     <button class="btn btn-grad btn-block" data-act="mk-ai-yes">${ICON.spark}AI bilan tekshirish va boshlash</button>
     <button class="btn btn-ghost btn-block" data-act="mk-ai-no">Oddiy tekshiruv bilan boshlash</button>`;
 }
@@ -1765,8 +1780,9 @@ function mkReviewHTML(t, sec) {
       return `<div class="mk-rv${ok ? " ok" : " no"}"><span class="mk-n">${x.n}</span><div>
         ${gap && x.q.q === "___" ? `<p class="muted">(${x.n}) boʻsh joy</p>` : `<p lang="tr">${esc(gap ? x.q.q.replace("___", "…") : x.q.q.length > 140 ? x.q.q.slice(0, 140) + "…" : x.q.q)}</p>`}
         <p class="mk-rv-a">${ok ? `${ICON.check}<span lang="tr">${esc(show(v))}</span>` : `Sizning javobingiz: <span lang="tr">${esc(show(v))}</span><br>Toʻgʻri javob: <b lang="tr">${esc(right)}</b>`}</p>
-        ${ok ? "" : `<p class="mk-why">${esc(x.q.e)}</p>`}</div></div>`;
+        ${ok || !premMax() ? "" : `<p class="mk-why">${esc(x.q.e)}</p>`}</div></div>`;
     }).join("");
+    if (!premMax()) body = `<button class="mk-maxnote glass" data-act="prem-open" data-p="max">${ICON.lock}<span><b>Har savolga izoh — Max tarifida</b><small>Nega xato qilganingiz va toʻgʻri javob qayerdan kelishi oʻzbekcha tushuntiriladi</small></span>${ICON.chev}</button>` + body;
   } else if (sec === "w") {
     body = t.w.tasks.map(tk => {
       const mine = MK.ans.w[tk.id] || "", x = mkWriteTask(t, tk), r = (MK.aw || {})[tk.id], lv = mkBandLv(x.score);
@@ -1796,6 +1812,7 @@ function mkReviewHTML(t, sec) {
    (op "cert", bot/api/ai.js; nothing is stored), the page draws it with a QR code that opens #cert-<token>, where anyone can
    check the signature (op "verify"). Below 38 — the weakest section's advice instead (the result's "Keyingi qadam"). */
 function mkCertBlock(res) {
+  if (res.cert && !premMax()) return `<div class="mk-cert no"><span class="mk-cert-ico">${ICON.lock}</span><span><b>Sinov sertifikati — Max tarifida</b><small>${res.lv} darajasi · QR kodli PDF sertifikat</small></span><button class="btn btn-grad" data-act="prem-open" data-p="max">Max</button></div>`;
   if (!res.cert) return `<div class="mk-cert no"><span class="mk-cert-ico">${ICON.target}</span><span><b>Sertifikat uchun kamida 38 ball kerak</b><small>Eng zaif boʻlim — ${mkSk(res.weak || MK.secs[0]).uz}. Pastdagi tavsiyadan boshlang.</small></span></div>`;
   return `<div class="mk-cert"><span class="mk-cert-ico">${ICON.trophy}</span><span><b>Sinov sertifikati</b><small>${res.lv} darajasi · QR kod bilan tekshiriladi</small></span>
     <button class="btn btn-grad" data-act="mk-cert">${res.tok ? "Koʻrish" : "Olish"}</button></div>`;
@@ -1805,6 +1822,7 @@ function mkCertData(t) {
   return { n: USERNAME || "", t: t.id, tt: t.tr, v: MK.res.v, lv: MK.res.lv, s, x: MK.strict ? 1 : 0 };
 }
 async function mkCert() {
+  if (!premMax()) { premSheet(null, { plan: "max" }); return; }
   const t = mkTest(MK.id);
   if (!MK.res || !MK.res.cert) return;
   if (!MK.res.tok) {
@@ -1941,7 +1959,7 @@ function mkFixStart() {
   MKF = { items, i: 0, a: null, v: "", right: 0, done: null, ord: items.map(m => m.x.q.o ? shuffle(m.x.q.o.map((_, j) => j)) : null) };
 }
 function viewMockFix() {
-  if (!isPrem()) return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Imtihon sinovi</a></div>${premCard()}`;
+  if (!premMax()) return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Imtihon sinovi</a></div><div class="notice"><b>«Xatolar ustida ishlash» — Max tarifida.</b> Har bir xato savol izohi bilan va unga oʻxshash savollar bilan qayta yechiladi.</div>${premCard({ plan: "max" })}`;
   if (!MKF || (!MKF.items.length && !MKF.done)) mkFixStart();
   const head = `${topbar()}<div><a class="back" href="#mock">${ICON.back}Imtihon sinovi</a></div>`;
   if (!MKF.items.length) return `${head}<div class="glass empty">${mascot("trophy")}<b>Xatolar yoʻq!</b><span class="muted">Sinovda xato qilgan savollaringiz shu yerga tushadi.</span><a class="btn btn-grad" href="#mock">Sinovlar</a></div>`;
@@ -2037,7 +2055,7 @@ function mkAct(act, b) {
   if (act === "mk-fs") { S.mkFs = ((S.mkFs || 0) + 1) % 3; save(); mkFsApply(); toast(["Odatiy matn", "Kattaroq matn", "Eng katta matn"][S.mkFs]); return; }
   if (act.startsWith("mk-f")) { mkfAct(act, b); return; }
   if (act === "mk-lock") { premSheet(b.dataset.id, { plan: mkNum(b.dataset.id) > PLANS.pro.n ? "max" : undefined }); return; }
-  if (act === "mk-soon") { if (!mkPremOn() || premPlan() === "max" || premAdm()) toast(`${b.dataset.n}-bilet tez orada qoʻshiladi`); else premSheet(null, { plan: "max", soon: b.dataset.n }); return; }
+  if (act === "mk-soon") { if (!mkPremOn() || premPlan() === "max" || premAdm()) toast(`${b.dataset.n}-Mock tez orada qoʻshiladi`); else premSheet(null, { plan: "max", soon: b.dataset.n }); return; }
   if (act === "mk-test-sound") { ttsCancel(); speakSeq([[MK_VOICE, MK_CHECK_TR]], () => { if (typeof AEL !== "undefined" && AEL) try { AEL.volume = 1; } catch (e) {} }, { rate: 1 }); setTimeout(mkVolApply, 60); return; }
   if (act === "mk-test-mic") { mkMicTest(); return; }
   if (act === "mk-ch") { mkChar(b.dataset.c); return; }

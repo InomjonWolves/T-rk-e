@@ -75,7 +75,7 @@ const BANNERS = [
     <div style="position:absolute;left:72px;top:64px;width:640px;display:flex;flex-direction:column;gap:24px">
       ${brand(30)}
       <h1 style="font-size:62px">Turk tilidan <span class="hl">CEFR imtihoniga</span> tayyorlaning</h1>
-      <p style="font-size:27px;max-width:600px">AI imtihonchi, 10 ta toʻliq Deneme sınavı, 0–75 ball va sinov sertifikati. Kurs, lugʻat va mashqlar — bepul.</p>
+      <p style="font-size:27px;max-width:600px">AI imtihonchi, 20 ta toʻliq Deneme sınavı, 0–75 ball va sinov sertifikati. Kurs, lugʻat va mashqlar — bepul.</p>
       <div class="chips" style="font-size:21px"><span>AI imtihonchi</span><span>10 ta sinov</span><span>A1 → C1</span></div>
       <div style="display:flex;align-items:center;gap:26px;margin-top:6px"><span class="cta" style="font-size:28px">${SITE}</span><span class="tg" style="font-size:24px">${ICO.send}${BOT}</span></div>
     </div>
@@ -123,7 +123,7 @@ const BANNERS = [
     <div style="position:absolute;inset:250px 80px auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
       ${brand(34)}
       <h1 style="font-size:80px">CEFR imtihoniga — <span class="hl">ishonch bilan</span></h1>
-      <p style="font-size:32px">AI imtihonchi · 10 ta Deneme sınavı · bepul kurs</p>
+      <p style="font-size:32px">AI imtihonchi · 20 ta Deneme sınavı · bepul kurs</p>
     </div>
     ${phone(s.ai, "left:40px;top:610px;width:320px;transform:rotate(-9deg)")}
     ${phone(s.path, "right:40px;top:610px;width:320px;transform:rotate(9deg)")}

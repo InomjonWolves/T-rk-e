@@ -126,7 +126,7 @@ test("exam words: the «Imtihon» chip lists the thirteen packs and practises th
   const { page, errors } = await openApp(browser, "#prep", {});
   await page.waitForSelector('[data-act="pr-lug"]');
   // The ten tickets' topics, each to an exam pack that exists
-  assert.equal(await page.locator(".pr-tk-i").count(), 10);
+  assert.equal(await page.locator(".pr-tk-i").count(), 20);
   assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll(".pr-tk-i")].map(a => a.getAttribute("href").slice(7)).filter(id => !LWORDS[id])), []);
   await page.click('[data-act="pr-lug"]');
   await page.waitForSelector('[data-act="lug-lv"][data-l="EX"][aria-pressed="true"]');

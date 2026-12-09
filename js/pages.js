@@ -280,7 +280,7 @@ function viewLugat() {
     <div class="chips">${lvs.map(l => `<button class="chip" data-act="lug-lv" data-l="${l}" aria-pressed="${l === LUG_LV}">${l === "EX" ? "Imtihon" : l}<small style="font-weight:600;margin-left:4px">${new Set(lugLevel(l).flatMap(p => LWORDS[p.id].map(w => w.tr))).size}</small></button>`).join("")}</div>
     ${LUG_LV === "A1" ? `<div class="section-head"><h2>1. Boshlangʻich darslar</h2><span class="tag violet-t">36 dars</span></div>
     <div style="display:flex;flex-direction:column;gap:10px">${unitsList()}</div>` : ""}
-    ${ex ? `<p class="notice">Deneme sınavı biletlaridagi mavzular: yoʻl tushuntirish, xat iboralari, atrof-muhit, sayohat, sogʻliq, taʼlim, munozara, sanʼat, iqtisod va fan. Imtihondan oldin shu soʻzlarni yodlab oling.</p>` : ""}
+    ${ex ? `<p class="notice">Deneme sınavı Mocklaridagi mavzular: yoʻl tushuntirish, xat iboralari, atrof-muhit, sayohat, sogʻliq, taʼlim, munozara, sanʼat, iqtisod va fan. Imtihondan oldin shu soʻzlarni yodlab oling.</p>` : ""}
     <div class="section-head"><h2>${LUG_LV === "A1" ? "2. " : ""}${ex ? "Imtihon lugʻati" : "Mavzuli toʻplamlar · " + LUG_LV}</h2><span class="tag sky-t">${packs.length} mavzu</span></div>
     <div class="list">${packs.map(lugRow).join("")}</div>
     ${kc ? `<button class="unit glass" data-act="modes" data-u="cat:${kc.id}" data-title="${esc(kc.uz)}">

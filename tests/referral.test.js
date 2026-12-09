@@ -29,7 +29,7 @@ test("server: 5 new learners = 30 days of Pro, old accounts and idle friends do 
   assert.equal(r.stats.A.n, 10); assert.equal(r.grants.A.until, NOW + 40 * DAY);
   // A running Max: the same money's worth of days
   r = R.settle(refs.slice(0, 5), users, {}, { A: { until: NOW + DAY, plan: "max" } }, NOW);
-  assert.equal(r.grants.A.plan, "max"); assert.ok(Math.abs((r.grants.A.until - NOW) / DAY - (1 + 30 * 49 / 99)) < 0.01);
+  assert.equal(r.grants.A.plan, "max"); assert.ok(Math.abs((r.grants.A.until - NOW) / DAY - (1 + 30 * 39 / 89)) < 0.01);
   // Firestore REST values
   assert.deepEqual(R.val({ mapValue: { fields: { xp: { integerValue: "35" }, first: { stringValue: "2026-12-01" } } } }), { xp: 35, first: "2026-12-01" });
 });

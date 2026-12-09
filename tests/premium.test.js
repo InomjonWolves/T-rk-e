@@ -1,5 +1,5 @@
-// Plans (js/premium.js, 2026-12-08): the Deneme sınavı is paid — Pro (tickets 1–5) and Max (all 20, 5–20 listed «tez
-// orada»); the one free try is ticket 1's listening, and the offer opens in place of the reading section; the admin grants
+// Plans (js/premium.js, 2026-12-09): the Deneme sınavı is paid — Pro 39 000 (Mocks 1–10, the AI examiner for one Mock a day)
+// and Max 89 000 (all 20, the examiner without a limit, every extra); the one free try is ticket 1's listening, and the offer opens in place of the reading section; the admin grants
 // a plan; the bot's payment steps, receipts with the code, and the admin's /ok passed back
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
@@ -24,7 +24,7 @@ test("plans: the offer with Pro and Max; the free listening of ticket 1, then th
   await quiet(page);
   await page.evaluate(() => premSheet(null, { plan: "max", soon: "21" }));
   await page.waitForSelector("#sheet .prem-plan.prem-max.on");
-  assert.match(await page.textContent("#sheet .prem-sheet h2"), /21-bilet tez orada/);
+  assert.match(await page.textContent("#sheet .prem-sheet h2"), /21-Mock tez orada/);
   await page.evaluate(() => closeSheet());
   // The plans: both prices, the code; picking a plan changes the pay link
   await quiet(page);
@@ -33,8 +33,10 @@ test("plans: the offer with Pro and Max; the free listening of ticket 1, then th
   const code = await page.evaluate(() => premCode("u1"));
   assert.match(code, /^[A-Z2-9]{6}$/);
   const txt = await page.textContent("#sheet .prem-sheet");
-  assert.match(txt, /49 000/); assert.match(txt, /99 000/); assert.match(txt, /20 ta bilet/);
+  assert.match(txt, /39 000/); assert.match(txt, /89 000/); assert.match(txt, /1–20-Mocklar/); assert.match(txt, /AI imtihonchi nima beradi/);
   assert.match(await page.textContent("#sheet .prem-code"), new RegExp(code));
+  assert.equal(await page.getAttribute('#sheet [data-act="prem-pay"]', "href"), `https://t.me/TurkceYolBot?start=prem_${code}_max`, "Max is picked first");
+  await page.click('#sheet [data-act="prem-plan"][data-p="pro"]');
   assert.equal(await page.getAttribute('#sheet [data-act="prem-pay"]', "href"), `https://t.me/TurkceYolBot?start=prem_${code}_pro`);
   await page.click('#sheet [data-act="prem-plan"][data-p="max"]');
   assert.equal(await page.getAttribute('#sheet [data-act="prem-pay"]', "href"), `https://t.me/TurkceYolBot?start=prem_${code}_max`);
@@ -86,18 +88,26 @@ test("plans: the admin grants Pro or Max; a change of plan keeps what is left, b
   const [plan, left] = await page.evaluate(() => [__db["prem/u2"].plan, (__db["prem/u2"].until.__ts - Date.now()) / 864e5]);
   assert.equal(plan, "max");
   assert.ok(left > 29.9 && left <= 30, `${left} days`);
-  // Pro with 20 days left → Max: 30 days + 20 × 29/99; Max again: 30 more from its end
+  // Pro with 20 days left → Max: 30 days + 20 × 39/89; Max again: 30 more from its end
   const d = await page.evaluate(() => { const n = 1e12, D = 864e5; return [(premUntilNew(n + 20 * D, "pro", "max", n) - n) / D, (premUntilNew(n + 5 * D, "max", "max", n) - n) / D, (premUntilNew(n - D, "pro", "max", n) - n) / D]; });
-  assert.ok(Math.abs(d[0] - (30 + 20 * 49 / 99)) < 0.01, String(d[0]));
+  assert.ok(Math.abs(d[0] - (30 + 20 * 39 / 89)) < 0.01, String(d[0]));
   assert.deepEqual(d.slice(1), [35, 30]);
   assert.deepEqual(errors, []);
   await page.close();
-  // The learner with the first premium ("m1" = Pro): tickets 1–5 open, 6–20 not; the full test starts
+  // The learner with the first premium ("m1" = Pro): Mocks 1–10 open, 11–20 not; the full test starts
   ({ page, errors } = await openFb(browser, "#mock", { user: U, seed: { "prem/u1": { until: { __ts: Date.now() + 5 * 864e5 }, plan: "m1" } } }));
   await page.waitForSelector(".prem-on");
   assert.match(await page.textContent(".prem-on"), /Pro faol/);
-  assert.equal(await page.locator(".mk-card.locked").count(), 15, "Pro: tickets 6–20 stay locked (Max)");
-  assert.deepEqual(await page.evaluate(() => [mkCan("b5"), mkCan("b6")]), [true, false]);
+  assert.equal(await page.locator(".mk-card.locked").count(), 10, "Pro: Mocks 11–20 stay locked (Max)");
+  assert.deepEqual(await page.evaluate(() => [mkCan("b10"), mkCan("b11")]), [true, false]);
+  // Pro: the AI examiner for one Mock in 24 hours (the same run may use it again), the extras are Max's
+  assert.deepEqual(await page.evaluate(() => { S.aiDay = null; const a = [premAi("b2|x"), premMax()]; premAiTake("b2|x"); a.push(premAi("b2|x"), premAi("b3|y")); return a; }), [true, false, true, false]);
+  assert.match(await page.evaluate(() => aiLockHTML()), /bugun ishlatildi[\s\S]*Keyingi AI tekshiruv[\s\S]*Max/);
+  assert.equal(await page.evaluate(() => { S.aiDay.t -= 864e5 + 1000; return premAi("b3|y"); }), true, "24 hours later — open again");
+  await page.evaluate(() => { location.hash = "#mock-fix"; });
+  await page.waitForSelector(".prem-card .prem-plan.prem-max.on");
+  await page.evaluate(() => { location.hash = "#mock"; });
+  await page.waitForSelector(".mk-cards");
   await quiet(page);
   await page.click('.mk-start [data-act="mk-start"][data-s="all"]');
   await page.waitForSelector(".mk-intro");
@@ -112,11 +122,11 @@ test("bot: the plan's payment steps; a receipt with its code to the admin; the a
   const now = Date.now(), msg = (o) => ({ message: Object.assign({ message_id: 5, date: now / 1000, chat: { id: 42, type: "private" }, from: { first_name: "Ali", username: "ali" } }, o) });
   let r = bot.handle(msg({ text: "/start prem_ABC234" }), now);
   assert.equal(r.method, "sendMessage");
-  assert.match(r.text, /Pro/); assert.match(r.text, /49 000 soʻm/); assert.match(r.text, /8600 0000 0000 0000/); assert.match(r.text, /ABC234/);
+  assert.match(r.text, /Pro/); assert.match(r.text, /39 000 soʻm/); assert.match(r.text, /8600 0000 0000 0000/); assert.match(r.text, /ABC234/);
   assert.equal(r.also.chat_id, 777);
   assert.match(r.also.text, /ABC234 · Pro.*Ali @ali\n#chat42/);
   r = bot.handle(msg({ text: "/start prem_ABC234_max" }), now);
-  assert.match(r.text, /Max/); assert.match(r.text, /99 000 soʻm/);
+  assert.match(r.text, /Max/); assert.match(r.text, /89 000 soʻm/);
   // A receipt: its code from the caption; forwarded, then a summary line with the chat
   const p = bot.handle(msg({ photo: [{ file_id: "x" }], caption: "toʻladim ABC234" }), now);
   assert.match(p.text, /Chek qabul qilindi \(kod/);

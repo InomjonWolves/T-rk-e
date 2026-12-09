@@ -4,9 +4,9 @@ const ask = (who, g, text) => A({ [who]: g }, [L(who, text)]);
 const Q1 = "Duyduğunuz soruya uygun cevap:";
 
 module.exports = {
-  id: "b9", tr: "9. Bilet", uz: "9-bilet · Fan va innovatsiya",
+  id: "b9", tr: "Mock 9", uz: "9-Mock · Fan va innovatsiya",
   l: {
-    min: 40,
+    min: 45,
     parts: [
       {
         t: "1-qism · Savol va javob", k: "mc", lv: "B1",
