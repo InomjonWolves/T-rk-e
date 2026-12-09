@@ -20357,6 +20357,12 @@ var MOCK = {
          "r": 13
         }
        ],
+       "img": {
+        "src": "img/mock/b17-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: tarihî külliye — kuzeyde Giriş, güneye inen yol, ortada Şadırvan ve doğu-batı yönünde uzanan yol; A–H harfli yapılar ve bahçeler"
+       },
        "boxes": [
         {
          "l": "A",

@@ -80,6 +80,7 @@ module.exports = {
           gate: { t: "Giriş", x: 170, y: 0, w: 30, h: 16 },
           paths: [[185, 16, 185, 107], [30, 120, 340, 120]],
           marks: [{ t: "Şadırvan", x: 185, y: 120, r: 13 }],
+          img: { src: "img/mock/b17-kroki.jpg", w: 1000, h: 562, alt: "Kroki: tarihî külliye — kuzeyde Giriş, güneye inen yol, ortada Şadırvan ve doğu-batı yönünde uzanan yol; A–H harfli yapılar ve bahçeler" },
           boxes: [
             { l: "A", x: 110, y: 24, w: 60, h: 60 }, { l: "B", x: 200, y: 24, w: 60, h: 60 },
             { l: "C", x: 20, y: 44, w: 76, h: 62 }, { l: "D", x: 274, y: 44, w: 76, h: 62 },
