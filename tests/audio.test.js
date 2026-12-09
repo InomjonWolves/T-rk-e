@@ -97,7 +97,7 @@ test("audio: the text list covers every word, dialogs and readings; site config 
   // eight speaking models and the three writing models (2026-12-07 — heard from the writing review), the long ones too
   assert.ok(g("mk:b1:sm").lines.length === 11 && g("mk:b1:sm").lines.every(([w]) => w === "Aday"), "model answers, the long ones too");
   const ids = list.groups.map(x => x.id), sq = ids.filter(i => /^mk:b\d+:sq$/.test(i)), sm = ids.filter(i => /^mk:b\d+:sm$/.test(i));
-  assert.ok(sq.length === 17 && Math.max(...sq.map(i => ids.indexOf(i))) < Math.min(...sm.map(i => ids.indexOf(i))), "every ticket's questions before the models");
+  assert.ok(sq.length === 18 && Math.max(...sq.map(i => ids.indexOf(i))) < Math.min(...sm.map(i => ids.indexOf(i))), "every ticket's questions before the models");
   assert.ok(ids.findIndex(i => !/^mk:/.test(i)) > Math.max(...sm.map(i => ids.indexOf(i))), "the exam first");
   assert.ok(!list.groups.some(x => /^mk:1:/.test(x.id)), "no texts of the tests' old sample");
   const keys = new Set(list.map(([v, t]) => gen.audioKey(t, v)));
