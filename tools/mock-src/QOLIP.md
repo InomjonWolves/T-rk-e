@@ -1,8 +1,9 @@
 # Yangi biletlar (b11–b20) uchun qolip
 
 Manba: 10 testli deneme kitobi (2026-12-09 da koʻrib chiqildi; kitob repoda saqlanmaydi).
-Kitobdan **faqat qolip** olinadi — format, savol turlari, daraja, mavzu yoʻnalishi. Matnlar, suhbatlar,
-savollar va namunaviy javoblar — oʻzimiz yozgan original (b5–b10 kabi, `tools/mock-src/bN.js`).
+Mualliflar manba sifatida foydalanishga ruxsat bergan (2026-12-09, foydalanuvchi aytdi): gʻoya, mavzu va faktlar
+olinadi, lekin matnlar, suhbatlar, savollar va namunaviy javoblar qayta yoziladi va qiyinroq qilinadi —
+kitob toʻgʻridan-toʻgʻri koʻchirilmaydi (`tools/mock-src/bN.js`). Bilet ↔ kitob testi: b11 ↔ 1-test.
 
 ## Format (b1–b10 bilan bir xil)
 - **Tinglash (35):** 1 — gapni tugatish A/B/C (8); 2 — Doğru/Yanlış (6, bitta maʼruza/hikoya);

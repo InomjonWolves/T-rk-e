@@ -782,9 +782,9 @@ test("mock: tests taken off the site leave nothing behind — the old sample and
   assert.equal(await page.locator(".mk-dn-best").count(), 0, "no best score from the old tests");
   await page.evaluate(() => { location.hash = "#mock"; });
   await page.waitForSelector(".mk-cards");
-  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10"], ["b1"], ["b1"], ["b1|r|0.0"]]);
+  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11"], ["b1"], ["b1"], ["b1|r|0.0"]]);
   assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
-  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]);
+  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -854,7 +854,7 @@ test("mock: ticket b2 — reading, writing and speaking come first, its photos e
   const whole = true;
   assert.deepEqual(r.secs, whole ? ["l", "r", "w", "s"] : ["r", "w", "s"]);
   assert.equal(r.whole, whole);
-  assert.ok(/^b([1-9]|10)$/.test(r.pick), "the full test picks only a whole ticket");
+  assert.ok(/^b\d+$/.test(r.pick), "the full test picks only a whole ticket");
   if (whole) assert.ok(await page.evaluate(id => { const t = mkTest(id); return mkOneRec(t) && mkQs(t, "l").length === 35 && mkQs(t, "l").every(x => Number.isInteger(x.q.a) && x.q.e); }, id), "one recording, every key and explanation");
   assert.equal(r.turns, 8);
   assert.ok(r.models && r.svg);

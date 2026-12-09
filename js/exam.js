@@ -953,7 +953,18 @@ const MK_PICS = {
   plastiksahil: ["Plastik şişeler ve poşetlerle dolu bir sahil; eldivenli gönüllüler çöpleri topluyor, bir martı çöplerin arasında", () => MK_PICS.plastiksahil[5](), "img/mock/b10-plastiksahil.jpg", 900, 506, () => `<rect class="pc-sky" width="200" height="130"/><rect class="pc-b1" y="50" width="200" height="30"/><rect class="pc-path" y="78" width="200" height="52"/>
     ${[[20, 104, "c2"], [44, 118, "white"], [70, 100, "tom"], [112, 120, "c1"], [140, 102, "white"], [172, 116, "sun"], [92, 110, "b2"]].map(([x, y, c], i) => `<rect class="pc-${c}" x="${x}" y="${y}" width="${i % 2 ? 12 : 6}" height="${i % 2 ? 7 : 14}" rx="2" transform="rotate(${i * 28} ${x} ${y})"/>`).join("")}
     ${pcP(56, 64, "shirt", 7)}${pcP(150, 62, "shirt2", 7)}<rect class="pc-wheel" x="160" y="82" width="12" height="16" rx="3"/>
-    <ellipse class="pc-white" cx="118" cy="94" rx="7" ry="4"/><circle class="pc-white" cx="124" cy="90" r="3"/><polygon class="pc-sun" points="127,90 131,91 127,92"/>`]
+    <ellipse class="pc-white" cx="118" cy="94" rx="7" ry="4"/><circle class="pc-white" cx="124" cy="90" r="3"/><polygon class="pc-sun" points="127,90 131,91 127,92"/>`],
+  // Ticket 11 (2026-12-09): drawings until the author's photos come
+  eczane: ["Modern bir eczane: beyaz önlüklü eczacı, raflardaki ilaç kutularının önünde bir müşteriye bilgi veriyor", () => MK_PICS.eczane[5](), null, 900, 600, () => `<rect class="pc-room" width="200" height="130"/><rect class="pc-floor" y="104" width="200" height="26"/>
+    ${[18, 44, 70].map(y => `<rect class="pc-shelf" x="10" y="${y}" width="180" height="4"/>${[16, 38, 60, 82, 104, 126, 148, 170].map((x, i) => `<rect class="pc-${["white", "b1", "tom", "cuc", "white", "sun", "b2", "white"][(i + y) % 8]}" x="${x}" y="${y - 14}" width="14" height="14" rx="2"/>`).join("")}`).join("")}
+    <rect class="pc-white" x="40" y="84" width="120" height="22" rx="3"/>${pcP(70, 60, "shirt2", 8)}${pcP(134, 64, "shirt", 8)}`],
+  aktar: ["Geleneksel bir aktar: çuvallarda kurutulmuş bitkiler, baharatlar ve bitki çayları", () => MK_PICS.aktar[5](), null, 900, 600, () => `<rect class="pc-wall" width="200" height="130"/><rect class="pc-floor" y="100" width="200" height="30"/>
+    <rect class="pc-shelf" x="10" y="20" width="180" height="4"/>${[14, 40, 66, 92, 118, 144, 170].map((x, i) => `<rect class="pc-${["straw", "f1", "cuc", "f2", "stew", "leaf", "straw"][i]}" x="${x}" y="6" width="18" height="14" rx="3"/>`).join("")}
+    ${[16, 56, 96, 136].map((x, i) => `<path class="pc-straw" d="M${x} 112 q-4 -26 6 -34 h28 q10 8 6 34 z"/><ellipse class="pc-${["f1", "cuc", "f4", "f2"][i]}" cx="${x + 20}" cy="80" rx="15" ry="5"/>`).join("")}
+    ${pcP(178, 56, "shirt", 8)}`],
+  akillisaat: ["Parkta koşu yapan genç bir kadın durmuş, bileğindeki akıllı saatte nabzına ve adım sayısına bakıyor", () => MK_PICS.akillisaat[5](), null, 900, 506, () => `<rect class="pc-sky" width="200" height="130"/><circle class="pc-sun" cx="168" cy="20" r="11"/><rect class="pc-grass" y="74" width="200" height="56"/>
+    <polygon class="pc-path" points="70,74 120,74 190,130 0,130"/>${pcTree(18, 60, 14)}${pcTree(50, 66, 9)}${pcTree(160, 62, 12)}${pcTree(190, 58, 10)}
+    ${pcP(96, 64, "shirt2", 9)}<rect class="pc-band" x="108" y="78" width="9" height="7" rx="2"/><rect class="pc-white" x="122" y="44" width="44" height="26" rx="5"/><circle class="pc-tom" cx="132" cy="57" r="5"/>${[[142, 52, 10], [148, 48, 14], [154, 54, 6], [160, 50, 10]].map(([x, y, h]) => `<rect class="pc-tom" x="${x}" y="${y}" width="3" height="${h}" rx="1"/>`).join("")}`]
 };
 // [label, drawing, photo?, width, height]: a photo (the author's own, 2026-12-05) is shown when there is one; if it cannot be
 // loaded (offline, not cached yet) the drawing takes its place
