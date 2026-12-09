@@ -12600,7 +12600,13 @@ var MOCK = {
          "w": 70,
          "h": 74
         }
-       ]
+       ],
+       "img": {
+        "src": "img/mock/b11-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: Şifalı Bitkiler Bahçesi — güneyde Giriş, ortada Havuz, kuzey-güney ve doğu-batı yolları; A–H harfli binalar, H bir sera"
+       }
       },
       "audio": {
        "cast": {

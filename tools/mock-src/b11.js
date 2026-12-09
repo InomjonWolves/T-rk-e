@@ -83,7 +83,8 @@ module.exports = {
             { l: "C", x: 200, y: 112, w: 72, h: 64 }, { l: "D", x: 280, y: 112, w: 70, h: 64 },
             { l: "E", x: 20, y: 14, w: 70, h: 74 }, { l: "F", x: 98, y: 14, w: 72, h: 74 },
             { l: "G", x: 200, y: 14, w: 72, h: 74 }, { l: "H", x: 280, y: 14, w: 70, h: 74 }
-          ]
+          ],
+          img: { src: "img/mock/b11-kroki.jpg", w: 1000, h: 562, alt: "Kroki: Şifalı Bitkiler Bahçesi — güneyde Giriş, ortada Havuz, kuzey-güney ve doğu-batı yolları; A–H harfli binalar, H bir sera" }
         },
         audio: A({ "Selin Hanım": "f" }, [
           L("Selin Hanım", "Şifalı Bitkiler Bahçesi’ne hoş geldiniz! Şu anda bahçenin güneyindeki ana girişteyiz. Turumuza buradan, kuzeye doğru yürüyerek başlayacağız."),
