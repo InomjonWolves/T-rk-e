@@ -77,6 +77,7 @@ module.exports = {
           gate: { t: "Giriş", x: 0, y: 92, w: 22, h: 16 },
           paths: [[22, 100, 358, 100], [185, 100, 185, 8], [185, 100, 185, 194]],
           marks: [{ t: "Saat Kulesi", x: 185, y: 100, r: 14 }],
+          img: { src: "img/mock/b13-kroki.jpg", w: 1000, h: 562, alt: "Kroki: eski şehir — batıda Giriş, ortadan Çarşı Caddesi, meydanda Saat Kulesi, kuzeye Kule Sokağı, güneye Han Sokağı; A–H harfli binalar" },
           boxes: [
             { l: "A", x: 34, y: 40, w: 84, h: 48 }, { l: "B", x: 34, y: 112, w: 84, h: 48 },
             { l: "C", x: 262, y: 40, w: 84, h: 48 }, { l: "D", x: 262, y: 112, w: 84, h: 48 },

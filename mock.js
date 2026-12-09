@@ -15161,6 +15161,12 @@ var MOCK = {
          "r": 14
         }
        ],
+       "img": {
+        "src": "img/mock/b13-kroki.jpg",
+        "w": 1000,
+        "h": 562,
+        "alt": "Kroki: eski şehir — batıda Giriş, ortadan Çarşı Caddesi, meydanda Saat Kulesi, kuzeye Kule Sokağı, güneye Han Sokağı; A–H harfli binalar"
+       },
        "boxes": [
         {
          "l": "A",
