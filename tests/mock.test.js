@@ -782,9 +782,9 @@ test("mock: tests taken off the site leave nothing behind — the old sample and
   assert.equal(await page.locator(".mk-dn-best").count(), 0, "no best score from the old tests");
   await page.evaluate(() => { location.hash = "#mock"; });
   await page.waitForSelector(".mk-cards");
-  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16", "b17", "b18"], ["b1"], ["b1"], ["b1|r|0.0"]]);
+  assert.deepEqual(await page.evaluate(() => [MOCK.tests.map(t => t.id), Object.keys(S.mk), Object.values(S.mkh).map(h => h.t), Object.keys(S.mkm)]), [["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16", "b17", "b18", "b19"], ["b1"], ["b1"], ["b1|r|0.0"]]);
   assert.match(await page.textContent(".mk-card"), /1\. Bilet/);
-  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]);
+  assert.deepEqual(await page.$$eval(".mk-card-n", e => e.map(x => x.textContent)), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -876,7 +876,7 @@ test("mock: the voiced tickets say and show which question (or speaker) is heard
   // Maps: every ticket from b5 on has its drawing (1000 px wide, the file exists)
   const maps = await page.evaluate(() => MOCK.tests.filter(t => /^b\d+$/.test(t.id) && +t.id.slice(1) >= 5).map(t => [t.id, t.l.parts[3].map.img || null]));
   assert.ok(maps.length >= 9, "b5…b13 at least");
-  const WAIT = []; // tickets whose drawings the author is still making (their SVG map is shown meanwhile)
+  const WAIT = ["b19"]; // tickets whose drawings the author is still making (their SVG map is shown meanwhile)
   for (const [id, img] of maps) if (!WAIT.includes(id) || img) assert.ok(img && img.w === 1000 && img.h >= 560 && img.h <= 565 && fs.existsSync(path.join(ROOT, img.src)), id);
   // Cues: ordinals, a part of speakers, ranges; the book tickets (one recording) get none
   const c = await page.evaluate(() => ({ ord: [1, 2, 3, 4, 9, 14, 19, 23, 30, 35].map(n => trOrd(n, 1)), b1: mkCueTexts(mkTest("b1")).length, b6: mkCueTexts(mkTest("b6")) }));

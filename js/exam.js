@@ -1019,7 +1019,15 @@ const MK_PICS = {
     <rect class="pc-frame" x="14" y="20" width="60" height="50" rx="3"/><rect class="pc-frame" x="126" y="20" width="60" height="50" rx="3"/>${pcP(80, 60, "shirt2", 8)}${pcP(118, 58, "shirt", 8)}
     <rect class="pc-tom" x="62" y="86" width="12" height="14" rx="2"/><rect class="pc-f1" x="132" y="84" width="12" height="14" rx="2"/>`],
   depremcanta: ["Evin salonunda su, el feneri ve ilk yardım malzemeleriyle deprem çantası hazırlayan bir aile", () => MK_PICS.depremcanta[5](), "img/mock/b18-depremcanta.jpg", 900, 506, () => `<rect class="pc-room" width="200" height="130"/><rect class="pc-floor" y="104" width="200" height="26"/><rect class="pc-table" x="50" y="84" width="100" height="6"/>
-    ${[66, 80, 94].map(x => `<rect class="pc-sky" x="${x}" y="68" width="8" height="16" rx="2"/>`).join("")}<rect class="pc-tom" x="112" y="70" width="22" height="14" rx="3"/><rect class="pc-white" x="120" y="74" width="6" height="6"/>${pcP(36, 52, "shirt", 9)}${pcP(166, 54, "shirt2", 9)}${pcP(100, 40, "shirt", 6)}`]
+    ${[66, 80, 94].map(x => `<rect class="pc-sky" x="${x}" y="68" width="8" height="16" rx="2"/>`).join("")}<rect class="pc-tom" x="112" y="70" width="22" height="14" rx="3"/><rect class="pc-white" x="120" y="74" width="6" height="6"/>${pcP(36, 52, "shirt", 9)}${pcP(166, 54, "shirt2", 9)}${pcP(100, 40, "shirt", 6)}`],
+  // Ticket 19 (2026-12-09): drawings until the author's photos arrive
+  agaclisokak: ["İki yanı ağaçlarla dolu, gölgeli bir sokakta yürüyen ve bankta oturan insanlar", () => MK_PICS.agaclisokak[5](), null, 900, 600, () => `<rect class="pc-sky" width="200" height="130"/><rect class="pc-floor" y="96" width="200" height="34"/>${pcTree(20, 50, 18)}${pcTree(64, 46, 18)}${pcTree(140, 46, 18)}${pcTree(184, 50, 18)}
+    <rect class="pc-table" x="80" y="92" width="40" height="5"/>${pcP(90, 72, "shirt", 7)}${pcP(112, 72, "shirt2", 7)}${pcP(160, 74, "shirt", 7)}`],
+  betonsokak: ["Ağacı olmayan, güneşin yakıcı olduğu beton bir caddede sıcaktan kaçan insanlar", () => MK_PICS.betonsokak[5](), null, 900, 600, () => `<rect class="pc-sky" width="200" height="130"/><circle class="pc-f2" cx="170" cy="22" r="14"/><rect class="pc-steel2" x="10" y="30" width="44" height="70"/><rect class="pc-steel" x="146" y="44" width="44" height="56"/>
+    <rect class="pc-tray" y="100" width="200" height="30"/>${pcP(84, 74, "shirt2", 7)}${pcP(116, 76, "shirt", 7)}`],
+  barinak: ["Bir hayvan barınağında küçük bir köpeği sahiplenen mutlu bir aile", () => MK_PICS.barinak[5](), null, 900, 506, () => `<rect class="pc-room" width="200" height="130"/><rect class="pc-floor" y="104" width="200" height="26"/>
+    ${[14, 34, 54].map(x => `<rect class="pc-steel2" x="${x}" y="40" width="3" height="64"/>`).join("")}<rect class="pc-steel" x="10" y="40" width="50" height="3"/>${pcP(96, 50, "shirt", 9)}${pcP(140, 52, "shirt2", 9)}${pcP(118, 70, "shirt", 6)}
+    <ellipse class="pc-f1" cx="118" cy="98" rx="10" ry="6"/><circle class="pc-f1" cx="128" cy="92" r="5"/>`]
 };
 // [label, drawing, photo?, width, height]: a photo (the author's own, 2026-12-05) is shown when there is one; if it cannot be
 // loaded (offline, not cached yet) the drawing takes its place

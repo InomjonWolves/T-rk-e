@@ -19,7 +19,7 @@ test("plans: the offer with Pro and Max; the free listening of ticket 1, then th
   assert.equal(await page.evaluate(() => isPrem()), false);
   await page.waitForSelector(".prem-get");
   assert.ok(await page.locator(".mk-card.locked").count() >= 4, "every ticket locked");
-  assert.equal(await page.locator(".mk-soon-n").count(), 2, "tickets 19–20 listed, «tez orada»");
+  assert.equal(await page.locator(".mk-soon-n").count(), 1, "ticket 20 listed, «tez orada»");
   // A ticket not added yet → the offer with Max picked
   await quiet(page);
   await page.click('.mk-soon [data-act="mk-soon"][data-n="20"]');
@@ -96,7 +96,7 @@ test("plans: the admin grants Pro or Max; a change of plan keeps what is left, b
   ({ page, errors } = await openFb(browser, "#mock", { user: U, seed: { "prem/u1": { until: { __ts: Date.now() + 5 * 864e5 }, plan: "m1" } } }));
   await page.waitForSelector(".prem-on");
   assert.match(await page.textContent(".prem-on"), /Pro faol/);
-  assert.equal(await page.locator(".mk-card.locked").count(), 13, "Pro: tickets 6–18 stay locked (Max)");
+  assert.equal(await page.locator(".mk-card.locked").count(), 14, "Pro: tickets 6–19 stay locked (Max)");
   assert.deepEqual(await page.evaluate(() => [mkCan("b5"), mkCan("b6")]), [true, false]);
   await quiet(page);
   await page.click('.mk-start [data-act="mk-start"][data-s="all"]');
