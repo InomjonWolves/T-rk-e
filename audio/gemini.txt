@@ -255,6 +255,7 @@
 0kuwsl8cnhw Puck
 0kv3w1pe7sr Gacrux
 0kx0y6zqifd Leda
+0kxefqbel7e Callirrhoe
 0kxutvk1thj Kore
 0kyzwq397p3 Leda
 0l24je8xtlq Despina
@@ -500,6 +501,7 @@
 153x9eorkto Sadachbia
 155q7y90gcp Aoede
 158258iaa88 Sadaltager
+15bxnyb6e0g Sadachbia
 15cvusjusx9 Sadaltager
 15izup3c84g Sadaltager
 15lbu82itzz Laomedeia
@@ -688,6 +690,7 @@
 1mfo6ilup4t Kore
 1mfq1ebp4ea Achird
 1mgm4c2thav Achird
+1moshqfmrvi Vindemiatrix
 1mp8ljmogag Kore
 1mqq2whedbr Kore
 1mu7o6ykqos Aoede
