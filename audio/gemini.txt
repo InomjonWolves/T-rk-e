@@ -308,6 +308,7 @@
 0no1o6gbvbj Kore
 0nr9904h2vp Orus
 0ns7x01yf6o Orus
+0nubakexb35 Erinome
 0nxbaqr19cw Puck
 0o0c42h82wm Alnilam
 0o0fwt0w7vr Algenib
@@ -604,6 +605,7 @@
 1bh14eccd01 Leda
 1bj34q013wl Gacrux
 1bokon3ltuq Sadachbia
+1bpjzx3ix6j Iapetus
 1bpnbvf35qi Zephyr
 1brr9uf259a Alnilam
 1bt8ixg5b19 Leda
@@ -624,6 +626,7 @@
 1dp678lvynh Sadaltager
 1due7198vme Achird
 1dvnjcm8her Aoede
+1dyzsxj6i95 Iapetus
 1e6nzrgxfgz Sadaltager
 1egfnia1j6p Achird
 1ei7xs04j1j Zephyr
@@ -1019,6 +1022,7 @@
 2a0yt4ifcns Algieba
 2a3o8ynllc3 Gacrux
 2a41diqdkio Zephyr
+2a4pcw0e1ni Erinome
 2a817drm1sx Achird
 2ae4eezy429 Alnilam
 2afgqix1hd4 Kore
@@ -1094,6 +1098,7 @@
 2fcjw6cydrz Achird
 2fd900cnw40 Enceladus
 2fpr1f6wsre Rasalgethi
+2fv09zbppa1 Erinome
 2g13dpsq2z5 Sadaltager
 2gc5rooxwna Laomedeia
 2gcr1ergl4o Sulafat
