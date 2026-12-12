@@ -65,7 +65,7 @@ module.exports = [
   {
     id: "turk-tili-sertifikat",
     title: "Turk tili milliy sertifikati (CEFR Multilevel): tuzilishi, ballar va imtiyozlar",
-    desc: "Turk tili bo'yicha milliy CEFR (Multilevel) sertifikati: 4 bo'lim, vaqt, 0–75 ball, B1, B2, C1 chegaralari, oliygohga kirish va ish uchun imtiyozlar, ro'yxatdan o'tish va tayyorlanish.",
+    desc: "Turk tili milliy CEFR (Multilevel) sertifikati: 4 bo'lim, 0–75 ball, B1, B2, C1 chegaralari, oliygoh va ish uchun imtiyozlar, ro'yxatdan o'tish.",
     lead: "O'zbekistonda turk tilini bilish darajasi milliy CEFR (Multilevel) imtihoni bilan tasdiqlanadi. Sertifikat oliygohga kirishda, magistraturada va ishda imtiyoz beradi. Quyida imtihon tuzilishi, baholash va tayyorlanish tartibi qisqa yozilgan.",
     blocks: [
       { h: "Imtihon nima?", p: ["Milliy sertifikat imtihonini Bilim va malakalarni baholash agentligi o'tkazadi. Imtihon CEFR (Yevropa umumiy tizimi) asosida bo'lib, bitta imtihon B1, B2 yoki C1 darajasini beradi: alohida \"B2 imtihoni\" yo'q, darajani to'plagan balingiz belgilaydi."] },
@@ -74,7 +74,7 @@ module.exports = [
       { h: "Sertifikat nima beradi?", p: ["2026 yil holatiga ko'ra rasmiy manbalarda quyidagi imtiyozlar ko'rsatilgan. Qoidalar o'zgarib turadi, shuning uchun hujjat topshirishdan oldin rasmiy saytlardan tekshiring."], list: ["Oliygohga kirish: chet tili fan bo'lgan yo'nalishlarda B2 va undan yuqori sertifikat chet tilidan eng yuqori ballga, B1 esa 75 foiziga teng", "Magistratura: ko'p yo'nalishlarda B1, B2 yoki C1 sertifikati talab qilinadi, turk tili ham qabul qilinadi", "Maktab: B1 va undan yuqori sertifikat yakuniy attestatsiyada \"5\" baho sifatida hisoblanadi", "O'qituvchilar: B2 yoki C1 sertifikati uchun oylik ustama to'lanadi (milliy sertifikat uchun 2025 yildan 20 foiz)", "Ish: Turkiya kapitali ishtirokidagi korxonalar va xalqaro tashkilotlarda turk tilini bilish ustunlik beradi"] },
       { h: "Ro'yxatdan o'tish", p: ["Imtihon deyarli har oy o'tkaziladi. Ro'yxatdan o'tish Yagona interaktiv davlat xizmatlari portali orqali, imtihondan kamida 12 kun oldin yopiladi, bir oyda faqat bitta til topshirish mumkin. Imtihon to'lovi pullik, joriy narx va sanalarni ro'yxatdan o'tishda tekshiring."] },
       { h: "Qanday tayyorlanish kerak?", list: ["Avval darajangizni aniqlang: qaysi bo'limdan boshlashni bilasiz", "Kursni darajangizdan boshlab o'ting va har kuni 4 ko'nikmani mashq qiling", "Imtihondan 4–6 hafta oldin haqiqiy vaqt bilan to'liq sinov topshiring", "Yozish va gapirishda xatolaringiz ustida ishlang: ular ko'pincha balni eng ko'p tushiradi", "Imtihon kunigacha har hafta kamida bitta to'liq sinov topshiring va ballingizni kuzating"], cta: ["Darajani aniqlash testi (5 daqiqa)", "#placement"] },
-      { h: "Deneme sınavı — imtihon formatidagi sinov", p: ["Türkçe Yoʻl ilovasida imtihon tartibidagi 20 ta sinov (Deneme sınavı) bor: haqiqiy vaqt, 4 bo'lim, 0–75 ball va daraja. Yozish va gapirish javoblaringizni AI imtihonchi CEFR mezonlari bo'yicha baholaydi. Kurs, lug'at va mashqlar bepul."], cta: ["Deneme sınavını ochish", "#mock"] }
+      { h: "Deneme sınavı — imtihon formatidagi sinov", p: ["Türkçe Yoʻl ilovasida imtihon tartibidagi 20 ta sinov (Deneme sınavı) bor: haqiqiy vaqt, 4 bo'lim, 0–75 ball va daraja. Yozish va gapirish javoblaringizni AI imtihonchi CEFR mezonlari bo'yicha baholaydi. Kurs, lug'at va mashqlar bepul."], cta: ["Imtihonga tayyorgarlik darslarini ochish", "#prep"] }
     ],
     faq: [
       ["Turk tili sertifikati qancha muddat amal qiladi?", "Milliy sertifikat odatda berilgan kundan boshlab uch yil amal qiladi. Imtiyozdan foydalanishdan oldin muddatini tekshiring."],
@@ -86,7 +86,7 @@ module.exports = [
   {
     id: "nega-turk-tili",
     title: "Nega turk tilini o'rganish kerak? O'zbekistonda turk tili nima beradi",
-    desc: "O'zbekistonda turk tilini nima uchun o'rganishadi: milliy sertifikat imtiyozlari, Turkiya kompaniyalarida ish, Turkiyada o'qish, savdo va sayohat. O'zbeklar uchun turk tili nega oson.",
+    desc: "O'zbekistonda turk tili nima beradi: sertifikat imtiyozlari, Turkiya kompaniyalarida ish, Turkiyada o'qish va sayohat. Nega u o'zbeklar uchun oson.",
     lead: "Turk tili O'zbekistonda eng ko'p o'rganilayotgan tillardan biriga aylandi. Sababi oddiy: u ish, o'qish va sertifikat orqali aniq foyda beradi, o'zbek tilida so'zlashuvchi uchun esa boshqa tillardan ancha tez o'zlashtiriladi.",
     blocks: [
       { h: "1. Sertifikat va imtiyozlar", p: ["Turk tili bo'yicha milliy CEFR sertifikati oliygohga kirishda chet tilidan yuqori ball, magistraturaga kirish, maktabda yakuniy baho va o'qituvchilar uchun oylik ustama beradi."], cta: ["Turk tili milliy sertifikati haqida batafsil", "maqola/turk-tili-sertifikat.html"] },
