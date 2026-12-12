@@ -242,6 +242,7 @@
 0hsu2bwst4p Leda
 0i01p6o34n2 Leda
 0i3ijhheytu Kore
+0i3vjq9s0kv Iapetus
 0ib7mx8ga70 Alnilam
 0igkutornqh Kore
 0ijy2rfxsyb Charon
@@ -274,6 +275,7 @@
 0khvykdwrki Achird
 0kix8opj0gq Kore
 0kk51sdfrcu Gacrux
+0kky6dgc81c Sulafat
 0kl7qrb5xpt Achird
 0km8sop7an9 Aoede
 0kmn17gak0e Gacrux
