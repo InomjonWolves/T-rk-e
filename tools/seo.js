@@ -88,7 +88,7 @@ function page({ file, title, desc, crumbs, body, ld, lang, alt }) {
 <meta property="og:locale" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="${up}pages.css">
-<script type="application/ld+json">${JSON.stringify(ld ? [bc, ld] : bc)}</script>
+<script type="application/ld+json">${JSON.stringify(ld ? [bc].concat(ld) : bc)}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="${up}"><img src="${up}icon.svg" alt="" width="28" height="28">Türkçe Yoʻl</a><a class="open" href="${up}">Ilovani ochish</a></header>
@@ -96,7 +96,7 @@ function page({ file, title, desc, crumbs, body, ld, lang, alt }) {
 <nav class="crumbs" aria-label="Yoʻl">${crumbs.slice(0, -1).map(c => `<a href="${up}${c[1]}">${esc(c[0])}</a>`).join(" › ")}</nav>
 ${body}
 </main>
-<footer><p>Türkçe Yoʻl — oʻzbek tilida turk tilini oʻrganish. 100% bepul, reklamasiz.</p>
+<footer><p>Türkçe Yoʻl — oʻzbek tilida turk tilini oʻrganish. Kurs, lugʻat va mashqlar bepul, reklamasiz.</p>
 <p><a href="${up}kurs/">Kurs A1–C1</a> · <a href="${up}qoida/">Grammatika qoʻllanmasi</a> · <a href="${up}lugat/">Lugʻat A1–C1</a> · <a href="${up}oqish/">Oʻqish matnlari</a> · <a href="${up}maqola/">Maqolalar</a> · <a href="https://t.me/turkceyoluz">Telegram kanal</a> · <a href="${up}biz-haqimizda.html">Biz haqimizda</a> · <a href="${up}shartlar.html">Foydalanish shartlari</a> · <a href="${up}privacy.html">Maxfiylik siyosati</a> · <a href="${up}kirill/maqola/" lang="uz-Cyrl" data-lat="">Кирилл ёзувида</a></p></footer>
 </body>
 </html>
@@ -136,7 +136,7 @@ ${grammar.map(s => `<section class="card"><h2>${esc(s.title)}</h2>${(s.blocks ||
   out["kurs/index.html"] = page({
     file: "kurs/index.html",
     title: "Turk tili kursi A1–C1 — oʻzbek tilida, bepul | Türkçe Yoʻl",
-    desc: `Turk tilini noldan C1 gacha: ${order.length} ta boʻlim, lugʻat, grammatika, dialog, matn va daraja testlari. Oʻzbek tilida tushuntirilgan, 100% bepul.`,
+    desc: `Turk tilini noldan C1 gacha: ${order.length} ta boʻlim, lugʻat, grammatika, dialog, matn va daraja testlari. Oʻzbek tilida tushuntirilgan, bepul.`,
     crumbs: [home, kursC],
     body: `<h1>Turk tili kursi A1–C1</h1>
 <p class="lead">Oʻzbek tilida tushuntirilgan toʻliq kurs: har boʻlimda lugʻat, grammatika, dialog, oʻqish matni va mashqlar. Har daraja oxirida 4 qismli test (oʻqish, tinglash, yozish, gapirish).</p>
@@ -265,6 +265,7 @@ ${["A1", "A2", "B1", "B2", "C1"].map(lv => `<section class="card"><h2>${lv}</h2>
   ]);
   const block = (b, up) => `<section class="card">${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${(b.p || []).map(p => `<p>${esc(p)}</p>`).join("")}${b.list ? `<ul>${b.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${b.pairs ? pairs(b.pairs) : ""}${b.cta ? `<p><a href="${up}${b.cta[1]}">${esc(b.cta[0])} →</a></p>` : ""}</section>`;
   // Every article and the list in Latin (maqola/) and in Cyrillic (kirill/maqola/), linked to each other
+  const artLd = (a, cyr) => { const T = cyr ? krT : x => x; return { "@context": "https://schema.org", "@type": "Article", headline: T(a.title), description: T(a.desc), inLanguage: cyr ? "uz-Cyrl" : "uz", publisher: { "@type": "Organization", name: "Türkçe Yoʻl", url: SITE }, mainEntityOfPage: SITE + (cyr ? `kirill/maqola/${a.id}.html` : `maqola/${a.id}.html`) }; };
   const artPage = (a, cyr) => {
     const dir = cyr ? "kirill/maqola/" : "maqola/", up = cyr ? "../../" : "../", T = cyr ? krT : x => x;
     const lat = `maqola/${a.id}.html`, cy = `kirill/maqola/${a.id}.html`;
@@ -277,10 +278,12 @@ ${["A1", "A2", "B1", "B2", "C1"].map(lv => `<section class="card"><h2>${lv}</h2>
       body: `<h1>${esc(a.title)}</h1>
 <p class="lead">${esc(a.lead)}</p>
 ${a.blocks.map(b => block(b, up)).join("\n")}
+${a.faq ? `<section class="card"><h2>Ko'p beriladigan savollar</h2>${a.faq.map(f => `<h3>${esc(f[0])}</h3><p>${esc(f[1])}</p>`).join("")}</section>` : ""}
 <a class="cta" href="${up}">Turk tilini bepul o'rganishni boshlash</a>
 <p class="muted center">Boshqa maqolalar: ${arts.filter(x => x !== a).map(x => `<a href="${x.id}.html">${esc(x.title)}</a>`).join(" · ")}</p>
 <p class="muted center">${cyr ? `<a href="../../${lat}" lang="uz-Latn" data-lat="">Lotin yozuvida o'qish</a>` : `<a href="../${cy}" lang="uz-Cyrl" data-lat="">Кирилл ёзувида ўқиш</a>`}</p>`,
-      ld: { "@context": "https://schema.org", "@type": "Article", headline: T(a.title), description: T(a.desc), inLanguage: cyr ? "uz-Cyrl" : "uz", publisher: { "@type": "Organization", name: "Türkçe Yoʻl", url: SITE }, mainEntityOfPage: SITE + (cyr ? cy : lat) }
+      // Questions and answers also go out as FAQPage, so search results can show them
+      ld: a.faq ? [artLd(a, cyr), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: a.faq.map(f => ({ "@type": "Question", name: T(f[0]), acceptedAnswer: { "@type": "Answer", text: T(f[1]) } })) }] : artLd(a, cyr)
     });
     return cyr ? krApp(krHtml(html)) : html;
   };
@@ -292,7 +295,7 @@ ${a.blocks.map(b => block(b, up)).join("\n")}
     const html = page({
       file: cyr ? "kirill/maqola/index.html" : "maqola/index.html",
       title: T("Turk tilini o'rganish bo'yicha maqolalar") + " | Türkçe Yoʻl",
-      desc: T("Turk tilini o'zbek tilida o'rganish bo'yicha maqolalar: alifbo, eng kerakli so'zlar, salomlashish, darajalar va turk-o'zbek tillari farqlari."),
+      desc: T("Turk tilini o'zbek tilida o'rganish bo'yicha maqolalar: milliy sertifikat (Multilevel), alifbo, eng kerakli so'zlar, salomlashish, darajalar va turk-o'zbek tillari farqlari."),
       crumbs: cyr ? [[home[0], "kirill/maqola/"]] : [home, maqC],
       lang: cyr ? "uz-Cyrl" : "uz", alt: ["maqola/", "kirill/maqola/"],
       body: `<h1>Maqolalar</h1>
