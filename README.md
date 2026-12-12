@@ -2,7 +2,7 @@
 
 Sayt: **https://turkceyol.web.app** (yagona manzil).
 
-Oʻzbeklar uchun turk tilini oʻrganish sayti: 36 ta dars (A1, 539 ta soʻz va ibora), 10 ta grammatika mavzusi, takrorlash tizimi (SRS), xatolar daftari, kartochkalar, testlar, yozish mashqi va talaffuz.
+Oʻzbeklar uchun turk tilini oʻrganish sayti va Android ilovasi: A1–C1 kurs (40 boʻlim, 5 daraja testi), 3000+ soʻz, 134 grammatika mavzusi va 795 qoida mashqi, takrorlash tizimi (SRS), tinglash, gapirish va yozish mashqlari, milliy CEFR (Multilevel) imtihoni formatidagi 20 ta Deneme sınavı va AI imtihonchi. Kurs, lugʻat va mashqlar bepul; Deneme sınavı — Pro va Max tariflarida.
 
 Fayllar: `index.html` (sahifa), `styles.css` (dizayn), `app.js` (dastur), `content.js` (darslar), `grammar.js` (alifbo va grammatika), `grammar-ex.js` (A1–B2 qoidalar mashqlari, qoʻllanma mavzulari boʻyicha), `course.js` (A1–B2 kurs: 32 boʻlim, lugʻat, mashqlar, testlar), `cat.js` (brend mushukcha Pamuk va animatsiyalari), `guide.js` (A1–B2 grammatika qoʻllanmasi, sayt dizaynida), `firestore.rules` (Firestore qoidalari).
 

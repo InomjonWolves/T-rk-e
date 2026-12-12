@@ -61,5 +61,40 @@ module.exports = [
       { h: "C1 — ilg'or", list: ["Uzun va murakkab matnlarni, yashirin ma'nolarni tushunish", "Akademik va rasmiy uslubda dalilli insho yozish", "Tayyorgarliksiz ravon va aniq gapirish", "Universitet va kasbiy imtihonlarga tayyor daraja"] },
       { h: "Darajangizni qanday aniqlash mumkin?", p: ["Qisqa test o'qish, tinglash, yozish va gapirish bo'yicha savollar beradi va qaysi darajadan boshlash kerakligini ko'rsatadi. Har daraja oxirida 4 qismli test bilan natijangizni tasdiqlashingiz mumkin."], cta: ["Darajani aniqlash testi (5 daqiqa)", "#placement"] }
     ]
+  },
+  {
+    id: "turk-tili-sertifikat",
+    title: "Turk tili milliy sertifikati (CEFR Multilevel): tuzilishi, ballar va imtiyozlar",
+    desc: "Turk tili milliy CEFR (Multilevel) sertifikati: 4 bo'lim, 0–75 ball, B1, B2, C1 chegaralari, oliygoh va ish uchun imtiyozlar, ro'yxatdan o'tish.",
+    lead: "O'zbekistonda turk tilini bilish darajasi milliy CEFR (Multilevel) imtihoni bilan tasdiqlanadi. Sertifikat oliygohga kirishda, magistraturada va ishda imtiyoz beradi. Quyida imtihon tuzilishi, baholash va tayyorlanish tartibi qisqa yozilgan.",
+    blocks: [
+      { h: "Imtihon nima?", p: ["Milliy sertifikat imtihonini Bilim va malakalarni baholash agentligi o'tkazadi. Imtihon CEFR (Yevropa umumiy tizimi) asosida bo'lib, bitta imtihon B1, B2 yoki C1 darajasini beradi: alohida \"B2 imtihoni\" yo'q, darajani to'plagan balingiz belgilaydi."] },
+      { h: "Imtihon tuzilishi", list: ["Tinglab tushunish — 35 savol, 45 daqiqa", "O'qib tushunish — 35 savol, 60 daqiqa", "Yozish — 60 daqiqa: qisqa va uzunroq xat hamda insho", "Gapirish — 3 qism, taxminan 13–15 daqiqa"] },
+      { h: "Baholash: 0–75 ball", p: ["Har bir bo'lim 0 dan 75 gacha baholanadi, umumiy daraja to'rt bo'lim balining o'rtachasi bilan aniqlanadi."], list: ["C1 — 65–75 ball", "B2 — 51–64 ball", "B1 — 38–50 ball", "38 balldan past — sertifikat berilmaydi"] },
+      { h: "Sertifikat nima beradi?", p: ["2026 yil holatiga ko'ra rasmiy manbalarda quyidagi imtiyozlar ko'rsatilgan. Qoidalar o'zgarib turadi, shuning uchun hujjat topshirishdan oldin rasmiy saytlardan tekshiring."], list: ["Oliygohga kirish: chet tili fan bo'lgan yo'nalishlarda B2 va undan yuqori sertifikat chet tilidan eng yuqori ballga, B1 esa 75 foiziga teng", "Magistratura: ko'p yo'nalishlarda B1, B2 yoki C1 sertifikati talab qilinadi, turk tili ham qabul qilinadi", "Maktab: B1 va undan yuqori sertifikat yakuniy attestatsiyada \"5\" baho sifatida hisoblanadi", "O'qituvchilar: B2 yoki C1 sertifikati uchun oylik ustama to'lanadi (milliy sertifikat uchun 2025 yildan 20 foiz)", "Ish: Turkiya kapitali ishtirokidagi korxonalar va xalqaro tashkilotlarda turk tilini bilish ustunlik beradi"] },
+      { h: "Ro'yxatdan o'tish", p: ["Imtihon deyarli har oy o'tkaziladi. Ro'yxatdan o'tish Yagona interaktiv davlat xizmatlari portali orqali, imtihondan kamida 12 kun oldin yopiladi, bir oyda faqat bitta til topshirish mumkin. Imtihon to'lovi pullik, joriy narx va sanalarni ro'yxatdan o'tishda tekshiring."] },
+      { h: "Qanday tayyorlanish kerak?", list: ["Avval darajangizni aniqlang: qaysi bo'limdan boshlashni bilasiz", "Kursni darajangizdan boshlab o'ting va har kuni 4 ko'nikmani mashq qiling", "Imtihondan 4–6 hafta oldin haqiqiy vaqt bilan to'liq sinov topshiring", "Yozish va gapirishda xatolaringiz ustida ishlang: ular ko'pincha balni eng ko'p tushiradi", "Imtihon kunigacha har hafta kamida bitta to'liq sinov topshiring va ballingizni kuzating"], cta: ["Darajani aniqlash testi (5 daqiqa)", "#placement"] },
+      { h: "Deneme sınavı — imtihon formatidagi sinov", p: ["Türkçe Yoʻl ilovasida imtihon tartibidagi 20 ta sinov (Deneme sınavı) bor: haqiqiy vaqt, 4 bo'lim, 0–75 ball va daraja. Yozish va gapirish javoblaringizni AI imtihonchi CEFR mezonlari bo'yicha baholaydi. Kurs, lug'at va mashqlar bepul."], cta: ["Imtihonga tayyorgarlik darslarini ochish", "#prep"] }
+    ],
+    faq: [
+      ["Turk tili sertifikati qancha muddat amal qiladi?", "Milliy sertifikat odatda berilgan kundan boshlab uch yil amal qiladi. Imtiyozdan foydalanishdan oldin muddatini tekshiring."],
+      ["B2 olish uchun nechta ball kerak?", "To'rt bo'lim balining o'rtachasi 51 dan 64 gacha bo'lsa B2, 65 va undan yuqori bo'lsa C1 beriladi."],
+      ["Qaysi bo'lim eng qiyin?", "Ko'pchilik uchun yozish va gapirish: ularda grammatika, so'z boyligi, mantiqiy tuzilish va ravonlik birga baholanadi. Shuning uchun ularni oldindan baholatib mashq qilish foydali."],
+      ["Sertifikatga necha oyda tayyorlanish mumkin?", "Bu boshlang'ich darajangizga bog'liq. A2 dan B2 gacha har kuni 1–2 soat shug'ullangan o'quvchi taxminan 4–6 oyda tayyor bo'ladi."]
+    ]
+  },
+  {
+    id: "nega-turk-tili",
+    title: "Nega turk tilini o'rganish kerak? O'zbekistonda turk tili nima beradi",
+    desc: "O'zbekistonda turk tili nima beradi: sertifikat imtiyozlari, Turkiya kompaniyalarida ish, Turkiyada o'qish va sayohat. Nega u o'zbeklar uchun oson.",
+    lead: "Turk tili O'zbekistonda eng ko'p o'rganilayotgan tillardan biriga aylandi. Sababi oddiy: u ish, o'qish va sertifikat orqali aniq foyda beradi, o'zbek tilida so'zlashuvchi uchun esa boshqa tillardan ancha tez o'zlashtiriladi.",
+    blocks: [
+      { h: "1. Sertifikat va imtiyozlar", p: ["Turk tili bo'yicha milliy CEFR sertifikati oliygohga kirishda chet tilidan yuqori ball, magistraturaga kirish, maktabda yakuniy baho va o'qituvchilar uchun oylik ustama beradi."], cta: ["Turk tili milliy sertifikati haqida batafsil", "maqola/turk-tili-sertifikat.html"] },
+      { h: "2. Ish va biznes", p: ["2026 yil 1 yanvar holatiga O'zbekistonda Turkiya kapitali ishtirokidagi 2 137 ta korxona faoliyat yuritgan, ikki davlat o'rtasidagi savdo 2025 yilda 3 mlrd dollarga yetgan. Qurilish, to'qimachilik, savdo, mehmonxona va xizmat ko'rsatish sohalarida turk tilini biladigan xodimlarga talab yuqori."] },
+      { h: "3. Turkiyada o'qish va yashash", p: ["Turkiya universitetlari va davlat grantlari (Türkiye Bursları) o'zbek yoshlari orasida mashhur. Turkiyada yashash ruxsatnomasiga ega O'zbekiston fuqarolari soni 2025 yil aprel holatiga 58 400 tani tashkil etgan. O'qish, ish va kundalik hayot uchun turk tili birinchi qadam."] },
+      { h: "4. Madaniyat va sayohat", p: ["Turk seriallari, kitoblari va musiqasi O'zbekistonda keng tarqalgan. Turkiya — o'zbeklar eng ko'p boradigan yo'nalishlardan biri. Tilni bilsangiz, sayohat, xarid va muloqot ancha oson bo'ladi."] },
+      { h: "5. O'zbeklar uchun turk tili nega oson?", p: ["Ikkala til ham turkiy tillar oilasiga kiradi: gap tartibi, qo'shimchalar va yuzlab so'zlar o'xshash. Shuning uchun o'zbek tilida so'zlashuvchi turk tilini boshqa ko'plab tillardan ancha tez o'rganadi."], cta: ["Turk va o'zbek tillari: o'xshashliklar va farqlar", "maqola/turk-va-ozbek.html"] },
+      { h: "Türkçe Yoʻl nima beradi?", list: ["Hamma narsa o'zbek tilida tushuntirilgan: grammatika, lug'at va mashqlar", "A1 dan C1 gacha kurs, lug'at va mashqlar — bepul va reklamasiz", "Milliy imtihon formatidagi 20 ta sinov (Deneme sınavı) va 0–75 ball", "Yozish va gapirishni CEFR mezonlari bo'yicha baholaydigan AI imtihonchi", "Telefonga ilova sifatida o'rnatiladi va internetsiz ham ishlaydi"], cta: ["Darajani aniqlash testidan boshlash", "#placement"] }
+    ]
   }
 ];
