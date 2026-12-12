@@ -295,7 +295,7 @@ ${a.faq ? `<section class="card"><h2>Ko'p beriladigan savollar</h2>${a.faq.map(f
     const html = page({
       file: cyr ? "kirill/maqola/index.html" : "maqola/index.html",
       title: T("Turk tilini o'rganish bo'yicha maqolalar") + " | Türkçe Yoʻl",
-      desc: T("Turk tilini o'zbek tilida o'rganish bo'yicha maqolalar: milliy sertifikat (Multilevel), alifbo, eng kerakli so'zlar, salomlashish, darajalar va turk-o'zbek tillari farqlari."),
+      desc: T("Turk tili bo'yicha maqolalar: milliy sertifikat (Multilevel), alifbo, eng kerakli so'zlar, salomlashish, darajalar va turk-o'zbek tillari farqlari."),
       crumbs: cyr ? [[home[0], "kirill/maqola/"]] : [home, maqC],
       lang: cyr ? "uz-Cyrl" : "uz", alt: ["maqola/", "kirill/maqola/"],
       body: `<h1>Maqolalar</h1>
