@@ -77,6 +77,60 @@ test("plans: the offer with Pro and Max; the free listening of ticket 1, then th
   await page.close();
 });
 
+test("Mini Mock (2026-12-13): free with no plan, one part of each section, an estimate with no certificate; the free listening stays", async () => {
+  const { page, errors } = await openFb(browser, "#mock", { user: U });
+  await page.waitForSelector(".mk-minigo");
+  assert.match(await page.textContent(".mk-minigo"), /Mini Mock · bepul/);
+  assert.equal(await page.locator('.mk-card-top[href="#mock-mini"]').count(), 0, "not one of the 20 tickets");
+  assert.deepEqual(await page.evaluate(() => { const t = mkTest("mini"), b = mkTest("b1"); return [t.base, mkSecsOf(t), mkQs(t, "l").length, mkQs(t, "r").length, t.w.tasks.length, mkTurns(t).length, mkSecsOf(t).reduce((a, s) => a + mkSecMin(t, s), 0), mkQs(t, "l")[0].q === mkQs(b, "l")[0].q]; }),
+    ["b1", ["l", "r", "w", "s"], 8, 6, 1, 3, 25, true]);
+  await quiet(page);
+  await page.click(".mk-minigo");
+  await page.waitForSelector(".mk-mini");
+  assert.equal(await page.locator(".mk-mini .mk-steps li").count(), 4);
+  assert.equal(await page.locator(".mk-mini .mk-grid").count(), 0, "no single-section practice");
+  await quiet(page);
+  await page.click('.mk-mini [data-act="mk-start"][data-s="all"]');
+  await page.waitForSelector(".mk-intro");
+  assert.deepEqual(await page.evaluate(() => [MK.id, MK.secs.length, MK.trial, MK.full, MK.strict]), ["mini", 4, 0, false, true]);
+  await quiet(page);
+  await page.click('[data-act="mk-go"]');
+  await page.waitForSelector(".mk-bar");
+  assert.equal(await page.evaluate(() => S.mkTry || null), null, "the free listening of ticket 1 is not used up");
+  // Every listening and reading answer right, the model text as writing, the model answers as speaking
+  await page.evaluate(() => {
+    const t = mkTest("mini");
+    ["l", "r"].forEach(s => mkQs(t, s).forEach(x => { MK.ans[s][x.k] = mkKind(x) === "gap" ? x.q.a.split(" / ")[0] : x.q.a; }));
+    t.w.tasks.forEach(tk => { MK.ans.w[tk.id] = tk.m; });
+    ["l", "r", "w"].forEach(s => { MK.si = MK.secs.indexOf(s); MK.phase = "run"; mkEnd(); });
+  });
+  await page.waitForFunction(() => MK.si === 3 && MK.score.w);
+  await page.evaluate(() => { MK_SP_N++; const t = mkTurns(mkTest("mini")); t.forEach((x, i) => { MK.ans.s[i] = { text: x.q.m }; }); MK.sp = { i: t.length - 1, st: "fin" }; MK.phase = "run"; mkEnd(); });
+  await page.waitForSelector(".mk-res");
+  const r = await page.evaluate(() => { const t = mkTest("mini"); return { ai: !!MK.ai, cert: MK.res.cert, right: [MK.score.l.right, MK.score.r.right], w: [MK.score.w.raw, Math.round(mkWriteTask(t, t.w.tasks[0]).score * 3 * 100) / 100], b: S.mk.mini.b, best: mkBest(), hist: Object.values(S.mkh).filter(h => h.t === "mini").length }; });
+  assert.deepEqual(r, { ai: false, cert: false, right: [8, 6], w: [r.w[1], r.w[1]], b: undefined, best: null, hist: 1 });
+  assert.equal(await page.locator(".mk-cert").count(), 0);
+  assert.match(await page.textContent(".mk-mini-note"), /taxminiy/);
+  assert.match(await page.textContent(".prem-card h2"), /Mini Mock yakunlandi/);
+  assert.match(await page.textContent(".prem-card .prem-score"), /\/ 75/);
+  // Back on the list: the last estimate; ticket 1's free listening is still offered
+  await page.evaluate(() => { location.hash = "#mock"; });
+  await page.waitForSelector(".mk-minigo");
+  assert.match(await page.textContent(".mk-minigo"), /Oxirgi natija/);
+  assert.equal(await page.evaluate(() => premTrial()), true);
+  // The offer with no ticket picked also offers the Mini Mock; a locked ticket's offer does not
+  await quiet(page);
+  await page.click('[data-act="prem-open"]');
+  await page.waitForSelector('#sheet [data-act="mk-start"][data-id="mini"]');
+  await page.evaluate(() => { closeSheet(); premSheet("b3"); });
+  await page.waitForSelector("#sheet .prem-plans");
+  assert.equal(await page.locator('#sheet [data-act="mk-start"][data-id="mini"]').count(), 0);
+  // No real results yet: the results block is not shown
+  assert.equal(await page.locator(".mk-wins").count(), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
 test("plans: the admin grants Pro or Max; a change of plan keeps what is left, by price; Pro opens tickets 1–5", async () => {
   let { page, errors } = await openFb(browser, "#admin", { user: { uid: "adm", displayName: "Admin", email: "a@x.uz" }, seed: { "admins/adm": { on: true }, "premreq/u2": { c: "ABC234", p: "max", n: "Vali", e: "v@x.uz", at: "TS" } } });
   await page.waitForSelector(".prem-req");

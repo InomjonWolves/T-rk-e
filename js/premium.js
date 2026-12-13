@@ -110,7 +110,7 @@ const isPrem = () => !mkPremOn() || premAdm() || !!premPlan();
 const mkNum = id => { const m = /^b(\d+)$/.exec(String(id || "")); return m ? +m[1] : 0; };
 // May this learner take this Mock? Pro — up to Mock 10, Max — all
 function mkCan(id) {
-  if (!mkPremOn() || premAdm()) return true;
+  if (id === "mini" || !mkPremOn() || premAdm()) return true;
   const p = premPlan();
   return !!p && mkNum(id) <= PLANS[p].n;
 }
@@ -159,7 +159,12 @@ function premPlanCard(k, cur) {
 function premBody(id, o) {
   o = o || {};
   const code = premCode(USER && USER.uid), until = premUntil(), cur = premPlan(), sel = PLANS[PREM_SEL], a = o.after;
-  const head = a ? `<span class="prem-ico prem-ok">${ICON.check}</span>
+  const m = o.mini;
+  const head = m ? `<span class="prem-ico prem-ok">${ICON.check}</span>
+      <h2>Mini Mock yakunlandi!</h2>
+      <p class="prem-score">Taxminiy natija: <b>${mkN(m.v)}</b> / 75 · ${mkLevel(m.v)}</p>
+      <p class="prem-lead">Toʻliq imtihonni topshirib, aniq ball, AI imtihonchi bahosi va sinov sertifikatini olish uchun tarif tanlang.</p>`
+    : a ? `<span class="prem-ico prem-ok">${ICON.check}</span>
       <h2>Tinglash boʻlimi yakunlandi!</h2>
       <p class="prem-score">Natijangiz: <b>${mkN(a.v)}</b> / 75 · ${mkLevel(a.v)}</p>
       <p class="prem-lead">Oʻqish, yozish va gapirish boʻlimlarini topshirib, umumiy ball va sinov sertifikatini olish uchun tarif tanlang.</p>`
@@ -172,6 +177,7 @@ function premBody(id, o) {
     ${aiGivesHTML()}
     ${refCard()}
     ${until && until < Date.now() ? `<p class="notice">Tarifingiz ${premDate(until)} da tugagan. Davom etish uchun yana toʻlang.</p>` : ""}
+    ${!cur && !a && !m && !id ? `<button class="btn btn-soft btn-block" data-act="mk-start" data-id="mini" data-s="all">${ICON.clock}Mini Mockni bepul topshirish · ~25 daqiqa</button>` : ""}
     ${premTrial() && !a ? `<button class="btn btn-soft btn-block" data-act="mk-start" data-id="${PREM_FREE}" data-s="all">${ICON.ear}1-Mockning tinglash boʻlimini bepul sinab koʻrish</button>` : ""}
     ${IS_NATIVE ? `<p class="notice">Ilova ichida tariflar Google Play orqali tez orada sotiladi. Tarif hisobingizda faol boʻlsa, u shu yerda ham ochiladi.</p>` : `<a class="btn btn-grad btn-block" data-act="prem-pay" href="${PREM_BOT}?start=prem_${code}_${PREM_SEL}" target="_blank" rel="noopener">${ICON.chat}${sel.name} · ${sel.price} — toʻlash</a>
     <small class="prem-via">Telegram bot orqali, karta bilan (Click, Payme, bank ilovasi)</small>

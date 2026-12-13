@@ -32,7 +32,18 @@ const mkPlays = au => au && au.once && (au.all || !MK || MK.strict) ? 1 : MK_PLA
 const mkSecsOf = t => MK_SECS.filter(s => t && t[s]);
 const mkWhole = t => mkSecsOf(t).length === MK_SECS.length;
 // What the learner sees: a test still being prepared (draft: its recording or a picture is missing) opens only by link
-const mkListed = () => MOCK.tests.filter(t => !t.draft);
+const mkListed = () => MOCK.tests.filter(t => !t.draft && !t.mini);
+/* Mini Mock (2026-12-13): the free short exam — the first part of each of ticket 1's four sections, ~25 minutes, on the
+   same scale. Built here from ticket 1 once mock.js is in (nothing new to record); it is not one of the 20 tickets, needs
+   no plan, has no AI examiner and no certificate, and its score is an estimate. t.base — the ticket its calibration is from */
+const MK_MINI = "mini";
+function mkMiniAdd() {
+  const b = MOCK.tests.find(t => t.id === PREM_FREE);
+  if (!b || MOCK.tests.some(t => t.id === MK_MINI) || !mkWhole(b)) return;
+  MOCK.tests.push({ id: MK_MINI, mini: 1, base: b.id, tr: "Mini Mock", uz: "Bepul qisqa sinov",
+    l: { min: 6, parts: b.l.parts.slice(0, 1) }, r: { min: 6, parts: b.r.parts.slice(0, 1) },
+    w: Object.assign({}, b.w, { min: 10, tasks: b.w.tasks.slice(0, 1) }), s: { parts: b.s.parts.slice(0, 1) } });
+}
 // The sound and the text size of the exam (this device): the volume of every recording, a bigger text for long passages
 const mkVol = () => (S.mkVol == null ? 1 : S.mkVol);
 function mkVolApply() { const v = mkVol(); [typeof AEL !== "undefined" && AEL, MK_MEL].forEach(a => { if (a) try { a.volume = v; } catch (e) {} }); }
@@ -43,7 +54,7 @@ function loadMock() {
   if (mkReady()) return Promise.resolve();
   // The cohort's μ and σ (mock-calib.json, measured weekly) come with the tests; without them the scores use 0 and 1
   const cal = fetch(AUDIO_BASE + "mock-calib.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { MOCK_CAL = j; }, () => {});
-  return MK_P || (MK_P = Promise.all([loadScript("mock.js"), Promise.race([cal, new Promise(r => setTimeout(r, 2500))])]).then(mkPrune).catch(e => { MK_P = null; throw e; }));
+  return MK_P || (MK_P = Promise.all([loadScript("mock.js"), Promise.race([cal, new Promise(r => setTimeout(r, 2500))])]).then(() => { mkMiniAdd(); mkPrune(); }).catch(e => { MK_P = null; throw e; }));
 }
 /* Tests taken off the site (2026-12-05: the old sample "1" and "10", which became ticket "b1") leave no scores, history or
    mistakes behind: before mock.js is here the known ones are left out (MK_GONE), once it is — anything it does not have */
@@ -85,7 +96,7 @@ function mkBetas(t, sec) {
 }
 // The cohort's μ and σ of a test's section: measured from 200+ learners (mock-calib.json, tools/mock-calib.js), else 0 and 1
 function mkCal(t, sec) {
-  const c = (((typeof MOCK_CAL !== "undefined" && MOCK_CAL) || {}).tests || {})[t.id], x = c && c[sec];
+  const c = (((typeof MOCK_CAL !== "undefined" && MOCK_CAL) || {}).tests || {})[t.base || t.id], x = c && c[sec];
   return x && x.sigma > 0 && x.n >= 200 ? { mu: x.mu, sigma: x.sigma } : { mu: 0, sigma: 1 };
 }
 // The questions of a listening or reading section, numbered through the section
@@ -130,7 +141,7 @@ function mkStart(id, which) {
   Object.values(MK_RECS).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); MK_RECS = {}; MK_BLOBS = {}; MK_AIP = {};
   // The full test is always strict, like the real exam; a single section follows the learner's switch
   // MK.trial — the free try (ticket 1's listening; the offer opens instead of the reading section)
-  MK = { id, rid: Date.now().toString(36), secs, trial: mkCan(id) ? 0 : 1, full: which === "all" && mkWhole(t), strict: which === "all" || !!S.mkStrict, si: 0, pi: 0, phase: "intro", left: 0, t: 0, started: 0, ans: { l: {}, r: {}, w: {}, s: {} }, ord: {}, plays: {}, used: {}, score: {}, xp: {}, sp: { i: 0, st: "ready" }, res: null };
+  MK = { id, rid: Date.now().toString(36), secs, trial: mkCan(id) ? 0 : 1, full: which === "all" && mkWhole(t) && !t.mini, strict: which === "all" || !!S.mkStrict, si: 0, pi: 0, phase: "intro", left: 0, t: 0, started: 0, ans: { l: {}, r: {}, w: {}, s: {} }, ord: {}, plays: {}, used: {}, score: {}, xp: {}, sp: { i: 0, st: "ready" }, res: null };
   // Options of a question with its own choices come in a new order every run (shared A–F options keep theirs)
   ["l", "r"].forEach(sec => mkQs(t, sec).forEach(x => { if (x.q.o) MK.ord[sec + x.k] = shuffle(x.q.o.map((_, i) => i)); }));
   mkSave();
@@ -141,7 +152,7 @@ function mkBegin() {
   MK.phase = "run"; MK.pi = 0; MK.t = 0; MK.started = MK.started || Date.now();
   // The one free listening section is used once it begins
   if (sec === "l" && MK.trial && !S.mkTry) { S.mkTry = MK.id; save(); }
-  if (sec === "w" || sec === "s") MK.ai = mkAiCan() && S.aiOk === true && (sec === "w" || mkRecAble());
+  if (sec === "w" || sec === "s") MK.ai = !t.mini && mkAiCan() && S.aiOk === true && (sec === "w" || mkRecAble());
   // Pro: this run takes the day's one AI-checked Mock
   if (MK.ai) premAiTake(mkRunKey());
   if (sec === "s") MK.sp = { i: 0, st: "ready" };
@@ -219,7 +230,18 @@ function mkSecGrid(t, r = {}) {
   return `<div class="mk-grid">${mkSecsOf(t).map(sec => { const k = mkSk(sec), v = r.s && r.s[sec];
     return `<button class="mk-cell" data-act="mk-start" data-id="${t.id}" data-s="${sec}"><span class="ico ${k.c}-t">${ICON[k.ico]}</span><b>${k.uz}${v != null ? ` <em>${mkN(v)}</em>` : ""}</b><small>${mkSecCount(t, sec)} ${mkSecUnit(sec)} · ${mkSecMin(t, sec)} daq</small></button>`; }).join("")}</div>`;
 }
+// The Mini Mock's own start page: one button, the four short parts, no single-section practice
+function mkMiniCard(t) {
+  const total = mkSecsOf(t).reduce((a, s) => a + mkSecMin(t, s), 0);
+  return `<div class="glass pad mk-test mk-mini">
+    <div class="mk-test-head"><div><b lang="tr">${esc(t.tr)}</b><small>${esc(t.uz)} · ~${total} daqiqa</small></div><span class="tag green-t">Bepul</span></div>
+    <ol class="mk-steps">${mkSecsOf(t).map(s => `<li><span class="mk-rs-ico ${mkSk(s).c}-t">${ICON[mkSk(s).ico]}</span><b lang="tr">${mkSk(s).tr}</b><small>${mkSecCount(t, s)} ${mkSecUnit(s)} · ${mkSecMin(t, s)} daq</small></li>`).join("")}</ol>
+    <p class="muted">Toʻliq imtihonning toʻrt boʻlimidan bittadan qism. Natija 0–${MOCK.scale.max} ball va taxminiy daraja; sertifikat berilmaydi.</p>
+    <button class="btn btn-grad btn-block" data-act="mk-start" data-id="${t.id}" data-s="all">${ICON.play}Mini Mockni boshlash</button>
+  </div>`;
+}
 function mkTestCard(t) {
+  if (t.mini) return mkMiniCard(t);
   const r = (S.mk || {})[t.id] || {};
   const total = mkSecsOf(t).reduce((a, s) => a + mkSecMin(t, s), 0), whole = mkWhole(t);
   return `<div class="glass pad mk-test">
@@ -285,7 +307,7 @@ function mkPick(which) {
    the four skill tiles left the home page — the Deneme card lists the same sections). Works before mock.js is loaded:
    counts and times come from MOCK_INFO, the scores from S.mk */
 const MOCK_INFO = { l: [35, 45, "Dinleme"], r: [35, 60, "Okuma"], w: [3, 60, "Yazma"], s: [8, 13, "Konuşma"] };
-function mkBest(sec) { let b = null; Object.entries(S.mk || {}).filter(([id]) => !mkGone(id)).map(e => e[1]).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
+function mkBest(sec) { let b = null; Object.entries(S.mk || {}).filter(([id]) => !mkGone(id) && id !== MK_MINI).map(e => e[1]).forEach(r => { const v = sec ? r.s && r.s[sec] : r.b; if (v != null && (b == null || v > b)) b = v; }); return b; }
 function mkHomeHub() {
   // Compact (2026-12-04): the sections on one line, the button and the results link in one row — the plan fits the first screen too
   const best = mkBest(), max = 75, nfix = Object.entries(S.mkm || {}).filter(([k, v]) => mkmSt(v) && !mkGone(k.split("|")[0])).length;
@@ -324,6 +346,24 @@ function mkSoonCards() {
   for (let n = from; n <= MK_TOTAL; n++) h += `<button class="mk-soon-n" data-act="mk-soon" data-n="${n}" aria-label="${n}-Mock, tez orada">${ICON.lock}<b>${n}</b></button>`;
   return `<div class="glass pad mk-soon"><div class="mk-soon-head"><b>${from}–${MK_TOTAL}-Mocklar</b><span class="tag violet-t">Max · tez orada</span></div><div class="mk-soon-grid">${h}</div></div>`;
 }
+// The Mini Mock on the exam list: free for everyone, the last estimate on it
+function mkMiniLine() {
+  const r = (S.mk || {})[MK_MINI], h = mkHistList(MK_MINI), last = h.length ? h[h.length - 1] : null;
+  if (!mkTest(MK_MINI)) return "";
+  return `<a class="glass pad mk-minigo" href="#mock-${MK_MINI}"><span class="mk-entry-ico">${ICON.clock}</span><span><b>Mini Mock · bepul</b><small>${last ? `Oxirgi natija: ${mkN(last.v)} · taxminan ${mkLevel(last.v)}` : "~25 daqiqa: toʻrt boʻlimdan bittadan qism, taxminiy daraja"}</small></span>${ICON.chev}</a>`;
+}
+/* Learners' real results (2026-12-13): filled only with results the learners agreed to show — name and initial, city,
+   Multilevel level and score, the month, before → after, their own words. Empty — the block is not shown at all.
+   { n: "Ism F.", c: "Shahar", lv: "B2", v: 57, d: "2026-11", from: "A2", q: "…", m: 4 } (m — months with the app) */
+const MK_WINS = [];
+function mkWinsHTML() {
+  if (!MK_WINS.length) return "";
+  const card = w => `<figure class="glass pad mk-win"><div class="mk-win-top"><b>${esc(w.n)}</b><small>${esc(w.c || "")}${w.d ? ` · ${esc(w.d)}` : ""}</small></div>
+    <p class="mk-win-sc"><span class="tag ${LV_COLOR[w.lv] || "pink"}-t">Multilevel ${esc(w.lv)}</span>${w.v != null ? ` <b>${mkN(w.v)}</b><small>/${MOCK.scale.max}</small>` : ""}</p>
+    ${w.from ? `<p class="mk-win-rise">${esc(w.from)} → ${esc(w.lv)}${w.m ? ` · Türkçe Yoʻl bilan ${w.m} oy` : ""}</p>` : ""}
+    ${w.q ? `<blockquote lang="uz">${esc(w.q)}</blockquote>` : ""}</figure>`;
+  return `<section class="section mk-wins"><div class="section-head"><h2>Oʻquvchilarimiz natijalari</h2></div><div class="mk-win-list">${MK_WINS.map(card).join("")}</div></section>`;
+}
 function viewMockList() {
   if (!mkReady()) return `${topbar()}${catLoader()}`;
   const sc = MOCK.scale, hours = Math.round(MK_SECS.reduce((a, s) => a + MOCK_INFO[s][1], 0) / 6) / 10;
@@ -335,7 +375,9 @@ function viewMockList() {
     <p class="muted">Jami ~${String(hours).replace(".", ",")} soat · audio har biri 2 marta · natija 0–${sc.max} ball, daraja va sertifikat</p>
     <button class="btn btn-grad btn-block" data-act="mk-start" data-id="auto" data-s="all">${ICON.spark}Tasodifiy imtihonni boshlash</button>
   </div>
+  ${mkMiniLine()}
   ${premLine()}
+  ${mkWinsHTML()}
   ${mkFixCard()}
   <section class="section"><div class="section-head"><h2>Mocklar</h2><span class="muted">${Math.max(MK_TOTAL, mkListed().length)} ta</span></div>
     <div class="mk-cards">${mkListed().map(mkMockCard).join("")}</div>
@@ -1633,7 +1675,8 @@ function mkScoreSec(t, sec) {
   const max = MOCK.scale.max;
   // Writing: the three tasks' 0–6 add up to 0–18 → 0–75
   if (sec === "w") {
-    const items = t.w.tasks.map(tk => mkWriteTask(t, tk)), raw = Math.round(CEFR.fsum(items.map(x => x.score)) * 100) / 100, v = CEFR.writing18to75(raw);
+    // (the Mini Mock has one task: its 0–6 counts as three, so the scale stays the same)
+    const items = t.w.tasks.map(tk => mkWriteTask(t, tk)), raw = Math.round(CEFR.fsum(items.map(x => x.score)) * (t.mini ? 3 / items.length : 1) * 100) / 100, v = CEFR.writing18to75(raw);
     return { v, raw, p: v / max, items: items.map(x => x.s), ai: items.filter(x => x.ai).length };
   }
   // Speaking: the answers' bands, weighted by their speaking time, as one rater's 0–36 (band × 6) → 0–75
@@ -1673,7 +1716,7 @@ function mkEnd() {
     const t = mkTest(MK.id), sc = mkScoreSec(t, sec);
     MK.score[sec] = sc;
     // Every answer counts for its skill; the section's XP like any practice of that skill
-    if (sec === "l" || sec === "r") { sc.ok.forEach(ok => skillLog(sec, ok)); mkQs(t, sec).forEach((x, i) => mkmMark(`${t.id}|${sec}|${x.k}`, sc.ok[i])); mkrPush(t, sec, sc); }
+    if (sec === "l" || sec === "r") { sc.ok.forEach(ok => skillLog(sec, ok)); mkQs(t, sec).forEach((x, i) => mkmMark(`${t.id}|${sec}|${x.k}`, sc.ok[i])); if (!t.mini) mkrPush(t, sec, sc); }
     else sc.items.forEach(s => skillLog(sec, s >= 50));
     skillTime(sec, MK.used[sec] || 0);
     const a = xpAward(MK_KIND[sec], { acc: sc.p, key: `mk|${MK.id}|${sec}`, sk: sec });
@@ -1727,7 +1770,7 @@ function mkLater() {
 
 /* ---------- The result ---------- */
 function mkResultHTML(t) {
-  const res = MK.res, max = MOCK.scale.max, k = s => mkSk(s), many = MK.secs.length > 1, prev = mkPrev(), nfix = mkmActive().length;
+  const res = MK.res, max = MOCK.scale.max, k = s => mkSk(s), many = MK.secs.length > 1, prev = t.mini ? null : mkPrev(), nfix = mkmActive().length;
   const dl = (a, b) => b == null ? "" : `<span class="mk-delta ${a >= b ? "up" : "down"}" title="Oldingi urinishga nisbatan">${mkDelta(a - b)}</span>`;
   const weak = many ? res.weak || MK.secs.slice().sort((a, b) => MK.score[a].v - MK.score[b].v)[0] : null;
   const xp = MK.secs.reduce((a, s) => a + (MK.xp[s] || 0), 0);
@@ -1737,6 +1780,7 @@ function mkResultHTML(t) {
   return `${topbar()}<div><a class="back" href="#mock">${ICON.back}Deneme sınavı</a></div>
   ${mkRoad()}
   ${MK.wall && !mkCan(MK.id) ? premCard({ id: MK.id, after: { v: res.v } }) : ""}
+  ${t.mini ? `<p class="notice mk-mini-note">Mini Mock — toʻliq imtihonning qisqa varianti, savollar kam boʻlgani uchun ball taxminiy. Aniq ball, daraja va sinov sertifikati — toʻliq Mockda.</p>` : ""}
   <div class="glass pad mk-res">
     ${catSVG({ pose: res.v >= MOCK.scale.bands[1][1] ? "cheer" : "sit", cls: "mascot" })}
     <small class="muted">${many ? "Umumiy natija" : `${k(MK.secs[0]).uz} boʻlimi`} · <span lang="tr">${esc(t.tr)}</span></small>
@@ -1752,7 +1796,7 @@ function mkResultHTML(t) {
   ${many ? `<section class="section"><div class="section-head"><h2>Boʻlimlar</h2></div><div class="glass pad mk-srows">${MK.secs.map(row).join("")}</div></section>` : ""}
   ${weak ? `<section class="section"><div class="section-head"><h2>Keyingi qadam</h2></div><div class="lrows glass">${lrow(tips[weak][0], k(weak).ico, k(weak).c, `${k(weak).uz}ni kuchaytiring: ${tips[weak][1]}`, tips[weak][2])}</div></section>` : ""}
   ${nfix ? `<a class="glass pad mk-fixgo" href="#mock-fix"><span class="mk-entry-ico">${ICON.target}</span><span><b>Xatolar ustida ishlash</b><small>${nfix} ta savol: izohi bilan qayta yechib chiqing</small></span>${ICON.chev}</a>` : ""}
-  ${refCard()}
+  ${t.mini && mkPremOn() && !isPrem() && !premAdm() ? premCard({ mini: { v: res.v } }) : refCard()}
   <section class="section"><div class="section-head"><h2>Javoblar tahlili</h2></div>${MK.secs.map(s => mkReviewHTML(t, s)).join("")}</section>
   <div class="fr-actions mk-again"><a class="btn btn-ghost" href="#mock">Barcha sinovlar</a><button class="btn btn-grad" data-act="mk-again">Qayta topshirish</button></div>
   <p class="muted mk-note">${MK.secs.some(s => (MK.score[s] || {}).ai) ? "Yozish va gapirishni AI imtihonchi (Google Gemini) imtihon mezonlari boʻyicha baholadi. Ball — taxminiy: haqiqiy imtihonda ikki imtihonchi baholaydi." : "Yozish va gapirish balli avtomatik va taxminiy: u hajm, topshiriq talablari, bogʻlovchilar va imloni koʻradi, fikrning mazmunini emas."}</p>`;
@@ -2074,7 +2118,7 @@ function mkAct(act, b) {
   if (!MK) return;
   const t = mkTest(MK.id), sec = MK.secs[MK.si];
   if (act === "mk-go") mkBegin();
-  else if (act === "mk-again") { const which = MK.full || MK.wall ? "all" : MK.secs[0]; MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} mkStart(t.id, which); }
+  else if (act === "mk-again") { const which = MK.full || MK.wall || t.mini ? "all" : MK.secs[0]; MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} mkStart(t.id, which); }
   else if (act === "mk-skip") { MK.score.s = { v: 0, p: 0, items: mkTurns(t).map(() => 0), skipped: true }; MK.secs = MK.secs.filter(s => s !== "s"); if (!MK.secs.length) { MK = null; try { localStorage.removeItem(MK_KEY); } catch (e) {} go("mock"); return; } mkDone(t); mkSave(); mkRender(true); }
   else if (act === "mk-media-retry") { MEDIA_ERR = false; loadMedia().then(() => mkRender()); mkRender(); }
   else if (act === "mk-part") { MK.pi = +b.dataset.p; mkSave(); mkRender(true); }
