@@ -312,6 +312,8 @@ function mkHomeHub() {
   // Compact (2026-12-04): the sections on one line, the button and the results link in one row — the plan fits the first screen too
   const best = mkBest(), max = 75, nfix = Object.entries(S.mkm || {}).filter(([k, v]) => mkmSt(v) && !mkGone(k.split("|")[0])).length;
   const secs = MK_SECS.map(sec => MOCK_INFO[sec][2]).join(" · "), hours = Math.round(MK_SECS.reduce((a, sec) => a + MOCK_INFO[sec][1], 0) / 60);
+  // Without a plan (2026-12-13) the button starts the free Mini Mock (~25 minutes), not ticket 1's listening
+  const go = isPrem() ? "auto" : MK_MINI;
   return `<section class="mk-hub" aria-labelledby="mk-hub-h">
     <div class="mk-deneme">
       <div class="mk-dn-top"><span class="hero-chip"><i>${ICON.trophy}</i><span data-lat="">CEFR · Multilevel</span></span>
@@ -320,7 +322,7 @@ function mkHomeHub() {
       <p class="mk-dn-secs" lang="tr">${secs}</p>
       <p>Rasmiy vaqt, qatʼiy tartib, 0–${max} ball va daraja.</p>
       <div class="mk-dn-row">
-        <button class="btn btn-white mk-dn-go go" data-act="mk-start" data-id="auto" data-s="all">Sinovni boshlash<span class="mk-dn-arrow">${ICON.chev}</span></button>
+        <button class="btn btn-white mk-dn-go go" data-act="mk-start" data-id="${go}" data-s="all">Sinovni boshlash<span class="mk-dn-arrow">${ICON.chev}</span></button>
         <a class="link" href="#mock">Natijalar</a>
       </div>
     </div>

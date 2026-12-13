@@ -77,6 +77,20 @@ test("plans: the offer with Pro and Max; the free listening of ticket 1, then th
   await page.close();
 });
 
+test("home (2026-12-13): with no plan «Sinovni boshlash» starts the free Mini Mock", async () => {
+  const { page, errors } = await openFb(browser, "#home", { user: U });
+  await page.waitForSelector(".mk-dn-go");
+  assert.equal(await page.evaluate(() => isPrem()), false);
+  assert.equal(await page.getAttribute(".mk-dn-go", "data-id"), "mini");
+  await quiet(page);
+  await page.click(".mk-dn-go");
+  await page.waitForSelector(".mk-intro");
+  assert.deepEqual(await page.evaluate(() => [MK.id, MK.secs.length, MK.trial]), ["mini", 4, 0]);
+  assert.equal(await page.evaluate(() => S.mkTry || null), null, "the free listening of ticket 1 is not used up");
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
 test("Mini Mock (2026-12-13): free with no plan, one part of each section, an estimate with no certificate; the free listening stays", async () => {
   const { page, errors } = await openFb(browser, "#mock", { user: U });
   await page.waitForSelector(".mk-minigo");
