@@ -2533,7 +2533,7 @@ details.glass.mk-rvbox > summary { display: grid; grid-template-columns: 36px mi
 .mk-win-list { display: grid; gap: 12px; }
 .mk-win { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .mk-win-top b { display: block; font-size: 16px; font-weight: 800; }
-.mk-win-top small, .mk-win-up { color: var(--muted); font-size: 13px; margin: 0; }
+.mk-win-top small, .mk-win-rise { color: var(--muted); font-size: 13px; margin: 0; }
 .mk-win-sc { margin: 0; display: flex; align-items: baseline; gap: 6px; }
 .mk-win-sc b { font-size: 22px; font-weight: 800; }
 .mk-win blockquote { margin: 4px 0 0; padding-left: 12px; border-left: 3px solid var(--line); font-size: 14px; line-height: 1.45; }

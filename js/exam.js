@@ -360,7 +360,7 @@ function mkWinsHTML() {
   if (!MK_WINS.length) return "";
   const card = w => `<figure class="glass pad mk-win"><div class="mk-win-top"><b>${esc(w.n)}</b><small>${esc(w.c || "")}${w.d ? ` · ${esc(w.d)}` : ""}</small></div>
     <p class="mk-win-sc"><span class="tag ${LV_COLOR[w.lv] || "pink"}-t">Multilevel ${esc(w.lv)}</span>${w.v != null ? ` <b>${mkN(w.v)}</b><small>/${MOCK.scale.max}</small>` : ""}</p>
-    ${w.from ? `<p class="mk-win-up">${esc(w.from)} → ${esc(w.lv)}${w.m ? ` · Türkçe Yoʻl bilan ${w.m} oy` : ""}</p>` : ""}
+    ${w.from ? `<p class="mk-win-rise">${esc(w.from)} → ${esc(w.lv)}${w.m ? ` · Türkçe Yoʻl bilan ${w.m} oy` : ""}</p>` : ""}
     ${w.q ? `<blockquote lang="uz">${esc(w.q)}</blockquote>` : ""}</figure>`;
   return `<section class="section mk-wins"><div class="section-head"><h2>Oʻquvchilarimiz natijalari</h2></div><div class="mk-win-list">${MK_WINS.map(card).join("")}</div></section>`;
 }
