@@ -15,17 +15,20 @@ var ASSIST = {
     "#help": "Yordam", "#write": "Yozishni tekshirish"
   },
   chips: {
-    home: ["Nimadan boshlasam boʻladi?", "Deneme sınavı qanday ishlaydi?", "Pro va Max farqi nima?", "Menga nima tavsiya qilasan?"],
-    mock: ["Ball qanday hisoblanadi?", "AI imtihonchi nima beradi?", "Tinglash qoidalari qanday?", "Sertifikat qanday olinadi?"],
-    learn: ["Keyingi daraja qachon ochiladi?", "-dı va -mış farqi nima?", "Aqlli takrorlash nima?", "Qaysi koʻnikmam zaif?"],
+    home: ["Menga turkchadan mashq ber", "Turkcha gaplashamiz", "Nimadan boshlasam boʻladi?", "Deneme sınavı qanday ishlaydi?"],
+    mock: ["Ball qanday hisoblanadi?", "Yozish uchun foydali iboralar ber", "AI imtihonchi nima beradi?", "Sertifikat qanday olinadi?"],
+    learn: ["-dı va -mış farqi nima?", "Menga mashq ber", "Gapimni tekshirib ber", "Qaysi koʻnikmam zaif?"],
     rank: ["Liga qanday ishlaydi?", "Seriya muzlatgichi nima?", "XP qanday beriladi?", "Doʻstni qanday taklif qilaman?"],
     profile: ["Tarifim qachon tugaydi?", "Hisobni qanday oʻchiraman?", "Kirill yozuviga oʻtish", "Eslatmani yoqish"],
-    any: ["Bu sayt nima qila oladi?", "Mikrofon ishlamayapti", "«Teşekkür ederim» nima degani?"]
+    any: ["Bu sayt nima qila oladi?", "«Teşekkür ederim» nima degani?", "Pro va Max farqi nima?", "Mikrofon ishlamayapti"]
   },
   topics: [
     { id: "about", k: "sayt nima|nima qila|imkoniyat|nimalar bor|bu ilova|bu sayt|qanday sayt|nima uchun kerak",
       a: "Türkçe Yoʻl — turk tilini oʻzbek tilida oʻrganish uchun sayt va ilova:\n- **Kurs** A1–C1 (40 boʻlim, daraja testlari), grammatika qoʻllanmasi, 3000+ soʻzli lugʻat — bepul;\n- **Mashq**: aqlli takrorlash, 4 koʻnikma (oʻqish, tinglash, yozish, gapirish), Lenta, hikoyalar;\n- **Deneme sınavı** — CEFR Multilevel imtihonining 20 ta toʻliq sinovi (Mock), 0–75 ball va AI imtihonchi — tarif bilan.",
       go: [["#course", "Kurs"], ["#mock", "Deneme sınavı"], ["#practice", "Mashq"]] },
+    { id: "pamuk", k: "pamuk|sen kimsan|nima qila olasan|qanday yordam ber|yordamchi nima|ai yordamchi|ai bilan gaplash",
+      a: "Men **Pamuk** — turk tili oʻqituvchingiz va sayt yordamchisiman:\n- grammatikani darajangizga mos, oʻzbekcha bilan solishtirib tushuntiraman va oxirida kichik mashq beraman;\n- turkcha gap yoki matn yozsangiz — xatolarni tuzatib, sababini aytaman;\n- «Turkcha gaplashamiz» desangiz — oddiy turkchada suhbatlashamiz;\n- sayt, Deneme sınavı va tariflar haqidagi savollarga javob beraman.\nAI javoblari uchun hisobga kirish va internet kerak; oflayn — tayyor javoblar va grammatika qoʻllanmasi.",
+      go: [["#guide", "Grammatika"], ["#gx", "Qoidalar mashqi"]] },
     { id: "start", k: "nimadan boshla|qayerdan boshla|boshlamoq|yangi boshlov|noldan|birinchi qadam|qanday boshla",
       a: "Agar turk tilini biroz bilsangiz — avval **Darajani aniqlash** testini topshiring (10–15 daqiqa): kurs oʻsha darajadan ochiladi. Noldan boshlasangiz — Kursning A1.1 boʻlimidan boshlang, kuniga 10–15 daqiqa yetarli. Imtihonga tayyorlanayotgan boʻlsangiz — «Imtihon yoʻli» darslari, keyin Deneme sınavı.",
       go: [["#placement", "Darajani aniqlash"], ["#course", "Kurs"], ["#prep", "Imtihon yoʻli"]] },

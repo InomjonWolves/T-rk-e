@@ -137,3 +137,78 @@ test("assistant with the AI: the history and the learner's context go to the ser
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+// Pamuk as a teacher (2026-12-13): the answer as it is written (stream), the learner's level and the guide's topic,
+// questions about Turkish go to the AI, the guide's topic offline
+test("teacher on the server: the answer is passed on as it comes, the routes line is held back, a failed model gives way", async () => {
+  const ai = require("../bot/api/ai.js");
+  ai._reset();
+  const env = { GEMINI_API_KEY: "k", GEMINI_MODEL: "gemini-x-flash" };
+  const enc = new TextEncoder();
+  const sse = chunks => new ReadableStream({ start(c) { chunks.forEach(t => c.enqueue(enc.encode("data: " + JSON.stringify({ candidates: [{ content: { parts: [{ text: t }] } }] }) + "\r\n\r\n"))); c.close(); } });
+  let seen = null, fail = 1;
+  const f = async (url, o) => {
+    if (/models\?/.test(url)) return { ok: true, json: async () => ({ models: [{ name: "models/gemini-x-flash", supportedGenerationMethods: ["generateContent"] }, { name: "models/gemini-y-flash", supportedGenerationMethods: ["generateContent"] }] }) };
+    if (fail-- > 0) return { ok: false, status: 503, json: async () => ({ error: { message: "overloaded" } }) };
+    seen = { url, b: JSON.parse(o.body) };
+    return { ok: true, body: sse(["**-dı** — koʻrgan oʻtgan zamon: `Geldi.`\n", "**Sinab koʻring:** `Dün okula ...`\nG", "O: #guide #gx #evil"]) };
+  };
+  const outs = [];
+  const r = await ai.handle({ op: "chat", stream: true, msgs: [{ r: "u", t: "-dı nima?" }], ctx: { cefr: "A2", ref: "A2.06 -di va -mish farqi", name: "Ali" } }, "u1", env, f, Date.now(), { start() { outs.push("start"); }, write(o) { outs.push(o); } });
+  assert.deepEqual(r, { streamed: true });
+  assert.match(seen.url, /:streamGenerateContent\?alt=sse$/);
+  const p = seen.b.contents[0].parts[0].text, sys = seen.b.systemInstruction.parts[0].text;
+  assert.match(p, /cefr: A2/); assert.match(p, /GUIDE[\s\S]*A2\.06/); assert.doesNotMatch(p, /Ali/);
+  assert.match(sys, /Sinab koʻring/); assert.match(sys, /GO: #guide/); assert.match(sys, /39 000 soʻm/);
+  assert.equal(outs[0], "start");
+  const text = outs.filter(o => o.d).map(o => o.d).join("");
+  assert.doesNotMatch(text, /GO:|#evil/, "the routes line never reaches the learner");
+  const end = outs[outs.length - 1];
+  assert.deepEqual(end.go, ["#guide", "#gx"]);
+  assert.equal(end.a, "**-dı** — koʻrgan oʻtgan zamon: `Geldi.`\n**Sinab koʻring:** `Dün okula ...`");
+  assert.ok(end.a.startsWith(text.trim()));
+  // Every model fails before a word: a normal error, nothing streamed
+  ai._reset();
+  const bad = async url => /models\?/.test(url) ? { ok: true, json: async () => ({ models: [] }) } : { ok: false, status: 429, json: async () => ({ error: { message: "quota" } }) };
+  const r2 = await ai.handle({ op: "chat", stream: true, msgs: [{ r: "u", t: "x" }] }, "u1", env, bad, Date.now(), { start() { throw new Error("started"); }, write() { throw new Error("written"); } });
+  assert.deepEqual([r2.code, r2.body.error], [429, "quota"]);
+  // Without stream (the app's older versions): the JSON answer as before
+  assert.equal((await ai.handle({ op: "chat", msgs: [{ r: "u", t: "x" }] }, "u3", env, async url => /models\?/.test(url) ? { ok: true, json: async () => ({ models: [] }) } : { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ a: "Salom", go: [], kind: "other" }) }] } }] }) }, Date.now(), { start() {}, write() {} })).body.r.a, "Salom");
+});
+
+test("teacher in the app: the answer shows as it comes; Turkish questions go to the AI with the level and the guide's topic", async () => {
+  const { page, errors } = await openApp(browser, "#home");
+  const seen = [];
+  await page.route("https://ai.test/**", r => {
+    const b = JSON.parse(r.request().postData()); seen.push(b);
+    const lines = [{ d: "**Buyruq mayli** — " }, { d: "`Gel!` — kel!\n**Sinab koʻring:** `otur` → ?" }, { end: 1, a: "**Buyruq mayli** — `Gel!` — kel!\n**Sinab koʻring:** `otur` → ?", go: ["#gx"] }];
+    return r.fulfill({ status: 200, contentType: "application/x-ndjson", body: lines.map(o => JSON.stringify(o)).join("\n") + "\n" });
+  });
+  await page.evaluate(() => { window.AI_URL = "https://ai.test/api/ai"; USER = { uid: "u1" }; auth = { currentUser: { uid: "u1", emailVerified: true, providerData: [{ providerId: "google.com" }], getIdToken: async () => "tok" } }; asSync(); });
+  await page.click("#as-fab");
+  await page.waitForSelector("#as-in");
+  await page.evaluate(() => loadGram());
+  await page.evaluate(() => asAsk("Emir kipi qanday?"));
+  await page.waitForSelector('#as-log .as-tr[data-t="Gel!"]');
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].stream, true);
+  assert.match(seen[0].ctx.cefr, /^[ABC][12]$/);
+  assert.match(seen[0].ctx.ref, /Buyruq mayli/, "the guide's own topic goes with the question");
+  const last = page.locator("#as-log .as-msg.a").last();
+  assert.equal(await last.locator('[data-act="as-go"][data-r="#gx"]').count(), 1);
+  assert.equal(await last.locator('[data-act="as-go"][data-r^="#g-"]').count(), 1, "a button to the guide's topic");
+  assert.equal(await page.locator("#as-live").count(), 0, "written to the end");
+  // «tarjima qilib ber» is a lesson, not the Tarjimon's page from the base
+  await page.evaluate(() => asAsk("Shu gapni turkchaga tarjima qilib ber: men uyga ketyapman"));
+  await page.waitForFunction(() => document.querySelectorAll("#as-log .as-msg.a").length >= 3 && !AS_BUSY);
+  assert.equal(seen.length, 2);
+  assert.deepEqual(seen[1].msgs.map(m => m.r), ["u", "a", "u"]);
+  // Offline: the guide's topic is the quick answer
+  await page.evaluate(() => { window.AI_URL = ""; asSync(); });
+  await page.evaluate(() => asAsk("Emir kipi nima?"));
+  await page.waitForFunction(() => /Buyruq mayli/.test([...document.querySelectorAll("#as-log .as-msg.a")].pop().textContent));
+  assert.equal(await page.locator("#as-log .as-msg.a").last().locator('[data-r^="#g-"]').count(), 1);
+  assert.equal(seen.length, 2);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
