@@ -128,6 +128,7 @@
 09f0dowgk53 Zephyr
 09f3ypfmes9 Laomedeia
 09fvb03cmmy Erinome
+09gjylqst5l Alnilam
 09mpp20ujyv Leda
 09n77w1o186 Zephyr
 09onkk7olxs Puck
@@ -147,6 +148,7 @@
 0adwts56sbn Kore
 0alptsd68c5 Laomedeia
 0amcce9gfqs Achird
+0anl9vgh2mh Erinome
 0aw1nrbfyqw Puck
 0awk6grgz3u Aoede
 0b389dwhfzj Leda
@@ -232,6 +234,7 @@
 0gewz7ctdk6 Puck
 0gixmuey8n7 Leda
 0gjums2lnhu Laomedeia
+0gorkd4poog Vindemiatrix
 0gsk3ycqk5v Laomedeia
 0gu14a5am4a Aoede
 0h3e6k7h1tj Puck
@@ -471,6 +474,7 @@
 0w0hk0osu7h Leda
 0wiuk57f3ap Achird
 0wk8wmkyggw Zephyr
+0wni8om3qgs Algenib
 0wobnt33lei Laomedeia
 0wp2nlczmvy Zephyr
 0wq64cm5ov6 Charon
@@ -675,6 +679,7 @@
 1b09x7wr8xe Despina
 1b6u10zltxb Laomedeia
 1b8je3xvq5f Kore
+1ba6osdo1qp Vindemiatrix
 1bd8q2vxnf8 Gacrux
 1bh14eccd01 Leda
 1bj34q013wl Gacrux
@@ -856,6 +861,7 @@
 1nqgcmml5dg Enceladus
 1nqwodsjmms Leda
 1nuovg24vle Leda
+1nw5bsy4hwr Alnilam
 1nworli4e5k Gacrux
 1o0lxcfih0h Callirrhoe
 1o0w0kgqjif Zephyr
@@ -1028,6 +1034,7 @@
 20cvycmvym0 Zephyr
 20fg6zpakd0 Laomedeia
 20fw8ih8nd8 Iapetus
+20houhxg34q Vindemiatrix
 20l8ypnh2s4 Leda
 2131qat76qv Zephyr
 213v6xhklkd Rasalgethi
