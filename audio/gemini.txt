@@ -353,6 +353,7 @@
 0nehktnkk8b Zubenelgenubi
 0ngg9d1nxu8 Puck
 0nj11ql111s Puck
+0nj3trcl3m0 Gacrux
 0nkzkr3ukzo Leda
 0nmkwjv0dq5 Laomedeia
 0nmuw1srqsm Sulafat
@@ -643,6 +644,7 @@
 16hjo7qwajx Zephyr
 16hthf0umjn Despina
 16ldpa4ymhy Puck
+16tbo0rqb40 Gacrux
 16zojucmtht Zephyr
 17569zx9kuo Sulafat
 1771twd19up Sadachbia
@@ -771,6 +773,7 @@
 1gky10e84v4 Gacrux
 1go7djlwk69 Zubenelgenubi
 1gt77uv464y Sadachbia
+1gtmqcixzd6 Leda
 1gts3kv1epu Aoede
 1gx594raumv Leda
 1gzqg3uvkgc Sulafat
