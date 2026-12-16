@@ -131,6 +131,9 @@ test("stars: the AI server makes the invoice link for the signed-in account", as
   const dep = fs.readFileSync(path.join(ROOT, "tools/bot-deploy.js"), "utf8");
   assert.ok(dep.includes('"stars.js"')); assert.match(dep, /pre_checkout_query/); assert.match(dep, /PAY_SA_B64/);
   assert.match(fs.readFileSync(path.join(ROOT, "tools/telegram.js"), "utf8"), /paysupport/);
+  // The Main Mini App is set in BotFather: shared links and the channel's button open the app inside Telegram
+  assert.match(fs.readFileSync(path.join(ROOT, "firebase-config.js"), "utf8"), /window\.TG_MAIN_APP = true;/);
+  assert.match(fs.readFileSync(path.join(ROOT, "tools/telegram.js"), "utf8"), /url: BOT \+ "\?startapp"/);
   const { reply } = require("../tools/telegram-bot.js");
   assert.match(reply("/paysupport", Date.now() / 1000, 1).text, /\/savol/);
 });

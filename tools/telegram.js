@@ -51,7 +51,7 @@ function post(date = new Date()) {
   ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n").trim();
 }
 // Buttons under the channel post (a channel cannot open a Mini App directly: the bot does)
-const postButtons = () => ({ inline_keyboard: [[{ text: "📚 Mashq qilish", url: SITE }, { text: "🤖 Botda ochish", url: BOT }]] });
+const postButtons = () => ({ inline_keyboard: [[{ text: "📚 Mashq qilish", url: SITE }, { text: "📱 Telegramda ochish", url: BOT + "?startapp" }]] });
 // The bot's command menu, refreshed with the daily post
 const COMMANDS = [
   { command: "start", description: "Ilovani ochish" },
