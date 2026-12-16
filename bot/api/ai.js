@@ -408,10 +408,19 @@ function certVerify(token, env) {
 /* A Telegram Stars invoice for a plan (tools/stars.js): the payload carries the verified account id, so the plan
    opens on the account that asked. The Mini App opens the link with Telegram.WebApp.openInvoice. */
 let STARS_MOD = null;
-const starsMod = () => STARS_MOD || (STARS_MOD = (() => { try { return require("../tools/stars.js"); } catch (e) { return require("../../tools/stars.js"); } })());
+// Vercel packs only what it can trace for this function, so the deploy copies stars.js next to it (api/stars.js, like
+// assist-kb.js); ../tools/ — the webhook's copy; ../../tools/ — the repository (tests). 2026-12-17: with only the
+// ../tools/ path the live function threw here and every Stars payment failed with «Toʻlov oynasini ochib boʻlmadi».
+const STARS_PATHS = ["./stars.js", "../tools/stars.js", "../../tools/stars.js"];
+const starsMod = () => {
+  if (STARS_MOD) return STARS_MOD;
+  for (const p of STARS_PATHS) { try { return (STARS_MOD = require(p)); } catch (e) {} }
+  return null;
+};
 async function invoice(b, uid, env, f, now) {
-  if (!env.TG_BOT_TOKEN) return { code: 503, body: { error: "not-configured" } };
-  const body = starsMod().invoiceBody(b.plan, uid);
+  const sm = starsMod();
+  if (!env.TG_BOT_TOKEN || !sm) { console.error("invoice: " + (sm ? "no TG_BOT_TOKEN" : "stars.js not found")); return { code: 503, body: { error: "not-configured" } }; }
+  const body = sm.invoiceBody(b.plan, uid);
   if (!body) return { code: 400, body: { error: "plan" } };
   if (!allow(uid, "invoice", now)) return { code: 429, body: { error: "limit" } };
   try {

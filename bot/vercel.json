@@ -2,6 +2,6 @@
   "functions": {
     "api/telegram.js": { "includeFiles": "{content.js,lugat.js,grammar-ex.js,tools/**}", "maxDuration": 10 },
     "api/tgauth.js": { "maxDuration": 10 },
-    "api/ai.js": { "maxDuration": 60 }
+    "api/ai.js": { "includeFiles": "{api/stars.js,api/assist-kb.js}", "maxDuration": 60 }
   }
 }

@@ -24,7 +24,7 @@ function assemble(base = process.env.RUNNER_TEMP || os.tmpdir()) {
   fs.mkdirSync(path.join(dir, "api"), { recursive: true });
   fs.mkdirSync(path.join(dir, "tools"), { recursive: true });
   const cp = (from, to) => fs.copyFileSync(path.join(ROOT, from), path.join(dir, to || from));
-  cp("bot/api/telegram.js", "api/telegram.js"); cp("bot/api/tgauth.js", "api/tgauth.js"); cp("bot/api/ai.js", "api/ai.js"); cp("assist-kb.js", "api/assist-kb.js"); cp("bot/vercel.json", "vercel.json"); cp("bot/package.json", "package.json");
+  cp("bot/api/telegram.js", "api/telegram.js"); cp("bot/api/tgauth.js", "api/tgauth.js"); cp("bot/api/ai.js", "api/ai.js"); cp("assist-kb.js", "api/assist-kb.js"); cp("tools/stars.js", "api/stars.js"); cp("bot/vercel.json", "vercel.json"); cp("bot/package.json", "package.json");
   ["telegram.js", "telegram-bot.js", "quiz.js", "stars.js"].forEach(f => cp("tools/" + f));
   ["content.js", "lugat.js", "grammar-ex.js"].forEach(f => cp(f));
   return dir;
@@ -118,6 +118,7 @@ async function authCheck(url, aiUrl) {
   if (fb.status !== 200 || !fb.j.idToken) throw new Error("Firebase custom tokenni qabul qilmadi: " + fb.status + " " + JSON.stringify(fb.j.error || fb.j).slice(0, 300));
   if (aiUrl) await aiCheck(aiUrl, fb.j.idToken).catch(e => console.log("::warning::AI tekshiruvi: " + e.message));
   if (aiUrl) await certCheck(aiUrl, fb.j.idToken);
+  if (aiUrl) await invoiceCheck(aiUrl, fb.j.idToken);
   await post("https://identitytoolkit.googleapis.com/v1/accounts:delete?key=" + apiKey, { idToken: fb.j.idToken }).catch(() => {});
   console.log("Telegram orqali kirish ishlayapti ✔", url);
 }
@@ -140,6 +141,14 @@ async function certCheck(url, idToken) {
   const v = await post({ op: "verify", token: c.j.token }), no = await post({ op: "verify", token: c.j.token.slice(0, -2) + (c.j.token.endsWith("AA") ? "BB" : "AA") });
   if (!v.j.ok || no.j.ok) throw new Error("Sertifikat tekshiruvi: " + JSON.stringify([v.j.ok, no.j.ok]));
   console.log("Sertifikat imzosi ishlayapti ✔", c.j.id);
+}
+// Telegram Stars: the examiner's server makes a real invoice link for the test account (nothing is charged) — a failure
+// stops the deploy, so a broken payment shows up at once (2026-12-17: the function could not load stars.js)
+async function invoiceCheck(url, idToken) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + idToken, Origin: "https://turkceyol.web.app" }, body: JSON.stringify({ op: "invoice", plan: "pro" }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status !== 200 || !j.r || !/^https:\/\/t\.me\/\$/.test(j.r.link || "")) throw new Error("Stars toʻlov havolasi: " + r.status + " " + JSON.stringify(j).slice(0, 300));
+  console.log("Stars toʻlov havolasi ishlayapti ✔", j.r.stars, "⭐");
 }
 module.exports = { assemble };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });

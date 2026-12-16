@@ -127,9 +127,22 @@ test("stars: the AI server makes the invoice link for the signed-in account", as
   const bad = async () => ({ status: 400, json: async () => ({ ok: false, description: "x" }) });
   assert.equal((await ai.handle({ op: "invoice", plan: "max" }, "tg42", { TG_BOT_TOKEN: "1:abc" }, bad)).code, 502);
   ai._reset();
-  // The deploy carries stars.js and the bot token; the webhook listens to payments
+  // The deployed function finds stars.js next to it (2026-12-17: Vercel had not packed ../tools/stars.js for ai.js,
+  // every invoice failed): the assembled folder, without the tools/ copy, still makes the link
+  const os = require("os"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "inv-"));
+  const dir = require("../tools/bot-deploy.js").assemble(tmp);
+  assert.ok(fs.existsSync(path.join(dir, "api/stars.js")), "api/stars.js");
+  fs.rmSync(path.join(dir, "tools/stars.js"));
+  const aiLive = require(path.join(dir, "api/ai.js"));
+  const live = await aiLive.handle({ op: "invoice", plan: "max" }, "tg7", { TG_BOT_TOKEN: "1:abc" }, f, Date.now());
+  assert.equal(live.code, 200); assert.equal(live.body.r.stars, 550);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  const vj = JSON.parse(fs.readFileSync(path.join(ROOT, "bot/vercel.json"), "utf8"));
+  assert.match(vj.functions["api/ai.js"].includeFiles, /api\/stars\.js/);
+  // The deploy carries stars.js and the bot token; the webhook listens to payments; a real invoice is made at deploy
   const dep = fs.readFileSync(path.join(ROOT, "tools/bot-deploy.js"), "utf8");
   assert.ok(dep.includes('"stars.js"')); assert.match(dep, /pre_checkout_query/); assert.match(dep, /PAY_SA_B64/);
+  assert.match(dep, /invoiceCheck\(aiUrl/);
   assert.match(fs.readFileSync(path.join(ROOT, "tools/telegram.js"), "utf8"), /paysupport/);
   // The Main Mini App is set in BotFather: shared links and the channel's button open the app inside Telegram
   assert.match(fs.readFileSync(path.join(ROOT, "firebase-config.js"), "utf8"), /window\.TG_MAIN_APP = true;/);
@@ -221,6 +234,12 @@ test("mini app: full screen, safe area, colours, Back button, start parameter, h
     assert.equal(await page.evaluate(() => window.__tg.find(c => c[0] === "invoice")[1]), "https://t.me/$inv1");
     await page.evaluate(() => window.__invCb("cancelled"));
     assert.equal(await btn.isDisabled(), false);
+    // A server fault is said as one, not as «check the internet»
+    await page.unroute("https://ai.test/**");
+    await page.route("https://ai.test/**", r => r.fulfill({ status: 500, contentType: "application/json", body: '{"error":"server"}' }));
+    await btn.click();
+    await page.waitForFunction(() => /vaqtincha ishlamayapti/.test((document.querySelector(".toast") || {}).textContent || ""), null, { timeout: 10000 });
+    assert.equal(await page.evaluate(() => window.__tg.filter(c => c[0] === "invoice").length), 1);
     assert.deepEqual(errors, []);
     await page.close();
 

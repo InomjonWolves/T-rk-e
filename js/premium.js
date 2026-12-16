@@ -197,14 +197,33 @@ async function premStars(btn) {
   if (PREM_STARS_BUSY) return;
   const plan = PREM_SEL, was = premSig(), done = () => { PREM_STARS_BUSY = false; if (btn) btn.disabled = false; };
   PREM_STARS_BUSY = true; if (btn) btn.disabled = true;
+  let r;
+  try { r = await mkAi("invoice", { plan }, 2); }
+  catch (e) {
+    done();
+    const c = e && e.code || 0;
+    try { if (typeof errNote === "function") errNote("stars invoice: " + c + " " + (e && e.kind || "")); } catch (x) {}
+    toast(premStarsWhy(c));
+    return;
+  }
   try {
-    const r = await mkAi("invoice", { plan }, 1);
     Telegram.WebApp.openInvoice(r.link, st => {
       done();
       if (st === "paid") { toast("Toʻlov qabul qilindi — tarif ochilmoqda…"); haptic(true); premAfterPay(was); }
       else if (st === "failed") toast("Toʻlov amalga oshmadi. Birozdan keyin yana urinib koʻring");
     });
-  } catch (e) { done(); toast(e && e.code === 401 ? "Avval hisobga kiring" : "Toʻlov oynasini ochib boʻlmadi. Internetni tekshiring"); }
+  } catch (e) {
+    done();
+    // An old Telegram without invoices in Mini Apps: the same invoice link opens in the chat
+    try { Telegram.WebApp.openTelegramLink(r.link); } catch (x) { toast("Telegram ilovasini yangilang va qayta urinib koʻring"); }
+  }
+}
+// What went wrong, in words the learner can act on (2026-12-17: one «check the internet» message hid a server fault)
+function premStarsWhy(c) {
+  if (c === 401) return "Avval hisobga kiring";
+  if (c === 429) return "Bugun juda koʻp urinildi. Ertaga qayta urinib koʻring yoki botga /paysupport yozing";
+  if (c >= 500 || c === 400) return "Toʻlov xizmati vaqtincha ishlamayapti. Birozdan keyin urinib koʻring yoki botga /paysupport yozing";
+  return navigator.onLine === false ? "Internet aloqasi yoʻq. Ulanib, qayta urinib koʻring" : "Toʻlov oynasini ochib boʻlmadi. Birozdan keyin qayta urinib koʻring";
 }
 // The webhook opens the plan a moment after the charge: look again every 2.5 s for half a minute
 async function premAfterPay(was, n = 0) {
