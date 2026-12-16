@@ -144,10 +144,10 @@ const FAKE_TG = () => {
   const rec = n => (...a) => { calls.push([n, ...a]); };
   let back = null;
   window.Telegram = { WebApp: {
-    platform: "android", version: "8.0", initData: "", initDataUnsafe: {},
+    platform: "android", version: "8.0", initData: "", initDataUnsafe: {}, isFullscreen: true,
     isVersionAtLeast: v => parseFloat(v) <= 8.0,
     safeAreaInset: { top: 24, bottom: 10 }, contentSafeAreaInset: { top: 16, bottom: 0 },
-    ready: rec("ready"), expand: rec("expand"), disableVerticalSwipes: rec("swipes"), requestFullscreen: rec("fullscreen"),
+    ready: rec("ready"), expand: rec("expand"), disableVerticalSwipes: rec("swipes"), requestFullscreen: rec("fullscreen"), exitFullscreen() { calls.push(["exitFull"]); this.isFullscreen = false; },
     onEvent: rec("onEvent"), setHeaderColor: rec("header"), setBackgroundColor: rec("bg"), setBottomBarColor: rec("bottom"),
     enableClosingConfirmation: rec("closeOn"), disableClosingConfirmation: rec("closeOff"),
     BackButton: { isVisible: false, show() { this.isVisible = true; }, hide() { this.isVisible = false; }, onClick(f) { back = f; } },
@@ -162,14 +162,21 @@ test("mini app: full screen, safe area, colours, Back button, start parameter, h
   const browser = await launch();
   try {
     const { page, errors } = await openApp(browser, "#tgWebAppData=user%3D1&tgWebAppVersion=8.0&tgWebAppPlatform=android&tgWebAppStartParam=mock", { init: FAKE_TG });
-    await page.waitForFunction(() => window.__tg.some(c => c[0] === "fullscreen"));
+    await page.waitForFunction(() => window.__tg.some(c => c[0] === "exitFull"));
     const st = await page.evaluate(() => ({
       calls: window.__tg.map(c => c[0]), top: document.documentElement.style.getPropertyValue("--safe-area-inset-top"),
       bottom: document.documentElement.style.getPropertyValue("--safe-area-inset-bottom"), header: (window.__tg.find(c => c[0] === "header") || [])[1],
       bg: getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()
     }));
-    for (const c of ["ready", "expand", "swipes", "fullscreen", "header", "bg", "bottom"]) assert.ok(st.calls.includes(c), c);
-    assert.equal(st.top, "40px"); assert.equal(st.bottom, "10px");
+    // No full screen (2026-12-17): Telegram's own buttons covered the exam's top bar — a full-screen launch is left
+    for (const c of ["ready", "expand", "swipes", "exitFull", "header", "bg", "bottom"]) assert.ok(st.calls.includes(c), c);
+    assert.ok(!st.calls.includes("fullscreen"), "full screen is not asked for");
+    assert.equal(st.top, "max(40px, env(safe-area-inset-top))"); assert.equal(st.bottom, "max(10px, env(safe-area-inset-bottom))");
+    // Still in full screen without Telegram's content inset: room for its buttons all the same
+    assert.equal(await page.evaluate(() => { Telegram.WebApp.isFullscreen = true; Telegram.WebApp.contentSafeAreaInset = {}; tgInset(); return document.documentElement.style.getPropertyValue("--safe-area-inset-top"); }), "max(80px, env(safe-area-inset-top))");
+    // The exam's bar sits below that line
+    assert.equal(await page.evaluate(() => { const d = document.createElement("div"); d.className = "mk-bar"; d.style.position = "fixed"; document.body.append(d); const t = d.getBoundingClientRect().top; d.remove(); return t; }), 86);
+    await page.evaluate(() => { Telegram.WebApp.isFullscreen = false; Telegram.WebApp.contentSafeAreaInset = { top: 16, bottom: 0 }; tgInset(); });
     assert.equal(st.header, st.bg);
     // The start parameter of a direct link: the exam page, Telegram's Back button to go home
     await page.waitForFunction(() => location.hash === "#mock");

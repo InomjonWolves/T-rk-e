@@ -422,32 +422,49 @@ if (/tgWebApp/.test(location.hash)) {
   try { const d = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData"); if (d) sessionStorage.setItem("ty-tg-init", d); } catch (e) {}
   // A direct link (t.me/TurkceYolBot?startapp=mock) brings a start parameter: where to go once the app is open
   try { const g = new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam") || new URLSearchParams(location.search).get("tgWebAppStartParam"); if (g) sessionStorage.setItem("ty-tg-go", g); } catch (e) {}
+  // Opened in full screen (tgWebAppFullscreen): known before telegram-web-app.js loads, for the fallback in tgSetup
+  try { if (new URLSearchParams(location.hash.slice(1)).get("tgWebAppFullscreen")) sessionStorage.setItem("ty-tg-full", "1"); } catch (e) {}
   try { history.replaceState(null, "", location.pathname + location.search + "#home"); } catch (e) { location.hash = "#home"; }
 }
 if (IN_TG) {
   document.documentElement.classList.add("in-tg");
   loadScript("https://telegram.org/js/telegram-web-app.js").then(tgSetup, tgSetup);
 }
-/* The Mini App as an app (2026-12-16): full screen on phones (Bot API 8.0) with the page kept clear of Telegram's own
-   buttons (safe area insets → the same --safe-area-inset-* the Android app uses), no closing by a downward swipe,
-   Telegram's header and background in the page's colour, Telegram's Back button (the same steps as the Android app's,
-   nativeBack), a «close?» question while an exam runs, and the start parameter of a direct link (tgGo). */
+/* The Mini App as an app (2026-12-16): no closing by a downward swipe, Telegram's header and background in the page's
+   colour, Telegram's Back button (the same steps as the Android app's, nativeBack), a «close?» question while an exam
+   runs, and the start parameter of a direct link (tgGo).
+   No full screen (2026-12-17, the learner's phone): in full screen Telegram's own «Close» and menu buttons sat over the
+   exam's top bar (exit, timer). The app opens below Telegram's header (expand); a launch in full screen is left
+   (exitFullscreen). Should it stay in full screen all the same, the page keeps clear of Telegram's buttons: the safe
+   area insets (Telegram's values, its --tg-* CSS variables, or at least 56 px for the buttons) → --safe-area-inset-*. */
 const tgw = () => (IN_TG && window.Telegram && Telegram.WebApp) || null;
 const tgVer = v => { const w = tgw(); try { return !!(w && w.isVersionAtLeast && w.isVersionAtLeast(v)); } catch (e) { return false; } };
+const TG_BTN_H = 56, TG_BAR_H = 24;
+function tgInset() {
+  const w = tgw(), st = document.documentElement.style;
+  if (!w) {
+    let full = false; try { full = sessionStorage.getItem("ty-tg-full") === "1"; } catch (e) {}
+    if (full) st.setProperty("--safe-area-inset-top", `calc(max(env(safe-area-inset-top), ${TG_BAR_H}px) + ${TG_BTN_H}px)`);
+    return;
+  }
+  const cs = getComputedStyle(document.documentElement), v = n => parseFloat(cs.getPropertyValue(n)) || 0;
+  const a = w.safeAreaInset || {}, c = w.contentSafeAreaInset || {};
+  const at = a.top || v("--tg-safe-area-inset-top"), ct = c.top || v("--tg-content-safe-area-inset-top");
+  const ab = a.bottom || v("--tg-safe-area-inset-bottom"), cb = c.bottom || v("--tg-content-safe-area-inset-bottom");
+  let top = at + ct;
+  if (w.isFullscreen && !ct) top = (at || TG_BAR_H) + TG_BTN_H;
+  st.setProperty("--safe-area-inset-top", `max(${top}px, env(safe-area-inset-top))`);
+  st.setProperty("--safe-area-inset-bottom", `max(${ab + cb}px, env(safe-area-inset-bottom))`);
+}
 function tgSetup() {
-  const w = tgw(); if (!w) return;
+  const w = tgw(); if (!w) { tgInset(); return; }
   try { w.ready(); w.expand(); } catch (e) {}
   if (tgVer("7.7")) try { w.disableVerticalSwipes(); } catch (e) {}
-  if (tgVer("8.0")) {
-    const inset = () => {
-      const a = w.safeAreaInset || {}, c = w.contentSafeAreaInset || {}, st = document.documentElement.style;
-      st.setProperty("--safe-area-inset-top", ((a.top || 0) + (c.top || 0)) + "px");
-      st.setProperty("--safe-area-inset-bottom", ((a.bottom || 0) + (c.bottom || 0)) + "px");
-    };
-    ["safeAreaChanged", "contentSafeAreaChanged", "fullscreenChanged"].forEach(ev => { try { w.onEvent(ev, inset); } catch (e) {} });
-    if (/^(android|ios)$/.test(w.platform || "")) try { w.requestFullscreen(); } catch (e) {}
-    inset();
-  }
+  if (w.isFullscreen && w.exitFullscreen) try { w.exitFullscreen(); } catch (e) {}
+  ["safeAreaChanged", "contentSafeAreaChanged", "fullscreenChanged", "viewportChanged"].forEach(ev => { try { w.onEvent(ev, tgInset); } catch (e) {} });
+  tgInset();
+  // Telegram may report the insets a moment after the start
+  [300, 1200, 3000].forEach(ms => setTimeout(tgInset, ms));
   tgColors();
   try { new MutationObserver(tgColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
   try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tgColors); } catch (e) {}
