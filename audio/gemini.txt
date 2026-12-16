@@ -1112,6 +1112,7 @@
 1rmo8ucafyx Kore
 1rseao0f2qc Gacrux
 1rypnriaf5i Achird
+1rzjeshem4p Algenib
 1rzwvpk9m34 Kore
 1s0n7nxjyso Enceladus
 1s25645062k Puck
@@ -1135,6 +1136,7 @@
 1t09l1cck8g Leda
 1t0bi8wwcu7 Achird
 1t4jknxr1mj Kore
+1t6nx0gq20m Algenib
 1t8dfnh2r6g Leda
 1tamx5wdecr Zubenelgenubi
 1tfile931kw Aoede
@@ -1439,6 +1441,7 @@
 2ak6fny6loi Zephyr
 2albdzhs69c Leda
 2ao9q95i7xd Achird
+2apq2zhprk9 Gacrux
 2apzd1pe4tf Achird
 2aq7gk7sz8h Erinome
 2aq8k6xnfrg Laomedeia
