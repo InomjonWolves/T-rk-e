@@ -420,11 +420,86 @@ const IN_TG = (() => {
 // Keep it before the address is cleaned, or Telegram.WebApp.initData would come out empty.
 if (/tgWebApp/.test(location.hash)) {
   try { const d = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData"); if (d) sessionStorage.setItem("ty-tg-init", d); } catch (e) {}
+  // A direct link (t.me/TurkceYolBot?startapp=mock) brings a start parameter: where to go once the app is open
+  try { const g = new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam") || new URLSearchParams(location.search).get("tgWebAppStartParam"); if (g) sessionStorage.setItem("ty-tg-go", g); } catch (e) {}
   try { history.replaceState(null, "", location.pathname + location.search + "#home"); } catch (e) { location.hash = "#home"; }
 }
 if (IN_TG) {
   document.documentElement.classList.add("in-tg");
-  loadScript("https://telegram.org/js/telegram-web-app.js").then(() => { try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch (e) {} }, () => {});
+  loadScript("https://telegram.org/js/telegram-web-app.js").then(tgSetup, tgSetup);
+}
+/* The Mini App as an app (2026-12-16): full screen on phones (Bot API 8.0) with the page kept clear of Telegram's own
+   buttons (safe area insets → the same --safe-area-inset-* the Android app uses), no closing by a downward swipe,
+   Telegram's header and background in the page's colour, Telegram's Back button (the same steps as the Android app's,
+   nativeBack), a «close?» question while an exam runs, and the start parameter of a direct link (tgGo). */
+const tgw = () => (IN_TG && window.Telegram && Telegram.WebApp) || null;
+const tgVer = v => { const w = tgw(); try { return !!(w && w.isVersionAtLeast && w.isVersionAtLeast(v)); } catch (e) { return false; } };
+function tgSetup() {
+  const w = tgw(); if (!w) return;
+  try { w.ready(); w.expand(); } catch (e) {}
+  if (tgVer("7.7")) try { w.disableVerticalSwipes(); } catch (e) {}
+  if (tgVer("8.0")) {
+    const inset = () => {
+      const a = w.safeAreaInset || {}, c = w.contentSafeAreaInset || {}, st = document.documentElement.style;
+      st.setProperty("--safe-area-inset-top", ((a.top || 0) + (c.top || 0)) + "px");
+      st.setProperty("--safe-area-inset-bottom", ((a.bottom || 0) + (c.bottom || 0)) + "px");
+    };
+    ["safeAreaChanged", "contentSafeAreaChanged", "fullscreenChanged"].forEach(ev => { try { w.onEvent(ev, inset); } catch (e) {} });
+    if (/^(android|ios)$/.test(w.platform || "")) try { w.requestFullscreen(); } catch (e) {}
+    inset();
+  }
+  tgColors();
+  try { new MutationObserver(tgColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tgColors); } catch (e) {}
+  if (w.BackButton) { try { w.BackButton.onClick(() => nativeBack(history.length > 1)); } catch (e) {} }
+  const mo = new MutationObserver(tgBackSync), o = { attributes: true, attributeFilter: ["hidden", "class"] };
+  [document.documentElement, $("auth"), $("session"), $("sheet"), $("as-panel"), $("celebrate")].forEach(el => el && mo.observe(el, o));
+  window.addEventListener("hashchange", tgBackSync);
+  tgBackSync();
+  if ($("auth").hidden) setTimeout(tgGo, 0);
+}
+// Telegram's header, background and bottom bar take the page's background colour
+function tgColors() {
+  const w = tgw(); if (!w || !tgVer("6.1")) return;
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  if (!/^#[0-9a-f]{6}$/i.test(bg)) return;
+  try { w.setHeaderColor(bg); w.setBackgroundColor(bg); if (tgVer("7.10")) w.setBottomBarColor(bg); } catch (e) {}
+}
+// Back shows wherever there is somewhere to go back to; an exam asks before Telegram closes
+function tgBackSync() {
+  const w = tgw(); if (!w) return;
+  const home = ["", "#", "#home"].includes(location.hash);
+  const over = !$("sheet").hidden || !$("session").hidden || !$("celebrate").hidden || ($("as-panel") && !$("as-panel").hidden);
+  try { if (w.BackButton) ($("auth").hidden && (over || !home) ? w.BackButton.show() : w.BackButton.hide()); } catch (e) {}
+  try { if (tgVer("6.2")) (document.documentElement.classList.contains("mk-run") ? w.enableClosingConfirmation() : w.disableClosingConfirmation()); } catch (e) {}
+}
+/* A direct link's start parameter, once a session: a page (mock, mock-b5, prep, lenta, course, do-<uid> — a friend's
+   invite…) or the plans (prem, prem-pro, prem-max) */
+const TG_GO = ["home", "mock", "prep", "lenta", "course", "learn", "practice", "library", "rank", "profile", "do", "k", "g", "lugat", "oqish", "hikoya", "placement", "heroes", "achievements", "translate", "alphabet", "guide", "gx", "skills", "help", "join", "settings"];
+function tgGo() {
+  if (!IN_TG) return;
+  // A hash change before the page has loaded replaces the history entry: wait, so Back can return home
+  if (document.readyState !== "complete") { window.addEventListener("load", () => setTimeout(tgGo, 0), { once: true }); return; }
+  let p = "";
+  try { if (sessionStorage.getItem("ty-tg-went")) return; sessionStorage.setItem("ty-tg-went", "1"); p = sessionStorage.getItem("ty-tg-go") || ""; } catch (e) {}
+  const w = tgw();
+  if (!p && w && w.initDataUnsafe) p = w.initDataUnsafe.start_param || "";
+  if (!/^[A-Za-z0-9-]{1,64}$/.test(p)) return;
+  const pm = /^prem(?:-(pro|max))?$/.exec(p);
+  if (pm) { location.hash = "#mock"; setTimeout(() => premSheet(null, { plan: pm[1] || "max" }), 400); return; }
+  if (TG_GO.includes(p.split("-")[0])) location.hash = "#" + p;
+}
+/* Sharing inside Telegram: Telegram's own «send to a chat» window. With the Main Mini App set in BotFather
+   (window.TG_MAIN_APP = true in firebase-config.js) a link to a page of the app opens the Mini App right there:
+   https://turkceyol.web.app/#do-<uid> → https://t.me/TurkceYolBot?startapp=do-<uid> */
+function tgAppLink(url) {
+  if (!window.TG_MAIN_APP) return url;
+  const m = /^https:\/\/turkceyol\.web\.app\/?(?:#([A-Za-z0-9-]{1,64}))?$/.exec(String(url || ""));
+  return m ? TG_BOT + "?startapp" + (m[1] && m[1] !== "home" ? "=" + m[1] : "") : url;
+}
+function tgShare(url, text) {
+  const w = tgw(); if (!w || !w.openTelegramLink) return false;
+  try { w.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(tgAppLink(url)) + "&text=" + encodeURIComponent(text || "")); return true; } catch (e) { return false; }
 }
 function tgOpenBrowser(url = "https://turkceyol.web.app/") {
   try { if (window.Telegram && Telegram.WebApp && Telegram.WebApp.openLink) { Telegram.WebApp.openLink(url, { try_instant_view: false }); return; } } catch (e) {}
@@ -495,6 +570,7 @@ async function enterApp(u, quiet) {
   frInbox();
   gtRefresh();
   if (frPendingGet()) setTimeout(() => frAdd(frPendingGet(), true), 600);
+  setTimeout(tgGo, 300);
   if (!quiet) hideAuth();
   if (!quiet || !SES) route();
   if (!quiet) { closeSheet(true); showWelcome(); }

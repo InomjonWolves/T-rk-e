@@ -223,7 +223,8 @@ async function shareSite(text) {
   const url = IS_NATIVE || /^https?:$/.test(location.protocol) ? "https://turkceyol.web.app/" : location.origin + location.pathname;
   const msg = text || "Turk tilini oʻzbek tilida bepul oʻrganing — Pamuk bilan har kuni 10 daqiqa:";
   try {
-    if (await nativeShare({ text: msg, url })) {}
+    if (typeof tgShare === "function" && tgShare(url, msg)) {}
+    else if (await nativeShare({ text: msg, url })) {}
     else if (navigator.share) { await navigator.share({ title: "Türkçe Yoʻl", text: msg, url }); }
     else { await navigator.clipboard.writeText(msg + " " + url); toast("Havola nusxalandi — doʻstlaringizga yuboring"); }
     S.shared = (S.shared || 0) + 1; save();
@@ -231,7 +232,8 @@ async function shareSite(text) {
 }
 async function shareLink(url, msg) {
   try {
-    if (await nativeShare({ text: msg, url })) {}
+    if (typeof tgShare === "function" && tgShare(url, msg)) {}
+    else if (await nativeShare({ text: msg, url })) {}
     else if (navigator.share) await navigator.share({ title: "Türkçe Yoʻl", text: msg, url });
     else copyText(msg + " " + url, "Havola nusxalandi — oʻquvchilaringizga yuboring");
   } catch (e) { /* the viewer closed the share sheet */ }

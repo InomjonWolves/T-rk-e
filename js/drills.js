@@ -523,13 +523,17 @@ document.addEventListener("pointerdown", () => { if (S.sfx !== false) sfxCtx(); 
 const sCat = () => $("s-cat").querySelector(".cat");
 // The verdict of the current step: Pamuk reacts and the "next" button takes the colour of the answer
 // The app: a light tap for a right answer, the "error" pattern for a wrong one (Profil → Sozlamalar → Tebranish, S.hap)
+// Inside Telegram: Telegram's own haptics (the Mini App has no Capacitor plugin)
+const tgHaptic = () => typeof tgw === "function" && tgw() && tgVer("6.1") ? tgw().HapticFeedback : null;
 function hapticDone() {
   if (S.hap === false) return;
+  const th = tgHaptic(); if (th) { try { th.notificationOccurred("success"); } catch (e) {} return; }
   const h = nativePlugin("Haptics"); if (!h) return;
   try { const r = h.notification({ type: "SUCCESS" }); if (r && r.catch) r.catch(() => {}); } catch (e) {}
 }
 function haptic(ok) {
   if (S.hap === false) return;
+  const th = tgHaptic(); if (th) { try { ok ? th.impactOccurred("light") : th.notificationOccurred("error"); } catch (e) {} return; }
   const h = nativePlugin("Haptics"); if (!h) return;
   try { const r = ok ? h.impact({ style: "LIGHT" }) : h.notification({ type: "ERROR" }); if (r && r.catch) r.catch(() => {}); } catch (e) {}
 }

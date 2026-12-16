@@ -25,6 +25,9 @@ window.AI_URL = "https://turkceyol-bot.vercel.app/api/ai";
 // Liga natijalarini server hisoblaydi (tools/league.js, har dushanba; kalit PUSH_SERVICE_ACCOUNT): ilova yangi haftaning
 // 36 soatigacha lgres/{uid} ni kutadi, kelmasa oʻzi hisoblaydi. false boʻlsa — darhol oʻzi hisoblaydi.
 window.LEAGUE_SERVER = true;
+// Telegram: true once the Mini App is set as the bot's Main Mini App in @BotFather — links shared inside Telegram then
+// open the app directly (https://t.me/TurkceYolBot?startapp=…); until then they lead to turkceyol.web.app
+window.TG_MAIN_APP = false;
 /* Namuna:
 window.FIREBASE_CONFIG = {
   apiKey: "AIza...",

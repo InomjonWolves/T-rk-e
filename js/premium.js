@@ -19,14 +19,14 @@ const PREM_DAYS = 30, PREM_BOT = "https://t.me/TurkceYolBot", PREM_FREE = "b1", 
    examiner without a limit and every extra. `n` — the highest Mock number the plan opens (ids are b1, b2…); `minus` — what the
    plan leaves out (shown crossed out, so the difference is plain). */
 const PLANS = {
-  pro: { name: "Pro", price: "39 000 soʻm", sum: 39000, n: 10, tag: "Boshlash uchun", plus: [
+  pro: { name: "Pro", price: "39 000 soʻm", sum: 39000, stars: 250, n: 10, tag: "Boshlash uchun", plus: [
     "1–10-Mocklar: toʻliq sinov haqiqiy vaqt va tartib bilan",
     "0–75 ball va taxminiy CEFR darajasi",
     "AI imtihonchi — 24 soatda faqat 1 ta Mock uchun"], minus: [
     "11–20-Mocklar",
     "Har savolga izoh va «Xatolar ustida ishlash»",
     "Sinov sertifikati (PDF)"] },
-  max: { name: "Max", price: "89 000 soʻm", sum: 89000, n: 20, tag: "Tavsiya etiladi", plus: [
+  max: { name: "Max", price: "89 000 soʻm", sum: 89000, stars: 550, n: 20, tag: "Tavsiya etiladi", plus: [
     "1–20-Mocklar — hammasi ochiq",
     "AI imtihonchi cheklovsiz — har bir Mock, har kuni",
     "Qoʻlda yozganingizni rasmga olib tekshirtirish",
@@ -149,7 +149,7 @@ function premPlanCard(k, cur) {
   const p = PLANS[k], on = PREM_SEL === k, sum = p.price.replace(/ soʻm$/, ""), cur2 = "soʻm";
   return `<button class="prem-plan prem-${k}${on ? " on" : ""}" role="radio" aria-checked="${on}" data-act="prem-plan" data-p="${k}">
     <span class="prem-plan-top"><b>${p.name}</b><em>${cur === k ? "Joriy tarif" : p.tag}</em></span>
-    <span class="prem-plan-price"><b>${sum}</b> ${cur2} / ${PREM_DAYS} kun</span>
+    <span class="prem-plan-price">${premStarsOk() ? `<b>${p.stars}</b> ⭐ Stars / ${PREM_DAYS} kun` : `<b>${sum}</b> ${cur2} / ${PREM_DAYS} kun`}</span>
     ${p.plus.map(x => `<span class="prem-li">${ICON.check}<span>${x}</span></span>`).join("")}
     ${(p.minus || []).map(x => `<span class="prem-li prem-no">${ICON.x}<span><s>${x}</s></span></span>`).join("")}
   </button>`;
@@ -179,12 +179,39 @@ function premBody(id, o) {
     ${until && until < Date.now() ? `<p class="notice">Tarifingiz ${premDate(until)} da tugagan. Davom etish uchun yana toʻlang.</p>` : ""}
     ${!cur && !a && !m && !id ? `<button class="btn btn-soft btn-block" data-act="mk-start" data-id="mini" data-s="all">${ICON.clock}Mini Mockni bepul topshirish · ~25 daqiqa</button>` : ""}
     ${premTrial() && !a ? `<button class="btn btn-soft btn-block" data-act="mk-start" data-id="${PREM_FREE}" data-s="all">${ICON.ear}1-Mockning tinglash boʻlimini bepul sinab koʻrish</button>` : ""}
-    ${IS_NATIVE ? `<p class="notice">Ilova ichida tariflar Google Play orqali tez orada sotiladi. Tarif hisobingizda faol boʻlsa, u shu yerda ham ochiladi.</p>` : `<a class="btn btn-grad btn-block" data-act="prem-pay" href="${PREM_BOT}?start=prem_${code}_${PREM_SEL}" target="_blank" rel="noopener">${ICON.chat}${sel.name} · ${sel.price} — toʻlash</a>
+    ${premStarsOk() ? `<button class="btn btn-grad btn-block prem-stars" data-act="prem-stars">⭐ ${sel.stars} Stars — ${sel.name} · ${PREM_DAYS} kun</button>
+    <small class="prem-via">Telegram Stars bilan toʻlanadi — tarif toʻlovdan keyin shu hisobda darhol ochiladi</small>` : IS_NATIVE ? `<p class="notice">Ilova ichida tariflar Google Play orqali tez orada sotiladi. Tarif hisobingizda faol boʻlsa, u shu yerda ham ochiladi.</p>` : `<a class="btn btn-grad btn-block" data-act="prem-pay" href="${PREM_BOT}?start=prem_${code}_${PREM_SEL}" target="_blank" rel="noopener">${ICON.chat}${sel.name} · ${sel.price} — toʻlash</a>
     <small class="prem-via">Telegram bot orqali, karta bilan (Click, Payme, bank ilovasi)</small>
     <ol class="prem-how"><li>Tugmani bosing — bot karta raqamini va toʻlov kodini beradi</li><li>Ilovangizdan aynan <b>${sel.price}</b> oʻtkazing</li><li>Chek rasmini botga yuboring, izohiga kodni yozing</li><li>Admin tasdiqlagach, «Tekshirish»ni bosing — tarif shu hisobda ochiladi</li></ol>
     <p class="prem-code">Toʻlov kodingiz: <b>${code}</b></p>
     ${req}`}
-    <button class="btn btn-ghost btn-block" data-act="prem-check">${IS_NATIVE ? "Tarifni tekshirish" : "Toʻladim — tekshirish"}</button>`;
+    <button class="btn btn-ghost btn-block" data-act="prem-check">${IS_NATIVE || premStarsOk() ? "Tarifni tekshirish" : "Toʻladim — tekshirish"}</button>`;
+}
+/* Telegram Stars (2026-12-16): inside the Mini App a plan is paid in Stars — Telegram's rule for digital goods there.
+   The server (bot/api/ai.js op "invoice", tools/stars.js) makes the invoice for this account; Telegram's own window
+   takes the payment; the bot's webhook opens the plan, and the app waits for it (premAfterPay). The card flow stays
+   on the site. */
+const premStarsOk = () => typeof IN_TG !== "undefined" && IN_TG && !!(window.Telegram && Telegram.WebApp && Telegram.WebApp.openInvoice) && !!window.AI_URL;
+let PREM_STARS_BUSY = false;
+async function premStars(btn) {
+  if (PREM_STARS_BUSY) return;
+  const plan = PREM_SEL, was = premSig(), done = () => { PREM_STARS_BUSY = false; if (btn) btn.disabled = false; };
+  PREM_STARS_BUSY = true; if (btn) btn.disabled = true;
+  try {
+    const r = await mkAi("invoice", { plan }, 1);
+    Telegram.WebApp.openInvoice(r.link, st => {
+      done();
+      if (st === "paid") { toast("Toʻlov qabul qilindi — tarif ochilmoqda…"); haptic(true); premAfterPay(was); }
+      else if (st === "failed") toast("Toʻlov amalga oshmadi. Birozdan keyin yana urinib koʻring");
+    });
+  } catch (e) { done(); toast(e && e.code === 401 ? "Avval hisobga kiring" : "Toʻlov oynasini ochib boʻlmadi. Internetni tekshiring"); }
+}
+// The webhook opens the plan a moment after the charge: look again every 2.5 s for half a minute
+async function premAfterPay(was, n = 0) {
+  await premLoad();
+  if (premPlan() && premSig() !== was) { closeSheet(true); toast(`${PLANS[premPlan()].name} faol · ${premDate(premUntil())} gacha`); route(); return; }
+  if (n < 12) setTimeout(() => premAfterPay(was, n + 1), 2500);
+  else toast("Toʻlov qabul qilindi. Tarif bir necha daqiqada ochiladi — botdagi xabarni kuting");
 }
 function premSheet(id, o) {
   PREM_O = Object.assign({ id }, o || {});
@@ -237,6 +264,7 @@ function premAct(act, b, e) {
     if (box) box.innerHTML = premBody(PREM_O.id, PREM_O);
     return true;
   }
+  if (act === "prem-stars") { premStars(b); return true; }
   if (act === "prem-pay") { if (IN_TG && e) e.preventDefault(); premPay(); return true; }
   if (act === "prem-check") { premCheck(); return true; }
   if (act === "prem-grant") { premGrant(b.dataset.u, b.dataset.p, b); return true; }

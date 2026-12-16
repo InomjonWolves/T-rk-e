@@ -17,7 +17,7 @@ const PROJECT = "t-rk-e";
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const ORIGINS = ["https://turkceyol.web.app", "https://t-rk-e.web.app", "https://localhost"];
 const BUDGET_MS = 56000;               // the function may run 60 s
-const LIMIT = { ocr: 20, write: 30, speak: 60, cert: 10, chat: 40 }; // a day, per learner (per running instance — a guard, not a bill)
+const LIMIT = { ocr: 20, write: 30, speak: 60, cert: 10, chat: 40, invoice: 20 }; // a day, per learner (per running instance — a guard, not a bill)
 const THINK = { ocr: 0, write: 1024, speak: 1024, chat: 0 }; // thinking tokens: reading needs none, grading a little
 const MAX = { text: 8000, img: 3, imgB64: 2600000, audioB64: 4100000 };
 
@@ -405,8 +405,25 @@ function certVerify(token, env) {
 // → { code, body }; uid has been checked already ("verify" needs none)
 // sink — for an answer that is written as it comes (op "chat" with stream: true): start(model), write(object); then the
 // result is { streamed: true } and the caller ends the response
+/* A Telegram Stars invoice for a plan (tools/stars.js): the payload carries the verified account id, so the plan
+   opens on the account that asked. The Mini App opens the link with Telegram.WebApp.openInvoice. */
+let STARS_MOD = null;
+const starsMod = () => STARS_MOD || (STARS_MOD = (() => { try { return require("../tools/stars.js"); } catch (e) { return require("../../tools/stars.js"); } })());
+async function invoice(b, uid, env, f, now) {
+  if (!env.TG_BOT_TOKEN) return { code: 503, body: { error: "not-configured" } };
+  const body = starsMod().invoiceBody(b.plan, uid);
+  if (!body) return { code: 400, body: { error: "plan" } };
+  if (!allow(uid, "invoice", now)) return { code: 429, body: { error: "limit" } };
+  try {
+    const r = await f(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/createInvoiceLink`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!j.ok || !j.result) { console.error("invoice", r.status, j.description); return { code: 502, body: { error: "telegram" } }; }
+    return { code: 200, body: { ok: true, r: { link: j.result, stars: body.prices[0].amount, plan: b.plan } } };
+  } catch (e) { console.error("invoice", e.message); return { code: 502, body: { error: "telegram" } }; }
+}
 async function handle(b, uid, env, f = fetch, now = Date.now(), sink = null) {
   if (b && b.op === "verify") return certVerify(b.token, env);
+  if (b && b.op === "invoice") return invoice(b, uid, env, f, now);
   if (b && b.op === "cert") return allow(uid, "cert", now) ? certMake(b.cert, env, now) : { code: 429, body: { error: "limit" } };
   if (!env.GEMINI_API_KEY) return { code: 503, body: { error: "not-configured" } };
   const op = b && b.op;

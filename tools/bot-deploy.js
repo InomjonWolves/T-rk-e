@@ -25,7 +25,7 @@ function assemble(base = process.env.RUNNER_TEMP || os.tmpdir()) {
   fs.mkdirSync(path.join(dir, "tools"), { recursive: true });
   const cp = (from, to) => fs.copyFileSync(path.join(ROOT, from), path.join(dir, to || from));
   cp("bot/api/telegram.js", "api/telegram.js"); cp("bot/api/tgauth.js", "api/tgauth.js"); cp("bot/api/ai.js", "api/ai.js"); cp("assist-kb.js", "api/assist-kb.js"); cp("bot/vercel.json", "vercel.json"); cp("bot/package.json", "package.json");
-  ["telegram.js", "telegram-bot.js", "quiz.js"].forEach(f => cp("tools/" + f));
+  ["telegram.js", "telegram-bot.js", "quiz.js", "stars.js"].forEach(f => cp("tools/" + f));
   ["content.js", "lugat.js", "grammar-ex.js"].forEach(f => cp(f));
   return dir;
 }
@@ -42,16 +42,21 @@ async function main() {
   console.log("::add-mask::" + secret);
   const dir = assemble();
   console.log("Vercel'ga joylanmoqda…");
-  const envs = ["-e", "TG_SECRET=" + secret];
+  // The bot token: Telegram sign-in, copies to the admin, Stars invoices (api/ai.js op "invoice")
+  const envs = ["-e", "TG_SECRET=" + secret, "-e", "TG_BOT_TOKEN=" + TT];
   const SA = process.env.TG_LOGIN_SA;
   if (SA) {
     const b64 = Buffer.from(SA.trim()).toString("base64");
     console.log("::add-mask::" + b64);
-    envs.push("-e", "TG_BOT_TOKEN=" + TT, "-e", "FB_SA_B64=" + b64);
+    envs.push("-e", "FB_SA_B64=" + b64);
   } else console.log("TG_LOGIN_SA yoʻq — Telegram orqali kirish oʻchiq qoladi");
   // The mock exam's examiner (api/ai.js) calls Gemini with this key
   // Premium payments (2026-12-08): the admin's chat for receipts, the card shown to learners (optional)
   for (const [k, v] of [["TG_ADMIN", process.env.TELEGRAM_ADMIN_ID], ["PAY_CARD", process.env.PAY_CARD], ["PAY_NAME", process.env.PAY_NAME]]) if (v && v.trim()) envs.push("-e", k + "=" + v.trim());
+  // Telegram Stars (tools/stars.js): the plan is written to Firestore with the reminders' service account
+  const PSA = process.env.PUSH_SERVICE_ACCOUNT;
+  if (PSA && PSA.trim()) { const b = Buffer.from(PSA.trim()).toString("base64"); console.log("::add-mask::" + b); envs.push("-e", "PAY_SA_B64=" + b); }
+  else console.log("PUSH_SERVICE_ACCOUNT yoʻq — Stars toʻlovidan keyin tarifni admin qoʻlda ochadi");
   const GK = process.env.GEMINI_API_KEY;
   if (GK) { console.log("::add-mask::" + GK); envs.push("-e", "GEMINI_API_KEY=" + GK.trim()); }
   else console.log("GEMINI_API_KEY yoʻq — imtihonni AI bilan tekshirish oʻchiq qoladi");
@@ -89,7 +94,7 @@ async function main() {
   const noAuth = await fetch(`https://${host}/api/ai`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => ({ status: 0 }));
   if (noAuth.status !== 401) throw new Error("AI funksiyasi kirmagan soʻrovni rad etmadi: " + noAuth.status);
   if (SA) await authCheck(`https://${host}/api/tgauth`, GK && `https://${host}/api/ai`);
-  await api(TT, "setWebhook", { url: hook, secret_token: secret, allowed_updates: ["message"], max_connections: 20 });
+  await api(TT, "setWebhook", { url: hook, secret_token: secret, allowed_updates: ["message", "pre_checkout_query"], max_connections: 20 });
   const info = await api(TT, "getWebhookInfo");
   console.log("Webhook:", info.url, "| kutayotgan xabarlar:", info.pending_update_count, info.last_error_message ? "| oxirgi xato: " + info.last_error_message : "");
 }

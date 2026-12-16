@@ -121,7 +121,7 @@ test("bot webhook: the Vercel function answers in the webhook response, checks t
   // The function itself, from the folder that is deployed to Vercel, with a fake req/res
   const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "bot-"));
   const dir = require("../tools/bot-deploy.js").assemble(tmp);
-  for (const f of ["api/telegram.js", "vercel.json", "package.json", "tools/telegram-bot.js", "tools/quiz.js", "content.js", "lugat.js", "grammar-ex.js"]) assert.ok(fs.existsSync(path.join(dir, f)), f);
+  for (const f of ["api/telegram.js", "vercel.json", "package.json", "tools/telegram-bot.js", "tools/quiz.js", "tools/stars.js", "content.js", "lugat.js", "grammar-ex.js"]) assert.ok(fs.existsSync(path.join(dir, f)), f);
   const fn = require(path.join(dir, "api/telegram.js"));
   const call = async (req) => { const res = { code: 0, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, send(b) { this.body = b; return this; } }; await fn(req, res); return res; };
   process.env.TG_SECRET = "s3cret";
@@ -129,6 +129,8 @@ test("bot webhook: the Vercel function answers in the webhook response, checks t
   assert.equal(ok.code, 200); assert.equal(ok.body.method, "sendMessage"); assert.match(ok.body.text, /kitob/);
   const str = await call({ method: "POST", headers: { "x-telegram-bot-api-secret-token": "s3cret" }, body: JSON.stringify(msg("/soz", { date: Math.floor(Date.now() / 1000) })) });
   assert.match(str.body.text, /Kunning soʻzi/, "a string body is parsed too");
+  const pre = await call({ method: "POST", headers: { "x-telegram-bot-api-secret-token": "s3cret" }, body: { update_id: 2, pre_checkout_query: { id: "pq", currency: "XTR", total_amount: 550, invoice_payload: "ty1|max|u1" } } });
+  assert.deepEqual(pre.body, { method: "answerPreCheckoutQuery", pre_checkout_query_id: "pq", ok: true }, "Stars: checked before the charge");
   assert.equal((await call({ method: "POST", headers: {}, body: msg("kitap") })).code, 401);
   assert.equal((await call({ method: "POST", headers: { "x-telegram-bot-api-secret-token": "wrong" }, body: msg("kitap") })).code, 401);
   assert.deepEqual((await call({ method: "POST", headers: { "x-telegram-bot-api-secret-token": "s3cret" }, body: { update_id: 1 } })).body, {});

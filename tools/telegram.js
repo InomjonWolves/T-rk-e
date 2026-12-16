@@ -58,7 +58,8 @@ const COMMANDS = [
   { command: "soz", description: "Kunning soʻzi" },
   { command: "test", description: "Bitta viktorina savoli" },
   { command: "kurs", description: "Turk tili kursi A1–C1" },
-  { command: "yordam", description: "Bot nima qila oladi" }
+  { command: "yordam", description: "Bot nima qila oladi" },
+  { command: "paysupport", description: "Toʻlov boʻyicha yordam" }
 ];
 async function api(token, method, body) {
   // A dropped connection ("fetch failed") is retried a few times; an answer from Telegram is final

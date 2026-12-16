@@ -56,6 +56,8 @@ function reply(text, date = new Date(), chat = 0) {
   const c = cmd && cmd.toLowerCase();
   const prem = c === "start" && /^\/start\s+prem_([A-Z0-9]{6})(?:_(pro|max))?\b/i.exec(t);
   if (prem) { const code = prem[1].toUpperCase(), plan = (prem[2] || "pro").toLowerCase(); return { text: premInfo(code, plan), prem: { code, plan } }; }
+  // Telegram asks every bot that takes payments to answer /paysupport (tools/stars.js — Stars)
+  if (c === "paysupport") return { text: "💳 <b>Toʻlov boʻyicha yordam</b>\nTarif ochilmagan, ikki marta toʻlangan yoki boshqa muammo boʻlsa, bitta xabarda yozing:\n<code>/savol muammo tavsifi</code>\nAdmin odatda bir necha soat ichida javob beradi. Telegram Stars bilan toʻlangan va tarif ochilmagan boʻlsa, Stars qaytariladi.\n\nShartlar: turkceyol.web.app/shartlar.html" };
   if (c === "savol") return { text: "Savolingizni bitta xabarda shunday yozing:\n<code>/savol matn</code>\nMasalan: <i>/savol toʻladim, tarif ochilmadi</i>" };
   if (c === "start") return {
     text: "Assalomu alaykum! Men Pamuk 🐱 — <b>Türkçe Yoʻl</b> boti.\n\nTurk tilini oʻzbek tilida bepul oʻrganing: A1–C1 kurs, grammatika, lugʻat, tinglash va gapirish mashqlari, reyting va kunlik vazifalar.\n\n👇 Pastdagi tugmani bosing — sayt Telegram ichida ochiladi.\nMenga turkcha yoki oʻzbekcha soʻz yozsangiz, tarjimasini aytaman.",
