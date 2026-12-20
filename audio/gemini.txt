@@ -615,6 +615,7 @@
 0sj28birgxz Zephyr
 0skx77sle6v Gacrux
 0sm8hwp4k94 Puck
+0snwergw243 Achird
 0sqkuz546ws Achird
 0suupkq1tb3 Alnilam
 0sv8eay5iz9 Schedar
@@ -1060,6 +1061,7 @@
 1fesgwzpt4v Despina
 1fgkja05icx Enceladus
 1fhazju5c3o Leda
+1fk7hz8nvyd Achird
 1fonebavdsy Kore
 1fr1017xz6i Achird
 1fujfrasder Erinome
