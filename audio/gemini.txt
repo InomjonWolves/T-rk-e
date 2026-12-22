@@ -92,6 +92,7 @@
 04278va3y05 Alnilam
 0442p1sxenl Kore
 0445gd9xwzg Autonoe
+046bgomwdki Alnilam
 046uh4x5nii Achird
 048gq8c8ilv Puck
 04cffcegaoi Alnilam
@@ -495,6 +496,7 @@
 0lmo8yiha1o Erinome
 0lne5asbg3v Kore
 0lngrugjbc8 Kore
+0lnoab7zm3g Kore
 0lptbqfix9p Schedar
 0lrpumd4vui Erinome
 0lsaqg7silm Laomedeia
@@ -515,6 +517,7 @@
 0m89dcgh0cc Sulafat
 0mfg89wrfel Achird
 0mfv3kehph9 Kore
+0mi04k628f9 Achird
 0mi5j3qgp61 Sadaltager
 0mp2t0poenn Despina
 0mt2ymzmdn8 Iapetus
@@ -758,6 +761,7 @@
 0xsjsjuigdy Kore
 0xw1zvo1o31 Zephyr
 0xzat9hv608 Gacrux
+0y2kq2ser29 Kore
 0y3md4k3m00 Laomedeia
 0y3ota1gfr0 Achird
 0y480de5xuu Achird
@@ -856,6 +860,7 @@
 12tbizkg40l Achird
 12va0uo1c15 Vindemiatrix
 12vs0cqrcun Puck
+12y0xir7eso Kore
 12z6evmjp21 Leda
 131zrp1ozu9 Kore
 132donvoijd Achird
@@ -896,6 +901,7 @@
 14dvldz9vz3 Aoede
 14jnhighulm Kore
 14mun0rzex1 Achird
+14oswc3opnu Achird
 14qhazhvggx Sadachbia
 14uxmry2evv Sulafat
 14xuf0h869h Laomedeia
@@ -973,6 +979,7 @@
 18bsnzo8dan Achird
 18bvc85pbv1 Algenib
 18eqcm2o4e4 Puck
+18g6xz1xhbw Achird
 18h31axdele Gacrux
 18o4bvazqw7 Aoede
 18ovn0zz22n Kore
@@ -1013,6 +1020,7 @@
 1a9ju8zgtu2 Algieba
 1ahtolvvh2i Kore
 1ak1sp8w69z Iapetus
+1akbqo1zitz Vindemiatrix
 1aot6jf72hi Charon
 1aqu5piae27 Erinome
 1awrsnvvfxd Achird
@@ -1027,6 +1035,7 @@
 1b7i380z9od Erinome
 1b8je3xvq5f Kore
 1ba6osdo1qp Vindemiatrix
+1baxknot8r2 Achird
 1bd8q2vxnf8 Gacrux
 1bdbtfau9om Erinome
 1bh14eccd01 Leda
@@ -1093,6 +1102,7 @@
 1eud5zd3hs7 Leda
 1ewrfwysjd1 Gacrux
 1exnc4ys4bq Achird
+1f0rntmxabb Zubenelgenubi
 1f32kwboon7 Autonoe
 1f5pu8yjfsm Leda
 1f7a0lqynfb Puck
@@ -1383,6 +1393,7 @@
 1s9oy4jwwz7 Sadaltager
 1sbxx4bxw24 Achird
 1sexc2ofsc9 Gacrux
+1sf6901szee Callirrhoe
 1sfymitk4tt Iapetus
 1sjrzgby1ty Autonoe
 1sk4q34pnwq Kore
@@ -1513,6 +1524,7 @@
 1yq2nr1yvnt Kore
 1ywzs492dbe Achird
 1yxbxbbn13k Achird
+1yyl6lklfg2 Kore
 1z0e0uys8em Achird
 1z0v5plc8lv Gacrux
 1z2tseqae5j Gacrux
@@ -1601,6 +1613,7 @@
 23scd6kcuc1 Achird
 23t44lb53jh Achird
 23upqwepiui Kore
+23w7km86o2w Achird
 23y6h7ennzk Kore
 23ze8lshewu Alnilam
 240laqwfhy5 Kore
@@ -1812,6 +1825,7 @@
 2btkrms09vg Gacrux
 2budffgtfae Achird
 2bv2lqsbf4p Puck
+2bw39l4rrr1 Achird
 2c2202ut5dq Gacrux
 2c32w3ifiug Enceladus
 2c3q374da0e Achird
