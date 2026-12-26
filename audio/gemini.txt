@@ -364,6 +364,7 @@
 0fetxpupvyv Achird
 0fh2u680j8j Enceladus
 0fhctvix0b9 Umbriel
+0flh1h7ru8o Kore
 0fp2mez9sn2 Leda
 0fpy7h7bguk Achird
 0fqa9y143cp Achird
@@ -735,6 +736,7 @@
 0u52ky9rcuy Vindemiatrix
 0u9esxi2ff8 Enceladus
 0uaq3gjfvqz Despina
+0ucnzlc6h3v Kore
 0ucwl1kgdas Achird
 0ueihxhadmc Kore
 0ufp340ztut Achird
@@ -849,6 +851,7 @@
 0z6jv8ur5v4 Enceladus
 0zbggcmmus8 Gacrux
 0zcqxdg7c2d Enceladus
+0zd6lxx8rwi Kore
 0zdh0i65nxa Kore
 0zheklw4jzz Puck
 0zhhxyq72gn Gacrux
@@ -1170,6 +1173,7 @@
 1e8uv5adtk6 Kore
 1eeojl7e3ru Achird
 1efdzqr8nx8 Kore
+1eg2a5z1c6k Kore
 1egfnia1j6p Achird
 1ehu1ktjnru Erinome
 1ei7xs04j1j Zephyr
@@ -1282,6 +1286,7 @@
 1jaewngiwiu Enceladus
 1jahwohfpb3 Kore
 1jaivi1iddn Achird
+1jc0dc6d2r3 Kore
 1jc8bet2ca1 Rasalgethi
 1jcv52x33e9 Erinome
 1jd4fqj4pi4 Alnilam
