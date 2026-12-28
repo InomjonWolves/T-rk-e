@@ -591,6 +591,7 @@
 0nc0exvzxzc Puck
 0ne0b3fogyh Enceladus
 0nehktnkk8b Zubenelgenubi
+0nfzvnfp3jh Kore
 0ngg9d1nxu8 Puck
 0nj11ql111s Puck
 0nj3trcl3m0 Gacrux
@@ -1096,6 +1097,7 @@
 18ovn0zz22n Kore
 18p1aj7cfdr Alnilam
 18p9ovwi26k Schedar
+18q3m6o8uho Kore
 18rca3gsu0f Kore
 18ru8ex53ru Achird
 18svc2vuc78 Kore
@@ -1546,6 +1548,7 @@
 1r2t5cr7jxb Aoede
 1r38h9v7srf Vindemiatrix
 1r4iibjxpfa Kore
+1r9fwwhkntl Kore
 1rcx3ci1mcd Gacrux
 1rd1l5tthn6 Achird
 1reo4uzcgyx Achird
