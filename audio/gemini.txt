@@ -20,6 +20,7 @@
 00w2j1bsbr8 Kore
 00zeafxcpf7 Achird
 0106uivs3wz Achird
+0110mver1hs Kore
 013h67mz30m Puck
 016hgkx395k Laomedeia
 017074sykf7 Puck
@@ -1417,6 +1418,7 @@
 1ld1ogwm777 Kore
 1ld6j3oi3fb Leda
 1lec86unpeg Aoede
+1lezokliice Kore
 1lfo4h64fcs Kore
 1lgpqvm62ri Kore
 1lgqvqrf96p Kore
@@ -1573,6 +1575,7 @@
 1reo4uzcgyx Achird
 1reys5aujed Gacrux
 1rjdzalyzpy Gacrux
+1rm8e8vw2cy Kore
 1rmo8ucafyx Kore
 1rseao0f2qc Gacrux
 1rwp9sj89t7 Kore
@@ -1854,6 +1857,7 @@
 23sdgpx5jtl Kore
 23t44lb53jh Achird
 23upqwepiui Kore
+23ve5dt4w45 Kore
 23w7km86o2w Achird
 23y6h7ennzk Kore
 23ze8lshewu Alnilam
@@ -2185,6 +2189,7 @@
 2fxo6cf2tyh Gacrux
 2fy9p4u4dig Kore
 2fyolftlw80 Achird
+2fzb4dga5ms Kore
 2g13dpsq2z5 Sadaltager
 2g24hfj5bu2 Achird
 2g3g8hj95ee Achird
