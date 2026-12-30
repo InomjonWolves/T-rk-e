@@ -103,6 +103,7 @@
 04c2t1bqs1x Kore
 04cffcegaoi Alnilam
 04co88t1tf5 Laomedeia
+04d6t8xsgsb Kore
 04dx8pf5c5d Kore
 04gq37py7so Gacrux
 04ivm9eo0ih Leda
@@ -114,6 +115,7 @@
 04omt1mdejn Aoede
 04ospgucfd8 Leda
 04p03if205i Erinome
+04rpkch4cmv Kore
 04tjhfb4lpj Schedar
 04wb2qa1lk2 Gacrux
 04wqpqciely Kore
@@ -136,6 +138,7 @@
 05hy0kvizes Kore
 05iyy4gmfmw Zubenelgenubi
 05jepu8v2sk Achird
+05ks2tflclk Kore
 05n0ex6e5ox Kore
 05o5aji3niq Achird
 05p6ci9e4jd Kore
@@ -182,6 +185,7 @@
 07rqxnxtg7t Aoede
 07sguyextv1 Zephyr
 07su1w6er33 Gacrux
+07wy9viua4w Kore
 07yg19rbvfw Achird
 07yvrf55mgw Puck
 07zk4doyzxt Kore
@@ -198,6 +202,7 @@
 089ku115yd0 Zubenelgenubi
 08a6zjdxi4c Achird
 08fuqxop5s5 Erinome
+08g4a3dqnu2 Kore
 08h1q2pxua8 Leda
 08heduggnsd Kore
 08j50ymbg04 Erinome
@@ -230,6 +235,7 @@
 09f3ypfmes9 Laomedeia
 09fvb03cmmy Erinome
 09fvjffrdq8 Sadachbia
+09gj4kh7fpq Kore
 09gjylqst5l Alnilam
 09lbn0i8qaq Achird
 09lmgp4gg2i Kore
@@ -262,6 +268,7 @@
 0amcce9gfqs Achird
 0anl9vgh2mh Erinome
 0aqudjsr8hw Achird
+0asuyuo4cl8 Kore
 0aw1nrbfyqw Puck
 0awi82g78kw Kore
 0awk6grgz3u Aoede
@@ -303,6 +310,7 @@
 0cdyejqrzxw Kore
 0cg7k4s3hcz Kore
 0cgn4jl89yf Puck
+0chwujscnu1 Kore
 0ci85ugsg5q Achird
 0cikc91pn9j Achird
 0ciqm366xxk Kore
@@ -502,6 +510,7 @@
 0jw2ctwz8is Enceladus
 0jz9bk6x15e Kore
 0k55kavkxet Achird
+0k5e7hd8h08 Kore
 0k6sju1t0s2 Sadaltager
 0k7urpwz5qw Kore
 0k9bp0uj8yl Kore
@@ -563,6 +572,7 @@
 0ltz5uef896 Laomedeia
 0ltzbldv2as Erinome
 0lx0h6qy9b5 Alnilam
+0lxw8tguvsz Kore
 0lykha52jxy Zubenelgenubi
 0lyoalju2x5 Vindemiatrix
 0lzek4pv0u9 Zephyr
@@ -581,6 +591,7 @@
 0mi04k628f9 Achird
 0mi5j3qgp61 Sadaltager
 0mmr2baopjw Kore
+0moyu6sc5m8 Kore
 0mp2t0poenn Despina
 0mromabjhkb Kore
 0mt2ymzmdn8 Iapetus
@@ -655,6 +666,7 @@
 0p88zy591li Kore
 0p8vbq79kpk Puck
 0pb9yhquw72 Zephyr
+0pcasiw0wui Kore
 0pi2fd4fldi Leda
 0pi96bcwg09 Leda
 0plw62nt1mu Leda
@@ -684,6 +696,7 @@
 0qr2oazxpc6 Zephyr
 0qrthkinet6 Achird
 0qsfonpkktm Zephyr
+0qt02pi2ych Kore
 0qt6j2xotsv Despina
 0qwrsnbs8gs Leda
 0qzwqwculm1 Achird
@@ -731,6 +744,7 @@
 0sl23b7ir5t Kore
 0sm8hwp4k94 Puck
 0snwergw243 Achird
+0sp3hn583vy Kore
 0sqkuz546ws Achird
 0suupkq1tb3 Alnilam
 0sv8eay5iz9 Schedar
@@ -803,6 +817,7 @@
 0vbow0x3xlx Laomedeia
 0vcbds32pq6 Kore
 0vcg2gzjesu Achird
+0vdbfwrn65q Kore
 0ve60zvu7oi Laomedeia
 0vfly8afipg Enceladus
 0vgq5pacred Sadaltager
@@ -848,6 +863,7 @@
 0x4fc0prgam Kore
 0x52y9uabrj Erinome
 0x5dfv2u9ik Achernar
+0x6lsykti5c Kore
 0x7rhitmajr Kore
 0x8qxfffg6n Kore
 0xd7gi6c1sc Zephyr
@@ -963,6 +979,7 @@
 12ezqekba43 Iapetus
 12fuqhlubz9 Puck
 12g5hk7jgmu Gacrux
+12htge0gf98 Kore
 12i8mykxx6w Laomedeia
 12ild55ljdq Zephyr
 12nh2yiw5gh Leda
@@ -976,6 +993,8 @@
 12y0xir7eso Kore
 12z6evmjp21 Leda
 12z74hqurnj Kore
+131rp0e0mlu Kore
+131u5xl4i51 Kore
 131zrp1ozu9 Kore
 132donvoijd Achird
 135zotx4abp Kore
@@ -1280,6 +1299,7 @@
 1g0vmra1jpe Kore
 1g1enbvcgdi Callirrhoe
 1g1jxjs0nie Enceladus
+1g5sjtj0bdy Kore
 1gbol0gkmt0 Schedar
 1gc3aznuk8m Erinome
 1ge02xvm7ij Kore
@@ -1335,6 +1355,7 @@
 1ifdcuhr2rw Aoede
 1ifhgzgvtmk Achird
 1ifiv44yue5 Kore
+1igczgtno76 Kore
 1ij7xviceiy Rasalgethi
 1imdsf2ky5q Leda
 1imhwzi0p8w Achird
@@ -1509,6 +1530,7 @@
 1op66z35oln Zubenelgenubi
 1ordl9486ce Kore
 1org6mmseqp Kore
+1owbs4l0706 Kore
 1oydvqbv7f1 Achird
 1oyzd29k7u4 Alnilam
 1ozpq5241ca Zephyr
@@ -1537,6 +1559,7 @@
 1ppn8c1f5l2 Aoede
 1psnzpqlw36 Vindemiatrix
 1pw7zbo0a95 Laomedeia
+1px2q1bprm7 Kore
 1pxw32sizsm Gacrux
 1q2gcvg0j89 Vindemiatrix
 1q4iv66384o Gacrux
@@ -1620,6 +1643,7 @@
 1t8dfnh2r6g Leda
 1t91oapt12p Kore
 1tamx5wdecr Zubenelgenubi
+1tbobgknqrk Kore
 1tfile931kw Aoede
 1tiox7gvxdn Puck
 1tjo6omx0in Charon
@@ -1662,6 +1686,7 @@
 1utl7gp5wjy Achird
 1uukowuoril Leda
 1v1f0kei60q Leda
+1v1grjxzjbi Kore
 1v2fc6kmryc Kore
 1v2koigq78z Despina
 1v45aqlmp6q Kore
@@ -1669,6 +1694,7 @@
 1v55fxl7t2l Leda
 1v6p24u6e6a Sulafat
 1v7ae0q6af1 Gacrux
+1v8sxyucgtp Kore
 1v8vcpfyjay Aoede
 1vahwubc5ox Achird
 1vbt039yebj Laomedeia
@@ -1729,6 +1755,7 @@
 1xs5764pytw Puck
 1xt5bm44ds5 Kore
 1xthdvvpb8c Achird
+1xudqofqlj8 Kore
 1xxonaivi7k Zubenelgenubi
 1xzpknvedd7 Gacrux
 1y1dn9sqx0r Kore
@@ -1848,6 +1875,7 @@
 22z5venypft Zubenelgenubi
 233d6mptydk Callirrhoe
 2344se29uy9 Kore
+238bl94cjgi Kore
 23ie3aopg5a Leda
 23igjq7d724 Kore
 23pe0xgjc3a Aoede
@@ -2024,6 +2052,7 @@
 29dfd7b3lmr Achird
 29e8q9hqte7 Leda
 29fkc8qmpgn Sadachbia
+29hg6znmi88 Kore
 29hgr7j8ajm Kore
 29j3dtq54fe Autonoe
 29mg8ie8lxh Gacrux
@@ -2104,6 +2133,7 @@
 2cb9b5akkox Achird
 2cbh9re1ns7 Rasalgethi
 2ccy1aekcaz Kore
+2cidltl3gmn Kore
 2ckufnutpfg Sulafat
 2clyi6c1txl Zubenelgenubi
 2cnb0nyqyec Erinome
@@ -2123,6 +2153,7 @@
 2dbbqpehl4p Callirrhoe
 2dbqmsmc2b6 Kore
 2dck71it5ha Erinome
+2de1g4hdrpc Kore
 2dek96jx4sk Leda
 2dgv1uc2ium Laomedeia
 2dgyo8ascn6 Kore
