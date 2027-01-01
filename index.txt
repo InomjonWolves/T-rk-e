@@ -1,0 +1,8 @@
+1.pcm 24000 3 1-gap ulushi: 0.6 s, kutilgan 1.9 s | burun / ağız / diş | ılık / serin | geldim mi? geldin mi? geldi mi?
+2.pcm 24000 2 1-gap uzunligi: 13.3 s, kutilgan 1.9 s | burun / ağız / diş | ılık / serin
+3.pcm 24000 1 1-gap uzunligi: 11.3 s, kutilgan 1.9 s | burun / ağız / diş
+4.pcm 24000 12 3-gap uzunligi: 5.3 s, kutilgan 2.3 s | gelmem, gelmezsin, gelmez | Ben et yemem, sebze severim. | Pencereyi açar mısınız? | Sen aradın, ben yemek yapıyordum. | Ali dün Ankara'ya gitmiş. | Sokak ıslak, gece yağmur yağmış. | Hiç et yemem. | Ne sıklıkla spor yaparsın? | Kütüphanede çalışan kadın benim teyzem. | Dün izlediğim film çok güzeldi. | Tatilde kalacağımız otel denize yakın. | Eve gelince beni ara.
+5.pcm 24000 6 1-gap uzunligi: 7.1 s, kutilgan 2.5 s | gelmem, gelmezsin, gelmez | Ben et yemem, sebze severim. | Pencereyi açar mısınız? | Sen aradın, ben yemek yapıyordum. | Ali dün Ankara'ya gitmiş. | Sokak ıslak, gece yağmur yağmış.
+6.pcm 24000 3 2-gap uzunligi: 5.5 s, kutilgan 2.7 s | gelmem, gelmezsin, gelmez | Ben et yemem, sebze severim. | Pencereyi açar mısınız?
+7.pcm 24000 2 1-gap uzunligi: 7.8 s, kutilgan 2.5 s | gelmem, gelmezsin, gelmez | Ben et yemem, sebze severim.
+8.pcm 24000 1 1-gap uzunligi: 5.8 s, kutilgan 2.5 s | gelmem, gelmezsin, gelmez
